@@ -11,6 +11,7 @@ Small, reproducible OpenUSD physics experiments.
 | [Single-cube drop](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/drop-test.xml) | A cube falls, contacts the floor and settles. | [USD](scenes/drop-test.usda) | [MJCF](scenes/drop-test.xml) |
 | [Two-cube stack](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/stack-test.xml) | The orange cube hits the floor first. The blue cube lands on it. | [USD](scenes/stack-test.usda) | [MJCF](scenes/stack-test.xml) |
 | [Incline friction](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/ramp-test.xml) | The orange cube slides downhill. The blue cube holds near its release point. | [USD](scenes/ramp-test.usda) | [MJCF](scenes/ramp-test.xml) |
+| [Robot tray push](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/robot-tray.xml) | A two-axis gantry lowers its tool and pushes a sliding tray into a dock. | [USD](scenes/robot-tray.usda) | [MJCF](scenes/robot-tray.xml) |
 
 MuJoCo Live runs both the physics and rendering in the browser. To replay from the release positions, select **Pause → Reset → Run**. Lower **Speed** to inspect motion and contact, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
 
@@ -21,6 +22,7 @@ Each browser model and its headless check use the same USD-to-MJCF code. CI rege
 .venv/bin/python scripts/run_drop_test.py --scene scenes/stack-test.usda \
   --export-mjcf scenes/stack-test.xml
 .venv/bin/python scripts/run_ramp_test.py --export-mjcf scenes/ramp-test.xml
+.venv/bin/python scripts/run_robot_tray.py --export-mjcf scenes/robot-tray.xml
 ```
 
 ```mermaid
@@ -104,6 +106,19 @@ The ideal Coulomb model gives a slide threshold of `tan(20°) ≈ 0.364` for a b
 
 The check allows a 50 mm difference from the ideal low-friction travel and at most 10 mm of downhill drift for the high-friction cube. It also checks that each body's center stays within 2 mm of its release plane measured normal to the ramp and allows up to 20 ms between sampled ramp contacts. The longest observed gap was 7 ms on the low-friction lane. The catch floor receives the sliding cube after it leaves the ramp in the running browser demo. [Measured run record](results/ramp-test.json)
 
+## Robot tray push
+
+A two-axis Cartesian gantry advances in X and lowers its tool in Z. The yellow tool makes contact with the orange tray, which slides on a spring-return joint. The OpenUSD scene defines the joint axes, limits, drive settings, body masses and which shapes participate in collisions.
+
+```mermaid
+flowchart LR
+    A["Tool lowers and advances"] --> B["First contact at 0.386 s"]
+    B --> C["Tray moves along its guide"]
+    C --> D["264 mm of travel at 2.5 s"]
+```
+
+The tray moved **264.4 mm**, with a final speed of **1.84 mm/s**. In a control run with the traverse target held at its starting position, tray travel was **0 mm**. The check requires pusher–tray contact, at least 230 mm of final tray travel, final tray speed below 10 mm/s, and agreement with the commanded robot positions within the specified tolerances. The browser controls `traverse-offset` and `lift-offset` adjust the corresponding target positions in meters relative to the authored targets. [Measured run record](results/robot-tray.json)
+
 ## Reproduce
 
 The checks use Python 3.11, OpenUSD Python bindings and MuJoCo.
@@ -116,6 +131,7 @@ python3.11 -m venv .venv
 .venv/bin/python scripts/run_drop_test.py
 .venv/bin/python scripts/run_stack_test.py
 .venv/bin/python scripts/run_ramp_test.py
+.venv/bin/python scripts/run_robot_tray.py
 .venv/bin/python -m unittest discover -s tests -v
 ```
 

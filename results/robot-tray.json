@@ -1,0 +1,30 @@
+{
+  "scene": "scenes/robot-tray.usda",
+  "runtime": "MuJoCo 4.1.0",
+  "usd_core": "26.8",
+  "python": "3.11.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "duration_s": 2.5,
+  "timestep_s": 0.001,
+  "drive_targets_m": {
+    "traverse": 0.75,
+    "lift": -0.1599999964237213
+  },
+  "push": {
+    "first_pusher_contact_s": 0.386,
+    "max_tray_travel_m": 0.26443809025686577,
+    "final_tray_travel_m": 0.26443809025686577,
+    "final_traverse_m": 0.7245028725066476,
+    "final_lift_m": -0.17176827229681393,
+    "final_tray_speed_m_s": 0.0018429511708888732
+  },
+  "no_approach": {
+    "first_pusher_contact_s": null,
+    "max_tray_travel_m": 0.0,
+    "final_tray_travel_m": 0.0,
+    "final_traverse_m": 0.0,
+    "final_lift_m": -0.17177199739503804,
+    "final_tray_speed_m_s": 0.0
+  },
+  "passed": true
+}
