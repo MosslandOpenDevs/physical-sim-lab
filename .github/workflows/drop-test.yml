@@ -36,6 +36,8 @@ jobs:
           diff -u scenes/drop-test.xml "$export_dir/drop-test.xml"
           python scripts/run_drop_test.py --scene scenes/stack-test.usda --export-mjcf "$export_dir/stack-test.xml"
           diff -u scenes/stack-test.xml "$export_dir/stack-test.xml"
+          python scripts/run_ramp_test.py --export-mjcf "$export_dir/ramp-test.xml"
+          diff -u scenes/ramp-test.xml "$export_dir/ramp-test.xml"
       - name: Run the drop contact experiment
         run: |
           python scripts/run_drop_test.py
@@ -43,5 +45,7 @@ jobs:
           python scripts/run_drop_test.py --timestep 0.0005 --contact-time-constant 0.01
       - name: Run the two-cube stack experiment
         run: python scripts/run_stack_test.py
+      - name: Run the incline friction experiment
+        run: python scripts/run_ramp_test.py
       - name: Check measurement timestamps
         run: python -m unittest discover -s tests -v

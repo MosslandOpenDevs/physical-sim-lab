@@ -1,0 +1,75 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    kilogramsPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "Physics"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Scope "Materials"
+    {
+        def Material "LowGrip" (prepend apiSchemas = ["PhysicsMaterialAPI"])
+        {
+            float physics:staticFriction = 0.18
+            float physics:dynamicFriction = 0.18
+        }
+
+        def Material "HighGrip" (prepend apiSchemas = ["PhysicsMaterialAPI"])
+        {
+            float physics:staticFriction = 0.55
+            float physics:dynamicFriction = 0.55
+        }
+    }
+
+    def Cube "Ground" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        double size = 1
+        double3 xformOp:translate = (0, 0, -0.06)
+        double3 xformOp:scale = (8, 4, 0.12)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Xform "Incline"
+    {
+        double3 xformOp:translate = (0, 0, 0.8)
+        double xformOp:rotateY = 20
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateY"]
+
+        def Cube "Ramp" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            double size = 1
+            double3 xformOp:scale = (3.2, 1.6, 0.12)
+            uniform token[] xformOpOrder = ["xformOp:scale"]
+        }
+
+        def Cube "LowGrip" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+        )
+        {
+            double size = 0.25
+            float physics:mass = 0.5
+            rel material:binding:physics = </World/Materials/LowGrip>
+            double3 xformOp:translate = (-0.85, -0.33, 0.185)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "HighGrip" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI", "MaterialBindingAPI"]
+        )
+        {
+            double size = 0.25
+            float physics:mass = 0.5
+            rel material:binding:physics = </World/Materials/HighGrip>
+            double3 xformOp:translate = (-0.85, 0.33, 0.185)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}

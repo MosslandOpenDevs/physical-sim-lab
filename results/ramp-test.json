@@ -1,0 +1,32 @@
+{
+  "scene": "scenes/ramp-test.usda",
+  "runtime": "MuJoCo 4.1.0",
+  "usd_core": "26.8",
+  "python": "3.11.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "duration_s": 1.5,
+  "timestep_s": 0.001,
+  "ramp_angle_deg": 20.00000000000002,
+  "ideal_slide_threshold": 0.36397023426620284,
+  "lanes": {
+    "low-grip": {
+      "friction_coefficient": 0.18000000715255737,
+      "ideal_downhill_displacement_m": 1.907896930703397,
+      "downhill_displacement_m": 1.9090617707942354,
+      "maximum_absolute_displacement_m": 1.9090617707942354,
+      "maximum_normal_displacement_m": 8.990020792498665e-05,
+      "ramp_contact_fraction": 0.6033333333333334,
+      "longest_time_without_sampled_contact_s": 0.007
+    },
+    "high-grip": {
+      "friction_coefficient": 0.550000011920929,
+      "ideal_downhill_displacement_m": 0.0,
+      "downhill_displacement_m": 0.0013798681135489053,
+      "maximum_absolute_displacement_m": 0.0013798681135489053,
+      "maximum_normal_displacement_m": 0.00010032929670759114,
+      "ramp_contact_fraction": 1.0,
+      "longest_time_without_sampled_contact_s": 0.0
+    }
+  },
+  "passed": true
+}

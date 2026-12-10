@@ -10,15 +10,17 @@ Small, reproducible OpenUSD physics experiments.
 | --- | --- | --- | --- |
 | [Single-cube drop](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/drop-test.xml) | A cube falls, contacts the floor and settles. | [USD](scenes/drop-test.usda) | [MJCF](scenes/drop-test.xml) |
 | [Two-cube stack](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/stack-test.xml) | The orange cube hits the floor first. The blue cube lands on it. | [USD](scenes/stack-test.usda) | [MJCF](scenes/stack-test.xml) |
+| [Incline friction](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/ramp-test.xml) | The orange cube slides downhill. The blue cube holds near its release point. | [USD](scenes/ramp-test.usda) | [MJCF](scenes/ramp-test.xml) |
 
-MuJoCo Live runs both the physics and rendering in the browser. To replay from the release height, select **Pause → Reset → Run**. Lower **Speed** to see the two impacts separately, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
+MuJoCo Live runs both the physics and rendering in the browser. To replay from the release positions, select **Pause → Reset → Run**. Lower **Speed** to inspect motion and contact, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
 
-The headless checks and browser exports share the same USD-to-MJCF generator. CI regenerates both browser models and compares them with the committed copies.
+Each browser model and its headless check use the same USD-to-MJCF code. CI regenerates the browser models and compares them with the committed copies.
 
 ```sh
 .venv/bin/python scripts/run_drop_test.py --export-mjcf scenes/drop-test.xml
 .venv/bin/python scripts/run_drop_test.py --scene scenes/stack-test.usda \
   --export-mjcf scenes/stack-test.xml
+.venv/bin/python scripts/run_ramp_test.py --export-mjcf scenes/ramp-test.xml
 ```
 
 ```mermaid
@@ -89,6 +91,19 @@ At a 1 ms timestep, the lower and upper cube centers settled at **0.099841 m** a
 
 The stack check requires the two contacts to occur in order, excludes upper-cube contact with the floor, and requires at least 0.2 s of continuous support at the end. It checks that both final heights are within 2 mm of their geometric resting heights and that linear and angular speeds are below 0.01 m/s and 0.01 rad/s.
 
+## Incline friction
+
+Two 0.50 kg cubes start side by side on a 20° ramp. Their bound OpenUSD physics materials specify coefficients of 0.18 and 0.55. Each material has equal static and dynamic friction, which the adapter transfers to the associated MuJoCo cube–ramp contact pair.
+
+The ideal Coulomb model gives a slide threshold of `tan(20°) ≈ 0.364` for a body released from rest. On the low-friction lane, it predicts acceleration `g(sin θ − μ cos θ)` and about 1.908 m of travel after 1.5 s.
+
+| Cube | Friction coefficient | Ideal downhill travel | Measured downhill travel |
+| --- | ---: | ---: | ---: |
+| Orange | 0.18 | 1.9079 m | 1.9091 m |
+| Blue | 0.55 | 0 m | 1.38 mm |
+
+The check allows a 50 mm difference from the ideal low-friction travel and at most 10 mm of downhill drift for the high-friction cube. It also checks that each body's center stays within 2 mm of its release plane measured normal to the ramp and allows up to 20 ms between sampled ramp contacts. The longest observed gap was 7 ms on the low-friction lane. The catch floor receives the sliding cube after it leaves the ramp in the running browser demo. [Measured run record](results/ramp-test.json)
+
 ## Reproduce
 
 The checks use Python 3.11, OpenUSD Python bindings and MuJoCo.
@@ -100,6 +115,7 @@ python3.11 -m venv .venv
 .venv/bin/python scripts/check_scene.py --scene scenes/stack-test.usda
 .venv/bin/python scripts/run_drop_test.py
 .venv/bin/python scripts/run_stack_test.py
+.venv/bin/python scripts/run_ramp_test.py
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
