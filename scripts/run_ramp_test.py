@@ -99,7 +99,7 @@ def make_mjcf(gravity, ground, ramp, lanes):
     model = ET.Element("mujoco", model="openusd-ramp-test")
     ET.SubElement(model, "option", timestep=str(DEFAULT_TIMESTEP), gravity=f"0 0 {-gravity}",
                   integrator="RK4", cone="elliptic")
-    ET.SubElement(model, "statistic", center="0.15 0 0.65", extent="2.3")
+    ET.SubElement(model, "statistic", center="0.60 0 0.55", extent="3.0")
     visual = ET.SubElement(model, "visual")
     ET.SubElement(visual, "global", azimuth="120", elevation="-27")
     assets = ET.SubElement(model, "asset")

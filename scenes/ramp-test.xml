@@ -1,7 +1,7 @@
 <!-- Generated from scenes/ramp-test.usda by scripts/run_ramp_test.py. -->
 <mujoco model="openusd-ramp-test">
   <option timestep="0.001" gravity="0 0 -9.8100004196167" integrator="RK4" cone="elliptic" />
-  <statistic center="0.15 0 0.65" extent="2.3" />
+  <statistic center="0.60 0 0.55" extent="3.0" />
   <visual>
     <global azimuth="120" elevation="-27" />
   </visual>
