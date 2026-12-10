@@ -13,6 +13,7 @@ Small, reproducible OpenUSD physics experiments.
 | [Incline friction](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/ramp-test.xml) | The orange cube slides downhill. The blue cube holds near its release point. | [USD](scenes/ramp-test.usda) | [MJCF](scenes/ramp-test.xml) |
 | [Robot tray push](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/robot-tray.xml) | A two-axis gantry lowers its tool and pushes a sliding tray into a dock. | [USD](scenes/robot-tray.usda) | [MJCF](scenes/robot-tray.xml) |
 | [Data-center rack cable](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable.xml) | A robot inserts a pre-aligned plug while the tethered cable bends. | [USD](scenes/rack-cable.usda) | [MJCF](scenes/rack-cable.xml) |
+| [Rack cable comparison](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/interactive.xml) | Change the socket offset and cable slack, then compare seating and stalls. | [USD](scenes/rack-cable.usda) | [Preset results](#compare-alignment-and-slack) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 
@@ -138,6 +139,36 @@ The tray moved **264.4 mm**, with a final speed of **1.84 mm/s**. In a control r
 A linear robot advances a pre-aligned connector into a rectangular test socket. The cable has a fixed base and a tip attached to the plug. Its authored OpenUSD centerline becomes 11 capsules connected by damped ball joints. This segmented model captures bending and sag in the bench scene. Cable length is fixed per segment, and cable–bench collision is enabled.
 
 The plug touched the backstop at **1.277 s** and ended at **135.01 mm** insertion depth. The cable midpoint moved **304.1 mm** relative to the parked control, which reported zero insertion. Acceptance checks also bound the cable attachment gap and the final robot speed. The task starts with the connector already held and aligned. [Run record](results/rack-cable.json)
+
+#### Compare alignment and slack
+
+**[Open the adjustable cable demo](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/interactive.xml).** The robot starts parked. Open the actuator controls to enter these values in millimeters.
+
+| Control | Physical meaning | Values to try |
+| --- | --- | --- |
+| `alignment-offset-mm` | Shifts the socket sideways relative to the robot's fixed insertion axis. | `0` or `30` |
+| `slack-change-mm` | Moves the tether anchor along the line toward the fully seated cable end. | `0` or `−130` |
+| `insert-mm` | Commands robot travel from the parked position. The plug meets the socket backstop before the robot reaches its commanded travel. | `0` to park or `455` to insert |
+
+Pause and reset between trials. Set alignment and slack with insertion at `0`, then run for about one simulated second so the setup can settle. Set insertion to `455` and watch the next four simulated seconds. The replay links below start each setup automatically.
+
+![Three MuJoCo captures at four seconds. The nominal plug seats, the offset plug stops at the socket mouth, and the short-slack cable is taut before full insertion.](docs/rack-cable-comparison.png)
+
+| Browser preset | Offset | Slack at full seat | Final insertion | Outcome |
+| --- | ---: | ---: | ---: | --- |
+| [Nominal](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/nominal.xml) | 0 mm | +79.4 mm | 135.01 mm | Seated against the backstop |
+| [Misaligned](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/misaligned.xml) | 30 mm | +79.4 mm | 0.10 mm | Blocked at the mouth |
+| [Short slack](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/short-slack.xml) | 0 mm | −50.1 mm | 81.08 mm | Cable taut before the backstop |
+| [Combined](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/combined.xml) | 30 mm | −50.6 mm | 0.10 mm | Blocked at the mouth first |
+
+Slack at full seat is the fixed cable centerline length minus the straight-line distance from the tether to the connector tail at the backstop. A negative value is a length deficit. The plug has 18 mm of nominal side clearance in this fixture. Success requires contact with the backstop, a final depth within 4 mm of 135 mm and a settled carriage. The verifier checks all four presets and repeats them using the interactive controls. [Comparison data](results/rack-cable-comparison.json)
+
+```sh
+.venv/bin/python scripts/run_cable_comparison.py \
+  --export-dir scenes/rack-cable-cases --output results/rack-cable-comparison.json
+.venv/bin/python -m pip install matplotlib==3.10.9
+.venv/bin/python scripts/capture_cable_comparison.py
+```
 
 ### Wafer transfer
 

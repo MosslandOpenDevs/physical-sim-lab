@@ -1,0 +1,124 @@
+{
+  "runtime": "MuJoCo 4.1.0",
+  "duration_after_insert_command_s": 4.0,
+  "interactive_setup_s": 0.8,
+  "timestep_s": 0.001,
+  "cable_length_mm": 1138.9839040383408,
+  "nominal_slack_at_full_seat_mm": 79.39671230563583,
+  "backstop_depth_mm": 134.99999999999994,
+  "cases": {
+    "nominal": {
+      "alignment_offset_mm": 0,
+      "slack_change_mm": 0,
+      "expected_outcome": "seated",
+      "preset": {
+        "outcome": "seated",
+        "final_insertion_mm": 135.01164205657062,
+        "signed_tip_depth_mm": 135.01164205657062,
+        "available_slack_mm": 79.4483573906859,
+        "cable_span_fraction": 0.9302051122991929,
+        "cable_attachment_error_mm": 0.05961708559064636,
+        "final_speed_mm_s": 0.026546568636304287,
+        "first_wall_contact_s": null,
+        "first_backstop_contact_s": 1.2770000000000001
+      },
+      "interactive": {
+        "outcome": "seated",
+        "final_insertion_mm": 135.01241815430404,
+        "signed_tip_depth_mm": 135.01241815430404,
+        "available_slack_mm": 79.44042304254451,
+        "cable_span_fraction": 0.9302161937464567,
+        "cable_attachment_error_mm": 0.06492239221239385,
+        "final_speed_mm_s": 0.0011353469619921207,
+        "first_wall_contact_s": null,
+        "first_backstop_contact_s": 1.231
+      },
+      "passed": true
+    },
+    "misaligned": {
+      "alignment_offset_mm": 30,
+      "slack_change_mm": 0,
+      "expected_outcome": "blocked-at-mouth",
+      "preset": {
+        "outcome": "blocked-at-mouth",
+        "final_insertion_mm": 0.10246013284415101,
+        "signed_tip_depth_mm": 0.10246013284415101,
+        "available_slack_mm": 79.41223812938314,
+        "cable_span_fraction": 0.817507901574708,
+        "cable_attachment_error_mm": 0.03999060166207063,
+        "final_speed_mm_s": 0.005853108694980975,
+        "first_wall_contact_s": 0.434,
+        "first_backstop_contact_s": null
+      },
+      "interactive": {
+        "outcome": "blocked-at-mouth",
+        "final_insertion_mm": 0.10143204678197959,
+        "signed_tip_depth_mm": 0.10143204678197959,
+        "available_slack_mm": 79.41405372227051,
+        "cable_span_fraction": 0.8175038248449822,
+        "cable_attachment_error_mm": 0.04597871039773405,
+        "final_speed_mm_s": 0.0002895897427371603,
+        "first_wall_contact_s": 0.432,
+        "first_backstop_contact_s": null
+      },
+      "passed": true
+    },
+    "short-slack": {
+      "alignment_offset_mm": 0,
+      "slack_change_mm": -130,
+      "expected_outcome": "taut-before-stop",
+      "preset": {
+        "outcome": "taut-before-stop",
+        "final_insertion_mm": 81.08165781478837,
+        "signed_tip_depth_mm": 81.08165781478837,
+        "available_slack_mm": -50.148026806215555,
+        "cable_span_fraction": 0.9984649248114579,
+        "cable_attachment_error_mm": 0.35362790513241266,
+        "final_speed_mm_s": 2.697401381149288,
+        "first_wall_contact_s": null,
+        "first_backstop_contact_s": null
+      },
+      "interactive": {
+        "outcome": "taut-before-stop",
+        "final_insertion_mm": 81.12526744656789,
+        "signed_tip_depth_mm": 81.12526744656789,
+        "available_slack_mm": -50.1686310605971,
+        "cable_span_fraction": 0.9985258678618387,
+        "cable_attachment_error_mm": 0.34638401067845104,
+        "final_speed_mm_s": 2.1497494820745655,
+        "first_wall_contact_s": null,
+        "first_backstop_contact_s": null
+      },
+      "passed": true
+    },
+    "combined": {
+      "alignment_offset_mm": 30,
+      "slack_change_mm": -130,
+      "expected_outcome": "blocked-at-mouth",
+      "preset": {
+        "outcome": "blocked-at-mouth",
+        "final_insertion_mm": 0.0981419793931182,
+        "signed_tip_depth_mm": 0.0981419793931182,
+        "available_slack_mm": -50.55097812804576,
+        "cable_span_fraction": 0.9314913240410919,
+        "cable_attachment_error_mm": 0.0650941115506736,
+        "final_speed_mm_s": 0.02748065028963138,
+        "first_wall_contact_s": 0.5650000000000001,
+        "first_backstop_contact_s": null
+      },
+      "interactive": {
+        "outcome": "blocked-at-mouth",
+        "final_insertion_mm": 0.09806035646270361,
+        "signed_tip_depth_mm": 0.09806035646270361,
+        "available_slack_mm": -50.55616328877366,
+        "cable_span_fraction": 0.9315006410917648,
+        "cable_attachment_error_mm": 0.06620225415319947,
+        "final_speed_mm_s": 0.0022460980443594412,
+        "first_wall_contact_s": 0.438,
+        "first_backstop_contact_s": null
+      },
+      "passed": true
+    }
+  },
+  "passed": true
+}
