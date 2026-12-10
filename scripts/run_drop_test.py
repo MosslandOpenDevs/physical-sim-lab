@@ -60,7 +60,7 @@ def load_scene(scene_path):
     ground_position, ground_half_extents = cube_parameters(ground_prim)
     block_position, block_half_extents = cube_parameters(block_prim)
     mass = float(UsdPhysics.MassAPI(block_prim).GetMassAttr().Get())
-    return {
+    scene = {
         "gravity": gravity,
         "ground_position": ground_position,
         "ground_half_extents": ground_half_extents,
@@ -68,10 +68,28 @@ def load_scene(scene_path):
         "block_half_extents": block_half_extents,
         "block_mass": mass,
     }
+    upper = stage.GetPrimAtPath("/World/UpperBlock")
+    if upper:
+        position, half_extents = cube_parameters(upper)
+        scene["upper_block"] = {
+            "position": position,
+            "half_extents": half_extents,
+            "mass": float(UsdPhysics.MassAPI(upper).GetMassAttr().Get()),
+        }
+    return scene
 
 
 def values(items):
     return " ".join(str(value) for value in items)
+
+
+def box_body(name, joint, material, position, half_extents, mass):
+    return f"""
+    <body name="{name}" pos="{values(position)}">
+      <freejoint name="{joint}"/>
+      <geom name="{name}" type="box" material="{material}" size="{values(half_extents)}"
+            mass="{mass}"/>
+    </body>"""
 
 
 def make_mjcf(scene, timestep, contact_time_constant=DEFAULT_CONTACT_TIME_CONSTANT):
@@ -85,10 +103,20 @@ def make_mjcf(scene, timestep, contact_time_constant=DEFAULT_CONTACT_TIME_CONSTA
 
     block_x, block_y, block_z = scene["block_position"]
     floor_z = scene["ground_position"][2] + scene["ground_half_extents"][2]
-    camera_center = block_x, block_y, (block_z + floor_z) / 2
-    camera_extent = max(2 * abs(block_z - floor_z), 4 * max(scene["block_half_extents"]))
+    upper = scene.get("upper_block")
+    top_z = upper["position"][2] if upper else block_z
+    camera_center = block_x, block_y, (top_z + floor_z) / 2
+    camera_extent = max(2 * abs(top_z - floor_z), 4 * max(scene["block_half_extents"]))
+    model_name = "openusd-stack-test" if upper else "openusd-drop-test"
+    bodies = box_body("test-block", "drop", "cube", scene["block_position"],
+                      scene["block_half_extents"], scene["block_mass"])
+    upper_material = ""
+    if upper:
+        upper_material = '\n    <material name="upper-cube" rgba="0.15 0.68 1 1" metallic="0" roughness="0.55"/>'
+        bodies += box_body("upper-block", "upper-drop", "upper-cube", upper["position"],
+                           upper["half_extents"], upper["mass"])
     return f"""<!-- Generated from the OpenUSD scene by scripts/run_drop_test.py. -->
-<mujoco model="openusd-drop-test">
+<mujoco model="{model_name}">
   <option timestep="{timestep}" gravity="{values(scene['gravity'])}" integrator="RK4"/>
   <statistic center="{values(camera_center)}" extent="{camera_extent}"/>
   <visual>
@@ -98,7 +126,7 @@ def make_mjcf(scene, timestep, contact_time_constant=DEFAULT_CONTACT_TIME_CONSTA
     <texture name="floor-checker" type="2d" builtin="checker" width="128" height="128"
              rgb1="0.24 0.30 0.38" rgb2="0.32 0.39 0.48"/>
     <material name="floor" texture="floor-checker" texuniform="true" texrepeat="3 3"/>
-    <material name="cube" rgba="1 0.48 0.10 1" metallic="0" roughness="0.55"/>
+    <material name="cube" rgba="1 0.48 0.10 1" metallic="0" roughness="0.55"/>{upper_material}
   </asset>
   <default>
     <geom solref="{contact_time_constant} 1"/>
@@ -106,14 +134,20 @@ def make_mjcf(scene, timestep, contact_time_constant=DEFAULT_CONTACT_TIME_CONSTA
   <worldbody>
     <light name="key" pos="1 -1 2.5" dir="-1 1 -2.5" directional="true"/>
     <geom name="ground" type="box" material="floor" pos="{values(scene['ground_position'])}"
-          size="{values(scene['ground_half_extents'])}"/>
-    <body name="test-block" pos="{values(scene['block_position'])}">
-      <freejoint name="drop"/>
-      <geom name="test-block" type="box" material="cube" size="{values(scene['block_half_extents'])}"
-            mass="{scene['block_mass']}"/>
-    </body>
+          size="{values(scene['ground_half_extents'])}"/>{bodies}
   </worldbody>
 </mujoco>"""
+
+
+def sampled_states(model, data, observation, steps):
+    for step in range(steps + 1):
+        if step:
+            mujoco.mj_step(model, data)
+        # Observe collision geometry at the integrated pose while preserving
+        # the solver state of the next integration step.
+        observation.qpos[:] = data.qpos
+        mujoco.mj_fwdPosition(model, observation)
+        yield step
 
 
 def run(
@@ -141,13 +175,7 @@ def run(
     if writer is not None:
         writer.writerow(TRACE_COLUMNS)
 
-    for step in range(steps + 1):
-        if step:
-            mujoco.mj_step(model, data)
-        # Refresh pose and collision detection at the integrated state without
-        # changing the solver state used for the next integration step.
-        observation.qpos[:] = data.qpos
-        mujoco.mj_fwdPosition(model, observation)
+    for step in sampled_states(model, data, observation, steps):
         time = step * timestep
         block_z = float(observation.xpos[block_body_id][2])
         vertical_velocity = float(data.qvel[velocity_start + 2])

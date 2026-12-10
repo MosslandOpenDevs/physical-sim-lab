@@ -1,4 +1,4 @@
-name: OpenUSD drop test
+name: OpenUSD physics experiments
 
 on:
   push:
@@ -26,16 +26,22 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - name: Check authored USD structure
-        run: python scripts/check_scene.py
-      - name: Verify the browser model matches the USD export
+        run: |
+          python scripts/check_scene.py
+          python scripts/check_scene.py --scene scenes/stack-test.usda
+      - name: Verify the browser models match the USD exports
         run: |
           export_dir=$(mktemp -d)
           python scripts/run_drop_test.py --export-mjcf "$export_dir/drop-test.xml"
           diff -u scenes/drop-test.xml "$export_dir/drop-test.xml"
-      - name: Run contact experiment
+          python scripts/run_drop_test.py --scene scenes/stack-test.usda --export-mjcf "$export_dir/stack-test.xml"
+          diff -u scenes/stack-test.xml "$export_dir/stack-test.xml"
+      - name: Run the drop contact experiment
         run: |
           python scripts/run_drop_test.py
           python scripts/run_drop_test.py --timestep 0.0005
           python scripts/run_drop_test.py --timestep 0.0005 --contact-time-constant 0.01
+      - name: Run the two-cube stack experiment
+        run: python scripts/run_stack_test.py
       - name: Check measurement timestamps
         run: python -m unittest discover -s tests -v

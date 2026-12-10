@@ -1,0 +1,33 @@
+{
+  "scene": "scenes/stack-test.usda",
+  "runtime": "MuJoCo 4.1.0",
+  "usd_core": "26.8",
+  "python": "3.11.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "duration_s": 2.0,
+  "timestep_s": 0.001,
+  "contact_time_constant_s": 0.02,
+  "first_lower_floor_contact_s": 0.268,
+  "first_upper_lower_contact_s": 0.365,
+  "upper_touched_floor": false,
+  "continuous_support_at_end_s": 1.635,
+  "bodies": {
+    "lower": {
+      "mass_kg": 0.5,
+      "initial_center_z_m": 0.45,
+      "expected_rest_center_z_m": 0.1,
+      "final_center_z_m": 0.0998410797639346,
+      "final_speed_m_s": 6.280669723508688e-13,
+      "final_angular_speed_rad_s": 5.320692142989478e-16
+    },
+    "upper": {
+      "mass_kg": 0.25,
+      "initial_center_z_m": 0.95,
+      "expected_rest_center_z_m": 0.30000000000000004,
+      "final_center_z_m": 0.2996821595278258,
+      "final_speed_m_s": 4.588688003837361e-13,
+      "final_angular_speed_rad_s": 6.915316041215038e-16
+    }
+  },
+  "passed": true
+}

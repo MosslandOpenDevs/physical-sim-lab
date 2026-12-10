@@ -2,16 +2,23 @@
 
 Small, reproducible OpenUSD physics experiments.
 
-[![OpenUSD drop test](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
+[![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 
-## Run the 3D demo
+## Run the 3D demos
 
-**[Open the drop test in MuJoCo Live](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/drop-test.xml)**. Physics and rendering run in the browser. Use the viewer's play and pause controls to watch the drop, reset to return the cube to its starting height, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers and model loading.
+| Browser demo | What to watch | OpenUSD source | Browser model |
+| --- | --- | --- | --- |
+| [Single-cube drop](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/drop-test.xml) | A cube falls, contacts the floor and settles. | [USD](scenes/drop-test.usda) | [MJCF](scenes/drop-test.xml) |
+| [Two-cube stack](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/stack-test.xml) | The orange cube hits the floor first. The blue cube lands on it. | [USD](scenes/stack-test.usda) | [MJCF](scenes/stack-test.xml) |
 
-The browser loads [the MJCF export](scenes/drop-test.xml) of [the OpenUSD source](scenes/drop-test.usda). The headless check and browser export share the same model generator. CI regenerates the browser model and compares it with the committed copy.
+MuJoCo Live runs both the physics and rendering in the browser. To replay from the release height, select **Pause → Reset → Run**. Lower **Speed** to see the two impacts separately, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
+
+The headless checks and browser exports share the same USD-to-MJCF generator. CI regenerates both browser models and compares them with the committed copies.
 
 ```sh
 .venv/bin/python scripts/run_drop_test.py --export-mjcf scenes/drop-test.xml
+.venv/bin/python scripts/run_drop_test.py --scene scenes/stack-test.usda \
+  --export-mjcf scenes/stack-test.xml
 ```
 
 ```mermaid
@@ -26,7 +33,7 @@ flowchart LR
     Rest --> Pass
 ```
 
-## Implemented experiment
+## Single-cube drop
 
 `scenes/drop-test.usda` defines a Z-up, meter/kilogram scene with Earth gravity, a static floor, and a 0.5 kg cube. The cube starts at a center height of 0.6 m and has 0.2 m sides.
 
@@ -50,10 +57,7 @@ flowchart LR
 | Cube side | 0.2 m |
 | Initial cube center | 0.6 m |
 
-Two checks are included:
-
-- `scripts/check_scene.py` verifies the authored OpenUSD units, gravity, collision APIs, rigid-body API, and mass.
-- `scripts/run_drop_test.py` translates this stage into two MuJoCo box colliders and steps the model headlessly. It checks that the cube falls, contacts the floor, and comes to rest near the geometric resting height.
+`scripts/check_scene.py` checks the authored units, gravity, collision and rigid-body APIs, and mass. `scripts/run_drop_test.py` steps the model headlessly and checks the fall, floor contact and resting height.
 
 ```mermaid
 sequenceDiagram
@@ -70,6 +74,21 @@ sequenceDiagram
     V->>V: verify fall + contact + rest
 ```
 
+## Two-cube stack
+
+Two 0.20 m cubes start at center heights of 0.45 m and 0.95 m. The lower orange cube has a mass of 0.50 kg, and the upper blue cube has a mass of 0.25 kg. The lower cube first collides with the floor, then supports the upper cube.
+
+```mermaid
+flowchart LR
+    A["0.000 s · both cubes released"] --> B["0.268 s · lower cube meets floor"]
+    B --> C["0.365 s · upper cube meets lower cube"]
+    C --> D["2.000 s · stable two-cube stack"]
+```
+
+At a 1 ms timestep, the lower and upper cube centers settled at **0.099841 m** and **0.299682 m**. Both supporting contacts were continuous over the final **1.635 s** of the run. [Measured run record](results/stack-test.json)
+
+The stack check requires the two contacts to occur in order, excludes upper-cube contact with the floor, and requires at least 0.2 s of continuous support at the end. It checks that both final heights are within 2 mm of their geometric resting heights and that linear and angular speeds are below 0.01 m/s and 0.01 rad/s.
+
 ## Reproduce
 
 The checks use Python 3.11, OpenUSD Python bindings and MuJoCo.
@@ -78,7 +97,9 @@ The checks use Python 3.11, OpenUSD Python bindings and MuJoCo.
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python scripts/check_scene.py
+.venv/bin/python scripts/check_scene.py --scene scenes/stack-test.usda
 .venv/bin/python scripts/run_drop_test.py
+.venv/bin/python scripts/run_stack_test.py
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
@@ -98,7 +119,7 @@ Ideal free fall over the 0.500 m gap predicts first contact at about 0.3193 s. H
 
 The runner samples pose and velocity at each state and recomputes collision detection for that same pose. It reports the minimum signed distance among cube–floor contacts. Negative distances represent overlap, and the CSV field is empty when the collision detector reports no contacts for that pair.
 
-The pass criteria are a drop of more than 0.1 m, contact after release and at the final step, a final height within 2 mm of the geometric resting height, and final linear and angular speeds below 0.01 m/s and 0.01 rad/s respectively. The overlap sweep measures sensitivity to the configured contact model. The adapter covers this two-box scene, and the measurements characterize the simulated contact.
+The pass criteria are a drop of more than 0.1 m, contact after release and at the final step, a final height within 2 mm of the geometric resting height, and final linear and angular speeds below 0.01 m/s and 0.01 rad/s respectively. The overlap sweep measures sensitivity to the configured contact model.
 
 ## Regenerate the figure
 

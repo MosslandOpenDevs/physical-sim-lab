@@ -1,0 +1,33 @@
+<!-- Generated from the OpenUSD scene by scripts/run_drop_test.py. -->
+<mujoco model="openusd-stack-test">
+  <option timestep="0.001" gravity="0.0 0.0 -9.8100004196167" integrator="RK4"/>
+  <statistic center="0.0 0.0 0.475" extent="1.9"/>
+  <visual>
+    <global azimuth="135" elevation="-20"/>
+  </visual>
+  <asset>
+    <texture name="floor-checker" type="2d" builtin="checker" width="128" height="128"
+             rgb1="0.24 0.30 0.38" rgb2="0.32 0.39 0.48"/>
+    <material name="floor" texture="floor-checker" texuniform="true" texrepeat="3 3"/>
+    <material name="cube" rgba="1 0.48 0.10 1" metallic="0" roughness="0.55"/>
+    <material name="upper-cube" rgba="0.15 0.68 1 1" metallic="0" roughness="0.55"/>
+  </asset>
+  <default>
+    <geom solref="0.02 1"/>
+  </default>
+  <worldbody>
+    <light name="key" pos="1 -1 2.5" dir="-1 1 -2.5" directional="true"/>
+    <geom name="ground" type="box" material="floor" pos="0.0 0.0 -0.05"
+          size="2.0 2.0 0.05"/>
+    <body name="test-block" pos="0.0 0.0 0.45">
+      <freejoint name="drop"/>
+      <geom name="test-block" type="box" material="cube" size="0.1 0.1 0.1"
+            mass="0.5"/>
+    </body>
+    <body name="upper-block" pos="0.0 0.0 0.95">
+      <freejoint name="upper-drop"/>
+      <geom name="upper-block" type="box" material="upper-cube" size="0.1 0.1 0.1"
+            mass="0.25"/>
+    </body>
+  </worldbody>
+</mujoco>
