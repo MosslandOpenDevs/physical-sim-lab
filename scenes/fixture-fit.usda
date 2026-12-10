@@ -1,0 +1,142 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    kilogramsPerUnit = 1
+    upAxis = "Z"
+)
+
+class "Socket"
+{
+    def Cube "Near" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        double size = 1
+        double3 xformOp:translate = (0, -0.0625, 0.135)
+        double3 xformOp:scale = (0.18, 0.055, 0.15)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.33, 0.53, 0.62)]
+    }
+    def Cube "Far" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        double size = 1
+        double3 xformOp:translate = (0, 0.0625, 0.135)
+        double3 xformOp:scale = (0.18, 0.055, 0.15)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.33, 0.53, 0.62)]
+    }
+    def Cube "Left" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        double size = 1
+        double3 xformOp:translate = (-0.0625, 0, 0.135)
+        double3 xformOp:scale = (0.055, 0.07, 0.15)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.42, 0.64, 0.74)]
+    }
+    def Cube "Right" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        double size = 1
+        double3 xformOp:translate = (0.0625, 0, 0.135)
+        double3 xformOp:scale = (0.055, 0.07, 0.15)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.42, 0.64, 0.74)]
+    }
+}
+
+class "Panel" (prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"])
+{
+    float physics:mass = 1.1
+    uniform token[] xformOpOrder = ["xformOp:translate"]
+    def Cube "Deck" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        double size = 1
+        double3 xformOp:scale = (0.48, 0.26, 0.05)
+        uniform token[] xformOpOrder = ["xformOp:scale"]
+        color3f[] primvars:displayColor = [(0.24, 0.83, 0.55)]
+    }
+    def Cylinder "PinLeft" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        double radius = 0.022
+        double height = 0.115
+        uniform token axis = "Z"
+        double3 xformOp:translate = (-0.16, 0, -0.0825)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        color3f[] primvars:displayColor = [(0.82, 0.85, 0.88)]
+    }
+    def Cylinder "PinRight" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+    {
+        double radius = 0.022
+        double height = 0.115
+        uniform token axis = "Z"
+        double3 xformOp:translate = (0.16, 0, -0.0825)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+        color3f[] primvars:displayColor = [(0.82, 0.85, 0.88)]
+    }
+}
+
+def Xform "World"
+{
+    def PhysicsScene "Physics"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+    def Xform "Station"
+    {
+        def Cube "JigBase" (prepend apiSchemas = ["PhysicsCollisionAPI"])
+        {
+            double size = 1
+            double3 xformOp:translate = (0, 0, 0.03)
+            double3 xformOp:scale = (0.80, 1.50, 0.06)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            color3f[] primvars:displayColor = [(0.14, 0.23, 0.30)]
+        }
+        def Xform "AlignedLeft" (prepend inherits = </Socket>)
+        {
+            double3 xformOp:translate = (-0.16, -0.39, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "AlignedRight" (prepend inherits = </Socket>)
+        {
+            double3 xformOp:translate = (0.16, -0.39, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "OffsetLeft" (prepend inherits = </Socket>)
+        {
+            double3 xformOp:translate = (-0.16, 0.39, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+        def Xform "OffsetRight" (prepend inherits = </Socket>)
+        {
+            double3 xformOp:translate = (0.16, 0.39, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+    def Xform "Aligned" (prepend inherits = </Panel>)
+    {
+        double3 xformOp:translate = (0, -0.39, 0.46)
+    }
+    def Xform "Offset" (prepend inherits = </Panel>)
+    {
+        double3 xformOp:translate = (0, 0.427, 0.46)
+        over "Deck"
+        {
+            color3f[] primvars:displayColor = [(1, 0.48, 0.21)]
+        }
+    }
+    def PhysicsPrismaticJoint "AlignedGuide"
+    {
+        rel physics:body1 = </World/Aligned>
+        uniform token physics:axis = "Z"
+        point3f physics:localPos0 = (0, -0.39, 0.46)
+        float physics:lowerLimit = -0.34
+        float physics:upperLimit = 0.01
+    }
+    def PhysicsPrismaticJoint "OffsetGuide"
+    {
+        rel physics:body1 = </World/Offset>
+        uniform token physics:axis = "Z"
+        point3f physics:localPos0 = (0, 0.427, 0.46)
+        float physics:lowerLimit = -0.34
+        float physics:upperLimit = 0.01
+    }
+}

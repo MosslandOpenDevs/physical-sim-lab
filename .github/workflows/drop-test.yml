@@ -40,6 +40,10 @@ jobs:
           diff -u scenes/ramp-test.xml "$export_dir/ramp-test.xml"
           python scripts/run_robot_tray.py --export-mjcf "$export_dir/robot-tray.xml"
           diff -u scenes/robot-tray.xml "$export_dir/robot-tray.xml"
+          for demo in rack-cable wafer-transfer fixture-fit; do
+            python scripts/run_industrial_demo.py "$demo" --export-mjcf "$export_dir/$demo.xml"
+            diff -u "scenes/$demo.xml" "$export_dir/$demo.xml"
+          done
       - name: Run the drop contact experiment
         run: |
           python scripts/run_drop_test.py
@@ -51,5 +55,10 @@ jobs:
         run: python scripts/run_ramp_test.py
       - name: Run the robot tray experiment
         run: python scripts/run_robot_tray.py
+      - name: Run industrial experiments
+        run: |
+          python scripts/run_industrial_demo.py rack-cable
+          python scripts/run_industrial_demo.py wafer-transfer
+          python scripts/run_industrial_demo.py fixture-fit
       - name: Check measurement timestamps
         run: python -m unittest discover -s tests -v

@@ -1,0 +1,40 @@
+<!-- Generated from scenes/fixture-fit.usda by scripts/run_industrial_demo.py. -->
+<mujoco model="openusd-fixture-fit">
+  <option timestep="0.001" gravity="0 0 -9.81000042" integrator="implicitfast" cone="elliptic" />
+  <statistic center="0 0 0.22" extent="1.02" />
+  <visual>
+    <global azimuth="143" elevation="-29" />
+  </visual>
+  <worldbody>
+    <light pos="-0.5 -1.5 2.5" dir="0.5 1.5 -2.5" directional="true" />
+    <geom name="JigBase" pos="0 0 0.03" quat="1 0 0 0" rgba="0.1400000006 0.2300000042 0.3000000119 1" type="box" size="0.4 0.75 0.03" />
+    <geom name="AlignedLeft-Near" pos="-0.16 -0.4525 0.135" quat="1 0 0 0" rgba="0.3300000131 0.5299999714 0.6200000048 1" type="box" size="0.09 0.0275 0.075" />
+    <geom name="AlignedLeft-Far" pos="-0.16 -0.3275 0.135" quat="1 0 0 0" rgba="0.3300000131 0.5299999714 0.6200000048 1" type="box" size="0.09 0.0275 0.075" />
+    <geom name="AlignedLeft-Left" pos="-0.2225 -0.39 0.135" quat="1 0 0 0" rgba="0.4199999869 0.6399999857 0.7400000095 1" type="box" size="0.0275 0.035 0.075" />
+    <geom name="AlignedLeft-Right" pos="-0.0975 -0.39 0.135" quat="1 0 0 0" rgba="0.4199999869 0.6399999857 0.7400000095 1" type="box" size="0.0275 0.035 0.075" />
+    <geom name="AlignedRight-Near" pos="0.16 -0.4525 0.135" quat="1 0 0 0" rgba="0.3300000131 0.5299999714 0.6200000048 1" type="box" size="0.09 0.0275 0.075" />
+    <geom name="AlignedRight-Far" pos="0.16 -0.3275 0.135" quat="1 0 0 0" rgba="0.3300000131 0.5299999714 0.6200000048 1" type="box" size="0.09 0.0275 0.075" />
+    <geom name="AlignedRight-Left" pos="0.0975 -0.39 0.135" quat="1 0 0 0" rgba="0.4199999869 0.6399999857 0.7400000095 1" type="box" size="0.0275 0.035 0.075" />
+    <geom name="AlignedRight-Right" pos="0.2225 -0.39 0.135" quat="1 0 0 0" rgba="0.4199999869 0.6399999857 0.7400000095 1" type="box" size="0.0275 0.035 0.075" />
+    <geom name="OffsetLeft-Near" pos="-0.16 0.3275 0.135" quat="1 0 0 0" rgba="0.3300000131 0.5299999714 0.6200000048 1" type="box" size="0.09 0.0275 0.075" />
+    <geom name="OffsetLeft-Far" pos="-0.16 0.4525 0.135" quat="1 0 0 0" rgba="0.3300000131 0.5299999714 0.6200000048 1" type="box" size="0.09 0.0275 0.075" />
+    <geom name="OffsetLeft-Left" pos="-0.2225 0.39 0.135" quat="1 0 0 0" rgba="0.4199999869 0.6399999857 0.7400000095 1" type="box" size="0.0275 0.035 0.075" />
+    <geom name="OffsetLeft-Right" pos="-0.0975 0.39 0.135" quat="1 0 0 0" rgba="0.4199999869 0.6399999857 0.7400000095 1" type="box" size="0.0275 0.035 0.075" />
+    <geom name="OffsetRight-Near" pos="0.16 0.3275 0.135" quat="1 0 0 0" rgba="0.3300000131 0.5299999714 0.6200000048 1" type="box" size="0.09 0.0275 0.075" />
+    <geom name="OffsetRight-Far" pos="0.16 0.4525 0.135" quat="1 0 0 0" rgba="0.3300000131 0.5299999714 0.6200000048 1" type="box" size="0.09 0.0275 0.075" />
+    <geom name="OffsetRight-Left" pos="0.0975 0.39 0.135" quat="1 0 0 0" rgba="0.4199999869 0.6399999857 0.7400000095 1" type="box" size="0.0275 0.035 0.075" />
+    <geom name="OffsetRight-Right" pos="0.2225 0.39 0.135" quat="1 0 0 0" rgba="0.4199999869 0.6399999857 0.7400000095 1" type="box" size="0.0275 0.035 0.075" />
+    <body name="aligned" pos="0 -0.39 0.46">
+      <geom name="aligned-Deck" pos="0 0 0" quat="1 0 0 0" rgba="0.2399999946 0.8299999833 0.5500000119 1" type="box" size="0.24 0.13 0.025" mass="1.041622097" />
+      <geom name="aligned-PinLeft" pos="-0.16 0 -0.0825" quat="1 0 0 0" rgba="0.8199999928 0.8500000238 0.8799999952 1" type="cylinder" size="0.022 0.0575" mass="0.02918896324" />
+      <geom name="aligned-PinRight" pos="0.16 0 -0.0825" quat="1 0 0 0" rgba="0.8199999928 0.8500000238 0.8799999952 1" type="cylinder" size="0.022 0.0575" mass="0.02918896324" />
+      <joint name="aligned" type="slide" axis="0 0 1" range="-0.3400000036 0.009999999776" />
+    </body>
+    <body name="offset" pos="0 0.427 0.46">
+      <geom name="offset-Deck" pos="0 0 0" quat="1 0 0 0" rgba="1 0.4799999893 0.2099999934 1" type="box" size="0.24 0.13 0.025" mass="1.041622097" />
+      <geom name="offset-PinLeft" pos="-0.16 0 -0.0825" quat="1 0 0 0" rgba="0.8199999928 0.8500000238 0.8799999952 1" type="cylinder" size="0.022 0.0575" mass="0.02918896324" />
+      <geom name="offset-PinRight" pos="0.16 0 -0.0825" quat="1 0 0 0" rgba="0.8199999928 0.8500000238 0.8799999952 1" type="cylinder" size="0.022 0.0575" mass="0.02918896324" />
+      <joint name="offset" type="slide" axis="0 0 1" range="-0.3400000036 0.009999999776" />
+    </body>
+  </worldbody>
+</mujoco>

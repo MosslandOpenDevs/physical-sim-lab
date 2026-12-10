@@ -1,0 +1,29 @@
+{
+  "scene": "scenes/fixture-fit.usda",
+  "runtime": "MuJoCo 4.1.0",
+  "usd_core": "26.8",
+  "python": "3.11.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "timestep_s": 0.001,
+  "duration_s": 1.4,
+  "pin_side_clearance_m": 0.012999999999999977,
+  "offset_lane_m": 0.03699999999999998,
+  "offset_vs_aligned_height_gap_m": 0.1149863444194445,
+  "aligned": {
+    "first_expected_contact_s": 0.214,
+    "expected_final_panel_z_m": 0.23500000000000001,
+    "final_panel_z_m": 0.2349954458329906,
+    "measured_travel_m": 0.22500455416700943,
+    "support_at_end": true,
+    "final_speed_m_s": 2.5274772724448206e-12
+  },
+  "offset": {
+    "first_expected_contact_s": 0.15,
+    "expected_final_panel_z_m": 0.35000000000000003,
+    "final_panel_z_m": 0.3499817902524351,
+    "measured_travel_m": 0.11001820974756493,
+    "support_at_end": true,
+    "final_speed_m_s": 5.439411898065521e-12
+  },
+  "passed": true
+}

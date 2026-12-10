@@ -1,0 +1,41 @@
+{
+  "scene": "scenes/wafer-transfer.usda",
+  "runtime": "MuJoCo 4.1.0",
+  "usd_core": "26.8",
+  "python": "3.11.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "timestep_s": 0.001,
+  "duration_s": 3.0,
+  "nominal_wafer_diameter_m": 0.3,
+  "transfer": {
+    "first_pad_contact_s": 1.6360000000000001,
+    "final_center_m": [
+      0.5426564207088241,
+      -1.8441856414263051e-07,
+      0.27744529428413006
+    ],
+    "final_center_error_xy_m": 0.007343579293491548,
+    "final_height_error_m": 5.4705715869962646e-05,
+    "final_pad_count": 2,
+    "peak_wafer_tilt_deg": 0.025636627654256866,
+    "blade_support_at_end": false,
+    "touched_bench": false,
+    "final_speed_m_s": 3.197850825307251e-11
+  },
+  "parked_control": {
+    "first_pad_contact_s": null,
+    "final_center_m": [
+      -0.5500000006594832,
+      -1.2485492599938334e-19,
+      0.3457951822746089
+    ],
+    "final_center_error_xy_m": 1.1000000006594832,
+    "final_height_error_m": 0.0682951822746089,
+    "final_pad_count": 0,
+    "peak_wafer_tilt_deg": 0.0,
+    "blade_support_at_end": true,
+    "touched_bench": false,
+    "final_speed_m_s": 3.3573905846585637e-10
+  },
+  "passed": true
+}

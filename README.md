@@ -12,6 +12,9 @@ Small, reproducible OpenUSD physics experiments.
 | [Two-cube stack](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/stack-test.xml) | The orange cube hits the floor first. The blue cube lands on it. | [USD](scenes/stack-test.usda) | [MJCF](scenes/stack-test.xml) |
 | [Incline friction](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/ramp-test.xml) | The orange cube slides downhill. The blue cube holds near its release point. | [USD](scenes/ramp-test.usda) | [MJCF](scenes/ramp-test.xml) |
 | [Robot tray push](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/robot-tray.xml) | A two-axis gantry lowers its tool and pushes a sliding tray into a dock. | [USD](scenes/robot-tray.usda) | [MJCF](scenes/robot-tray.xml) |
+| [Data-center rack cable](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable.xml) | A robot inserts a pre-aligned plug while the tethered cable bends. | [USD](scenes/rack-cable.usda) | [MJCF](scenes/rack-cable.xml) |
+| [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
+| [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 
 MuJoCo Live runs both the physics and rendering in the browser. To replay from the release positions, select **Pause → Reset → Run**. Lower **Speed** to inspect motion and contact, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
 
@@ -23,6 +26,9 @@ Each browser model and its headless check use the same USD-to-MJCF code. CI rege
   --export-mjcf scenes/stack-test.xml
 .venv/bin/python scripts/run_ramp_test.py --export-mjcf scenes/ramp-test.xml
 .venv/bin/python scripts/run_robot_tray.py --export-mjcf scenes/robot-tray.xml
+for demo in rack-cable wafer-transfer fixture-fit; do
+  .venv/bin/python scripts/run_industrial_demo.py "$demo" --export-mjcf "scenes/$demo.xml"
+done
 ```
 
 ```mermaid
@@ -119,6 +125,32 @@ flowchart LR
 
 The tray moved **264.4 mm**, with a final speed of **1.84 mm/s**. In a control run with the traverse target held at its starting position, tray travel was **0 mm**. The check requires pusher–tray contact, at least 230 mm of final tray travel, final tray speed below 10 mm/s, and agreement with the commanded robot positions within the specified tolerances. The browser controls `traverse-offset` and `lift-offset` adjust the corresponding target positions in meters relative to the authored targets. [Measured run record](results/robot-tray.json)
 
+## Industrial scenarios
+
+| Area | Implemented bench experiment | Next validation step |
+| --- | --- | --- |
+| AI data centers | Insert a tethered connector in a rack mock-up and measure the cable's response. | Sweep insertion alignment and available slack. Compare contact force and minimum bend radius against a measured cable. |
+| Semiconductor fabs | Transfer a wafer from a support blade to a receiving station. | Add cassette-slot clearance, measured wafer geometry, and repeatability across approach speeds. |
+| Automotive assembly | Lower an aligned and an offset two-pin panel into identical fixtures. | Sweep pin clearance, lateral and angular offsets, and compliance under a monitored press load. |
+
+### Rack cable insertion
+
+A linear robot advances a pre-aligned connector into a rectangular test socket. The cable has a fixed base and a tip attached to the plug. Its authored OpenUSD centerline becomes 11 capsules connected by damped ball joints. This segmented model captures bending and sag in the bench scene. Cable length is fixed per segment, and cable–bench collision is enabled.
+
+The plug touched the backstop at **1.277 s** and ended at **135.01 mm** insertion depth. The cable midpoint moved **304.1 mm** relative to the parked control, which reported zero insertion. Acceptance checks also bound the cable attachment gap and the final robot speed. The task starts with the connector already held and aligned. [Run record](results/rack-cable.json)
+
+### Wafer transfer
+
+A 300 mm rigid test disk is carried by friction on a translating blade. A geometric cam lowers the blade near the end of the stroke, leaving the disk supported by two receiving pads. The test uses a 12 mm disk thickness for this bench model.
+
+The disk first touched a receiver at **1.636 s**, came to rest on both pads with **7.34 mm** XY center error, and tilted at most **0.026°**. The parked control stayed on the blade. The receiver tolerance is a lab criterion for this scene. [Run record](results/wafer-transfer.json)
+
+### Automotive fixture fit
+
+Two vertically guided panels have the same geometry, mass and cylindrical locating pins. The fixture provides **13 mm** side clearance. One panel starts aligned and the other is shifted **37 mm** laterally.
+
+The aligned panel traveled **225.0 mm** and rested on the fixture. The offset panel traveled **110.0 mm** and stopped on the locator lips, leaving it **115.0 mm** higher. The guide constrains lateral motion to isolate the effect of the starting offset. [Run record](results/fixture-fit.json)
+
 ## Reproduce
 
 The checks use Python 3.11, OpenUSD Python bindings and MuJoCo.
@@ -132,6 +164,9 @@ python3.11 -m venv .venv
 .venv/bin/python scripts/run_stack_test.py
 .venv/bin/python scripts/run_ramp_test.py
 .venv/bin/python scripts/run_robot_tray.py
+for demo in rack-cable wafer-transfer fixture-fit; do
+  .venv/bin/python scripts/run_industrial_demo.py "$demo"
+done
 .venv/bin/python -m unittest discover -s tests -v
 ```
 

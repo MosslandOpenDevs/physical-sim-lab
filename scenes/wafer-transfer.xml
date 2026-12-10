@@ -1,0 +1,35 @@
+<!-- Generated from scenes/wafer-transfer.usda by scripts/run_industrial_demo.py. -->
+<mujoco model="openusd-wafer-transfer">
+  <option timestep="0.001" gravity="0 0 -9.81000042" integrator="implicitfast" cone="elliptic" />
+  <statistic center="0 0 0.25" extent="1.1" />
+  <visual>
+    <global azimuth="132" elevation="-32" />
+  </visual>
+  <worldbody>
+    <light pos="-0.5 -1.5 2.5" dir="0.5 1.5 -2.5" directional="true" />
+    <geom name="Bench" pos="0 0 0.085" quat="1 0 0 0" rgba="0.150000006 0.2199999988 0.2899999917 1" type="box" size="0.975 0.425 0.085" />
+    <geom name="TransferRail" pos="-0.03 0.23 0.24" quat="1 0 0 0" rgba="0.3300000131 0.4799999893 0.5299999714 1" type="box" size="0.76 0.045 0.055" contype="0" conaffinity="0" />
+    <geom name="ChuckBase" pos="0.55 0 0.191" quat="1 0 0 0" rgba="0.2700000107 0.3700000048 0.4300000072 1" type="box" size="0.23 0.195 0.0225" contype="0" conaffinity="0" />
+    <geom name="PadNear" pos="0.55 -0.105 0.2425" quat="1 0 0 0" rgba="0.25 0.7300000191 0.6999999881 1" type="box" size="0.205 0.0325 0.029" friction="1 0.005 0.0001" />
+    <geom name="PadFar" pos="0.55 0.105 0.2425" quat="1 0 0 0" rgba="0.25 0.7300000191 0.6999999881 1" type="box" size="0.205 0.0325 0.029" friction="1 0.005 0.0001" />
+    <body name="carrier" pos="-0.55 0 0.315">
+      <geom name="RobotCarriage" pos="0 0.222 -0.05" quat="1 0 0 0" rgba="0.2099999934 0.5699999928 0.8199999928 1" type="box" size="0.11 0.065 0.06" contype="0" conaffinity="0" mass="1.399999976" />
+      <body name="blade" pos="0 0 0">
+        <geom name="BladeSurface" pos="0 0 0" quat="1 0 0 0" rgba="0.6600000262 0.7900000215 0.8299999833 1" type="box" size="0.11 0.0375 0.025" mass="0.2770108866" friction="1.2 0.005 0.0001" />
+        <geom name="BladeArm" pos="0 0.11 -0.015" quat="1 0 0 0" rgba="0.3799999952 0.5899999738 0.6999999881 1" type="box" size="0.04 0.115 0.014" contype="0" conaffinity="0" mass="0.1729891015" />
+        <joint name="lower" type="slide" axis="0 0 1" range="-0.09000000358 0.009999999776" />
+      </body>
+      <joint name="transfer" type="slide" axis="1 0 0" range="0 1.129999995" />
+    </body>
+    <body name="wafer" pos="-0.55 0 0.346">
+      <geom name="TestWafer" pos="0 0 0" quat="1 0 0 0" rgba="0.7699999809 0.4900000095 0.8999999762 1" type="cylinder" size="0.15 0.006" mass="0.1280000061" />
+      <freejoint name="wafer-free" />
+    </body>
+  </worldbody>
+  <actuator>
+    <general name="transfer-offset" joint="transfer" gainprm="100" biastype="affine" biasprm="110.0000024 -100 -39" ctrlrange="-1.100000024 0.02999997139" forcerange="-8 8" />
+  </actuator>
+  <equality>
+    <joint joint1="lower" joint2="transfer" polycoef="0 0 0 0 -0.048" solref="0.007 1" />
+  </equality>
+</mujoco>

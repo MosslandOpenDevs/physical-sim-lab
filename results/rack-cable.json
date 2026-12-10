@@ -1,0 +1,39 @@
+{
+  "scene": "scenes/rack-cable.usda",
+  "runtime": "MuJoCo 4.1.0",
+  "usd_core": "26.8",
+  "python": "3.11.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "timestep_s": 0.001,
+  "duration_s": 3.0,
+  "cable_segments": 11,
+  "geometric_stop_depth_m": 0.13499999999999995,
+  "cable_midpoint_shift_vs_parked_m": 0.3041478983689154,
+  "docking": {
+    "first_stop_contact_s": 1.2770000000000001,
+    "final_insertion_depth_m": 0.13500968952820436,
+    "peak_insertion_depth_m": 0.1352894635857112,
+    "peak_cable_joint_deflection_deg": 25.911935073740615,
+    "final_cable_end_gap_m": 5.1626173440093284e-05,
+    "final_cable_midpoint_m": [
+      -0.42017434615192517,
+      -0.059614740950078654,
+      0.3761293463499111
+    ],
+    "final_slide_speed_m_s": 7.674488057539393e-06
+  },
+  "parked_control": {
+    "first_stop_contact_s": null,
+    "final_insertion_depth_m": -0.29000769439538615,
+    "peak_insertion_depth_m": 0.0,
+    "peak_cable_joint_deflection_deg": 24.206536196733822,
+    "final_cable_end_gap_m": 3.498611829426112e-05,
+    "final_cable_midpoint_m": [
+      -0.5851699902930962,
+      -0.1345927112456559,
+      0.13187397697796935
+    ],
+    "final_slide_speed_m_s": 8.515940286595736e-07
+  },
+  "passed": true
+}
