@@ -44,7 +44,7 @@ jobs:
             python scripts/run_industrial_demo.py "$demo" --export-mjcf "$export_dir/$demo.xml"
             diff -u "scenes/$demo.xml" "$export_dir/$demo.xml"
           done
-      - name: Verify the cable comparison and browser controls
+      - name: Verify cable outcomes and control inputs
         run: |
           export_dir=$(mktemp -d)
           python scripts/run_cable_comparison.py --export-dir "$export_dir/rack-cable-cases"

@@ -142,15 +142,17 @@ The plug touched the backstop at **1.277 s** and ended at **135.01 mm** insertio
 
 #### Compare alignment and slack
 
-**[Open the adjustable cable demo](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/interactive.xml).** The robot starts parked. Open the actuator controls to enter these values in millimeters.
+**[Open the adjustable cable demo](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/interactive.xml).** The robot starts parked. In the top-right panel, select **Inspector → Controls**, then drag the sliders. The displayed values are in millimeters.
 
-| Control | Physical meaning | Values to try |
-| --- | --- | --- |
-| `alignment-offset-mm` | Shifts the socket sideways relative to the robot's fixed insertion axis. | `0` or `30` |
-| `slack-change-mm` | Moves the tether anchor along the line toward the fully seated cable end. | `0` or `−130` |
-| `insert-mm` | Commands robot travel from the parked position. The plug meets the socket backstop before the robot reaches its commanded travel. | `0` to park or `455` to insert |
+| Slider | Physical meaning | Range | Values to try |
+| --- | --- | ---: | --- |
+| `alignment-offset-mm` | Shifts the socket sideways relative to the robot's fixed insertion axis. | −45 to +45 | 0 or about 30 |
+| `slack-change-mm` | Moves the tether anchor along the line toward the fully seated cable end. Negative values consume slack. | −145 to +85 | 0 or about −130 |
+| `insert-mm` | Commands robot travel from the parked position. | 0 to 455 | 0 to park or 455 to insert |
 
-Pause and reset between trials. Set alignment and slack with insertion at `0`, then run for about one simulated second so the setup can settle. Set insertion to `455` and watch the next four simulated seconds. The replay links below start each setup automatically.
+1. Select **Pause → Reset** on the left. Reset returns the three controls to zero.
+2. Set alignment and slack with insertion at 0, then select **Run** and let the setup settle for about one simulated second.
+3. Drag `insert-mm` to the right edge and watch the next four simulated seconds. Use the replay links below to load the exact measured presets.
 
 ![Three MuJoCo captures at four seconds. The nominal plug seats, the offset plug stops at the socket mouth, and the short-slack cable is taut before full insertion.](docs/rack-cable-comparison.png)
 
