@@ -1,0 +1,21 @@
+{
+  "scene": "scenes/drop-test.usda",
+  "runtime": "MuJoCo 4.1.0",
+  "python": "3.11.14",
+  "duration_s": 2.0,
+  "timestep_s": 0.001,
+  "gravity_m_s2": [
+    0.0,
+    0.0,
+    -9.8100004196167
+  ],
+  "block_mass_kg": 0.5,
+  "initial_center_z_m": 0.6,
+  "first_contact_time_s": 0.32000000000000023,
+  "minimum_center_z_m": 0.07792328645434886,
+  "final_center_z_m": 0.09989224457978796,
+  "expected_rest_center_z_m": 0.1,
+  "final_speed_m_s": 9.655108091929998e-13,
+  "contact_steps": 1682,
+  "passed": true
+}
