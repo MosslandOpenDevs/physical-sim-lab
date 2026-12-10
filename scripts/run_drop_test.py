@@ -13,6 +13,7 @@ from pxr import Usd, UsdGeom, UsdPhysics
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SCENE = ROOT / "scenes" / "drop-test.usda"
+DEFAULT_TIMESTEP = 0.001
 DEFAULT_CONTACT_TIME_CONSTANT = 0.02
 TRACE_COLUMNS = (
     "time_s", "center_z_m", "vertical_velocity_m_s", "contact_count",
@@ -74,17 +75,41 @@ def values(items):
 
 
 def make_mjcf(scene, timestep, contact_time_constant=DEFAULT_CONTACT_TIME_CONSTANT):
-    return f"""<mujoco model="openusd-drop-test">
+    for name, value in (
+        ("timestep", timestep), ("contact time constant", contact_time_constant),
+    ):
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"{name} must be finite and positive")
+    if contact_time_constant < 2 * timestep:
+        raise ValueError("contact time constant must be at least twice the timestep")
+
+    block_x, block_y, block_z = scene["block_position"]
+    floor_z = scene["ground_position"][2] + scene["ground_half_extents"][2]
+    camera_center = block_x, block_y, (block_z + floor_z) / 2
+    camera_extent = max(2 * abs(block_z - floor_z), 4 * max(scene["block_half_extents"]))
+    return f"""<!-- Generated from the OpenUSD scene by scripts/run_drop_test.py. -->
+<mujoco model="openusd-drop-test">
   <option timestep="{timestep}" gravity="{values(scene['gravity'])}" integrator="RK4"/>
+  <statistic center="{values(camera_center)}" extent="{camera_extent}"/>
+  <visual>
+    <global azimuth="135" elevation="-20"/>
+  </visual>
+  <asset>
+    <texture name="floor-checker" type="2d" builtin="checker" width="128" height="128"
+             rgb1="0.24 0.30 0.38" rgb2="0.32 0.39 0.48"/>
+    <material name="floor" texture="floor-checker" texuniform="true" texrepeat="3 3"/>
+    <material name="cube" rgba="1 0.48 0.10 1" metallic="0" roughness="0.55"/>
+  </asset>
   <default>
     <geom solref="{contact_time_constant} 1"/>
   </default>
   <worldbody>
-    <geom name="ground" type="box" pos="{values(scene['ground_position'])}"
+    <light name="key" pos="1 -1 2.5" dir="-1 1 -2.5" directional="true"/>
+    <geom name="ground" type="box" material="floor" pos="{values(scene['ground_position'])}"
           size="{values(scene['ground_half_extents'])}"/>
     <body name="test-block" pos="{values(scene['block_position'])}">
       <freejoint name="drop"/>
-      <geom name="test-block" type="box" size="{values(scene['block_half_extents'])}"
+      <geom name="test-block" type="box" material="cube" size="{values(scene['block_half_extents'])}"
             mass="{scene['block_mass']}"/>
     </body>
   </worldbody>
@@ -95,14 +120,8 @@ def run(
     scene_path, duration, timestep, trace=None,
     contact_time_constant=DEFAULT_CONTACT_TIME_CONSTANT,
 ):
-    for name, value in (
-        ("duration", duration), ("timestep", timestep),
-        ("contact time constant", contact_time_constant),
-    ):
-        if not math.isfinite(value) or value <= 0:
-            raise ValueError(f"{name} must be finite and positive")
-    if contact_time_constant < 2 * timestep:
-        raise ValueError("contact time constant must be at least twice the timestep")
+    if not math.isfinite(duration) or duration <= 0:
+        raise ValueError("duration must be finite and positive")
 
     scene = load_scene(scene_path)
     model = mujoco.MjModel.from_xml_string(make_mjcf(scene, timestep, contact_time_constant))
@@ -194,19 +213,31 @@ def main():
     parser = argparse.ArgumentParser(description="Run the OpenUSD rigid-body drop test in MuJoCo")
     parser.add_argument("--scene", type=Path, default=DEFAULT_SCENE)
     parser.add_argument("--duration", type=float, default=2.0)
-    parser.add_argument("--timestep", type=float, default=0.001)
+    parser.add_argument("--timestep", type=float, default=DEFAULT_TIMESTEP)
     parser.add_argument("--contact-time-constant", type=float,
                         default=DEFAULT_CONTACT_TIME_CONSTANT,
                         help="MuJoCo normal contact time constant in seconds (default: 0.02)")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--csv", type=Path, help="Write per-step measurements to a CSV file")
+    parser.add_argument("--export-mjcf", type=Path, help="Export the model without stepping it")
     args = parser.parse_args()
 
     scene_path = args.scene.resolve()
     if args.csv and args.output and args.csv.resolve() == args.output.resolve():
         parser.error("--csv and --output require different paths")
-    if any(path and path.resolve() == scene_path for path in (args.csv, args.output)):
+    if any(path and path.resolve() == scene_path for path in (args.csv, args.output, args.export_mjcf)):
         parser.error("An output path cannot overwrite the source scene")
+    if args.export_mjcf:
+        if args.output or args.csv:
+            parser.error("--export-mjcf cannot be combined with --output or --csv")
+        try:
+            xml = make_mjcf(load_scene(scene_path), args.timestep, args.contact_time_constant)
+            mujoco.MjModel.from_xml_string(xml)
+        except ValueError as exc:
+            parser.error(str(exc))
+        args.export_mjcf.parent.mkdir(parents=True, exist_ok=True)
+        args.export_mjcf.write_text(xml + "\n", encoding="utf-8")
+        return
     if args.csv:
         args.csv.parent.mkdir(parents=True, exist_ok=True)
     trace_file = args.csv.open("w", newline="", encoding="utf-8") if args.csv else nullcontext()

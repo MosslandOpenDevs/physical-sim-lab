@@ -4,6 +4,16 @@ Small, reproducible OpenUSD physics experiments.
 
 [![OpenUSD drop test](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 
+## Run the 3D demo
+
+**[Open the drop test in MuJoCo Live](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/drop-test.xml)**. Physics and rendering run in the browser. Use the viewer's play and pause controls to watch the drop, reset to return the cube to its starting height, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers and model loading.
+
+The browser loads [the MJCF export](scenes/drop-test.xml) of [the OpenUSD source](scenes/drop-test.usda). The headless check and browser export share the same model generator. CI regenerates the browser model and compares it with the committed copy.
+
+```sh
+.venv/bin/python scripts/run_drop_test.py --export-mjcf scenes/drop-test.xml
+```
+
 ```mermaid
 flowchart LR
     USD[OpenUSD scene] --> Inspect[Structure check]

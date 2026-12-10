@@ -27,6 +27,11 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: Check authored USD structure
         run: python scripts/check_scene.py
+      - name: Verify the browser model matches the USD export
+        run: |
+          export_dir=$(mktemp -d)
+          python scripts/run_drop_test.py --export-mjcf "$export_dir/drop-test.xml"
+          diff -u scenes/drop-test.xml "$export_dir/drop-test.xml"
       - name: Run contact experiment
         run: |
           python scripts/run_drop_test.py
