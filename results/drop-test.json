@@ -1,9 +1,13 @@
 {
   "scene": "scenes/drop-test.usda",
   "runtime": "MuJoCo 4.1.0",
+  "usd_core": "26.8",
   "python": "3.11.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
   "duration_s": 2.0,
+  "simulated_duration_s": 2.0,
   "timestep_s": 0.001,
+  "contact_time_constant_s": 0.02,
   "gravity_m_s2": [
     0.0,
     0.0,
@@ -11,11 +15,14 @@
   ],
   "block_mass_kg": 0.5,
   "initial_center_z_m": 0.6,
-  "first_contact_time_s": 0.32000000000000023,
-  "minimum_center_z_m": 0.07792328645434886,
-  "final_center_z_m": 0.09989224457978796,
+  "first_contact_time_s": 0.32,
+  "minimum_contact_distance_m": -0.022076181969368516,
+  "minimum_contact_distance_time_s": 0.339,
+  "minimum_center_z_m": 0.07792381803063149,
+  "final_center_z_m": 0.09989224457532886,
   "expected_rest_center_z_m": 0.1,
-  "final_speed_m_s": 9.655108091929998e-13,
-  "contact_steps": 1682,
+  "final_speed_m_s": 1.1847782696010436e-12,
+  "final_angular_speed_rad_s": 9.221807934145992e-16,
+  "contact_steps": 1681,
   "passed": true
 }

@@ -1,7 +1,10 @@
 import argparse
+import csv
 import json
 import math
 import platform
+from contextlib import nullcontext
+from importlib.metadata import version
 from pathlib import Path
 
 import mujoco
@@ -10,6 +13,11 @@ from pxr import Usd, UsdGeom, UsdPhysics
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SCENE = ROOT / "scenes" / "drop-test.usda"
+DEFAULT_CONTACT_TIME_CONSTANT = 0.02
+TRACE_COLUMNS = (
+    "time_s", "center_z_m", "vertical_velocity_m_s", "contact_count",
+    "min_contact_distance_m",
+)
 
 
 def vec3(value):
@@ -62,67 +70,121 @@ def load_scene(scene_path):
 
 
 def values(items):
-    return " ".join(f"{value:g}" for value in items)
+    return " ".join(str(value) for value in items)
 
 
-def make_mjcf(scene, timestep):
+def make_mjcf(scene, timestep, contact_time_constant=DEFAULT_CONTACT_TIME_CONSTANT):
     return f"""<mujoco model="openusd-drop-test">
-  <option timestep="{timestep:g}" gravity="{values(scene['gravity'])}" integrator="RK4"/>
+  <option timestep="{timestep}" gravity="{values(scene['gravity'])}" integrator="RK4"/>
+  <default>
+    <geom solref="{contact_time_constant} 1"/>
+  </default>
   <worldbody>
     <geom name="ground" type="box" pos="{values(scene['ground_position'])}"
           size="{values(scene['ground_half_extents'])}"/>
     <body name="test-block" pos="{values(scene['block_position'])}">
-      <freejoint/>
+      <freejoint name="drop"/>
       <geom name="test-block" type="box" size="{values(scene['block_half_extents'])}"
-            mass="{scene['block_mass']:g}"/>
+            mass="{scene['block_mass']}"/>
     </body>
   </worldbody>
 </mujoco>"""
 
 
-def run(scene_path, duration, timestep):
+def run(
+    scene_path, duration, timestep, trace=None,
+    contact_time_constant=DEFAULT_CONTACT_TIME_CONSTANT,
+):
+    for name, value in (
+        ("duration", duration), ("timestep", timestep),
+        ("contact time constant", contact_time_constant),
+    ):
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"{name} must be finite and positive")
+    if contact_time_constant < 2 * timestep:
+        raise ValueError("contact time constant must be at least twice the timestep")
+
     scene = load_scene(scene_path)
-    model = mujoco.MjModel.from_xml_string(make_mjcf(scene, timestep))
+    model = mujoco.MjModel.from_xml_string(make_mjcf(scene, timestep, contact_time_constant))
     data = mujoco.MjData(model)
-    block_body_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, "test-block")
-    mujoco.mj_forward(model, data)
-    initial_z = float(data.xpos[block_body_id][2])
+    observation = mujoco.MjData(model)
+    block_body_id = model.body("test-block").id
+    floor_pair = {model.geom("ground").id, model.geom("test-block").id}
+    velocity_start = int(model.joint("drop").dofadr[0])
+    steps = math.ceil(duration / timestep)
+    initial_z = scene["block_position"][2]
     minimum_z = initial_z
     first_contact_time = None
+    deepest_distance = None
+    deepest_contact_time = None
     contact_steps = 0
+    writer = csv.writer(trace) if trace is not None else None
+    if writer is not None:
+        writer.writerow(TRACE_COLUMNS)
 
-    while data.time < duration:
-        mujoco.mj_step(model, data)
-        block_z = float(data.xpos[block_body_id][2])
+    for step in range(steps + 1):
+        if step:
+            mujoco.mj_step(model, data)
+        # Refresh pose and collision detection at the integrated state without
+        # changing the solver state used for the next integration step.
+        observation.qpos[:] = data.qpos
+        mujoco.mj_fwdPosition(model, observation)
+        time = step * timestep
+        block_z = float(observation.xpos[block_body_id][2])
+        vertical_velocity = float(data.qvel[velocity_start + 2])
         minimum_z = min(minimum_z, block_z)
-        if data.ncon:
-            contact_steps += 1
+        distances = [
+            float(contact.dist) for contact in observation.contact
+            if set(contact.geom) == floor_pair
+        ]
+        nearest = min(distances, default=None)
+        if nearest is not None:
+            contact_steps += int(step > 0)
             if first_contact_time is None:
-                first_contact_time = float(data.time)
+                first_contact_time = time
+            if deepest_distance is None or nearest < deepest_distance:
+                deepest_distance = nearest
+                deepest_contact_time = time
+        if writer is not None:
+            writer.writerow((time, block_z, vertical_velocity, len(distances), nearest))
 
-    final_z = float(data.xpos[block_body_id][2])
-    final_speed = math.sqrt(sum(float(v) ** 2 for v in data.cvel[block_body_id]))
-    expected_rest_z = scene["ground_position"][2] + scene["ground_half_extents"][2] + scene["block_half_extents"][2]
+    final_z = block_z
+    final_speed = math.hypot(*data.qvel[velocity_start:velocity_start + 3])
+    final_angular_speed = math.hypot(*data.qvel[velocity_start + 3:velocity_start + 6])
+    expected_rest_z = (
+        scene["ground_position"][2] + scene["ground_half_extents"][2]
+        + scene["block_half_extents"][2]
+    )
     passed = (
         first_contact_time is not None
+        and first_contact_time > 0
+        and bool(distances)
         and minimum_z < initial_z - 0.1
         and abs(final_z - expected_rest_z) < 0.002
         and final_speed < 0.01
+        and final_angular_speed < 0.01
     )
     return {
         "scene": str(scene_path.relative_to(ROOT)) if scene_path.is_relative_to(ROOT) else str(scene_path),
         "runtime": f"MuJoCo {mujoco.__version__}",
+        "usd_core": version("usd-core"),
         "python": platform.python_version(),
+        "platform": platform.platform(),
         "duration_s": duration,
+        "simulated_duration_s": steps * timestep,
         "timestep_s": timestep,
+        "contact_time_constant_s": contact_time_constant,
         "gravity_m_s2": list(scene["gravity"]),
         "block_mass_kg": scene["block_mass"],
         "initial_center_z_m": initial_z,
         "first_contact_time_s": first_contact_time,
+        "minimum_contact_distance_m": deepest_distance,
+        "minimum_contact_distance_time_s": deepest_contact_time,
         "minimum_center_z_m": minimum_z,
         "final_center_z_m": final_z,
         "expected_rest_center_z_m": expected_rest_z,
         "final_speed_m_s": final_speed,
+        "final_angular_speed_rad_s": final_angular_speed,
         "contact_steps": contact_steps,
         "passed": passed,
     }
@@ -133,10 +195,28 @@ def main():
     parser.add_argument("--scene", type=Path, default=DEFAULT_SCENE)
     parser.add_argument("--duration", type=float, default=2.0)
     parser.add_argument("--timestep", type=float, default=0.001)
+    parser.add_argument("--contact-time-constant", type=float,
+                        default=DEFAULT_CONTACT_TIME_CONSTANT,
+                        help="MuJoCo normal contact time constant in seconds (default: 0.02)")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--csv", type=Path, help="Write per-step measurements to a CSV file")
     args = parser.parse_args()
 
-    result = run(args.scene.resolve(), args.duration, args.timestep)
+    scene_path = args.scene.resolve()
+    if args.csv and args.output and args.csv.resolve() == args.output.resolve():
+        parser.error("--csv and --output require different paths")
+    if any(path and path.resolve() == scene_path for path in (args.csv, args.output)):
+        parser.error("An output path cannot overwrite the source scene")
+    if args.csv:
+        args.csv.parent.mkdir(parents=True, exist_ok=True)
+    trace_file = args.csv.open("w", newline="", encoding="utf-8") if args.csv else nullcontext()
+    try:
+        with trace_file as trace:
+            result = run(
+                scene_path, args.duration, args.timestep, trace, args.contact_time_constant,
+            )
+    except ValueError as exc:
+        parser.error(str(exc))
     serialized = json.dumps(result, indent=2)
     print(serialized)
     if args.output:

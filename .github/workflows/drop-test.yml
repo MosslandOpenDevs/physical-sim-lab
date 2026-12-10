@@ -1,0 +1,36 @@
+name: OpenUSD drop test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Check authored USD structure
+        run: python scripts/check_scene.py
+      - name: Run contact experiment
+        run: |
+          python scripts/run_drop_test.py
+          python scripts/run_drop_test.py --timestep 0.0005
+          python scripts/run_drop_test.py --timestep 0.0005 --contact-time-constant 0.01
+      - name: Check measurement timestamps
+        run: python -m unittest discover -s tests -v
