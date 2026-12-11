@@ -46,3 +46,36 @@ test("the browser runs the selected controls on the measured timeline", async ()
     experiment.dispose();
   }
 });
+
+test("the cutaway locates the first wall or backstop contact on its recorded step", async () => {
+  const experiment = await createExperiment(await read("../scenes/rack-cable-cases/interactive.xml"), {
+    setupSeconds: 0.8,
+    insertionSeconds: 4,
+    timestep: 0.001,
+  });
+  try {
+    const csv = await read("../results/rack-cable-sweep.csv");
+    const rows = csv.trimEnd().split("\n").slice(1).map(row => row.split(","));
+    for (const [offset, face, expectedX] of [[15, "backstop", 0.285], [20, "near wall", 0.150]]) {
+      const row = rows.find(row => Number(row[0]) === offset && Number(row[1]) === 0);
+      const contactTime = 0.8 + Number(row[face === "backstop" ? 10 : 9]);
+      experiment.reset({ offset, slack: 0 });
+      experiment.advanceTo(contactTime - 0.001);
+      assert.deepEqual(experiment.plugContacts(), []);
+      experiment.advanceTo(contactTime);
+      const hits = experiment.plugContacts();
+      assert.ok(hits.length > 0);
+      for (const hit of hits) {
+        assert.equal(hit.face, face);
+        assert.equal(hit.point.length, 3);
+        assert.ok(hit.point.every(Number.isFinite));
+        assert.ok(Math.abs(hit.point[0] - expectedX) < 0.001);
+      }
+    }
+    experiment.reset({ offset: 0, slack: -130 });
+    experiment.advanceTo(4.8);
+    assert.deepEqual(experiment.plugContacts(), []);
+  } finally {
+    experiment.dispose();
+  }
+});

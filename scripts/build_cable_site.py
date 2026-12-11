@@ -8,6 +8,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def first_contact_time(row):
+    contact_times = [
+        float(row[key])
+        for key in ("first_wall_contact_s", "first_backstop_contact_s")
+        if row[key]
+    ]
+    return min(contact_times, default=None)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build the static cable sweep explorer")
     parser.add_argument("output", type=Path)
@@ -38,6 +47,7 @@ def main():
                 "outcome": row["outcome"],
                 "depth": float(row["final_insertion_mm"]),
                 "availableSlack": float(row["available_slack_mm"]),
+                "contactSeconds": first_contact_time(row),
             }
             for row in csv.DictReader(source)
         ]

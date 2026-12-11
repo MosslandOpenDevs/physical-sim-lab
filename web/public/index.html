@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Replay any measured alignment and cable slack setting in a live 3D physics simulation.">
+  <meta name="description" content="Compare two measured cable insertion settings in synchronized 3D and inspect the first plug contact.">
   <title>Rack cable insertion | Mossland Physical Simulation Lab</title>
   <link rel="stylesheet" href="./style.css">
   <script type="importmap">
@@ -26,7 +26,7 @@
   </header>
   <main>
     <h1>Rack cable insertion</h1>
-    <p class="intro" id="heatmap-instructions">Choose a heatmap cell to run its alignment and slack settings in 3D.</p>
+    <p class="intro" id="heatmap-instructions">Choose a heatmap cell for A and another for B to compare them in synchronized 3D.</p>
     <div class="layout">
       <section class="panel heatmap" aria-labelledby="heatmap-heading" aria-describedby="heatmap-instructions">
         <div class="panel-header">
@@ -35,6 +35,11 @@
             <button type="button" id="outcome-mode" aria-pressed="true">Outcome</button>
             <button type="button" id="depth-mode" aria-pressed="false">Depth</button>
           </div>
+        </div>
+        <div class="case-picker" role="group" aria-label="Case to assign">
+          <button type="button" id="choose-a" aria-pressed="true">Set case A</button>
+          <button type="button" id="choose-b" aria-pressed="false">Set case B</button>
+          <a href="#simulation-heading" class="view-comparison">View 3D ↓</a>
         </div>
         <div class="chart-scroll">
           <div class="chart">
@@ -58,30 +63,44 @@
       </section>
       <section class="panel simulation" aria-labelledby="simulation-heading">
         <div class="panel-header">
-          <h2 id="simulation-heading">3D simulation</h2>
+          <h2 id="simulation-heading">3D comparison</h2>
           <div class="playback">
             <button type="button" id="replay" disabled>Replay</button>
             <button type="button" id="pause" disabled>Pause</button>
           </div>
         </div>
-        <div id="viewport">
-          <div class="viewport-status"><span id="phase">Loading simulation…</span> <span id="clock">0.00 s</span></div>
+        <div class="playback-status">
+          <span id="phase" role="status">Loading simulation…</span>
+          <progress id="progress" aria-label="Shared simulation timeline" max="1" value="0"></progress>
+          <span id="clock">0.000 s</span>
         </div>
-        <div class="selection">
-          <h3>Selected measurement</h3>
-          <dl>
-            <div><dt>Alignment offset</dt><dd id="offset">—</dd></div>
-            <div><dt>Slack change</dt><dd id="slack">—</dd></div>
-            <div><dt>Final insertion</dt><dd id="depth">—</dd></div>
-            <div><dt>Slack at full seat</dt><dd id="available-slack">—</dd></div>
-          </dl>
-          <p id="outcome" class="outcome" role="status"></p>
-          <p class="hint">Drag to orbit · Scroll or pinch to zoom</p>
-        </div>
+        <div id="views" class="views"></div>
+        <p class="hint">Drag to orbit · Scroll or pinch to zoom · Select First contact to inspect a cutaway</p>
       </section>
     </div>
     <p class="error" id="error" role="alert" hidden></p>
     <noscript><p class="error">Enable JavaScript to run the simulation. The measurements are available as a CSV above.</p></noscript>
   </main>
+  <template id="case-view">
+    <article class="case-view">
+      <div class="case-heading">
+        <span class="case-tag"></span>
+        <div>
+          <h3 class="case-offset"></h3>
+          <p class="case-slack"></p>
+        </div>
+      </div>
+      <div class="viewport"></div>
+      <div class="selection">
+        <p class="outcome" role="status"></p>
+        <dl>
+          <div><dt>Final insertion</dt><dd class="case-depth"></dd></div>
+          <div><dt>Slack at full seat</dt><dd class="case-available"></dd></div>
+        </dl>
+        <button type="button" class="contact-button" aria-pressed="false" disabled>First contact</button>
+        <p class="contact-note" role="status"></p>
+      </div>
+    </article>
+  </template>
 </body>
 </html>

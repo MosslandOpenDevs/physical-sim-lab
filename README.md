@@ -14,7 +14,7 @@ Small, reproducible OpenUSD physics experiments.
 | [Robot tray push](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/robot-tray.xml) | A two-axis gantry lowers its tool and pushes a sliding tray into a dock. | [USD](scenes/robot-tray.usda) | [MJCF](scenes/robot-tray.xml) |
 | [Data-center rack cable](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable.xml) | A robot inserts a pre-aligned plug while the tethered cable bends. | [USD](scenes/rack-cable.usda) | [MJCF](scenes/rack-cable.xml) |
 | [Rack cable comparison](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/interactive.xml) | Change the socket offset and cable slack, then compare seating and stalls. | [USD](scenes/rack-cable.usda) | [Preset results](#compare-alignment-and-slack) |
-| [Clickable rack cable heatmap](https://mosslandopendevs.github.io/physical-sim-lab/) | Click a measured alignment and slack setting to run it in 3D. | [USD](scenes/rack-cable.usda) | [Sweep results](#measured-alignment-and-slack-sweep) |
+| [Rack cable 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/) | Compare two heatmap settings in sync and inspect either first contact in a cutaway. | [USD](scenes/rack-cable.usda) | [Sweep results](#measured-alignment-and-slack-sweep) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 
@@ -175,7 +175,15 @@ Slack at full seat is the fixed cable centerline length minus the straight-line 
 
 ##### Measured alignment and slack sweep
 
-**[Open the clickable heatmap and 3D simulation](https://mosslandopendevs.github.io/physical-sim-lab/).** Select any cell in the **Outcome** or **Depth** view to start its run. Use the arrow keys and Enter to select by keyboard. The 3D view follows the same settle-and-insert sequence used for the measurements.
+**[Open the clickable heatmap and 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/).**
+
+1. Select **Set case A** or **Set case B**, then choose a cell in **Outcome** or **Depth**. The next cell fills the other case. Use the arrow keys and Enter to choose a cell by keyboard.
+2. The two 3D views run on a shared clock. Use **Replay** or **Pause** to control both. Orbit and zoom are linked in the normal view.
+3. Select **First contact** under either case to pause both views at that case's first plug–socket contact. The cutaway clips the near side of the socket for visibility and marks the contact points from MuJoCo in yellow. A case that reaches the end without plug–socket contact shows that status in its card.
+
+The default comparison pairs +15 mm and +20 mm alignment offsets at the same slack. The +15 mm plug first touches the backstop 1.231 s after insertion starts and seats at 135.0 mm. The +20 mm plug first touches the near wall at 0.432 s and ends at 12.0 mm. The shared clock includes the 0.8 s setup.
+
+[![Side-by-side comparison paused at the first wall contact for case B. The right cutaway shows yellow contact markers on the plug and socket.](docs/rack-cable-cutaway.png)](https://mosslandopendevs.github.io/physical-sim-lab/)
 
 The sweep ran the browser model on a grid of **437 slider combinations** on macOS (arm64) with Python 3.11.14, `usd-core` 26.8 and MuJoCo 4.1.0. Alignment commands ranged from −45 to +45 mm in 5 mm increments, and slack-change commands ranged from −140 to +80 mm in 10 mm increments. Each fresh run settled for 0.8 simulated seconds before a 455 mm insertion command. Final depth and outcome were measured four simulated seconds later at a 1 ms timestep.
 

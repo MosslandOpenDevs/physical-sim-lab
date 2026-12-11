@@ -3,11 +3,11 @@ import { createView } from "./cable-view.js";
 
 const byId = id => document.getElementById(id);
 const heatmap = byId("heatmap");
-const viewport = byId("viewport");
 const replay = byId("replay");
 const pause = byId("pause");
 const clock = byId("clock");
 const phase = byId("phase");
+const progress = byId("progress");
 const signed = new Intl.NumberFormat("en", { signDisplay: "exceptZero", maximumFractionDigits: 1 });
 const displayMM = value => `${signed.format(value)} mm`;
 const outcomes = {
@@ -17,35 +17,82 @@ const outcomes = {
   unclassified: "Unclassified",
 };
 
-let experiment, draw, selected, activeButton, tabStop, frameID;
+function createSlot(label, defaultOffset) {
+  const card = byId("case-view").content.firstElementChild.cloneNode(true);
+  card.setAttribute("aria-label", `Case ${label}`);
+  card.dataset.case = label;
+  const picker = byId(`choose-${label.toLowerCase()}`);
+  const contact = card.querySelector(".contact-button");
+  const note = card.querySelector(".contact-note");
+  card.querySelector(".case-tag").textContent = label;
+  contact.setAttribute("aria-label", `First contact for case ${label}`);
+  byId("views").append(card);
+  return { label, defaultOffset, card, picker, contact, note };
+}
+
+const slots = [createSlot("A", 15), createSlot("B", 20)];
+let active = slots[0];
+let tabStop, frameID, lastFrame, section, sharedCamera;
+let ready = false;
 let pendingPlay = false;
 let targetTime = 0;
-let lastFrame;
 
-function updatePlayback() {
-  clock.textContent = `${experiment.elapsed.toFixed(2)} s`;
-  phase.textContent = experiment.complete ? "Run complete"
-    : experiment.elapsed < experiment.setupSeconds ? "Settling" : "Inserting";
-  pause.textContent = frameID === undefined && !experiment.complete ? "Resume" : "Pause";
-  pause.disabled = experiment.complete;
+function setActive(slot) {
+  active = slot;
+  for (const item of slots) item.picker.setAttribute("aria-pressed", item === slot);
+}
+
+function updatePlayback(status) {
+  const experiment = slots[0].experiment;
+  clock.textContent = `${experiment.elapsed.toFixed(3)} s`;
+  progress.value = experiment.elapsed;
+  const nextPhase = status ?? (experiment.complete ? "Run complete"
+    : experiment.elapsed < experiment.setupSeconds ? "Settling" : "Inserting");
+  if (phase.textContent !== nextPhase) phase.textContent = nextPhase;
+  const paused = frameID === undefined;
+  pause.textContent = paused && !experiment.complete && status !== "Ready" ? "Resume" : "Pause";
+  pause.disabled = experiment.complete || status === "Ready";
+}
+
+function stopPlayback() {
+  if (frameID !== undefined) cancelAnimationFrame(frameID);
+  frameID = undefined;
+  lastFrame = undefined;
 }
 
 function frame(now) {
   if (lastFrame !== undefined) targetTime += Math.min(100, now - lastFrame) / 1000;
   lastFrame = now;
-  experiment.advanceTo(targetTime);
-  draw();
-  frameID = experiment.complete ? undefined : requestAnimationFrame(frame);
+  for (const slot of slots) {
+    slot.experiment.advanceTo(targetTime);
+    slot.view.draw();
+  }
+  frameID = slots[0].experiment.complete ? undefined : requestAnimationFrame(frame);
   updatePlayback();
 }
 
+function resetCases() {
+  for (const slot of slots) slot.experiment.reset(slot.cell);
+}
+
+function clearSection() {
+  if (!section) return;
+  section.view.clearSection();
+  if (sharedCamera) section.view.syncCamera(sharedCamera);
+  section.contact.setAttribute("aria-pressed", "false");
+  section.contact.textContent = "First contact";
+  section.contact.setAttribute("aria-label", `First contact for case ${section.label}`);
+  contactNote(section);
+  section = undefined;
+}
+
 function run() {
-  cancelAnimationFrame(frameID);
-  experiment.reset(selected);
+  stopPlayback();
+  clearSection();
+  resetCases();
   targetTime = 0;
-  lastFrame = undefined;
+  for (const slot of slots) slot.view.draw();
   frameID = requestAnimationFrame(frame);
-  draw();
   updatePlayback();
 }
 
@@ -55,23 +102,71 @@ function setTabStop(button) {
   button.tabIndex = 0;
 }
 
-function select(cell, button, play = false) {
-  if (activeButton) activeButton.setAttribute("aria-pressed", "false");
-  selected = cell;
-  activeButton = button;
-  setTabStop(button);
-  button.setAttribute("aria-pressed", "true");
-  byId("offset").textContent = displayMM(cell.offset);
-  byId("slack").textContent = displayMM(cell.slack);
-  byId("depth").textContent = `${cell.depth.toFixed(1)} mm`;
-  byId("available-slack").textContent = displayMM(cell.availableSlack);
-  const outcome = byId("outcome");
+function contactNote(slot) {
+  const time = slot.cell.contactSeconds;
+  slot.contact.disabled = !ready || time === null;
+  slot.note.textContent = time === null ? "No plug–socket contact during the run"
+    : `${time.toFixed(3)} s after insertion starts`;
+}
+
+function updateCellBadge(button) {
+  if (!button) return;
+  const cases = slots.filter(slot => slot.button === button).map(slot => slot.label);
+  button.dataset.cases = cases.join("");
+  button.setAttribute("aria-pressed", Boolean(cases.length));
+  button.setAttribute("aria-label", cases.length
+    ? `${button.title} · Case ${cases.join(" and ")}` : button.title);
+}
+
+function assign(slot, cell, button) {
+  const previous = slot.button;
+  slot.cell = cell;
+  slot.button = button;
+  updateCellBadge(previous);
+  updateCellBadge(button);
+  slot.card.querySelector(".case-offset").textContent = `${displayMM(cell.offset)} offset`;
+  slot.card.querySelector(".case-slack").textContent = `${displayMM(cell.slack)} slack change`;
+  slot.card.querySelector(".case-depth").textContent = `${cell.depth.toFixed(1)} mm`;
+  slot.card.querySelector(".case-available").textContent = displayMM(cell.availableSlack);
+  const outcome = slot.card.querySelector(".outcome");
   outcome.className = `outcome ${cell.outcome}`;
   outcome.textContent = outcomes[cell.outcome];
-  if (play) {
-    if (experiment) run();
-    else pendingPlay = true;
+  contactNote(slot);
+}
+
+function inspect(slot) {
+  if (section === slot) {
+    clearSection();
+    updatePlayback("Paused");
+    return;
   }
+  stopPlayback();
+  clearSection();
+  resetCases();
+  targetTime = slot.experiment.setupSeconds + slot.cell.contactSeconds;
+  for (const item of slots) {
+    item.experiment.advanceTo(targetTime);
+    item.view.draw();
+  }
+  const hits = slot.experiment.plugContacts();
+  if (!hits.length) {
+    slot.note.textContent = "Could not locate the recorded contact in this replay";
+    updatePlayback("Paused");
+    return;
+  }
+  section = slot;
+  slot.view.showSection(hits);
+  slot.contact.setAttribute("aria-pressed", "true");
+  slot.contact.textContent = "Exit cutaway";
+  slot.contact.setAttribute("aria-label", `Exit cutaway for case ${slot.label}`);
+  const faces = [...new Set(hits.map(hit => hit.face))].join(", ");
+  slot.note.textContent = `${slot.cell.contactSeconds.toFixed(3)} s after insertion starts · ${faces}`;
+  updatePlayback(`First contact · Case ${slot.label}`);
+}
+
+for (const slot of slots) {
+  slot.picker.addEventListener("click", () => setActive(slot));
+  slot.contact.addEventListener("click", () => inspect(slot));
 }
 
 function drawHeatmap(cells) {
@@ -103,11 +198,13 @@ function drawHeatmap(cells) {
       button.setAttribute("aria-label", button.title);
       const normalized = Math.min(1, cell.depth / 140);
       button.style.setProperty("--depth-color", `hsl(${264 - 208 * normalized} ${52 + 34 * normalized}% ${27 + 28 * normalized}%)`);
-      button.addEventListener("click", event => {
-        select(cell, button, true);
-        if (event.detail && window.matchMedia("(max-width: 960px)").matches) {
-          viewport.closest("section").scrollIntoView({ block: "start" });
-        }
+      button.addEventListener("click", () => {
+        clearSection();
+        assign(active, cell, button);
+        setTabStop(button);
+        setActive(slots.find(slot => slot !== active));
+        if (ready) run();
+        else pendingPlay = true;
       });
       button.addEventListener("keydown", event => {
         const movement = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
@@ -119,7 +216,11 @@ function drawHeatmap(cells) {
         next.focus();
       });
       row.insertCell().append(button);
-      if (offset === 0 && slack === 0) select(cell, button);
+      const initial = slack === 0 && slots.find(slot => slot.defaultOffset === offset);
+      if (initial) {
+        assign(initial, cell, button);
+        if (initial === active) setTabStop(button);
+      }
       return button;
     });
   });
@@ -139,14 +240,12 @@ depthMode.addEventListener("click", () => setDepthMode(true));
 replay.addEventListener("click", run);
 pause.addEventListener("click", () => {
   if (frameID === undefined) {
-    lastFrame = undefined;
+    clearSection();
     frameID = requestAnimationFrame(frame);
     updatePlayback();
   } else {
-    cancelAnimationFrame(frameID);
-    frameID = undefined;
-    updatePlayback();
-    phase.textContent = "Paused";
+    stopPlayback();
+    updatePlayback("Paused");
   }
 });
 
@@ -160,14 +259,26 @@ try {
   const data = await (await get("./sweep.json")).json();
   drawHeatmap(data.cells);
   const xml = await (await get("./rack-cable.xml")).text();
-  const loaded = await createExperiment(xml, data);
-  draw = createView(viewport, loaded);
-  experiment = loaded;
+  await Promise.all(slots.map(async slot => {
+    slot.experiment = await createExperiment(xml, data);
+  }));
+  for (const slot of slots) {
+    const other = slots.find(item => item !== slot);
+    slot.view = createView(slot.card.querySelector(".viewport"), slot.experiment, slot.label,
+      pose => {
+        sharedCamera = pose;
+        other.view?.syncCamera(pose);
+      });
+  }
+  ready = true;
   replay.disabled = false;
-  experiment.reset(selected);
-  draw();
-  phase.textContent = "Ready";
-  // Honor a cell selected while the physics engine was still loading.
+  progress.max = data.setupSeconds + data.insertionSeconds;
+  resetCases();
+  for (const slot of slots) {
+    slot.view.draw();
+    contactNote(slot);
+  }
+  updatePlayback("Ready");
   if (pendingPlay) run();
 } catch (error) {
   console.error(error);

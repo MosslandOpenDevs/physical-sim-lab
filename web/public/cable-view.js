@@ -1,13 +1,14 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-export function createView(container, experiment) {
+export function createView(container, experiment, label, onOrbit) {
   const { mujoco, model, observed } = experiment;
   const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-  renderer.domElement.setAttribute("aria-label", "3D rack cable fixture");
+  renderer.localClippingEnabled = true;
+  renderer.domElement.setAttribute("aria-label", `Case ${label} 3D rack cable fixture`);
   container.append(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -34,6 +35,8 @@ export function createView(container, experiment) {
   scene.add(floor);
 
   const types = mujoco.mjtGeom;
+  const cutPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0));
+  const socketMaterials = [];
   const meshes = Array.from({ length: model.ngeom }, (_, index) => {
     const sizes = model.geom_size;
     const sizeIndex = 3 * index;
@@ -53,12 +56,29 @@ export function createView(container, experiment) {
     const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color, roughness: 0.74 }));
     mesh.castShadow = true;
     mesh.receiveShadow = true;
+    const name = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM.value, index);
+    if (name && /^(Bore|Rack)/.test(name)) {
+      mesh.material.clipShadows = true;
+      socketMaterials.push(mesh.material);
+    }
     scene.add(mesh);
     return mesh;
   });
 
   const render = () => renderer.render(scene, camera);
-  controls.addEventListener("change", render);
+  const cameraPose = () => [camera.position.clone(), controls.target.clone()];
+  let sectionCamera, adjustingCamera = false;
+  function setCamera([position, target]) {
+    adjustingCamera = true;
+    camera.position.copy(position);
+    controls.target.copy(target);
+    controls.update();
+    adjustingCamera = false;
+  }
+  controls.addEventListener("change", () => {
+    if (!adjustingCamera && !sectionCamera) onOrbit(cameraPose());
+    render();
+  });
   new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = container;
     if (!width || !height) return;
@@ -69,7 +89,7 @@ export function createView(container, experiment) {
   }).observe(container);
 
   const rotation = new THREE.Matrix4();
-  return () => {
+  function draw() {
     experiment.observe();
     const positions = observed.geom_xpos;
     const matrices = observed.geom_xmat;
@@ -85,5 +105,44 @@ export function createView(container, experiment) {
       mesh.quaternion.setFromRotationMatrix(rotation);
     });
     render();
+  }
+
+  const markers = new THREE.Group();
+  scene.add(markers);
+  const markerGeometry = new THREE.SphereGeometry(0.005, 12, 8);
+  const markerMaterial = new THREE.MeshBasicMaterial({ color: "#ffda68", depthTest: false });
+
+  return {
+    draw,
+    syncCamera(pose) {
+      if (!sectionCamera) setCamera(pose);
+    },
+    showSection(hits) {
+      sectionCamera ??= cameraPose();
+      markers.clear();
+      const center = new THREE.Vector3();
+      for (const { point } of hits) {
+        const marker = new THREE.Mesh(markerGeometry, markerMaterial);
+        marker.position.fromArray(point);
+        marker.renderOrder = 1;
+        markers.add(marker);
+        center.add(marker.position);
+      }
+      center.divideScalar(hits.length);
+      cutPlane.constant = -Math.min(...hits.map(({ point }) => point[1])) + 0.009;
+      for (const material of socketMaterials) material.clippingPlanes = [cutPlane];
+      controls.minDistance = 0.16;
+      setCamera([center.clone().add(new THREE.Vector3(-0.21, -0.46, 0.25)), center]);
+      render();
+    },
+    clearSection() {
+      if (!sectionCamera) return;
+      markers.clear();
+      for (const material of socketMaterials) material.clippingPlanes = null;
+      controls.minDistance = 0.9;
+      setCamera(sectionCamera);
+      sectionCamera = undefined;
+      render();
+    },
   };
 }
