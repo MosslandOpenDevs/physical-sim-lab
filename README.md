@@ -130,7 +130,7 @@ The tray moved **264.4 mm**, with a final speed of **1.84 mm/s**. In a control r
 
 | Area | Implemented bench experiment | Next validation step |
 | --- | --- | --- |
-| AI data centers | Insert a tethered connector in a rack mock-up and measure the cable's response. | Sweep insertion alignment and available slack. Compare contact force and minimum bend radius against a measured cable. |
+| AI data centers | Insert a tethered connector in a rack mock-up and map how alignment and slack affect seating. | Compare contact force and minimum bend radius against a measured cable. |
 | Semiconductor fabs | Transfer a wafer from a support blade to a receiving station. | Add cassette-slot clearance, measured wafer geometry, and repeatability across approach speeds. |
 | Automotive assembly | Lower an aligned and an offset two-pin panel into identical fixtures. | Sweep pin clearance, lateral and angular offsets, and compliance under a monitored press load. |
 
@@ -170,6 +170,21 @@ Slack at full seat is the fixed cable centerline length minus the straight-line 
   --export-dir scenes/rack-cable-cases --output results/rack-cable-comparison.json
 .venv/bin/python -m pip install matplotlib==3.10.9
 .venv/bin/python scripts/capture_cable_comparison.py
+```
+
+##### Measured alignment and slack sweep
+
+The sweep ran the browser model on a grid of **437 slider combinations** on macOS (arm64) with Python 3.11.14, `usd-core` 26.8 and MuJoCo 4.1.0. Alignment commands ranged from −45 to +45 mm in 5 mm increments, and slack-change commands ranged from −140 to +80 mm in 10 mm increments. Each fresh run settled for 0.8 simulated seconds before a 455 mm insertion command. Final depth and outcome were measured four simulated seconds later at a 1 ms timestep.
+
+![Two heatmaps show the outcome and final insertion depth for each sampled alignment and cable slack setting.](docs/rack-cable-sweep.png)
+
+Of the sampled settings, **105 seated**, **230 stopped at the socket mouth**, **42 became taut before the backstop**, and **60 fell outside the three preset criteria**. At the default slack setting, the ±15 mm offsets seated at 135.0 mm, the ±20 mm offsets reached 12.0 mm, and the ±25 mm offsets stopped at the mouth. With zero offset, a −60 mm slack change still seated, −80 mm reached 126.6 mm without backstop contact, and −90 mm became taut at 118.7 mm. These are sampled settings for this fixture.
+
+The vertical axis is the `slack-change-mm` slider command. The CSV reports both that command and the slack calculated from the final anchor position to the fully seated plug position. Each cell is one simulated setting. The fixture geometry and cable properties are the same as in the adjustable demo above. [Download the measurements](results/rack-cable-sweep.csv)
+
+```sh
+.venv/bin/python -m pip install matplotlib==3.10.9
+.venv/bin/python scripts/sweep_cable_comparison.py --plot docs/rack-cable-sweep.png
 ```
 
 ### Wafer transfer
