@@ -14,10 +14,11 @@ Small, reproducible OpenUSD physics experiments.
 | [Robot tray push](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/robot-tray.xml) | A two-axis gantry lowers its tool and pushes a sliding tray into a dock. | [USD](scenes/robot-tray.usda) | [MJCF](scenes/robot-tray.xml) |
 | [Data-center rack cable](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable.xml) | A robot inserts a pre-aligned plug while the tethered cable bends. | [USD](scenes/rack-cable.usda) | [MJCF](scenes/rack-cable.xml) |
 | [Rack cable comparison](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/interactive.xml) | Change the socket offset and cable slack, then compare seating and stalls. | [USD](scenes/rack-cable.usda) | [Preset results](#compare-alignment-and-slack) |
+| [Clickable rack cable heatmap](https://mosslandopendevs.github.io/physical-sim-lab/) | Click a measured alignment and slack setting to run it in 3D. | [USD](scenes/rack-cable.usda) | [Sweep results](#measured-alignment-and-slack-sweep) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 
-MuJoCo Live runs both the physics and rendering in the browser. To replay from the release positions, select **Pause → Reset → Run**. Lower **Speed** to inspect motion and contact, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
+In the MuJoCo Live demos, select **Pause → Reset → Run** to replay from the release positions. Lower **Speed** to inspect motion and contact, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
 
 Each browser model and its headless check use the same USD-to-MJCF code. CI regenerates the browser models and compares them with the committed copies.
 
@@ -174,9 +175,11 @@ Slack at full seat is the fixed cable centerline length minus the straight-line 
 
 ##### Measured alignment and slack sweep
 
+**[Open the clickable heatmap and 3D simulation](https://mosslandopendevs.github.io/physical-sim-lab/).** Select any cell in the **Outcome** or **Depth** view to start its run. Use the arrow keys and Enter to select by keyboard. The 3D view follows the same settle-and-insert sequence used for the measurements.
+
 The sweep ran the browser model on a grid of **437 slider combinations** on macOS (arm64) with Python 3.11.14, `usd-core` 26.8 and MuJoCo 4.1.0. Alignment commands ranged from −45 to +45 mm in 5 mm increments, and slack-change commands ranged from −140 to +80 mm in 10 mm increments. Each fresh run settled for 0.8 simulated seconds before a 455 mm insertion command. Final depth and outcome were measured four simulated seconds later at a 1 ms timestep.
 
-![Two heatmaps show the outcome and final insertion depth for each sampled alignment and cable slack setting.](docs/rack-cable-sweep.png)
+[![Two heatmaps show the outcome and final insertion depth. Open the interactive version to select and run a setting.](docs/rack-cable-sweep.png)](https://mosslandopendevs.github.io/physical-sim-lab/)
 
 Of the sampled settings, **105 seated**, **230 stopped at the socket mouth**, **42 became taut before the backstop**, and **60 fell outside the three preset criteria**. At the default slack setting, the ±15 mm offsets seated at 135.0 mm, the ±20 mm offsets reached 12.0 mm, and the ±25 mm offsets stopped at the mouth. With zero offset, a −60 mm slack change still seated, −80 mm reached 126.6 mm without backstop contact, and −90 mm became taut at 118.7 mm. These are sampled settings for this fixture.
 
@@ -185,6 +188,16 @@ The vertical axis is the `slack-change-mm` slider command. The CSV reports both 
 ```sh
 .venv/bin/python -m pip install matplotlib==3.10.9
 .venv/bin/python scripts/sweep_cable_comparison.py --plot docs/rack-cable-sweep.png
+```
+
+To preview the clickable heatmap locally, install its locked browser dependencies, build the static site and open [localhost:8000](http://localhost:8000/).
+
+```sh
+npm --prefix web ci
+node --test web/cable-physics.test.js
+site_dir=$(mktemp -d)
+python3 scripts/build_cable_site.py "$site_dir"
+python3 -m http.server 8000 --directory "$site_dir"
 ```
 
 ### Wafer transfer

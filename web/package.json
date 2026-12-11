@@ -1,0 +1,9 @@
+{
+  "name": "physical-sim-lab-cable-sweep",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mujoco/mujoco": "4.1.0",
+    "three": "0.187.0"
+  }
+}

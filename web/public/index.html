@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay any measured alignment and cable slack setting in a live 3D physics simulation.">
+  <title>Rack cable insertion | Mossland Physical Simulation Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "@mujoco/mujoco": "./vendor/mujoco.js",
+        "three": "./vendor/three.module.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js"
+      }
+    }
+  </script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <a class="brand" href="https://github.com/MosslandOpenDevs/physical-sim-lab">Mossland Physical Simulation Lab</a>
+      <a class="source" href="./rack-cable-sweep.csv" download>Download CSV <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main>
+    <h1>Rack cable insertion</h1>
+    <p class="intro" id="heatmap-instructions">Choose a heatmap cell to run its alignment and slack settings in 3D.</p>
+    <div class="layout">
+      <section class="panel heatmap" aria-labelledby="heatmap-heading" aria-describedby="heatmap-instructions">
+        <div class="panel-header">
+          <h2 id="heatmap-heading">Measured sweep</h2>
+          <div class="toggle" role="group" aria-label="Heatmap measure">
+            <button type="button" id="outcome-mode" aria-pressed="true">Outcome</button>
+            <button type="button" id="depth-mode" aria-pressed="false">Depth</button>
+          </div>
+        </div>
+        <div class="chart-scroll">
+          <div class="chart">
+            <p class="axis x-axis">Alignment offset command (mm)</p>
+            <p class="axis y-axis">Cable slack change command (mm)</p>
+            <table id="heatmap" aria-label="Measured results by slack change and alignment offset">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <ul id="outcome-legend" class="legend" aria-label="Outcome legend">
+          <li class="seated">Seated</li>
+          <li class="blocked-at-mouth">Blocked at socket mouth</li>
+          <li class="taut-before-stop">Cable taut before backstop</li>
+          <li class="unclassified">Unclassified</li>
+        </ul>
+        <div id="depth-legend" class="depth-legend" aria-label="Insertion depth scale" hidden>
+          <span>0 mm</span><span class="scale"></span><span>140 mm</span>
+        </div>
+      </section>
+      <section class="panel simulation" aria-labelledby="simulation-heading">
+        <div class="panel-header">
+          <h2 id="simulation-heading">3D simulation</h2>
+          <div class="playback">
+            <button type="button" id="replay" disabled>Replay</button>
+            <button type="button" id="pause" disabled>Pause</button>
+          </div>
+        </div>
+        <div id="viewport">
+          <div class="viewport-status"><span id="phase">Loading simulation…</span> <span id="clock">0.00 s</span></div>
+        </div>
+        <div class="selection">
+          <h3>Selected measurement</h3>
+          <dl>
+            <div><dt>Alignment offset</dt><dd id="offset">—</dd></div>
+            <div><dt>Slack change</dt><dd id="slack">—</dd></div>
+            <div><dt>Final insertion</dt><dd id="depth">—</dd></div>
+            <div><dt>Slack at full seat</dt><dd id="available-slack">—</dd></div>
+          </dl>
+          <p id="outcome" class="outcome" role="status"></p>
+          <p class="hint">Drag to orbit · Scroll or pinch to zoom</p>
+        </div>
+      </section>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+    <noscript><p class="error">Enable JavaScript to run the simulation. The measurements are available as a CSV above.</p></noscript>
+  </main>
+</body>
+</html>
