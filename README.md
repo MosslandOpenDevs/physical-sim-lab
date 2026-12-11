@@ -20,6 +20,8 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 
 **[Building self-shadow and cooling](https://mosslandopendevs.github.io/physical-sim-lab/solar/)** compares four rooms in synchronized 3D. [Model and example results](#building-self-shadow-and-cooling)
 
+**[HVAC and smoke-control replay](https://mosslandopendevs.github.io/physical-sim-lab/fire/)** compares normal operation with a return isolation damper stuck open. [Model and example results](#hvac-and-smoke-control-replay)
+
 In the MuJoCo Live demos, select **Pause → Reset → Run** to replay from the release positions. Lower **Speed** to inspect motion and contact, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
 
 The MuJoCo browser models and their headless checks use the same USD-to-MJCF code. CI regenerates those models and compares them with the committed copies.
@@ -233,6 +235,18 @@ For the example lower west room at **14:00 KST**, window irradiance drops from *
 - **Solar geometry.** The browser computes sun position at five-minute intervals for a representative July 21 in Seoul. Each south-facing window uses a 16 × 8 grid of sample points. Rays from the points identify direct shadow, and 64 weighted sky directions estimate the visible isotropic diffuse component. [NOAA solar position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF)
 - **Cooling model.** Both runs use the same synthetic clear-sky irradiance and outdoor temperature, 0.52 glazing solar heat gain coefficient, scheduled internal gains, envelope conductance and an ideal 26 °C setpoint. The model applies 45% of transmitted window heat to the room immediately and releases the remaining 55% from a two-hour thermal store. It reports thermal cooling demand. The simplified model omits opaque-surface solar gain, ground reflection and inter-room heat transfer. It uses synthetic inputs for this example building.
 - **Reproduction.** Run `node --test web/solar.test.js` for the model checks, then use the browser-site build commands above and open `/solar/` on the local server. [Model source](web/public/solar/model.js)
+
+## HVAC and smoke-control replay
+
+**[Open the 3D fire-mode replay](https://mosslandopendevs.github.io/physical-sim-lab/fire/).** Play from the beginning, scrub the shared timeline, or select an event to compare both cutaways at the same moment. The equipment table shows each command and its reported state. The chart shows vestibule pressure minus corridor pressure in pascals.
+
+[![Normal and stuck-open return damper cases at 26 seconds with both pressure readings and the equipment feedback table.](docs/hvac-smoke-control.png)](https://mosslandopendevs.github.io/physical-sim-lab/fire/)
+
+At 8 s the demonstration issues the fire signal, stops the general AHU and requests return isolation. At 14 s, the replay flags the stuck-open case because the return damper still reports open. The dedicated exhaust and vestibule supply sequences are identical in both cases. At 26 s, the calculated vestibule-minus-corridor pressure is **17.1 Pa** with the return closed and **20.4 Pa** with it stuck open. The extra return path changes corridor pressure, so the mismatch alarm uses damper feedback rather than the pressure reading.
+
+The fictional floor uses a quasi-steady dry-air balance for three zones with fixed door leakage, linear flow paths, prescribed fan ramps and synthetic timings. The replay is for illustrating equipment feedback and pressure differences. Smoke concentration, heat, evacuation and code compliance are outside the model. [NIST multizone smoke-management background](https://www.nist.gov/el/beed/nist-multizone-modeling/applications/smoke-management)
+
+Run `node --test web/fire.test.js` to verify the event sequence, pressure and flow balance. Use the browser-site build commands above and open `/fire/` to preview it locally. [Model source](web/public/fire/model.js)
 
 ## Reproduce
 
