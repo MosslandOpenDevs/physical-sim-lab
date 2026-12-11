@@ -1,4 +1,4 @@
-name: Publish the cable sweep explorer
+name: Publish browser demos
 
 on:
   pull_request:
@@ -31,8 +31,8 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm --prefix web ci
-      - name: Verify browser physics against the measured sweep
-        run: node --test web/cable-physics.test.js
+      - name: Verify cable physics, solar shading and cooling
+        run: node --test web/*.test.js
       - run: python3 scripts/build_cable_site.py _site
       - if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5

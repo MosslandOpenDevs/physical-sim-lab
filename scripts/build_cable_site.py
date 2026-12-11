@@ -18,7 +18,7 @@ def first_contact_time(row):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Build the static cable sweep explorer")
+    parser = argparse.ArgumentParser(description="Build the static browser demos")
     parser.add_argument("output", type=Path)
     output = parser.parse_args().output
     web = ROOT / "web"

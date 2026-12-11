@@ -1,6 +1,6 @@
 # Mossland Physical Simulation Lab
 
-Small, reproducible OpenUSD physics experiments.
+Reproducible OpenUSD physics experiments and browser-based building performance models.
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 
@@ -18,9 +18,11 @@ Small, reproducible OpenUSD physics experiments.
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 
+**[Building self-shadow and cooling](https://mosslandopendevs.github.io/physical-sim-lab/solar/)** compares four rooms in synchronized 3D. [Model and example results](#building-self-shadow-and-cooling)
+
 In the MuJoCo Live demos, select **Pause → Reset → Run** to replay from the release positions. Lower **Speed** to inspect motion and contact, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
 
-Each browser model and its headless check use the same USD-to-MJCF code. CI regenerates the browser models and compares them with the committed copies.
+The MuJoCo browser models and their headless checks use the same USD-to-MJCF code. CI regenerates those models and compares them with the committed copies.
 
 ```sh
 .venv/bin/python scripts/run_drop_test.py --export-mjcf scenes/drop-test.xml
@@ -219,6 +221,18 @@ The disk first touched a receiver at **1.636 s**, came to rest on both pads with
 Two vertically guided panels have the same geometry, mass and cylindrical locating pins. The fixture provides **13 mm** side clearance. One panel starts aligned and the other is shifted **37 mm** laterally.
 
 The aligned panel traveled **225.0 mm** and rested on the fixture. The offset panel traveled **110.0 mm** and stopped on the locator lips, leaving it **115.0 mm** higher. The guide constrains lateral motion to isolate the effect of the starting offset. [Run record](results/fixture-fit.json)
+
+## Building self-shadow and cooling
+
+**[Open the 3D building demo](https://mosslandopendevs.github.io/physical-sim-lab/solar/).** Move the time slider or play the day, then select a window in either view or a room in the table. The same building and sun position appear on both sides. The reference case excludes obstructions from the irradiance calculation. The second case includes the building's west wing and two overhangs.
+
+[![The two building views at 14:00. The west wing and overhangs shade the windows in the right-hand view, and the selected room's cooling load drops from 2.48 to 1.72 kW.](docs/building-self-shadow.png)](https://mosslandopendevs.github.io/physical-sim-lab/solar/)
+
+For the example lower west room at **14:00 KST**, window irradiance drops from **268 to 96 W/m²** and the cooling load from **2.48 to 1.72 kW**. The full-day incident window solar drops from **1.87 to 0.75 kWh/m²**. That room's peak cooling shifts from **2.48 kW at 13:50** to **1.73 kW at 13:30**. The daily table shows the same metrics for all four rooms.
+
+- **Solar geometry.** The browser computes sun position at five-minute intervals for a representative July 21 in Seoul. Each south-facing window uses a 16 × 8 grid of sample points. Rays from the points identify direct shadow, and 64 weighted sky directions estimate the visible isotropic diffuse component. [NOAA solar position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF)
+- **Cooling model.** Both runs use the same synthetic clear-sky irradiance and outdoor temperature, 0.52 glazing solar heat gain coefficient, scheduled internal gains, envelope conductance and an ideal 26 °C setpoint. The model applies 45% of transmitted window heat to the room immediately and releases the remaining 55% from a two-hour thermal store. It reports thermal cooling demand. The simplified model omits opaque-surface solar gain, ground reflection and inter-room heat transfer. It uses synthetic inputs for this example building.
+- **Reproduction.** Run `node --test web/solar.test.js` for the model checks, then use the browser-site build commands above and open `/solar/` on the local server. [Model source](web/public/solar/model.js)
 
 ## Reproduce
 

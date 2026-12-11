@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare window irradiance and room cooling load with and without the building's own shadows.">
+  <title>Building self-shadow and cooling | Mossland Physical Simulation Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../vendor/three.module.js",
+        "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js"
+      }
+    }
+  </script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="top">
+    <nav class="shell" aria-label="Lab navigation">
+      <a class="brand" href="https://github.com/MosslandOpenDevs/physical-sim-lab">Mossland Physical Simulation Lab</a>
+      <a href="../">Cable demo ↗</a>
+    </nav>
+  </header>
+  <main class="shell">
+    <h1>Building self-shadow and cooling</h1>
+    <p class="intro">See how a west wing and two overhangs change window sunlight and cooling demand across four rooms.</p>
+
+    <section class="time-bar" aria-label="Simulation time">
+      <button type="button" id="play">Play</button>
+      <div class="time-slider">
+        <label for="time">Time of day</label>
+        <input type="range" id="time" min="0" max="287" step="1" value="168">
+        <div class="tick-labels" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+      </div>
+      <div class="time-readout">
+        <output id="clock" for="time">14:00</output>
+        <span>21 Jul · Seoul (KST)</span>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <h2 id="buildings-title">Window irradiance <span id="scene-room"></span></h2>
+      <div class="window-scale" aria-label="Window irradiance color scale">
+        <span>0</span><span class="gradient"></span><span id="irradiance-max"></span>
+      </div>
+    </div>
+    <section class="scenarios" aria-labelledby="buildings-title">
+      <article class="scenario reference">
+        <header>
+          <h3>Self-shadow excluded</h3>
+          <span class="case-reading" id="baseline-beam"></span>
+        </header>
+        <div class="viewport" id="baseline-view" data-label="Building with self-shadow excluded"></div>
+        <dl class="readings">
+          <div><dt>Window irradiance</dt><dd id="baseline-solar"></dd></div>
+          <div><dt>Cooling load</dt><dd id="baseline-load"></dd></div>
+        </dl>
+      </article>
+      <article class="scenario shaded">
+        <header>
+          <h3>Self-shadow included</h3>
+          <span class="case-reading" id="shaded-beam"></span>
+        </header>
+        <div class="viewport" id="shaded-view" data-label="Building with self-shadow included"></div>
+        <dl class="readings">
+          <div><dt>Window irradiance</dt><dd id="shaded-solar"></dd></div>
+          <div><dt>Cooling load</dt><dd id="shaded-load"></dd></div>
+        </dl>
+      </article>
+    </section>
+    <p class="view-hint">Select a window or a room below. Drag or zoom either 3D view to move both cameras.</p>
+    <p class="notice" id="view-error" role="status" hidden>The 3D view needs WebGL 2. The room comparison and time series are available below.</p>
+
+    <section class="analysis" aria-label="Room performance">
+      <article class="panel chart-panel">
+        <header>
+          <h2>Daily profile <span id="selected-room"></span></h2>
+          <div class="toggle" role="group" aria-label="Chart metric">
+            <button type="button" id="load-tab" aria-pressed="true">Cooling</button>
+            <button type="button" id="solar-tab" aria-pressed="false">Irradiance</button>
+          </div>
+        </header>
+        <ul class="chart-legend">
+          <li class="reference">Self-shadow excluded</li>
+          <li class="shaded">Self-shadow included</li>
+        </ul>
+        <canvas id="profile" aria-label="Daily profile for both cases. Use the time slider to read values."></canvas>
+      </article>
+      <article class="panel">
+        <header><h2>Room results</h2></header>
+        <p class="table-note">Self-shadow excluded → included</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Room</th>
+                <th scope="col">Window solar <span>kWh/m² per day</span></th>
+                <th scope="col">Peak cooling <span>kW</span></th>
+                <th scope="col">Daily cooling <span>kWh thermal</span></th>
+              </tr>
+            </thead>
+            <tbody id="room-table"></tbody>
+          </table>
+        </div>
+        <p class="peak-note" id="peak-time"></p>
+      </article>
+    </section>
+    <details class="model-note">
+      <summary>Model assumptions</summary>
+      <p>Illustrative clear-sky weather and an ideal 26 °C cooling setpoint. The model traces direct sun and diffuse sky visibility at each window and applies the same glazing, internal gains and envelope properties in both cases. The cooling model includes delayed release of window heat. Results are simulated thermal loads for this example building.</p>
+      <a href="https://github.com/MosslandOpenDevs/physical-sim-lab#building-self-shadow-and-cooling">Model and reproduction notes</a>
+    </details>
+    <noscript><p class="notice">Enable JavaScript to run the room comparison.</p></noscript>
+  </main>
+</body>
+</html>
