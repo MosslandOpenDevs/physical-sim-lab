@@ -1,0 +1,18 @@
+.dock-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; margin: 14px 0 10px; }
+.dock-controls button[aria-pressed="true"], .dock-controls button[aria-current="step"] {
+  border-color: var(--normal); background: #24494c; color: #bcffeb;
+}
+.dock-tag {
+  position: absolute; pointer-events: none; transform: translate(-50%, -50%);
+  white-space: nowrap; font-size: 0.7rem; border: 1px solid #52677c;
+  background: #102131; border-radius: 4px; padding: 3px 5px;
+}
+.parcel-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.parcel-metrics dd { font-size: clamp(0.9rem, 1.6vw, 1.3rem); }
+.phase { text-align: right; }
+@media (max-width: 540px) {
+  .parcel-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parcel-metrics dt { font-size: 0.67rem; }
+  .phase { text-align: left; }
+  .dock-tag { font-size: 0.51rem; padding: 1px 2px; }
+}

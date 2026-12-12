@@ -16,6 +16,7 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Rack cable comparison](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/interactive.xml) | Change the socket offset and cable slack, then compare seating and stalls. | [USD](scenes/rack-cable.usda) | [Preset results](#compare-alignment-and-slack) |
 | [Rack cable 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/) | Compare two heatmap settings in sync and inspect either first contact in a cutaway. | [USD](scenes/rack-cable.usda) | [Sweep results](#measured-alignment-and-slack-sweep) |
 | [Rack cable automatic retry](https://mosslandopendevs.github.io/physical-sim-lab/retry/) | Run the same offset and slack with straight insertion and contact-triggered retry. | [USD](scenes/rack-cable.usda) | [Results](#automatic-cable-retry) |
+| [Parcel loading and unloading](https://mosslandopendevs.github.io/physical-sim-lab/parcel/) | Compare a fixed retry pose and rechecking the box position after a slip. | [Model](web/public/parcel/model.js) | [Results](#parcel-loading-and-unloading) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 | [Building self-shadow and cooling](https://mosslandopendevs.github.io/physical-sim-lab/solar/) | Compare window irradiance and cooling with and without building self-shadow. | [Model](web/public/solar/model.js) | [Results](#building-self-shadow-and-cooling) |
@@ -290,6 +291,23 @@ For the example **Level 1 East** room at **14:00 KST**, the 0.25 m overhang leav
 The model traces rays from a 96 × 96 floor grid back through the window toward the sun. The room bounds and obstructions determine which floor points receive direct light. The window and cooling metrics use the existing synthetic sky and thermal model, including diffuse light and delayed heat release. They use total window gains, while the floor overlay represents direct light reaching that surface. Both cases share the same weather, glazing, envelope and indoor gains. [Background on interior solar projection](https://energyplus.readthedocs.io/en/stable/guides/engineering-reference/5.4-shading-module.html)
 
 Run `node --test web/daylight.test.js` for the floor projection and comparative cooling checks.
+
+## Parcel loading and unloading
+
+**[Open the same-batch 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/parcel/).** Switch between truck unloading and loading, play the 30-second batch, or jump to a parcel by number. Parcel 2 shows a slip onto the source deck followed by two different grasp targets. The target rings show where each strategy aims.
+
+[![Synchronized unloading views after parcel 2 slips, with the two retry targets and live counters.](docs/parcel-dock.png)](https://mosslandopendevs.github.io/physical-sim-lab/parcel/)
+
+| Simulated 30-second batch | Same-pose retry | Recheck position |
+| --- | ---: | ---: |
+| Parcels transferred | 3 of 6 | 5 of 6 |
+| Hourly equivalent | 360 parcels/h | 600 parcels/h |
+| Drops onto the source deck | 3 | 3 |
+| Retry attempts | 3 | 3 |
+
+Both strategies receive the same three scripted slips and get one retry per slip. Released boxes fall under gravity and decelerate along the deck. A retry succeeds if its aim falls within 0.11 m of the final box position. Rechecking reads the simulated box position directly and clamps the aim to a 0.36 m lateral reach. A parcel outside the reachable grasp window is left for manual handling. The run uses a simplified motion and grasp model with a visual humanoid. The hourly figures scale this synthetic batch and do not represent a deployed system's capacity.
+
+Run `node --test web/parcel.test.js` to check the release, recovery and shared metrics.
 
 ## Reproduce
 

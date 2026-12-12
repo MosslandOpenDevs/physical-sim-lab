@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parcel loading and unloading | Mossland Physical Simulation Lab</title>
+  <link rel="stylesheet" href="../fire/style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js"}}</script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="masthead"><nav class="shell" aria-label="Lab navigation">
+    <a class="brand" href="https://github.com/MosslandOpenDevs/physical-sim-lab">Mossland Physical Simulation Lab</a>
+    <a href="../retry/">Cable retry ↗</a>
+  </nav></header>
+  <main class="shell">
+    <h1>Parcel loading and unloading</h1>
+    <p class="intro">Six parcels, the same slips, two recovery strategies. Watch a robot reuse its original grasp or check the parcel's new position before retrying.</p>
+    <section class="timeline" aria-label="Replay controls">
+      <div class="commands"><button id="play" type="button">Play</button><button id="restart" type="button">Restart</button></div>
+      <div class="scrub"><label for="time">Batch timeline</label><input id="time" type="range" min="0" max="30" value="0" step="0.05">
+      <div class="ticks" aria-hidden="true"><span>0 s</span><span>5 s</span><span>10 s</span><span>15 s</span><span>20 s</span><span>25 s</span><span>30 s</span></div></div>
+      <div class="current"><output id="clock" for="time">0.00 s</output><span id="active"></span></div>
+    </section>
+    <div class="dock-controls">
+      <div class="commands" role="group" aria-label="Transfer direction"><button id="unload" type="button" aria-pressed="true">Unload</button><button id="load" type="button" aria-pressed="false">Load</button></div>
+      <div class="commands" id="parcels" role="group" aria-label="Jump to parcel"></div>
+    </div>
+    <section class="scenarios" id="views" aria-label="Synchronized recovery strategy comparison"></section>
+    <p class="view-note">Drag or zoom either view to move both cameras. The target ring marks the retry aim on the deck.</p>
+    <p class="notice" id="view-error" hidden>3D views need WebGL 2. The two timelines and metrics remain available.</p>
+    <details class="model-note"><summary>How counts are calculated</summary>
+      <p>A drop counts when a slipped parcel lands on the source deck. Each slipped parcel gets one retry. A missed retry leaves that parcel for manual handling. The hourly equivalent scales completed transfers by elapsed replay time. This illustrative batch uses a simplified grasp and motion model.</p>
+      <a href="https://github.com/MosslandOpenDevs/physical-sim-lab#parcel-loading-and-unloading">Model and reproduction notes</a>
+    </details>
+    <noscript><p class="notice">Enable JavaScript to run the comparison.</p></noscript>
+  </main>
+  <template id="strategy"><article class="scenario">
+    <header><h2></h2><span class="state phase"></span></header>
+    <div class="viewport"></div>
+    <dl class="readings parcel-metrics">
+      <div><dt>Transferred</dt><dd class="completed"></dd></div>
+      <div><dt>Throughput equiv.</dt><dd class="throughput"></dd></div>
+      <div><dt>Drops</dt><dd class="drops"></dd></div>
+      <div><dt>Retries</dt><dd class="retries"></dd></div>
+    </dl>
+  </article></template>
+</body>
+</html>
