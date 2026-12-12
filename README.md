@@ -22,6 +22,8 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 
 **[HVAC and smoke-control replay](https://mosslandopendevs.github.io/physical-sim-lab/fire/)** compares normal operation with a return isolation damper stuck open. [Model and example results](#hvac-and-smoke-control-replay)
 
+**[Vestibule door and airflow](https://mosslandopendevs.github.io/physical-sim-lab/door/)** compares a closed reference door with an operable 3D door. [Model and example results](#vestibule-door-and-airflow)
+
 In the MuJoCo Live demos, select **Pause → Reset → Run** to replay from the release positions. Lower **Speed** to inspect motion and contact, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
 
 The MuJoCo browser models and their headless checks use the same USD-to-MJCF code. CI regenerates those models and compares them with the committed copies.
@@ -249,6 +251,18 @@ At 8 s the demonstration issues the fire signal, stops the general AHU and reque
 The fictional floor uses a quasi-steady dry-air balance for three zones with fixed door leakage, linear flow paths, prescribed fan ramps and synthetic timings. The replay is for illustrating equipment feedback and pressure differences. Smoke concentration, heat, evacuation and code compliance are outside the model. [NIST multizone smoke-management background](https://www.nist.gov/el/beed/nist-multizone-modeling/applications/smoke-management)
 
 Run `node --test web/fire.test.js` to verify the event sequence, pressure and flow balance. Use the browser-site build commands above and open `/fire/` to preview it locally. [Model source](web/public/fire/model.js)
+
+## Vestibule door and airflow
+
+**[Open the vestibule door demo](https://mosslandopendevs.github.io/physical-sim-lab/door/).** Click the amber door in the right-hand view or use its Open/Close button. The left door stays closed. The time slider and both charts share the same replay clock. **Load example** restores the 8–16 s opening and returns the clock to 0. Editing an earlier time replaces the later door events.
+
+[![Side-by-side vestibule doors showing the effect of opening on airflow and differential pressure.](docs/vestibule-door.png)](https://mosslandopendevs.github.io/physical-sim-lab/door/)
+
+Both cases hold the same exhaust and vestibule fan flows. The example opens at 8 s and closes at 16 s. While open, vestibule-minus-corridor pressure changes from **17.1 to 1.7 Pa**, and airflow toward the corridor rises from **0.308 to 0.468 m³/s**. Closing restores the reference values. The closed door retains leakage in the model.
+
+The fictional dry-air network uses different conductances for the open and closed door paths and solves quasi-steady pressures at each state. Changes take effect immediately in the replay. These simulated values illustrate the tradeoff between pressure and flow. Smoke concentration, door motion transients and compliance are outside the model. [NIST multizone background](https://www.nist.gov/el/beed/nist-multizone-modeling/applications/smoke-management)
+
+Run `node --test web/door.test.js` for the event and airflow balance checks.
 
 ## Reproduce
 

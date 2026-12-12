@@ -29,21 +29,22 @@ const exterior = { fire: 0.035, corridor: 0.035, vestibule: 0.014 };
 const closedDoor = { fire: 0.005, vestibule: 0.018 };
 const openReturn = 0.045;
 
-export function airBalance(returnOpening, exhaustFlow, supplyFlow) {
+export function airBalance(returnOpening, exhaustFlow, supplyFlow, doorG = closedDoor.vestibule) {
   // Signed dry-air balance. Each passive path carries G × (P_from − P_to).
   // The general AHU is balanced within each served zone in this example.
   const returnG = openReturn * returnOpening;
   const fireToCorridor = closedDoor.fire + returnG;
   const fireG = exterior.fire + fireToCorridor;
-  const vestibuleG = exterior.vestibule + closedDoor.vestibule;
-  const corridor = (-fireToCorridor * exhaustFlow / fireG + closedDoor.vestibule * supplyFlow / vestibuleG)
+  const vestibuleG = exterior.vestibule + doorG;
+  const corridor = (-fireToCorridor * exhaustFlow / fireG + doorG * supplyFlow / vestibuleG)
     / (exterior.corridor + fireToCorridor * exterior.fire / fireG
-      + closedDoor.vestibule * exterior.vestibule / vestibuleG);
+      + doorG * exterior.vestibule / vestibuleG);
   const fire = (fireToCorridor * corridor - exhaustFlow) / fireG;
-  const vestibule = (closedDoor.vestibule * corridor + supplyFlow) / vestibuleG;
+  const vestibule = (doorG * corridor + supplyFlow) / vestibuleG;
   return {
     fire, corridor, vestibule,
     differential: vestibule - corridor,
+    doorFlow: doorG * (vestibule - corridor),
     returnFlow: returnG * (corridor - fire),
   };
 }

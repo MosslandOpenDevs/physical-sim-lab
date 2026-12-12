@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vestibule door and airflow | Mossland Physical Simulation Lab</title>
+  <link rel="stylesheet" href="../fire/style.css">
+  <script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js"}}</script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="masthead"><nav class="shell" aria-label="Lab navigation">
+    <a class="brand" href="https://github.com/MosslandOpenDevs/physical-sim-lab">Mossland Physical Simulation Lab</a>
+    <a href="../fire/">Fire replay ↗</a>
+  </nav></header>
+  <main class="shell">
+    <h1>Vestibule door and airflow</h1>
+    <p class="intro">Compare the same running fans with the vestibule door kept closed or opened briefly. Click the amber door in the right-hand 3D view to open or close it.</p>
+    <section class="timeline" aria-label="Replay controls">
+      <div class="commands"><button id="play" type="button">Play</button><button id="example" type="button">Load example</button></div>
+      <div class="scrub"><label for="time">Replay time</label><input type="range" id="time" min="0" max="24" value="10" step="0.25">
+        <div class="ticks" aria-hidden="true"><span>0 s</span><span>8 s</span><span>16 s</span><span>24 s</span></div>
+      </div><div class="current"><output id="clock" for="time"></output><span id="schedule"></span></div>
+    </section>
+    <div class="scenarios door-scenes">
+      <article class="scenario reference"><header><h2>Door kept closed</h2><span class="state">Reference</span></header>
+        <div id="closed-view" class="viewport" data-label="3D floor with reference door closed"></div>
+        <dl class="readings"><div><dt>Vestibule − corridor</dt><dd id="closed-pressure"></dd></div><div><dt>Door-path airflow</dt><dd id="closed-flow"></dd></div></dl>
+      </article>
+      <article class="scenario fault"><header><h2>Operable door</h2><div class="commands"><button id="door" type="button">Close door</button></div></header>
+        <div id="operable-view" class="viewport" data-label="3D floor with clickable vestibule door"></div>
+        <dl class="readings"><div><dt>Vestibule − corridor</dt><dd id="operable-pressure"></dd></div><div><dt>Door-path airflow</dt><dd id="operable-flow"></dd></div></dl>
+      </article>
+    </div>
+    <p class="view-note">Arrows at the door show net airflow. Closing the door leaves a leakage path in the model. Editing at a replay time replaces the later door events.</p>
+    <p id="view-error" class="notice" hidden>The 3D views need WebGL 2. Use the door button, readouts and charts below.</p>
+    <div class="scenarios door-charts">
+      <section class="panel"><header><h2>Vestibule differential pressure</h2></header><ul class="series-legend"><li class="reference">Kept closed</li><li class="fault">Operable</li></ul><canvas id="pressure-chart" aria-label="Pressure over time in pascals"></canvas></section>
+      <section class="panel"><header><h2>Airflow from vestibule to corridor</h2></header><ul class="series-legend"><li class="reference">Kept closed</li><li class="fault">Operable</li></ul><canvas id="flow-chart" aria-label="Airflow over time in cubic meters per second"></canvas></section>
+    </div>
+    <details class="model-note"><summary>Model assumptions</summary><p>Fictional floor with fixed fan flows and a quasi-steady dry-air model. Door opening changes the flow path conductance. The charts show simulated pressure and net airflow.</p></details>
+  </main>
+</body>
+</html>

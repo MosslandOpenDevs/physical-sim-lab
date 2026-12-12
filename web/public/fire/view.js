@@ -8,7 +8,7 @@ const sections = [
   { name: "Vestibule", x: 5.65, color: "#235758" },
 ];
 
-export function createFloorView(container, onOrbit, onSelect) {
+export function createFloorView(container, onOrbit, onSelect, showDoor = false) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.localClippingEnabled = true;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
@@ -94,6 +94,25 @@ export function createFloorView(container, onOrbit, onSelect) {
   const returnBlade = damper([-2.83, 3.58, 1.8], "return");
   const exhaustBlade = damper([-6.6, 4.4, -2.6], "exhaust", Math.PI / 2);
   const pressureBlade = damper([5.8, 3.66, -1.7], "pressure", Math.PI / 2);
+
+  const hinge = new THREE.Group();
+  const doorArrows = [];
+  if (showDoor) {
+    hinge.position.set(2.83, 0, 1.85);
+    scene.add(hinge);
+    const leaf = box([0.11, 1.95, 1.1], [0, 0.975, 0.55], "#dba766");
+    leaf.userData.circuit = "door";
+    hinge.add(leaf);
+    targets.push(leaf);
+    for (const z of [1.85, 2.95]) box([0.16, 2.12, 0.12], [2.83, 1.06, z], "#86a3b6");
+    box([0.16, 0.14, 1.23], [2.83, 2.05, 2.4], "#86a3b6");
+    for (const y of [0.3, 0.65, 1]) {
+      const arrow = new THREE.ArrowHelper(new THREE.Vector3(-1, 0, 0),
+        new THREE.Vector3(4.15, y, 2.45), 1, "#7bfedf", 0.25, 0.2);
+      scene.add(arrow);
+      doorArrows.push(arrow);
+    }
+  }
 
   const zoneTags = sections.map(section => {
     const tag = document.createElement("span");
@@ -192,6 +211,16 @@ export function createFloorView(container, onOrbit, onSelect) {
       returnBlade(state.actual.return);
       exhaustBlade(state.actual.exhaustDamper);
       pressureBlade(state.actual.vestibuleDamper);
+      if (showDoor) {
+        hinge.rotation.y = state.doorOpen ? Math.PI / 2 : 0;
+        for (const [index, arrow] of doorArrows.entries()) {
+          const flow = state.doorFlow;
+          arrow.visible = Math.abs(flow) > 0.001 && (state.doorOpen || index === 0);
+          arrow.setDirection(new THREE.Vector3(-Math.sign(flow), 0, 0));
+          arrow.position.x = 2.83 + Math.sign(flow) * (1.12 + 0.2 * ((time + index * 0.3) % 1));
+          arrow.setLength(state.doorOpen ? 2.25 : 1.55, 0.25, 0.18);
+        }
+      }
       render();
     },
   };
