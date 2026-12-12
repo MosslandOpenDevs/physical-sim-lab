@@ -1,0 +1,6 @@
+#room { margin-left: 5px; padding: 5px; border: 1px solid var(--line); border-radius: 5px; background: white; color: inherit; font: inherit; }
+.metric-chart { display: block; width: 100%; height: 185px; }
+.readings { row-gap: 11px; }
+@media (max-width: 545px) {
+  .scenario header { min-height: 0; }
+}

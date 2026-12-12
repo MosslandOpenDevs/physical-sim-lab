@@ -24,6 +24,8 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 
 **[Vestibule door and airflow](https://mosslandopendevs.github.io/physical-sim-lab/door/)** compares a closed reference door with an operable 3D door. [Model and example results](#vestibule-door-and-airflow)
 
+**[Overhang depth and indoor sunlight](https://mosslandopendevs.github.io/physical-sim-lab/daylight/)** compares two shade depths and their sunlit floor areas in matched room cutaways. [Model and results](#overhang-depth-and-indoor-sunlight)
+
 In the MuJoCo Live demos, select **Pause → Reset → Run** to replay from the release positions. Lower **Speed** to inspect motion and contact, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
 
 The MuJoCo browser models and their headless checks use the same USD-to-MJCF code. CI regenerates those models and compares them with the committed copies.
@@ -263,6 +265,18 @@ Both cases hold the same exhaust and vestibule fan flows. The example opens at 8
 The fictional dry-air network uses different conductances for the open and closed door paths and solves quasi-steady pressures at each state. Changes take effect immediately in the replay. These simulated values illustrate the tradeoff between pressure and flow. Smoke concentration, door motion transients and compliance are outside the model. [NIST multizone background](https://www.nist.gov/el/beed/nist-multizone-modeling/applications/smoke-management)
 
 Run `node --test web/door.test.js` for the event and airflow balance checks.
+
+## Overhang depth and indoor sunlight
+
+**[Open the 3D daylight comparison](https://mosslandopendevs.github.io/physical-sim-lab/daylight/).** Select a room and move the time slider or play the day. The synchronized cutaways show direct sunlight landing on the floor in amber. Compare 0.25 m and 0.70 m overhangs using instantaneous and daily window solar metrics, peak irradiance, and peak cooling demand with its time.
+
+[![Matched room cutaways showing the direct-sun floor patch, overhangs and both daily curves.](docs/overhang-daylight.png)](https://mosslandopendevs.github.io/physical-sim-lab/daylight/)
+
+For the example **Level 1 East** room at **14:00 KST**, the 0.25 m overhang leaves **1.62 m²** of floor in direct sun. The 0.70 m overhang leaves **0.00 m²** at that time. On this simulated day, incident window solar changes from **1.39 to 0.52 kWh/m²**, and peak cooling changes from **2.21 kW at 14:00** to **1.50 kW at 15:10**.
+
+The model traces rays from a 96 × 96 floor grid back through the window toward the sun. The room bounds and obstructions determine which floor points receive direct light. The window and cooling metrics use the existing synthetic sky and thermal model, including diffuse light and delayed heat release. They use total window gains, while the floor overlay represents direct light reaching that surface. Both cases share the same weather, glazing, envelope and indoor gains. [Background on interior solar projection](https://energyplus.readthedocs.io/en/stable/guides/engineering-reference/5.4-shading-module.html)
+
+Run `node --test web/daylight.test.js` for the floor projection and comparative cooling checks.
 
 ## Reproduce
 
