@@ -6,7 +6,7 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 
 ## Run the 3D demos
 
-| Browser demo | What to watch | OpenUSD source | Browser model |
+| Browser demo | What to watch | Source | Browser model or results |
 | --- | --- | --- | --- |
 | [Single-cube drop](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/drop-test.xml) | A cube falls, contacts the floor and settles. | [USD](scenes/drop-test.usda) | [MJCF](scenes/drop-test.xml) |
 | [Two-cube stack](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/stack-test.xml) | The orange cube hits the floor first. The blue cube lands on it. | [USD](scenes/stack-test.usda) | [MJCF](scenes/stack-test.xml) |
@@ -17,14 +17,10 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Rack cable 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/) | Compare two heatmap settings in sync and inspect either first contact in a cutaway. | [USD](scenes/rack-cable.usda) | [Sweep results](#measured-alignment-and-slack-sweep) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
-
-**[Building self-shadow and cooling](https://mosslandopendevs.github.io/physical-sim-lab/solar/)** compares four rooms in synchronized 3D. [Model and example results](#building-self-shadow-and-cooling)
-
-**[HVAC and smoke-control replay](https://mosslandopendevs.github.io/physical-sim-lab/fire/)** compares normal operation with a return isolation damper stuck open. [Model and example results](#hvac-and-smoke-control-replay)
-
-**[Vestibule door and airflow](https://mosslandopendevs.github.io/physical-sim-lab/door/)** compares a closed reference door with an operable 3D door. [Model and example results](#vestibule-door-and-airflow)
-
-**[Overhang depth and indoor sunlight](https://mosslandopendevs.github.io/physical-sim-lab/daylight/)** compares two shade depths and their sunlit floor areas in matched room cutaways. [Model and results](#overhang-depth-and-indoor-sunlight)
+| [Building self-shadow and cooling](https://mosslandopendevs.github.io/physical-sim-lab/solar/) | Compare window irradiance and cooling with and without building self-shadow. | [Model](web/public/solar/model.js) | [Results](#building-self-shadow-and-cooling) |
+| [HVAC and smoke-control replay](https://mosslandopendevs.github.io/physical-sim-lab/fire/) | Compare normal operation and a stuck-open return damper at the 14-second cutaway. | [Model](web/public/fire/model.js) | [Results](#hvac-and-smoke-control-replay) |
+| [Vestibule door and airflow](https://mosslandopendevs.github.io/physical-sim-lab/door/) | Open the 3D door and compare airflow and pressure with the closed reference. | [Model](web/public/door/model.js) | [Results](#vestibule-door-and-airflow) |
+| [Overhang depth and indoor sunlight](https://mosslandopendevs.github.io/physical-sim-lab/daylight/) | Compare sunlight on the floor, window solar gains, and cooling peaks for two overhang depths. | [Model](web/public/daylight/model.js) | [Results](#overhang-depth-and-indoor-sunlight) |
 
 In the MuJoCo Live demos, select **Pause → Reset → Run** to replay from the release positions. Lower **Speed** to inspect motion and contact, and drag or scroll to change the view. The [viewer documentation](https://mujoco.readthedocs.io/en/4.1.0/studio/web_viewers.html) describes supported browsers.
 
