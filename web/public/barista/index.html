@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot barista | Mossland Physical Simulation Lab</title>
+<link rel="stylesheet" href="../fire/style.css"><link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js"}}</script>
+<script type="module" src="./main.js"></script>
+</head><body>
+<header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="brand" href="https://github.com/MosslandOpenDevs/physical-sim-lab">Mossland Physical Simulation Lab</a><a href="../housekeeping/">Housekeeping demo ↗</a></nav></header>
+<main class="shell">
+<h1>Robot barista</h1>
+<p class="intro">Start with the same off-center cup. Compare pouring as is with checking the cup position and moving it under the fixed nozzle. Each pour dispenses a target of 180 mL.</p>
+<section class="timeline" aria-label="Replay controls">
+<div class="commands"><button id="play" type="button">Play</button><button id="restart" type="button">Restart</button></div>
+<div class="scrub"><label for="time">Replay time</label><input id="time" type="range" min="0" max="9" step="0.05" value="0"><div class="ticks" aria-hidden="true"><span>0 s</span><span>3 s</span><span>6 s</span><span>9 s</span></div></div>
+<div class="current"><output id="clock" for="time"></output><span>Shared timeline</span></div>
+</section>
+<div class="offset-control"><label for="offset">Initial cup offset</label><input id="offset" type="range" min="0" max="55" value="34" step="1"><output id="offset-value" for="offset">34 mm</output></div>
+<section class="scenarios" id="views" aria-label="Two pouring strategies"></section>
+<p class="view-note">The amber pool shows liquid caught by the drip tray. Drag or zoom either view to move both cameras.</p>
+<p class="notice" id="error" hidden>3D needs WebGL 2. The timeline and measurements remain available.</p>
+<details class="model-note"><summary>Model assumptions</summary><p>The pour uses a fixed flow rate and a circular stream footprint. The overlap with the cup opening determines the captured volume. The model illustrates positioning and volume accounting.</p></details>
+</main>
+<template id="case"><article class="scenario"><header><h2></h2><span class="state"></span></header><div class="viewport"></div><dl class="readings"><div><dt>In the cup</dt><dd class="volume"></dd></div><div><dt>Spilled</dt><dd class="spill"></dd></div><div><dt>Short of target</dt><dd class="error-volume"></dd></div><div><dt>Pour finish time</dt><dd class="finish"></dd></div></dl></article></template>
+</body></html>

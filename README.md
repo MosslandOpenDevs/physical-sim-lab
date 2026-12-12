@@ -18,6 +18,7 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Rack cable automatic retry](https://mosslandopendevs.github.io/physical-sim-lab/retry/) | Run the same offset and slack with straight insertion and contact-triggered retry. | [USD](scenes/rack-cable.usda) | [Results](#automatic-cable-retry) |
 | [Parcel loading and unloading](https://mosslandopendevs.github.io/physical-sim-lab/parcel/) | Compare a fixed retry pose and rechecking the box position after a slip. | [Model](web/public/parcel/model.js) | [Results](#parcel-loading-and-unloading) |
 | [Hotel housekeeping](https://mosslandopendevs.github.io/physical-sim-lab/housekeeping/) | Compare holding a caught sheet with releasing and regrasping it. | [Model](web/public/housekeeping/model.js) | [Results](#hotel-housekeeping) |
+| [Robot barista](https://mosslandopendevs.github.io/physical-sim-lab/barista/) | Compare pouring into an offset cup with checking and repositioning it first. | [Model](web/public/barista/model.js) | [Results](#robot-barista) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 | [Building self-shadow and cooling](https://mosslandopendevs.github.io/physical-sim-lab/solar/) | Compare window irradiance and cooling with and without building self-shadow. | [Model](web/public/solar/model.js) | [Results](#building-self-shadow-and-cooling) |
@@ -319,6 +320,22 @@ Run `node --test web/parcel.test.js` to check the release, recovery and shared m
 In this example, holding the original grip leaves 27.8 cm of corner alignment error and requires a staff handoff at the end of the 10-second replay. Releasing tension and regrasping once reaches the target at 7 seconds. The error is the root-mean-square distance of the four corners from their intended positions.
 
 The sheet mesh deforms along scripted corner trajectories. The replay illustrates task sequencing without computing fabric forces, grasp dynamics or real robot task times. Run `node --test web/housekeeping.test.js` to verify matching initial conditions and the recorded outcomes.
+
+## Robot barista
+
+**[Open the 3D pouring comparison](https://mosslandopendevs.github.io/physical-sim-lab/barista/).** Set the initial cup offset, then play or scrub the common timeline. Changing the offset resets both runs. The tray shows spilled liquid, and the two panels report captured volume, spillage, target shortfall and pour finish time. Finish time is when the dispenser stops.
+
+[![The offset cup has a lower fill and visible spillage. The repositioned cup contains the full target volume.](docs/barista-compare.png)](https://mosslandopendevs.github.io/physical-sim-lab/barista/)
+
+| 34 mm initial offset | Pour as is | Check and reposition |
+| --- | ---: | ---: |
+| Liquid captured | 82.1 mL | 180.0 mL |
+| Spilled and short of the target | 97.9 mL | 0.0 mL |
+| Pour finish time | 6.6 s | 8.2 s |
+
+The illustrative model dispenses 180 mL at 30 mL/s. Each frame partitions it by the overlap between a 14 mm radius circular stream footprint and a 34 mm radius cup opening. The repositioning strategy reads the simulated cup position and centers it before starting the pour. The mesh and tray pool illustrate the volume balance. Splashes, overflow, sensor error and real robot motion timing are outside this model.
+
+Run `node --test web/barista.test.js` for the boundary and volume-balance checks.
 
 ## Reproduce
 

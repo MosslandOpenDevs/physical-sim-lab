@@ -1,0 +1,8 @@
+.offset-control { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:13px 0 10px; font-size:0.84rem; }
+.offset-control input { accent-color: var(--normal); width:min(200px, 48vw); }
+.offset-control output { font-variant-numeric:tabular-nums; color:var(--normal); }
+.scenario header { min-height:48px; }
+.scenario .readings { row-gap:11px; }
+@media (max-width:540px) {
+  .scenario header { min-height:74px; }
+}
