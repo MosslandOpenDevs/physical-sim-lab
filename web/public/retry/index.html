@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cable insertion with automatic retry | Mossland Physical Simulation Lab</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"@mujoco/mujoco":"../vendor/mujoco.js","three":"../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js"}}</script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="page-header"><nav class="header-inner" aria-label="Lab navigation">
+    <a class="brand" href="https://github.com/MosslandOpenDevs/physical-sim-lab">Mossland Physical Simulation Lab</a>
+    <a class="source" href="../">Cable contact demo ↗</a>
+  </nav></header>
+  <main>
+    <h1>Cable insertion with automatic retry</h1>
+    <p class="intro">Pick one heatmap cell to run both strategies from the same alignment and cable slack.</p>
+    <div class="layout">
+      <section class="panel heatmap" aria-labelledby="heatmap-heading">
+        <div class="panel-header"><h2 id="heatmap-heading">Measured settings</h2><a href="#simulation-heading" class="view-comparison">View 3D ↓</a></div>
+        <div class="chart-scroll"><div class="chart">
+          <p class="axis x-axis">Alignment offset command (mm)</p>
+          <p class="axis y-axis">Cable slack change command (mm)</p>
+          <table id="heatmap" aria-label="Choose one alignment and slack setting for both strategies"><thead></thead><tbody></tbody></table>
+        </div></div>
+        <ul class="legend" aria-label="Original straight-insertion outcomes">
+          <li class="seated">Seated</li><li class="blocked-at-mouth">Blocked at mouth</li>
+          <li class="taut-before-stop">Cable taut</li><li class="unclassified">Unclassified</li>
+        </ul>
+        <p class="retry-note">Colors show the original sweep. The two live results appear in the comparison.</p>
+      </section>
+      <section class="panel simulation" aria-labelledby="simulation-heading">
+        <div class="panel-header"><h2 id="simulation-heading">Same-condition 3D comparison</h2>
+          <div class="playback"><button type="button" id="replay" disabled>Replay</button><button type="button" id="pause" disabled>Pause</button></div>
+        </div>
+        <p class="retry-setting" id="setting"></p>
+        <div class="playback-status"><span id="phase">Loading…</span><progress id="progress" aria-label="Shared run time" max="8" value="0"></progress><span id="clock">0.00 s</span></div>
+        <div class="views" id="views"></div>
+        <p class="hint">Drag to orbit both views. After side contact, the retry strategy parks, moves to the known alignment datum, and inserts once more.</p>
+      </section>
+    </div>
+    <p class="error" id="error" role="alert" hidden>Could not start the simulation. Try a browser with WebGL 2.</p>
+    <noscript><p class="error">Enable JavaScript to run both strategies.</p></noscript>
+  </main>
+  <template id="case"><article class="case-view">
+    <div class="case-heading"><h3></h3></div>
+    <div class="viewport"></div>
+    <div class="selection">
+      <p class="run-status" role="status"></p>
+      <dl><div><dt>Retry attempts</dt><dd class="count"></dd></div><div><dt>Insertion depth</dt><dd class="depth"></dd></div></dl>
+    </div>
+  </article></template>
+</body>
+</html>

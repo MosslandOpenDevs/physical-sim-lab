@@ -15,6 +15,7 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Data-center rack cable](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable.xml) | A robot inserts a pre-aligned plug while the tethered cable bends. | [USD](scenes/rack-cable.usda) | [MJCF](scenes/rack-cable.xml) |
 | [Rack cable comparison](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/interactive.xml) | Change the socket offset and cable slack, then compare seating and stalls. | [USD](scenes/rack-cable.usda) | [Preset results](#compare-alignment-and-slack) |
 | [Rack cable 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/) | Compare two heatmap settings in sync and inspect either first contact in a cutaway. | [USD](scenes/rack-cable.usda) | [Sweep results](#measured-alignment-and-slack-sweep) |
+| [Rack cable automatic retry](https://mosslandopendevs.github.io/physical-sim-lab/retry/) | Run the same offset and slack with straight insertion and contact-triggered retry. | [USD](scenes/rack-cable.usda) | [Results](#automatic-cable-retry) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 | [Building self-shadow and cooling](https://mosslandopendevs.github.io/physical-sim-lab/solar/) | Compare window irradiance and cooling with and without building self-shadow. | [Model](web/public/solar/model.js) | [Results](#building-self-shadow-and-cooling) |
@@ -211,6 +212,22 @@ site_dir=$(mktemp -d)
 python3 scripts/build_cable_site.py "$site_dir"
 python3 -m http.server 8000 --directory "$site_dir"
 ```
+
+#### Automatic cable retry
+
+**[Open the same-condition 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/retry/).** Select one of the 437 measured heatmap settings to start both simulations. The colors come from the original sweep. The two panes show live phase, insertion depth, retries and final seating on a shared 8-second clock.
+
+[![The same initial misalignment in both views. The straight run is blocked and the automatic run is seated after one retry.](docs/cable-retry-compare.png)](https://mosslandopendevs.github.io/physical-sim-lab/retry/)
+
+| Initial offset and slack change | Straight insertion | Automatic retry |
+| --- | --- | --- |
+| +30 mm / 0 mm | Not seated, 0 retries | Seated at 135.0 mm, 1 retry |
+| 0 mm / 0 mm | Seated, 0 retries | Seated, 0 retries |
+| +30 mm / −130 mm | Not seated, 0 retries | Not seated, 1 retry |
+
+Both cases step the same MuJoCo model. The retry strategy checks for socket-wall contact every 10 ms. It retracts to near the starting position, resets relative lateral alignment to a known fixture datum, allows it to settle, and commands one more insertion. The simulated alignment actuator moves the socket relative to the robot's fixed insertion axis. Cable length and slack command stay fixed. Seating requires backstop contact, insertion depth within 4 mm of the seat and carriage speed below 10 mm/s.
+
+Run `node --test web/retry.test.js` to check the misalignment, nominal and short-slack cases.
 
 ### Wafer transfer
 
