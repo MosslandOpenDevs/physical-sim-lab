@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel housekeeping | Mossland Physical Simulation Lab</title>
+<link rel="stylesheet" href="../fire/style.css"><link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js"}}</script>
+<script type="module" src="./main.js"></script>
+</head><body>
+<header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="brand" href="https://github.com/MosslandOpenDevs/physical-sim-lab">Mossland Physical Simulation Lab</a><a href="../parcel/">Parcel demo ↗</a></nav></header>
+<main class="shell">
+<h1>Hotel housekeeping</h1>
+<p class="intro">The same sheet corner catches on both beds. Compare holding the original grip with releasing tension, regrasping and smoothing the sheet.</p>
+<section class="timeline" aria-label="Replay controls">
+<div class="commands"><button id="play" type="button">Play</button><button id="snag" type="button">Jump to snag</button></div>
+<div class="scrub"><label for="time">Replay time</label><input id="time" type="range" min="0" max="10" step="0.05" value="0"><div class="ticks" aria-hidden="true"><span>0 s</span><span>3 s</span><span>7 s</span><span>10 s</span></div></div>
+<div class="current"><output id="clock" for="time"></output><span>Shared timeline</span></div>
+</section>
+<section class="scenarios bed-scenes" id="views" aria-label="Matched housekeeping strategies"></section>
+<p class="view-note">The amber marker shows the caught corner. Drag or zoom either view to move both cameras.</p>
+<p class="notice" id="error" hidden>3D needs WebGL 2. The timeline and metrics remain available.</p>
+<details class="model-note"><summary>Model assumptions</summary><p>The sheet is a deforming mesh driven by scripted corner trajectories. Alignment is the root-mean-square distance from the four intended corner positions. This is an illustrative task replay.</p></details>
+</main>
+<template id="case"><article class="scenario"><header><h2></h2><span class="state"></span></header><div class="viewport"></div><dl class="readings"><div><dt>Corner alignment error</dt><dd class="rms"></dd></div><div><dt>Regrasps</dt><dd class="retry"></dd></div><div><dt>Finish time</dt><dd class="finish"></dd></div><div><dt>Staff handoffs</dt><dd class="handoff"></dd></div></dl></article></template>
+</body></html>

@@ -1,0 +1,6 @@
+.bed-scenes { margin-top: 14px; }
+.bed-scenes header { min-height: 52px; align-items: center; }
+.bed-scenes .readings { row-gap: 12px; }
+@media (max-width: 540px) {
+  .bed-scenes header { min-height: 75px; align-items: flex-start; }
+}

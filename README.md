@@ -17,6 +17,7 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Rack cable 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/) | Compare two heatmap settings in sync and inspect either first contact in a cutaway. | [USD](scenes/rack-cable.usda) | [Sweep results](#measured-alignment-and-slack-sweep) |
 | [Rack cable automatic retry](https://mosslandopendevs.github.io/physical-sim-lab/retry/) | Run the same offset and slack with straight insertion and contact-triggered retry. | [USD](scenes/rack-cable.usda) | [Results](#automatic-cable-retry) |
 | [Parcel loading and unloading](https://mosslandopendevs.github.io/physical-sim-lab/parcel/) | Compare a fixed retry pose and rechecking the box position after a slip. | [Model](web/public/parcel/model.js) | [Results](#parcel-loading-and-unloading) |
+| [Hotel housekeeping](https://mosslandopendevs.github.io/physical-sim-lab/housekeeping/) | Compare holding a caught sheet with releasing and regrasping it. | [Model](web/public/housekeeping/model.js) | [Results](#hotel-housekeeping) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 | [Building self-shadow and cooling](https://mosslandopendevs.github.io/physical-sim-lab/solar/) | Compare window irradiance and cooling with and without building self-shadow. | [Model](web/public/solar/model.js) | [Results](#building-self-shadow-and-cooling) |
@@ -308,6 +309,16 @@ Run `node --test web/daylight.test.js` for the floor projection and comparative 
 Both strategies receive the same three scripted slips and get one retry per slip. Released boxes fall under gravity and decelerate along the deck. A retry succeeds if its aim falls within 0.11 m of the final box position. Rechecking reads the simulated box position directly and clamps the aim to a 0.36 m lateral reach. A parcel outside the reachable grasp window is left for manual handling. The run uses a simplified motion and grasp model with a visual humanoid. The hourly figures scale this synthetic batch and do not represent a deployed system's capacity.
 
 Run `node --test web/parcel.test.js` to check the release, recovery and shared metrics.
+
+## Hotel housekeeping
+
+**[Open the 3D sheet comparison](https://mosslandopendevs.github.io/physical-sim-lab/housekeeping/).** Start playback or jump directly to the snag at 3 seconds. Both views follow the same clock. The corner marker, alignment error, regrasp count, finish time and staff handoff show the outcome of each response.
+
+[![The held sheet remains skewed, while the recovery sequence smooths the sheet across the mattress.](docs/housekeeping.png)](https://mosslandopendevs.github.io/physical-sim-lab/housekeeping/)
+
+In this example, holding the original grip leaves 27.8 cm of corner alignment error and requires a staff handoff at the end of the 10-second replay. Releasing tension and regrasping once reaches the target at 7 seconds. The error is the root-mean-square distance of the four corners from their intended positions.
+
+The sheet mesh deforms along scripted corner trajectories. The replay illustrates task sequencing without computing fabric forces, grasp dynamics or real robot task times. Run `node --test web/housekeeping.test.js` to verify matching initial conditions and the recorded outcomes.
 
 ## Reproduce
 
