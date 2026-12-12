@@ -142,7 +142,7 @@ export function createFloorView(container, onOrbit, onSelect) {
       1 - 2 * (event.clientY - rect.top) / rect.height,
     ), camera);
     const hit = ray.intersectObjects(targets, false).find(({ point, object }) =>
-      !focused || object.userData.circuit !== "return" || point.z <= 1.8);
+      !object.material.clippingPlanes || point.z <= 1.8);
     if (hit) onSelect(hit.object.userData.circuit);
   });
 
