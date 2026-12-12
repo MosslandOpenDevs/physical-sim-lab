@@ -10,6 +10,38 @@ const cases = [false, true].map(fault => Array.from({ length: count }, (_, i) =>
 let index = Number(slider.value) / stepSeconds;
 let timer;
 let left, right;
+let section = false;
+let selected;
+const feedbackTime = events.find(event => event.label === "Feedback check").time;
+const circuitLabels = { hvac: "General supply", return: "Common return", exhaust: "Smoke exhaust", pressure: "Vestibule supply" };
+
+function focusReturn(enabled) {
+  section = enabled;
+  left?.section(enabled);
+  right?.section(enabled);
+  get("cutaway").setAttribute("aria-pressed", enabled);
+  get("cutaway").textContent = enabled ? "Exit cutaway" : "14 s cutaway";
+}
+
+function selectCircuit(circuit, group = null) {
+  selected = { circuit, group };
+  update();
+}
+
+function inspect() {
+  pause();
+  index = feedbackTime / stepSeconds;
+  focusReturn(true);
+  selectCircuit("return");
+}
+
+for (const button of document.querySelectorAll("[data-circuit]")) {
+  button.addEventListener("click", () => selectCircuit(button.dataset.circuit));
+}
+get("cutaway").addEventListener("click", () => {
+  if (section) { focusReturn(false); update(); }
+  else inspect();
+});
 
 const fields = equipment.map(item => {
   const row = get("equipment").insertRow();
@@ -36,6 +68,7 @@ const jumps = events.map(event => {
   button.textContent = event.time + " s";
   button.setAttribute("aria-label", event.time + " seconds · " + event.label);
   button.addEventListener("click", () => {
+    if (event.time === feedbackTime) return inspect();
     pause();
     index = event.time / stepSeconds;
     update();
@@ -88,7 +121,9 @@ function chart() {
   line(x(index * stepSeconds), y(low), x(index * stepSeconds), y(high));
   cases.forEach((frames, group) => {
     context.strokeStyle = context.fillStyle = group ? "#ffc081" : "#62dfc2";
-    context.lineWidth = 2;
+    const featured = selected && (selected.group === null || selected.group === group);
+    context.globalAlpha = selected && !featured ? 0.55 : 1;
+    context.lineWidth = featured ? 3 : 2;
     context.setLineDash(group ? [4, 3] : []);
     context.beginPath();
     frames.forEach((frame, i) => i ? context.lineTo(x(i * stepSeconds), y(frame.differential))
@@ -111,6 +146,13 @@ function update() {
     if (i === event) button.setAttribute("aria-current", "step");
     else button.removeAttribute("aria-current");
   });
+  get("pressure-panel").classList.toggle("linked", Boolean(selected));
+  get("chart-context").textContent = selected
+    ? circuitLabels[selected.circuit] + (selected.group === null ? "" : selected.group ? " · Stuck open" : " · Normal")
+    : "";
+  for (const button of document.querySelectorAll("[data-circuit]")) {
+    button.setAttribute("aria-pressed", button.dataset.circuit === selected?.circuit);
+  }
   cases.forEach((frames, caseIndex) => {
     const state = frames[index];
     const prefix = caseIndex ? "fault" : "normal";
@@ -128,9 +170,10 @@ function update() {
       const { cell, actual, command } = cells[caseIndex];
       actual.textContent = feedback(item, state.actual[id], active);
       command.textContent = "Command · " + (kind === "fan" ? (active ? "Run" : "Stop") : (active ? "Open" : "Close"));
+      cell.classList.toggle("linked-equipment", item.circuit === selected?.circuit);
       cell.classList.toggle("mismatch", id === "return" && state.mismatch);
     }
-    (caseIndex ? right : left)?.update(state, time);
+    (caseIndex ? right : left)?.update(state, time, selected?.circuit);
   });
   chart();
 }
@@ -148,16 +191,19 @@ play.addEventListener("click", () => {
   play.textContent = "Pause";
   timer = setInterval(() => {
     index = Math.min(index + 1, count - 1);
+    if (index * stepSeconds === feedbackTime) return inspect();
     update();
     if (index === count - 1) pause();
   }, 80);
 });
-get("restart").addEventListener("click", () => { pause(); index = 0; update(); });
-slider.addEventListener("input", () => { index = Number(slider.value) / stepSeconds; update(); });
+get("restart").addEventListener("click", () => { pause(); index = 0; focusReturn(false); update(); });
+slider.addEventListener("input", () => { index = Number(slider.value) / stepSeconds; if (Number(slider.value) === feedbackTime) inspect(); else update(); });
 new ResizeObserver(chart).observe(canvas);
 try {
-  left = createFloorView(get("normal-view"), pose => right?.syncCamera(pose));
-  right = createFloorView(get("fault-view"), pose => left.syncCamera(pose));
+  left = createFloorView(get("normal-view"), pose => right?.syncCamera(pose),
+    circuit => selectCircuit(circuit, 0));
+  right = createFloorView(get("fault-view"), pose => left.syncCamera(pose),
+    circuit => selectCircuit(circuit, 1));
 } catch (error) {
   console.warn("Could not initialize a 3D view", error);
   get("view-error").hidden = false;

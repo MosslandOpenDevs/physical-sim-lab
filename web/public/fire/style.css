@@ -104,3 +104,14 @@ tbody th::before { content: ""; display: inline-block; width: 7px; height: 7px; 
   .readings { grid-template-columns: 1fr; padding-inline: 8px; }
   th, td { padding-inline: 7px; }
 }
+
+.legend li { display: flex; align-items: center; }
+.legend button { background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 4px 5px; }
+.legend button[aria-pressed="true"], #cutaway[aria-pressed="true"] { border-color: var(--normal); background: #254b51; }
+td.linked-equipment { box-shadow: inset 0 0 0 1px #75b5c5; }
+.pressure-chart.linked { border-color: #75b5c5; }
+#chart-context { color: var(--normal); font-size: 0.75rem; text-align: right; }
+@media (max-width: 540px) {
+  .commands { flex-wrap: wrap; }
+  .commands button { padding-inline: 6px; }
+}

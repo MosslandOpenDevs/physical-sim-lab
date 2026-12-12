@@ -240,7 +240,9 @@ For the example lower west room at **14:00 KST**, window irradiance drops from *
 
 **[Open the 3D fire-mode replay](https://mosslandopendevs.github.io/physical-sim-lab/fire/).** Play from the beginning, scrub the shared timeline, or select an event to compare both cutaways at the same moment. The equipment table shows each command and its reported state. The chart shows vestibule pressure minus corridor pressure in pascals.
 
-[![Normal and stuck-open return damper cases at 26 seconds with both pressure readings and the equipment feedback table.](docs/hvac-smoke-control.png)](https://mosslandopendevs.github.io/physical-sim-lab/fire/)
+Playback pauses at **14 s**. Select **14 s cutaway** or the **Feedback check** event to jump straight to the matched close-ups. Press **Play** to continue in cutaway. Arrows appear when flow develops through the stuck-open return branch. Select a duct in either view to highlight its equipment rows and the corresponding pressure trace, or use the legend to highlight both cases.
+
+[![Matched 14-second cutaways showing closed and stuck-open return blades, linked equipment feedback and pressure traces.](docs/hvac-smoke-control.png)](https://mosslandopendevs.github.io/physical-sim-lab/fire/)
 
 At 8 s the demonstration issues the fire signal, stops the general AHU and requests return isolation. At 14 s, the replay flags the stuck-open case because the return damper still reports open. The dedicated exhaust and vestibule supply sequences are identical in both cases. At 26 s, the calculated vestibule-minus-corridor pressure is **17.1 Pa** with the return closed and **20.4 Pa** with it stuck open. The extra return path changes corridor pressure, so the mismatch alarm uses damper feedback rather than the pressure reading.
 

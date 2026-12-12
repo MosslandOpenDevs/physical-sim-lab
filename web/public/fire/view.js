@@ -8,8 +8,9 @@ const sections = [
   { name: "Vestibule", x: 5.65, color: "#235758" },
 ];
 
-export function createFloorView(container, onOrbit) {
+export function createFloorView(container, onOrbit, onSelect) {
   const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.localClippingEnabled = true;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.domElement.setAttribute("aria-label", container.dataset.label);
   container.append(renderer.domElement);
@@ -52,6 +53,8 @@ export function createFloorView(container, onOrbit) {
   detector.position.set(-5.8, 2.65, 0.1);
   scene.add(detector);
 
+  const targets = [];
+  let focused = false;
   function duct(points, circuit) {
     const material = new THREE.MeshStandardMaterial({ color: palette[circuit], roughness: 0.66 });
     const positions = points.map(point => new THREE.Vector3(...point));
@@ -60,16 +63,17 @@ export function createFloorView(container, onOrbit) {
       const start = positions[i - 1], end = positions[i];
       path.add(new THREE.LineCurve3(start, end));
       const segment = box([0.32, start.distanceTo(end) + 0.16, 0.32], [0, 0, 0], null, material);
+      segment.userData.circuit = circuit;
+      targets.push(segment);
       segment.position.copy(start).lerp(end, 0.5);
       segment.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.clone().sub(start).normalize());
     }
     const dots = Array.from({ length: Math.ceil(path.getLength() / 1.55) }, () => {
-      const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 8),
-        new THREE.MeshBasicMaterial({ color: palette[circuit] }));
+      const mesh = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), undefined, 0.58, palette[circuit], 0.23, 0.17);
       scene.add(mesh);
       return mesh;
     });
-    return { path, dots, material, color: new THREE.Color(palette[circuit]) };
+    return { path, dots, circuit, material, color: new THREE.Color(palette[circuit]) };
   }
 
   const hvac = duct([[-8.8, 3.48, -0.85], [0.8, 3.48, -0.85], [0.8, 2.45, -0.85]], "hvac");
@@ -82,6 +86,8 @@ export function createFloorView(container, onOrbit) {
     const housing = new THREE.MeshStandardMaterial({ color: palette[circuit], roughness: 0.55 });
     for (const y of [-0.43, 0.43]) box([0.22, 0.09, 0.95], [position[0], position[1] + y, position[2]], null, housing).rotation.y = yaw;
     const blade = box([0.7, 0.63, 0.065], position, "#d4fff5");
+    blade.userData.circuit = circuit;
+    targets.push(blade);
     return open => { blade.rotation.y = yaw + (1 - open) * Math.PI / 2; };
   }
 
@@ -123,7 +129,26 @@ export function createFloorView(container, onOrbit) {
     render();
   }).observe(container);
 
-  function showFlow(duct, amount, time) {
+  const ray = new THREE.Raycaster();
+  let down;
+  renderer.domElement.addEventListener("pointerdown", event => {
+    down = [event.clientX, event.clientY];
+  });
+  renderer.domElement.addEventListener("click", event => {
+    if (!down || Math.hypot(event.clientX - down[0], event.clientY - down[1]) > 5) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2(
+      2 * (event.clientX - rect.left) / rect.width - 1,
+      1 - 2 * (event.clientY - rect.top) / rect.height,
+    ), camera);
+    const hit = ray.intersectObjects(targets, false).find(({ point, object }) =>
+      !focused || object.userData.circuit !== "return" || point.z <= 1.8);
+    if (hit) onSelect(hit.object.userData.circuit);
+  });
+
+  function showFlow(duct, amount, time, selected) {
+    duct.material.emissive.copy(duct.color);
+    duct.material.emissiveIntensity = duct.circuit === selected ? 0.27 : 0;
     duct.material.color.copy(duct.color).multiplyScalar(Math.abs(amount) > 0.005 ? 0.73 : 0.23);
     const pace = 0.27 * Math.sign(amount);
     duct.dots.forEach((dot, i) => {
@@ -132,6 +157,7 @@ export function createFloorView(container, onOrbit) {
       const progress = i / duct.dots.length + time * pace;
       const point = duct.path.getPoint(progress - Math.floor(progress));
       dot.position.set(point.x, point.y + 0.23, point.z);
+      dot.setDirection(duct.path.getTangent(progress - Math.floor(progress)).multiplyScalar(Math.sign(amount)));
     });
   }
 
@@ -146,12 +172,22 @@ export function createFloorView(container, onOrbit) {
       syncing = false;
       render();
     },
-    update(state, time) {
-      showFlow(hvac, state.actual.ahu, time);
-      showFlow(hvacBranch, state.actual.ahu, time);
-      showFlow(returnDuct, state.returnFlow, time);
-      showFlow(exhaust, state.exhaustFlow, time);
-      showFlow(pressure, state.supplyFlow, time);
+    section(enabled) {
+      if (focused === enabled) return;
+      focused = enabled;
+      returnDuct.material.clippingPlanes = enabled ? [new THREE.Plane(new THREE.Vector3(0, 0, -1), 1.8)] : null;
+      for (const { tag } of zoneTags) tag.hidden = enabled;
+      orbit.maxZoom = enabled ? 7 : 2.2;
+      const target = enabled ? new THREE.Vector3(-2.83, 3.58, 1.8) : new THREE.Vector3(0, 1.6, 0);
+      const position = enabled ? target.clone().add(new THREE.Vector3(8, 6, 12)) : new THREE.Vector3(9, 12.8, 17.5);
+      this.syncCamera({ position, target, zoom: enabled ? 6 : 1 });
+    },
+    update(state, time, selected) {
+      showFlow(hvac, state.actual.ahu, time, selected);
+      showFlow(hvacBranch, state.actual.ahu, time, selected);
+      showFlow(returnDuct, state.returnFlow, time, selected);
+      showFlow(exhaust, state.exhaustFlow, time, selected);
+      showFlow(pressure, state.supplyFlow, time, selected);
       detector.visible = state.alarm;
       returnBlade(state.actual.return);
       exhaustBlade(state.actual.exhaustDamper);

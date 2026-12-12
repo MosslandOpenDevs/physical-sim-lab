@@ -15,6 +15,9 @@ test("one fire signal stops the AHU while the return feedback distinguishes the 
 
 test("dedicated fan flows follow the dampers and the open return changes pressure", () => {
   assert.equal(stateAt(15).exhaustFlow, 0);
+  assert.equal(stateAt(14, true).returnFlow, 0);
+  assert.equal(stateAt(17).returnFlow, 0);
+  assert.ok(stateAt(17, true).returnFlow > 0);
   assert.equal(stateAt(18).supplyFlow, 0);
   const normal = stateAt(26);
   const fault = stateAt(26, true);

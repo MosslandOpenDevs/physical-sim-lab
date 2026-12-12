@@ -31,6 +31,7 @@
       <div class="commands">
         <button type="button" id="play">Play</button>
         <button type="button" id="restart">Restart</button>
+        <button type="button" id="cutaway" aria-pressed="false">14 s cutaway</button>
       </div>
       <div class="scrub">
         <label for="time">Replay time</label>
@@ -44,10 +45,10 @@
     </section>
 
     <ul class="legend" aria-label="3D duct colors">
-      <li class="hvac">General supply</li>
-      <li class="return">Common return</li>
-      <li class="exhaust">Smoke exhaust</li>
-      <li class="pressure">Vestibule supply</li>
+      <li class="hvac"><button type="button" data-circuit="hvac" aria-pressed="false">General supply</button></li>
+      <li class="return"><button type="button" data-circuit="return" aria-pressed="false">Common return</button></li>
+      <li class="exhaust"><button type="button" data-circuit="exhaust" aria-pressed="false">Smoke exhaust</button></li>
+      <li class="pressure"><button type="button" data-circuit="pressure" aria-pressed="false">Vestibule supply</button></li>
     </ul>
     <div class="scenarios">
       <article class="scenario reference" aria-labelledby="normal-title">
@@ -67,7 +68,7 @@
         </dl>
       </article>
     </div>
-    <p class="view-note">Drag or zoom either view to move both cameras. Dots show airflow direction. The red detector indicates a fire signal.</p>
+    <p class="view-note">Drag or zoom either view to move both cameras. Arrows show airflow direction. Select a duct or its legend button to highlight equipment feedback and pressure. The red detector indicates a fire signal.</p>
     <p id="view-error" class="notice" role="status" hidden>The 3D views need WebGL 2. The replay controls, equipment states and pressure chart remain available.</p>
 
     <div class="dashboard">
@@ -79,8 +80,8 @@
         </table>
       </section>
       <div class="diagnostics">
-        <section class="panel pressure-chart">
-          <header><h2>Vestibule differential pressure</h2></header>
+        <section class="panel pressure-chart" id="pressure-panel">
+          <header><h2>Vestibule differential pressure</h2><span id="chart-context" role="status"></span></header>
           <ul class="series-legend"><li class="reference">Normal</li><li class="fault">Stuck open</li></ul>
           <canvas id="pressure-chart" aria-label="Pressure in pascals inside the vestibule minus corridor pressure, plotted against replay time."></canvas>
         </section>
