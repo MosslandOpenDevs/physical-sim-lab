@@ -42,7 +42,9 @@ def compact_collision_mesh(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout", type=Path)
-    checkout = parser.parse_args().checkout.resolve()
+    parser.add_argument("--slip-course", action="store_true")
+    args = parser.parse_args()
+    checkout = args.checkout.resolve()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip()
     if revision != REVISION:
         raise ValueError(f"Expected Unitree RL Gym revision {REVISION}")
@@ -63,7 +65,18 @@ def main():
             compact_name = Path(filename).with_suffix(".obj").name
             assets[compact_name] = compact_collision_mesh(robot / "meshes" / filename)
             item.set("file", compact_name)
-    ET.SubElement(xml.find("worldbody"), "geom", name="floor", size="0 0 0.05", type="plane")
+    world = xml.find("worldbody")
+    floor = ET.SubElement(world, "geom", name="floor", size="0 0 0.05", type="plane")
+    if args.slip_course:
+        floor.set("pos", "0 0 -0.10")
+        for name, start, end, friction in (
+            ("dry-entry", -12, 1.5, "1"), ("low-grip", 1.5, 3.2, "0.08"), ("dry-exit", 3.2, 15, "1"),
+        ):
+            ET.SubElement(world, "geom", name=name, type="box", priority="1",
+                          pos=f"{(start + end) / 2} 0 -0.04",
+                          size=f"{(end - start) / 2} 2.5 0.04",
+                          friction=f"{friction} 0.005 0.0001")
+
     options = xml.find("option")
     if options is None:
         options = ET.SubElement(xml, "option")
@@ -73,7 +86,10 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         compiled = Path(directory) / "g1.mjb"
         mujoco.mj_saveModel(model, str(compiled), None)
-        (OUTPUT / "g1.mjb.gz").write_bytes(gzip.compress(compiled.read_bytes(), mtime=0))
+        filename = "g1-slip.mjb.gz" if args.slip_course else "g1.mjb.gz"
+        (OUTPUT / filename).write_bytes(gzip.compress(compiled.read_bytes(), mtime=0))
+    if args.slip_course:
+        return
     policy = torch.jit.load(str(checkout / "deploy/pre_train/g1/motion.pt"))
     weights = policy.state_dict()
     np.concatenate([weights[name].numpy().ravel() for name in LAYERS]).astype("<f4").tofile(OUTPUT / "policy.f32")

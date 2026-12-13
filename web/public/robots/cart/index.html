@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoid cart delivery | Mossland Physical Simulation Lab</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../fire/style.css"><link rel="stylesheet" href="../compare.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="./main.js"></script>
+</head><body>
+<header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="brand" href="../">Open Robot Bench</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#humanoid-cart-delivery">Methods and source ↗</a></nav></header>
+<main class="shell">
+<h1>Humanoid cart delivery</h1>
+<p class="intro">Push the same loaded cart through a doorway and around a right turn into the marked bay. Compare holding a lane with slowing and centering before the opening.</p>
+<div class="experiment commands">
+<button type="button" id="play" disabled>Play both</button><button type="button" id="reset" disabled>Reset</button>
+<label>Replay <input id="time" type="range" min="0" max="1" step="0.01" value="0" disabled></label>
+<output id="clock">0.00 s</output>
+</div>
+<p id="status" class="view-note" role="status">Loading MuJoCo…</p>
+<section class="compare" aria-label="Strategy comparison">
+<article class="panel"><header><h2>Hold lane and pace</h2><span id="left-state" class="state"></span></header><div id="left-view" class="viewport"></div><dl class="readings" id="left-metrics"></dl></article>
+<article class="panel"><header><h2>Slow and center</h2><span id="right-state" class="state"></span></header><div id="right-view" class="viewport"></div><dl class="readings" id="right-metrics"></dl></article>
+</section>
+<p class="view-note">MuJoCo advances the planar cart and free cargo. The raised strip adds modeled rolling resistance. The humanoid pose illustrates the applied handle control, and the contact force shown is the peak normal force from a single door contact.</p>
+</main></body></html>

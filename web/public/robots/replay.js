@@ -1,0 +1,76 @@
+import {createViewer} from "./view.js";
+
+export async function fetchAsset(url,{gzip=false}={}) {
+  const response=await fetch(url);
+  if (!response.ok) throw new Error(`Asset HTTP ${response.status}`);
+  return gzip?new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():response.arrayBuffer();
+}
+export const seconds=value=>value===null?"—":`${value.toFixed(2)} s`;
+
+export async function mountReplay({duration,load,labels,describe,highlight}) {
+  const byId=id=>document.getElementById(id);
+  const play=byId("play"),reset=byId("reset"),scrub=byId("time"),clock=byId("clock");
+  try {
+    const runs=await load();
+    const views=runs.map((run,index)=>{
+      const id=index?"right":"left";
+      const viewer=createViewer(byId(`${id}-view`),{track:true});
+      viewer.load(run);
+      const metrics=byId(`${id}-metrics`);
+      const values=labels.map(label=>{
+        const term=document.createElement("dt"),value=document.createElement("dd");
+        term.textContent=label;
+        metrics.append(term,value);
+        return value;
+      });
+      return {run,viewer,values,state:byId(`${id}-state`)};
+    });
+    scrub.max=duration;
+    let time=0,frame=null,previous=null,queued;
+    function render(target) {
+      if(target<time) for(const run of runs) run.reset();
+      time=target;
+      scrub.value=time;
+      clock.textContent=`${time.toFixed(2)} / ${duration.toFixed(2)} s`;
+      for (const {run,viewer,values,state} of views) {
+        run.advanceTo(time);
+        const metrics=run.metrics();
+        const report=describe(metrics,time>=duration);
+        state.textContent=report.state;
+        values.forEach((value,index)=>{value.textContent=report.values[index];});
+        highlight?.(viewer,metrics);
+        viewer.draw();
+      }
+    }
+    function pause() {
+      cancelAnimationFrame(frame);
+      frame=previous=null;
+      play.textContent=time>=duration?"Replay both":"Play both";
+    }
+    function tick(now) {
+      render(Math.min(duration,time+(previous===null?0:Math.min(0.05,(now-previous)/1000))));
+      previous=now;
+      if (time>=duration) pause();
+      else frame=requestAnimationFrame(tick);
+    }
+    play.addEventListener("click",()=>{
+      if (frame!==null) {pause();return;}
+      if (time>=duration) render(0);
+      play.textContent="Pause both";
+      frame=requestAnimationFrame(tick);
+    });
+    reset.addEventListener("click",()=>{cancelAnimationFrame(queued);pause();render(0);});
+    scrub.addEventListener("input",()=>{
+      pause();
+      cancelAnimationFrame(queued);
+      const target=Number(scrub.value);
+      queued=requestAnimationFrame(()=>{render(target);pause();});
+    });
+    render(0);
+    play.disabled=reset.disabled=scrub.disabled=false;
+    byId("status").hidden=true;
+  } catch (error) {
+    byId("status").textContent="The simulation could not load. Try reloading in a WebGL 2 browser.";
+    console.error(error);
+  }
+}

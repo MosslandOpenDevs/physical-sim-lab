@@ -39,6 +39,14 @@ def collision_model(directory, filename, fixture):
     options.set("integrator", "implicitfast")
     world = model.find("worldbody")
     ET.SubElement(world, "geom", name="floor", type="plane", size="0 0 0.05")
+    if fixture == "go2-stairs":
+        for index in range(3):
+            start = 0.30 + 0.32 * index
+            end = start + (0.32 if index < 2 else 1.25)
+            height = 0.075 * (index + 1)
+            ET.SubElement(world, "geom", name=f"stair-{index + 1}", type="box",
+                          pos=f"{(start + end) / 2} 0 {height / 2}",
+                          size=f"{(end - start) / 2} 0.70 {height / 2}")
     if fixture == "fr3-post":
         column = ET.SubElement(world, "body", name="column", mocap="true", pos="0.18 0.12 0.50")
         ET.SubElement(column, "geom", name="column", type="cylinder", size="0.032 0.50")
@@ -61,11 +69,11 @@ def main():
     DESTINATION.mkdir(parents=True, exist_ok=True)
     for directory, filename, label in (
         ("unitree_go2", "go2.xml", "go2"), ("franka_fr3", "fr3.xml", "fr3"),
-        ("franka_fr3", "fr3.xml", "fr3-post"),
+        ("franka_fr3", "fr3.xml", "fr3-post"), ("unitree_go2", "go2.xml", "go2-stairs"),
     ):
         model = collision_model(directory, filename, label)
         mujoco.mj_saveModel(model, str(DESTINATION / f"{label}.mjb"), None)
-        if label != "fr3-post":
+        if label in ("fr3", "go2"):
             (DESTINATION / f"{label}-LICENSE.txt").write_bytes(fetch(f"{directory}/LICENSE"))
 
 

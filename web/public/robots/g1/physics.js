@@ -10,7 +10,7 @@ const kp=[100,100,100,150,40,40,100,100,100,150,40,40];
 const kd=[2,2,2,4,2,2,2,2,2,4,2,2];
 let runtime;
 
-export async function createWalker(bytes,weights) {
+export async function createWalker(bytes,weights,{condition}={}) {
   runtime ??= loadMujoco();
   const mujoco=await runtime;
   const vfs=new mujoco.MjVFS();
@@ -37,10 +37,11 @@ export async function createWalker(bytes,weights) {
     speed=command;
   }
   function infer() {
+    const {speed:command,hipScale}=condition?.(data.qpos[0],speed) ?? {speed,hipScale:1};
     const [w,x,y,z]=data.qpos.slice(3,7);
     observation.set([
       data.qvel[3]*0.25,data.qvel[4]*0.25,data.qvel[5]*0.25,
-      2*(-z*x+w*y),-2*(z*y+w*x),1-2*(w*w+z*z),speed*2,0,0,
+      2*(-z*x+w*y),-2*(z*y+w*x),1-2*(w*w+z*z),command*2,0,0,
     ]);
     for(let i=0;i<12;i++) {
       observation[9+i]=data.qpos[7+i]-neutral[i];
@@ -53,7 +54,7 @@ export async function createWalker(bytes,weights) {
     lastAction=policy.act(observation);
     for(let i=0;i<12;i++) {
       const pair=i%6;
-      target[i]=neutral[i]+0.25*lastAction[i]*tuning.scale[pair]+tuning.offset[pair];
+      target[i]=neutral[i]+0.25*lastAction[i]*tuning.scale[pair]*(pair===0?hipScale:1)+tuning.offset[pair];
     }
   }
   function advanceTo(time) {

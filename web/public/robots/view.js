@@ -12,6 +12,15 @@ function meshGeometry(model,id) {
   return geometry;
 }
 
+const fixtureColors={
+  column:"#e69151",parcel:"#f2a857",tip:"#6fe3c7",table:"#456579",
+  "dry-entry":"#2a4454","dry-exit":"#2a4454","low-grip":"#39899e",
+  "stair-1":"#4a6378","stair-2":"#52758a","stair-3":"#608599",
+  "cart-deck":"#6cbdc2","cart-handle":"#a3d8d0","cart-support":"#81b7b6",
+  "door-left":"#5b768c","door-right":"#5b768c",threshold:"#bd995e",
+  cargo:"#f2a857",bay:"#34766b",
+};
+
 export function createViewer(container,{track=false}={}) {
   const renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
@@ -74,8 +83,11 @@ export function createViewer(container,{track=false}={}) {
       instance=rehearsal;
       if (changedRobot) {
         if (instance.spec.robot==="go2") {
-          camera.position.set(0.94,-1.27,0.68);
-          orbit.target.set(0,0,0.20);
+          camera.position.set(track?-1.18:0.94,track?-1.58:-1.27,track?0.91:0.68);
+          orbit.target.set(track?0.23:0,0,0.20);
+        } else if (instance.spec.robot==="cart") {
+          camera.position.set(-1.9,-2.35,1.65);
+          orbit.target.set(0.2,0.18,0.60);
         } else if (track) {
           camera.position.set(1.9,-2.25,1.3);
           orbit.target.set(0.15,0,0.68);
@@ -91,8 +103,8 @@ export function createViewer(container,{track=false}={}) {
         const shape=geometry(model,mujoco.mjtGeom,index);
         if (!shape) continue;
         const name=mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM.value,index) || "";
-        const color=name==="column"?"#e69151":name==="parcel"?"#f2a857":name==="tip"?"#6fe3c7":name==="table"?"#456579"
-          :spec.robot==="go2"?(name?"#76dfcf":index===0?"#d9e9ef":"#82a7ba"):"#d8e6e9";
+        const color=fixtureColors[name]??(name.startsWith("wheel-")?"#314453":
+          spec.robot==="go2"?(name?"#76dfcf":index===0?"#d9e9ef":"#82a7ba"):"#d8e6e9");
         const mesh=new THREE.Mesh(shape,new THREE.MeshStandardMaterial({color,roughness:0.68,side:THREE.DoubleSide}));
         group.add(mesh);
         meshes.push({mesh,index,name});
@@ -122,6 +134,11 @@ export function createViewer(container,{track=false}={}) {
         guide=new THREE.Line(geometry,new THREE.LineDashedMaterial({color:"#76efdb",dashSize:0.012,gapSize:0.007}));
         guide.computeLineDistances();
         scene.add(guide);
+      }
+    },
+    highlight(prefix,enabled) {
+      for (const {mesh,name} of meshes) {
+        if (name.startsWith(prefix)) mesh.material.color.set(enabled?"#ee8876":fixtureColors[name]);
       }
     },
     draw() {

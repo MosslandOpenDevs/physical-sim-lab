@@ -25,6 +25,9 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Unitree G1 walking challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/#leaderboard) | Tune and compare walking controllers on the fixed 1.00 m/s trial. | [Protocol](web/public/robots/g1/challenge.js) | [Entry guide](#g1-walking-challenge) |
 | [FR3 obstacle reach](https://mosslandopendevs.github.io/physical-sim-lab/robots/reach/) | Move a column and compare tool poses with joint 3 locked and free. | [Pose solver](web/public/robots/reach/physics.js) | [Methods and results](#fr3-obstacle-reach) |
 | [FR3 column insertion](https://mosslandopendevs.github.io/physical-sim-lab/robots/insertion/) | Compare straight insertion and elbow reconfiguration, then replay ranked routes. | [Protocol](web/public/robots/insertion/challenge.js) | [Entry guide](#fr3-column-insertion) |
+| [G1 low-grip recovery](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/) | Compare a fixed command and shorter steps on a low-friction strip. | [Controller](web/public/robots/slip/model.js) | [Results](#g1-low-grip-recovery) |
+| [Go2 stair ascent](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs/) | Watch a fixed swing and a lift-first swing approach the same three risers. | [Model](web/public/robots/stairs/model.js) | [Results](#go2-stair-ascent) |
+| [Humanoid cart delivery](https://mosslandopendevs.github.io/physical-sim-lab/robots/cart/) | Compare holding the lane and slowing and centering a loaded cart at a doorway. | [Model](web/public/robots/cart/model.js) | [Results](#humanoid-cart-delivery) |
 | [Go2 landing challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/) | Tune, submit and compare controllers on a fixed drop-and-recovery task. | [Protocol](web/public/robots/landing/challenge.js) | [Entry guide](#go2-landing-challenge) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
@@ -467,6 +470,32 @@ Both arms start at the same tool pose, 120 mm back along the socket axis. The st
 npm --prefix web ci
 node web/run-fr3-board.js
 ```
+
+## G1 low-grip recovery
+
+**[Run the G1 low-grip course](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/).** Both runs use the public G1 walking policy and start at a 1.00 m/s forward command. The blue patch covers X = 1.50–3.20 m with sliding friction 0.08, between dry surfaces with sliding friction 1.00. The shorter-step controller starts adapting at X = 1.10 m. It requests 0.82 m/s and scales the hip-pitch action to 90% until the base crosses X = 3.20 m.
+
+[![Two G1 runs after the low-grip patch, showing a fall on the left and upright completion on the right.](docs/g1-low-grip-recovery.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/)
+
+The fixed command falls at **3.408 s** without clearing the patch upright. The shorter-step controller exits upright at **4.58 s** and travels **6.12 m** in 8 s. Base height below 0.50 m records a fall. Entry and exit are sampled every 20 ms using the base X position. The course uses the pinned G1 model and policy from the G1 walking benchmark.
+
+## Go2 stair ascent
+
+**[Run the Go2 stair ascent](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs/).** Compare the same prescribed base motion and foot landing positions over three 75 mm steps. The fixed swing interpolates between landings with a 27 mm lift. The terrain-aware swing first raises the foot above the higher tread, advances it over the riser, and then lowers it.
+
+[![Two Go2 models on the upper landing, with each gait's riser contact count below the 3D view.](docs/go2-stair-ascent.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs/)
+
+The fixed swing produces **12** foot–riser overlap events, while the lift-first swing produces **0**. All four feet pass the final riser at **6.10 s** in both runs. The pinned Go2 model uses inverse kinematics. Contact events count starts of foot overlap near a riser exceeding 2 mm, sampled every 20 ms. The prescribed motion continues after overlap and serves as a geometric foot-clearance benchmark.
+
+## Humanoid cart delivery
+
+**[Run the loaded cart delivery](https://mosslandopendevs.github.io/physical-sim-lab/robots/cart/).** Compare holding the initial lane with slowing and centering a loaded cart before a doorway, then turning into the marked delivery bay. The adaptive controller also cuts forward drive when a door contact exceeds 70 N.
+
+[![The fixed-lane cart is stopped at the doorway, while the centered cart has reached the marked bay.](docs/humanoid-cart-delivery.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/cart/)
+
+The fixed-lane cart stalls with **1,167 N** peak normal door contact force in the simulated model. The adaptive cart reaches the bay in **8.92 s** with zero door contact and no cargo drop. MuJoCo advances a planar cart and a free cargo body at 2 ms. The threshold is modeled as rolling resistance, and the rendered humanoid illustrates the handle controller. The peak reports the largest normal force at a single door contact. Cargo drop is recorded when the cargo center falls below 0.20 m.
+
+Reproduce the three comparisons with `npm --prefix web ci` and `node --test web/robot-scenarios.test.js`. To regenerate the fixtures, run `scripts/build_g1_policy.py <pinned-unitree-checkout> --slip-course` for the G1 floor and `scripts/build_open_robots.py` for the Go2 stairs.
 
 ## Go2 landing challenge
 

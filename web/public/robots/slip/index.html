@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 low-grip recovery | Mossland Physical Simulation Lab</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../fire/style.css"><link rel="stylesheet" href="../compare.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="./main.js"></script>
+</head><body>
+<header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="brand" href="../">Open Robot Bench</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#g1-low-grip-recovery">Methods and source ↗</a></nav></header>
+<main class="shell">
+<h1>G1 low-grip recovery</h1>
+<p class="intro">Compare a constant 1.00 m/s command with a shorter-step response along the same low-grip strip.</p>
+<div class="experiment commands">
+<button type="button" id="play" disabled>Play both</button><button type="button" id="reset" disabled>Reset</button>
+<label>Replay <input id="time" type="range" min="0" max="1" step="0.01" value="0" disabled></label>
+<output id="clock">0.00 s</output>
+</div>
+<p id="status" class="view-note" role="status">Loading MuJoCo…</p>
+<section class="compare" aria-label="Strategy comparison">
+<article class="panel"><header><h2>Constant command</h2><span id="left-state" class="state"></span></header><div id="left-view" class="viewport"></div><dl class="readings" id="left-metrics"></dl></article>
+<article class="panel"><header><h2>Shorter steps before the strip</h2><span id="right-state" class="state"></span></header><div id="right-view" class="viewport"></div><dl class="readings" id="right-metrics"></dl></article>
+</section>
+<p class="view-note">The blue surface spans 1.50–3.20 m. The adaptive controller uses the same public G1 policy with a reduced speed command and hip-pitch action scale. A fall is recorded below 0.50 m base height.</p>
+</main></body></html>
