@@ -1,5 +1,7 @@
 # G1 walking challenge entries
 
+[![G1 walking challenge replay and ranked results, including a recorded fall.](../../docs/g1-walking-challenge.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/#leaderboard)
+
 1. Open the [G1 walking challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/#try-controller).
 2. Enter your controller name, tune the scales and offsets, and select **Evaluate here**. Download the entry when ready.
 3. Fork the repository, rename the download to `<github-handle>.json` using lowercase, and add it to this directory. Open a pull request with that file. Update the same file to replace your entry.

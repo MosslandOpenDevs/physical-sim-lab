@@ -1,5 +1,7 @@
 # Go2 landing entries
 
+[![Go2 landing replay, controller inputs, and ranked results.](../../docs/go2-landing.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/)
+
 Add a single JSON parameter file named `<github-handle>.json` and open a pull request. Edit the same file for later attempts. Keep each submission PR scoped to that file.
 
 The three values in each vector apply to hip, thigh and calf joints on every leg. The accepted controller family and evaluation rules are in the [challenge instructions](../../README.md#go2-landing-challenge).
