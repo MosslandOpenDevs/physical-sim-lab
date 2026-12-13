@@ -24,6 +24,7 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Unitree G1 speed tracking](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/) | Compare the same public walking policy at two commanded speeds. | [Controller](web/public/robots/g1/physics.js) | [Methods and results](#g1-speed-tracking) |
 | [Unitree G1 walking challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/#leaderboard) | Tune and compare walking controllers on the fixed 1.00 m/s trial. | [Protocol](web/public/robots/g1/challenge.js) | [Entry guide](#g1-walking-challenge) |
 | [FR3 obstacle reach](https://mosslandopendevs.github.io/physical-sim-lab/robots/reach/) | Move a column and compare tool poses with joint 3 locked and free. | [Pose solver](web/public/robots/reach/physics.js) | [Methods and results](#fr3-obstacle-reach) |
+| [FR3 column insertion](https://mosslandopendevs.github.io/physical-sim-lab/robots/insertion/) | Compare straight insertion and elbow reconfiguration, then replay ranked routes. | [Protocol](web/public/robots/insertion/challenge.js) | [Entry guide](#fr3-column-insertion) |
 | [Go2 landing challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/) | Tune, submit and compare controllers on a fixed drop-and-recovery task. | [Protocol](web/public/robots/landing/challenge.js) | [Entry guide](#go2-landing-challenge) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
@@ -451,6 +452,21 @@ node --test web/articulated.test.js
 ```
 
 Assets ship with the repository. To rebuild, run `scripts/build_g1_policy.py <pinned-unitree-checkout>` with MuJoCo 4.1.0, NumPy, SciPy and PyTorch installed. Run `scripts/build_open_robots.py` with MuJoCo 4.1.0 to regenerate the FR3 fixture.
+
+## FR3 column insertion
+
+**[Run the FR3 insertion challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/insertion/).** Play both routes or scrub to the first contact. The teal ring marks the shared virtual socket. At the default 15 cm column position, the straight route stops at **92 mm of 120 mm** after **3.067 s**. The elbow detour seats in **4.000 s** with **12.609 mm** minimum sampled clearance.
+
+[![FR3 stops at the column on the left, while the elbow detour seats at the socket on the right.](docs/fr3-column-insertion.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/insertion/)
+
+Both arms start at the same tool pose, 120 mm back along the socket axis. The straight route holds joint 3 fixed as the tool advances. The detour first changes joint 3 while inverse kinematics holds the tool in place, then advances along the same axis. The evaluator checks 121 equally spaced poses over 4 s using MuJoCo signed arm-to-column distances. It stops at the first sampled overlap or tracking error above 1 mm or 0.2°. Seating requires reaching the final tool pose within those tolerances. This is a kinematic benchmark with a virtual socket.
+
+**Enter the challenge.** Set the joint-3 target and preparation fraction, select **Evaluate here**, and download your JSON. Add the file to `web/fr3-entries/<github-handle>.json` in a pull request. CI reevaluates every entry at a 15 cm column position and ranks successful routes by highest minimum clearance, rounded to four decimals in millimetres. Equal scores share a rank. Failed routes show the stop reason and time. [Entry format and example](web/fr3-entries/README.md)
+
+```sh
+npm --prefix web ci
+node web/run-fr3-board.js
+```
 
 ## Go2 landing challenge
 

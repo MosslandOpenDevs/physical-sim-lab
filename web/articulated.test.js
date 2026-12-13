@@ -56,3 +56,23 @@ test("FR3 can clear the column while preserving the same tool pose",async()=>{
     assert.deepEqual(moved.locked,moved.free);
   } finally {reach.dispose();}
 });
+
+test("FR3 detects a mid-path column overlap and seats via an elbow detour",async()=>{
+  const reach=await createReach(await asset("assets/fr3-post.mjb"));
+  try {
+    const {direct,detour}=reach.planInsertion(0.15);
+    assert.deepEqual(direct.samples[0].q,detour.samples[0].q);
+    assert.equal(direct.outcome,"Column contact");
+    assert.ok(direct.samples.at(-1).depth>0&&direct.samples.at(-1).depth<0.12);
+    assert.equal(detour.outcome,"Seated");
+    assert.equal(detour.samples.length,121);
+    assert.ok(detour.minClearance>0.012);
+    assert.equal(detour.samples.at(-1).depth,0.12);
+    const blocked=reach.planInsertion(0.13);
+    assert.equal(blocked.direct.outcome,"Start overlaps");
+    assert.equal(blocked.detour.samples.length,1);
+    const clear=reach.planInsertion(0.18);
+    assert.equal(clear.direct.outcome,"Seated");
+    assert.equal(clear.detour.outcome,"Seated");
+  } finally {reach.dispose();}
+});

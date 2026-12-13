@@ -39,7 +39,7 @@ export function createViewer(container,{track=false}={}) {
   orbit.update();
   const group=new THREE.Group();
   scene.add(group);
-  let marker;
+  let marker,guide;
   let meshes=[];
   let instance;
   const tracked=new THREE.Vector3();
@@ -107,6 +107,22 @@ export function createViewer(container,{track=false}={}) {
       marker.position.fromArray(position);
       const obstacle=meshes.find(({name})=>name==="column");
       if (obstacle) obstacle.mesh.material.color.set(blocked?"#f17d6b":"#e6ac61");
+    },
+    showSocket(position,axis,approach,blocked) {
+      this.showGoal(position,blocked);
+      if (marker.geometry.type!=="TorusGeometry") {
+        marker.geometry.dispose();
+        marker.geometry=new THREE.TorusGeometry(0.027,0.003,12,32);
+      }
+      const direction=new THREE.Vector3().fromArray(axis);
+      marker.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),direction);
+      if (!guide) {
+        const start=new THREE.Vector3().fromArray(position).addScaledVector(direction,-approach);
+        const geometry=new THREE.BufferGeometry().setFromPoints([start,new THREE.Vector3().fromArray(position)]);
+        guide=new THREE.Line(geometry,new THREE.LineDashedMaterial({color:"#76efdb",dashSize:0.012,gapSize:0.007}));
+        guide.computeLineDistances();
+        scene.add(guide);
+      }
     },
     draw() {
       if (!instance) return;

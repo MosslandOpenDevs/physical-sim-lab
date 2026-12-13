@@ -51,6 +51,14 @@ jobs:
             printf '### G1 walking scores\n\n'
             node --input-type=module -e 'import {readFileSync} from "node:fs"; const {results}=JSON.parse(readFileSync("_site/robots/g1/leaderboard.json")); for (const row of results) console.log("- " + row.id + " · " + row.outcome + " · RMSE " + (row.rmse ?? "—") + " m/s · Rank " + (row.rank ?? "—"));'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Evaluate FR3 insertion leaderboard
+        run: |
+          node web/run-fr3-board.js _site/robots/insertion/leaderboard.json
+          {
+            printf '### FR3 insertion scores\n\n```json\n'
+            cat _site/robots/insertion/leaderboard.json
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
       - if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:

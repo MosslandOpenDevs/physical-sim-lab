@@ -1,6 +1,7 @@
 import loadMujoco from "@mujoco/mujoco";
+import {protocol as insertion, references, validateEntry} from "../insertion/challenge.js";
 
-const nominal=[0,0.38,0.12,-1.65,0.22,1.7,-0.68];
+const nominal=[0,0.38,insertion.startJoint3,-1.65,0.22,1.7,-0.68];
 const active=[0,1,3,4,5,6];
 let runtime;
 
@@ -104,7 +105,44 @@ export async function createReach(bytes) {
     pose(data,free.q);
     return {locked,free,target:target.position};
   }
+  function planInsertion(offset,entry=references[1]) {
+    const tuned=validateEntry(entry);
+    for (const state of [data,lockedData]) state.mocap_pos[1]=offset;
+    const socket=pose(lockedData,nominal);
+    const axis=[socket.rotation[2],socket.rotation[5],socket.rotation[8]];
+    const targetAt=distance=>({
+      position:socket.position.map((value,i)=>value-distance*axis[i]),
+      rotation:socket.rotation,
+    });
+    const start=match(nominal,nominal[2],targetAt(insertion.approach));
+    function route({joint3,prep:preparation}) {
+      const prep=joint3===nominal[2]?0:preparation;
+      const samples=[];
+      let q=start;
+      let outcome="Seated";
+      for (let index=0;index<=insertion.samples;index++) {
+        const t=index/insertion.samples;
+        const progress=Math.max(0,(t-prep)/(1-prep));
+        const blend=prep?Math.min(1,t/prep):0;
+        const angle=nominal[2]+(joint3-nominal[2])*blend*blend*(3-2*blend);
+        if (index) q=match(q,angle,targetAt(insertion.approach*(1-progress)));
+        const result=evaluate(data,q,targetAt(insertion.approach*(1-progress)));
+        samples.push({...result,depth:insertion.approach*progress});
+        if (result.clearance<=0) outcome=index?"Column contact":"Start overlaps";
+        else if (result.positionError>0.001||result.angleError>0.2) outcome="Pose limit";
+        if (outcome!=="Seated") break;
+      }
+      return {samples,outcome,minClearance:Math.min(...samples.map(sample=>sample.clearance))};
+    }
+    const direct=route(references[0]);
+    const detour=route(tuned);
+    return {direct,detour,socket:socket.position,axis};
+  }
+  function displayInsertion(direct,detour) {
+    pose(lockedData,direct.q);
+    pose(data,detour.q);
+  }
   const view=state=>({mujoco,model,data:state,spec:{robot:"fr3"}});
-  return {compare,lockedView:view(lockedData),freeView:view(data),
+  return {compare,planInsertion,displayInsertion,lockedView:view(lockedData),freeView:view(data),
     dispose(){lockedData.delete();data.delete();model.delete();}};
 }

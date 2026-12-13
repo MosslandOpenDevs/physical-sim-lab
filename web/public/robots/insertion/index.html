@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FR3 column insertion | Mossland Physical Simulation Lab</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../fire/style.css"><link rel="stylesheet" href="../compare.css"><link rel="stylesheet" href="../landing/style.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="./main.js"></script>
+</head><body>
+<header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="brand" href="../">Open Robot Bench</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#fr3-column-insertion">Methods and source ↗</a></nav></header>
+<main class="shell">
+<h1>FR3 column insertion</h1>
+<p class="intro">Both arms start 120 mm from the same socket. The left arm keeps joint 3 fixed. The right arm repositions its elbow while holding the tool in place, then advances along the same insertion axis.</p>
+<div class="experiment commands">
+<button id="play" disabled>Play both</button><button id="reset" disabled>Reset</button>
+<label>Column position <select id="column" disabled><option value="13">13 cm · start blocked</option><option value="15" selected>15 cm · route blocked</option><option value="18">18 cm · both clear</option></select></label>
+<label>Replay <input type="range" id="timeline" min="0" max="120" value="0" disabled></label>
+<output id="clock">0.00 / 4.00 s</output>
+</div>
+<p id="status" class="view-note" role="status">Loading MuJoCo…</p>
+<section class="compare" aria-label="Insertion comparison">
+<article class="panel"><header><h2>Straight approach</h2><span class="state" id="direct-outcome"></span></header><div id="direct-view" class="viewport"></div><dl id="direct-metrics" class="readings"></dl></article>
+<article class="panel"><header><h2>Elbow detour</h2><span class="state" id="detour-outcome"></span></header><div id="detour-view" class="viewport"></div><dl id="detour-metrics" class="readings"></dl></article>
+</section>
+<p class="view-note">The teal ring marks the target. A red column marks the first overlapping sample. Clearance is the minimum signed arm-to-column distance sampled through the current replay time. This is a kinematic insertion study using a virtual socket; seating is measured by tool pose.</p>
+<section class="panel controller" id="leaderboard">
+<header><h2>Public leaderboard</h2><a href="./leaderboard.json" download>Download scores</a></header>
+<div class="board-scroll"><table><thead><tr><th scope="col">Rank</th><th scope="col">Entry</th><th scope="col">Minimum clearance</th><th scope="col">Outcome</th><th scope="col">Stop time</th></tr></thead><tbody id="board"></tbody></table></div>
+<p id="board-note" class="view-note" role="status">Loading scores…</p>
+</section>
+<section class="panel controller">
+<header><h2>Try an elbow detour</h2><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#fr3-column-insertion">Submission instructions ↗</a></header>
+<form id="entry-form">
+<div class="experiment">
+<label>Entry name <input id="entry-name" value="My Detour" maxlength="40" required></label>
+<label>Joint 3 (rad) <input type="number" id="joint" value="1.08" min="-1.56" max="1.56" step="any" required></label>
+<label>Preparation fraction <input type="number" id="prep" value="0.28" min="0.1" max="0.6" step="any" required></label>
+</div>
+<div class="commands controller-actions"><button id="evaluate" type="submit" disabled>Evaluate here</button><button id="download-entry" type="button">Download entry</button></div>
+<p id="entry-note" class="view-note" role="status">Leaderboard trials use the 15 cm column setting.</p>
+</form>
+</section>
+</main></body></html>
