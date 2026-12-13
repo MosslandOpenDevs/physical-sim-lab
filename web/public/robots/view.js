@@ -83,10 +83,10 @@ export function createViewer(container,{track=false}={}) {
       instance=rehearsal;
       if (changedRobot) {
         if (instance.spec.robot==="go2") {
-          camera.position.set(track?-1.18:0.94,track?-1.58:-1.27,track?0.91:0.68);
-          orbit.target.set(track?0.23:0,0,0.20);
+          camera.position.set(track?-1.55:0.94,track?-1.95:-1.27,track?1.16:0.68);
+          orbit.target.set(track?-0.12:0,0,0.20);
         } else if (instance.spec.robot==="cart") {
-          camera.position.set(-1.9,-2.35,1.65);
+          camera.position.set(0.22,-2.65,2.25);
           orbit.target.set(0.2,0.18,0.60);
         } else if (track) {
           camera.position.set(1.9,-2.25,1.3);
