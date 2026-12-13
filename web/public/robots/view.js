@@ -12,7 +12,7 @@ function meshGeometry(model,id) {
   return geometry;
 }
 
-export function createViewer(container) {
+export function createViewer(container,{track=false}={}) {
   const renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.domElement.setAttribute("aria-label","Live MuJoCo scene");
@@ -23,11 +23,11 @@ export function createViewer(container) {
   const light=new THREE.DirectionalLight("#fff1dd",2.2);
   light.position.set(-2,-2,3);
   scene.add(light);
-  const grid=new THREE.GridHelper(8,32,"#3c566b","#2b4355");
+  const grid=new THREE.GridHelper(track?24:8,track?96:32,"#3c566b","#2b4355");
   grid.rotation.x=Math.PI/2;
   grid.position.z=-0.007;
   scene.add(grid);
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(10,10),new THREE.MeshStandardMaterial({color:"#263c4c"}));
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(track?26:10,track?26:10),new THREE.MeshStandardMaterial({color:"#263c4c"}));
   floor.position.z=-0.012;scene.add(floor);
   const camera=new THREE.PerspectiveCamera(38,1,0.02,70);
   camera.up.set(0,0,1);
@@ -39,8 +39,10 @@ export function createViewer(container) {
   orbit.update();
   const group=new THREE.Group();
   scene.add(group);
+  let marker;
   let meshes=[];
   let instance;
+  const tracked=new THREE.Vector3();
   const render=()=>renderer.render(scene,camera);
   orbit.addEventListener("change",render);
   new ResizeObserver(()=>{
@@ -74,6 +76,9 @@ export function createViewer(container) {
         if (instance.spec.robot==="go2") {
           camera.position.set(0.94,-1.27,0.68);
           orbit.target.set(0,0,0.20);
+        } else if (track) {
+          camera.position.set(1.9,-2.25,1.3);
+          orbit.target.set(0.15,0,0.68);
         } else {
           camera.position.set(1.65,-2.15,1.28);
           orbit.target.set(0.24,0.04,0.3);
@@ -86,15 +91,31 @@ export function createViewer(container) {
         const shape=geometry(model,mujoco.mjtGeom,index);
         if (!shape) continue;
         const name=mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM.value,index) || "";
-        const color=name==="parcel"?"#f2a857":name==="tip"?"#6fe3c7":name==="table"?"#456579"
+        const color=name==="column"?"#e69151":name==="parcel"?"#f2a857":name==="tip"?"#6fe3c7":name==="table"?"#456579"
           :spec.robot==="go2"?(name?"#76dfcf":index===0?"#d9e9ef":"#82a7ba"):"#d8e6e9";
         const mesh=new THREE.Mesh(shape,new THREE.MeshStandardMaterial({color,roughness:0.68,side:THREE.DoubleSide}));
         group.add(mesh);
-        meshes.push({mesh,index});
+        meshes.push({mesh,index,name});
       }
+    },
+    showGoal(position,blocked) {
+      if (!marker) {
+        marker=new THREE.Mesh(new THREE.SphereGeometry(0.027,20,12),
+          new THREE.MeshBasicMaterial({color:"#76efdb",wireframe:true,depthTest:false}));
+        scene.add(marker);
+      }
+      marker.position.fromArray(position);
+      const obstacle=meshes.find(({name})=>name==="column");
+      if (obstacle) obstacle.mesh.material.color.set(blocked?"#f17d6b":"#e6ac61");
     },
     draw() {
       if (!instance) return;
+      if (track) {
+        const next=new THREE.Vector3(instance.data.qpos[0],instance.data.qpos[1],0);
+        camera.position.sub(tracked).add(next);
+        orbit.target.sub(tracked).add(next);
+        tracked.copy(next);
+      }
       const {geom_xpos:points,geom_xmat:matrices}=instance.data;
       for (const {mesh,index} of meshes) {
         mesh.position.fromArray(points,3*index);

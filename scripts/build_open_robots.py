@@ -17,7 +17,7 @@ def fetch(path):
         return response.read()
 
 
-def collision_model(directory, filename):
+def collision_model(directory, filename, fixture):
     model = ET.fromstring(fetch(f"{directory}/{filename}"))
     for parent in model.iter():
         for child in list(parent):
@@ -39,7 +39,10 @@ def collision_model(directory, filename):
     options.set("integrator", "implicitfast")
     world = model.find("worldbody")
     ET.SubElement(world, "geom", name="floor", type="plane", size="0 0 0.05")
-    if directory == "franka_fr3":
+    if fixture == "fr3-post":
+        column = ET.SubElement(world, "body", name="column", mocap="true", pos="0.18 0.12 0.50")
+        ET.SubElement(column, "geom", name="column", type="cylinder", size="0.032 0.50")
+    if fixture == "fr3":
         ET.SubElement(world, "geom", name="table", type="box", size="0.29 0.53 0.28",
                       pos="0.63 0.30 0.28", rgba="0.24 0.35 0.42 1")
         block = ET.SubElement(world, "body", name="parcel", pos="0.54 0.215 0.605")
@@ -56,10 +59,14 @@ def collision_model(directory, filename):
 
 def main():
     DESTINATION.mkdir(parents=True, exist_ok=True)
-    for directory, filename, label in (("unitree_go2", "go2.xml", "go2"), ("franka_fr3", "fr3.xml", "fr3")):
-        model = collision_model(directory, filename)
+    for directory, filename, label in (
+        ("unitree_go2", "go2.xml", "go2"), ("franka_fr3", "fr3.xml", "fr3"),
+        ("franka_fr3", "fr3.xml", "fr3-post"),
+    ):
+        model = collision_model(directory, filename, label)
         mujoco.mj_saveModel(model, str(DESTINATION / f"{label}.mjb"), None)
-        (DESTINATION / f"{label}-LICENSE.txt").write_bytes(fetch(f"{directory}/LICENSE"))
+        if label != "fr3-post":
+            (DESTINATION / f"{label}-LICENSE.txt").write_bytes(fetch(f"{directory}/LICENSE"))
 
 
 if __name__ == "__main__":

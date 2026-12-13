@@ -9,3 +9,4 @@
 .scores { margin-top:14px; }
 .scores header a { font-size:0.8rem; }
 @media(max-width:680px){ .workbench {grid-template-columns:1fr} #viewport {height:280px} }
+.bench-links { display:flex; flex-wrap:wrap; gap:.45rem 1.3rem; padding:0; list-style:none; }

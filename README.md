@@ -21,6 +21,8 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Robot barista](https://mosslandopendevs.github.io/physical-sim-lab/barista/) | Compare pouring into an offset cup with checking and repositioning it first. | [Model](web/public/barista/model.js) | [Results](#robot-barista) |
 | [Humanoid obstacle arena](https://mosslandopendevs.github.io/physical-sim-lab/arena/) | Compare maintaining pace and slowing before hurdles on the same course. | [Model](web/public/arena/model.js) | [Results](#humanoid-obstacle-arena) |
 | [Open Robot Bench](https://mosslandopendevs.github.io/physical-sim-lab/robots/) | Run public Go2 and FR3 models with live joint actuation and contacts. | [Controller](web/public/robots/physics.js) | [Benchmark](#open-robot-bench) |
+| [Unitree G1 speed tracking](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/) | Compare the same public walking policy at two commanded speeds. | [Controller](web/public/robots/g1/physics.js) | [Methods and results](#g1-speed-tracking) |
+| [FR3 obstacle reach](https://mosslandopendevs.github.io/physical-sim-lab/robots/reach/) | Move a column and compare tool poses with joint 3 locked and free. | [Pose solver](web/public/robots/reach/physics.js) | [Methods and results](#fr3-obstacle-reach) |
 | [Go2 landing challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/) | Tune, submit and compare controllers on a fixed drop-and-recovery task. | [Protocol](web/public/robots/landing/challenge.js) | [Entry guide](#go2-landing-challenge) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
@@ -388,10 +390,40 @@ node web/run-robot-bench.js ./controller.mjs ./results.json
 | --- | --- | --- |
 | Unitree Go2 | Recover from a drop and settle within a target body-height band. | Time to stable support, minimum body height, and final foot contacts |
 | Franka FR3 | Push the same parcel into a marked zone across multiple initial placements. | Target position error, completion time, and unintended contact |
-| Unitree G1 | Track a speed command on a fixed course using a public locomotion policy as the baseline. | Speed-tracking error, falls, and finish distance. [Unitree policy and MuJoCo setup](https://github.com/unitreerobotics/unitree_rl_gym) |
-| Unitree Z1 / Franka FR3 | Reach the same socket pose with a column in the way. Use a locked/free joint pair on FR3 to isolate the added freedom. | Tool pose error, minimum clearance and planning success. [Open arm models](https://github.com/google-deepmind/mujoco_menagerie#menagerie-models) |
+| Unitree G1 | [Track two speed commands with the public walking policy](#g1-speed-tracking). | Speed-tracking error, falls, and finish distance |
+| Franka FR3 | [Reach the same tool pose alongside a column](#fr3-obstacle-reach). | Tool pose error and signed endpoint clearance with joint 3 locked and free |
 
 The Go2 landing challenge below evaluates public entries against a fixed model and identical starting conditions.
+
+## G1 speed tracking
+
+**[Run the side-by-side G1 walk](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/).** Select one of five forward speed commands for each pane and press **Play both**. Both runs start in the same pose and share the same simulation clock.
+
+[![Two G1 models in the browser after an eight-second trial, with distance and speed error readouts.](docs/g1-speed-tracking.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/)
+
+| Command | Forward distance after 8 s | Lateral displacement | Speed RMSE after warm-up | Fall |
+| --- | ---: | ---: | ---: | --- |
+| 0.50 m/s | 3.647 m | −0.257 m | 0.036 m/s | None |
+| 1.00 m/s | 6.893 m | −0.710 m | 0.100 m/s | None |
+
+The benchmark uses the [Unitree RL Gym 12-action G1 policy and robot at revision `276801e`](https://github.com/unitreerobotics/unitree_rl_gym/tree/276801e46c5d433564f24658bac64f254b7d2d4b). A JavaScript LSTM uses weights exported from the public TorchScript policy. It updates commands at 50 Hz while MuJoCo advances every 2 ms. The checked policy fixture compares five recurrent inference steps against TorchScript. The lab uses convex hulls generated from the source collision meshes, removes visual meshes, and adds a plain floor. These changes can affect trajectories. Results describe walking on level ground in this model. The fall threshold is 0.50 m base height. Speed RMSE uses world-forward velocity from 1 s through the end of the trial. See the [model and policy license](web/public/robots/g1/UNITREE-LICENSE.txt).
+
+## FR3 obstacle reach
+
+**[Run the side-by-side FR3 reach study](https://mosslandopendevs.github.io/physical-sim-lab/robots/reach/).** Move the column laterally or change the target yaw. Both panes use the same tool position and orientation. The left pane fixes joint 3 at 0.12 rad. The right pane tests alternative joint-3 values and solves for the other six joints within their limits.
+
+[![Side-by-side FR3 arm poses with the same tool target, with signed clearance and pose error readouts.](docs/fr3-obstacle-reach.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/reach/)
+
+At the default 0° target yaw and +6 cm column offset, the locked configuration overlaps the column (−88.8 mm signed clearance). The free configuration reaches +24.5 mm clearance with less than 0.01 mm position error and 0.001° orientation error. The solver accepts pose errors up to 1 mm and 0.2°, and looks for at least 5 mm column clearance. The reported clearance is the minimum signed MuJoCo distance across the arm’s collision geoms and the column at the final pose. This endpoint study leaves approach paths and physical insertion for separate evaluation.
+
+Reproduce the G1 inference and trial checks and the FR3 clearance check locally:
+
+```sh
+npm --prefix web ci
+node --test web/articulated.test.js
+```
+
+Assets ship with the repository. To rebuild, run `scripts/build_g1_policy.py <pinned-unitree-checkout>` with MuJoCo 4.1.0, NumPy, SciPy and PyTorch installed. Run `scripts/build_open_robots.py` with MuJoCo 4.1.0 to regenerate the FR3 fixture.
 
 ## Go2 landing challenge
 
