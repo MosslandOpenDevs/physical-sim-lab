@@ -21,6 +21,7 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Robot barista](https://mosslandopendevs.github.io/physical-sim-lab/barista/) | Compare pouring into an offset cup with checking and repositioning it first. | [Model](web/public/barista/model.js) | [Results](#robot-barista) |
 | [Humanoid obstacle arena](https://mosslandopendevs.github.io/physical-sim-lab/arena/) | Compare maintaining pace and slowing before hurdles on the same course. | [Model](web/public/arena/model.js) | [Results](#humanoid-obstacle-arena) |
 | [Open Robot Bench](https://mosslandopendevs.github.io/physical-sim-lab/robots/) | Run public Go2 and FR3 models with live joint actuation and contacts. | [Controller](web/public/robots/physics.js) | [Benchmark](#open-robot-bench) |
+| [Go2 landing challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/) | Tune, submit and compare controllers on a fixed drop-and-recovery task. | [Protocol](web/public/robots/landing/challenge.js) | [Entry guide](#go2-landing-challenge) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 | [Building self-shadow and cooling](https://mosslandopendevs.github.io/physical-sim-lab/solar/) | Compare window irradiance and cooling with and without building self-shadow. | [Model](web/public/solar/model.js) | [Results](#building-self-shadow-and-cooling) |
@@ -390,7 +391,33 @@ node web/run-robot-bench.js ./controller.mjs ./results.json
 | Unitree G1 | Track a speed command on a fixed course using a public locomotion policy as the baseline. | Speed-tracking error, falls, and finish distance. [Unitree policy and MuJoCo setup](https://github.com/unitreerobotics/unitree_rl_gym) |
 | Unitree Z1 / Franka FR3 | Reach the same socket pose with a column in the way. Use a locked/free joint pair on FR3 to isolate the added freedom. | Tool pose error, minimum clearance and planning success. [Open arm models](https://github.com/google-deepmind/mujoco_menagerie#menagerie-models) |
 
-The site displays project baselines. A public leaderboard would evaluate submitted controllers against identical model versions, seeds and time limits for each task, with a reproduction record beside each score.
+The Go2 landing challenge below evaluates public entries against a fixed model and identical starting conditions.
+
+## Go2 landing challenge
+
+**[Open the 3D challenge and public leaderboard](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/).** Click a ranked controller to replay its landing. The browser also lets you tune and evaluate your own controller and download a submission.
+
+[![Go2 standing after a landing, with editable controller gains and a leaderboard showing reference successes and failures.](docs/go2-landing.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/)
+
+### Enter the challenge
+
+1. In **Try a controller**, enter a name and set the hip, thigh and calf gains and target offsets. The same three settings apply on all four legs. Use **Evaluate here** to preview the run.
+2. Download the JSON. Add it as `web/landing-entries/<github-handle>.json` in your fork, then open a PR with that file. Edit the same file for a new attempt. [Entry format and example](web/landing-entries/README.md)
+3. The **Publish browser demos** workflow evaluates the entry and lists its score in the run summary. After review and merge, CI rebuilds the public leaderboard. A failed landing is shown with a reason and an empty rank.
+
+Entries tune one bounded joint-PD controller. Accepted arrays contain three values each. `kp` ranges from 0 to 100, `kd` from 0 to 10, and joint target offsets from −0.30 to +0.30 rad. The evaluator clips commanded torque to the actuator limits and generates all scores from the run.
+
+### Scoring
+
+The pinned Go2 model starts at **0.40 m body height**, **8° roll**, and zero velocity. MuJoCo advances at **2 ms** for **3 s**. A stable frame requires four feet touching the floor, body height at least 0.16 m, tilt at most 12°, base linear speed at most 0.14 m/s, and angular speed at most 0.55 rad/s.
+
+The score is the start time of the final uninterrupted stable period, which must last at least 0.40 s through the end of the trial. Any non-foot floor contact or failure to finish stable makes the run invalid. Faster valid scores rank higher; identical scores share a rank. The published result JSON includes the protocol and model hash.
+
+```sh
+npm --prefix web ci
+node web/run-landing-board.js
+node --test web/landing.test.js
+```
 
 ## Reproduce
 

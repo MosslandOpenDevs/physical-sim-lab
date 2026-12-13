@@ -1,0 +1,11 @@
+.controller form {padding:0 12px;}
+.controller label {display:block;font-size:.8rem;margin-bottom:4px;}
+.controller input {color:inherit;background:#0e1f2c;border:1px solid #536b7b;border-radius:4px;padding:5px;width:100%;min-width:0;font:inherit;}
+.controller input[type="number"] {max-width:72px;}
+.controller table {margin-top:10px;}
+.controller th,.controller td {padding:6px 3px;}
+.controller-actions {align-items:center;flex-wrap:wrap;margin-top:12px;}
+.controller-actions a {font-size:.78rem;}
+.controller-actions a:not([href]) {opacity:.55;}
+.board-scroll {overflow-x:auto;}
+#board button {border:0;background:transparent;text-decoration:underline;padding:0;text-align:left;}

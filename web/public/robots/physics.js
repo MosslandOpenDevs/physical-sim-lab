@@ -11,7 +11,7 @@ export const demos = {
   sweep: { robot: "fr3", title: "FR3 · Free-space sweep", duration: 3.5 },
 };
 
-export async function createRehearsal(bytes, name, { controller } = {}) {
+export async function createRehearsal(bytes, name, { controller, initialPose } = {}) {
   const spec = demos[name];
   runtime ??= loadMujoco();
   const mujoco = await runtime;
@@ -42,6 +42,7 @@ export async function createRehearsal(bytes, name, { controller } = {}) {
   function readContacts() {
     const items=data.contact;
     const support=new Set();
+    let bodyOnFloor = false;
     try {
       for (let i=0;i<items.size();i++) {
         const contact=items.get(i);
@@ -50,6 +51,7 @@ export async function createRehearsal(bytes, name, { controller } = {}) {
           if (go2) {
             const foot=a===floor?b:b===floor?a:-1;
             if (feet.has(foot)) support.add(foot);
+            else if (foot >= 0) bodyOnFloor = true;
           } else if (a === cube || b === cube) {
             const other = a === cube ? b : a;
             if (other !== floor && other !== table) struck = true;
@@ -57,12 +59,17 @@ export async function createRehearsal(bytes, name, { controller } = {}) {
         } finally { contact.delete(); }
       }
     } finally { items.delete(); }
-    return support.size;
+    return { support: support.size, bodyOnFloor };
   }
 
   function reset() {
     mujoco.mj_resetDataKeyframe(model,data,0);
     if (name==="landing") data.qpos[2]+=0.13;
+    if (initialPose) {
+      data.qpos[2] = initialPose.height;
+      const half = initialPose.rollDeg * Math.PI / 360;
+      data.qpos.set([Math.cos(half), Math.sin(half), 0, 0], 3);
+    }
     step=0;
     struck=false;
     mujoco.mj_forward(model,data);
@@ -91,9 +98,9 @@ export async function createRehearsal(bytes, name, { controller } = {}) {
   }
 
   function observe() {
-    const support=readContacts();
+    const contacts=readContacts();
     const displacement=go2?0:Math.hypot(...startParcel.map((value,i)=>data.geom_xpos[3*cube+i]-value));
-    return { elapsed:step*stepSeconds,support,height:go2?data.qpos[2]:0,struck,displacement };
+    return { elapsed:step*stepSeconds,...contacts,height:go2?data.qpos[2]:0,struck,displacement };
   }
 
   reset();
