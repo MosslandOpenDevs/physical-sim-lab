@@ -1,0 +1,11 @@
+.workbench { display:grid; grid-template-columns:minmax(0,2.25fr) minmax(230px,1fr); gap:13px; }
+#viewport { height:clamp(270px,40vw,510px); }
+.scene-controls { display:flex; justify-content:space-between; align-items:center; padding:9px 13px; }
+#clock { font-variant-numeric:tabular-nums; color:var(--normal); }
+.task-list { display:grid; gap:6px; margin:0 13px 8px; }
+.task-list button { text-align:left; }
+.task-list button[aria-pressed="true"] { border-color:var(--normal); color:#acfae7; background:#23464c; }
+.task-panel .view-note { margin:8px 13px 13px; }
+.scores { margin-top:14px; }
+.scores header a { font-size:0.8rem; }
+@media(max-width:680px){ .workbench {grid-template-columns:1fr} #viewport {height:280px} }

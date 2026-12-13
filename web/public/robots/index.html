@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Robot Bench | Mossland Physical Simulation Lab</title>
+<link rel="stylesheet" href="../fire/style.css"><link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../vendor/mujoco.js","three":"../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js"}}</script>
+<script type="module" src="./main.js"></script>
+</head><body>
+<header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="brand" href="https://github.com/MosslandOpenDevs/physical-sim-lab">Mossland Physical Simulation Lab</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#open-robot-bench">Methods and source ↗</a></nav></header>
+<main class="shell">
+<h1>Open Robot Bench</h1>
+<p class="intro">Run public robot models with fixed initial poses and repeatable tasks. MuJoCo advances the joints and contacts live in the browser.</p>
+<section class="workbench">
+  <article class="panel">
+    <header><h2 id="scene-title">3D workbench</h2><span class="state" id="status" role="status">Loading physics…</span></header>
+    <div class="viewport" id="viewport"></div>
+    <div class="scene-controls">
+      <div class="commands"><button type="button" id="play" disabled>Play</button><button type="button" id="reset" disabled>Reset</button></div>
+      <output id="clock">0.00 s</output>
+    </div>
+  </article>
+  <aside class="panel task-panel">
+    <header><h2>Tasks</h2></header>
+    <div class="commands task-list" id="tasks" role="group" aria-label="Simulation tasks"></div>
+    <dl class="readings" id="metrics"></dl>
+    <p class="view-note">Drag to orbit or zoom. The viewer uses model collision geometry.</p>
+  </aside>
+</section>
+<p class="notice" id="error" hidden>The simulation could not load. Try reloading in a WebGL 2 browser.</p>
+<section class="panel scores">
+  <header><h2>Benchmark baselines</h2><a href="./baselines.json" download>Download JSON</a></header>
+  <table><thead><tr><th scope="col">Task</th><th scope="col">Controller</th><th scope="col">Result</th></tr></thead><tbody id="baseline"></tbody></table>
+</section>
+<details class="model-note"><summary>Reproduce or replace a controller</summary>
+<p>Use the pinned models and Node runner in the repository to evaluate a controller under the same initial conditions and time step. This table contains the reference runs included with the project.</p>
+<a href="https://github.com/MosslandOpenDevs/physical-sim-lab#open-robot-bench">Model versions and benchmark instructions</a>
+</details>
+</main></body></html>

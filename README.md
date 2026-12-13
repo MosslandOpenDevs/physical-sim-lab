@@ -20,6 +20,7 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Hotel housekeeping](https://mosslandopendevs.github.io/physical-sim-lab/housekeeping/) | Compare holding a caught sheet with releasing and regrasping it. | [Model](web/public/housekeeping/model.js) | [Results](#hotel-housekeeping) |
 | [Robot barista](https://mosslandopendevs.github.io/physical-sim-lab/barista/) | Compare pouring into an offset cup with checking and repositioning it first. | [Model](web/public/barista/model.js) | [Results](#robot-barista) |
 | [Humanoid obstacle arena](https://mosslandopendevs.github.io/physical-sim-lab/arena/) | Compare maintaining pace and slowing before hurdles on the same course. | [Model](web/public/arena/model.js) | [Results](#humanoid-obstacle-arena) |
+| [Open Robot Bench](https://mosslandopendevs.github.io/physical-sim-lab/robots/) | Run public Go2 and FR3 models with live joint actuation and contacts. | [Controller](web/public/robots/physics.js) | [Benchmark](#open-robot-bench) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 | [Building self-shadow and cooling](https://mosslandopendevs.github.io/physical-sim-lab/solar/) | Compare window irradiance and cooling with and without building self-shadow. | [Model](web/public/solar/model.js) | [Results](#building-self-shadow-and-cooling) |
@@ -349,6 +350,47 @@ At the default 22 cm base hurdle height, maintaining pace finishes in **11.47 s*
 This illustrative model applies a threshold to hurdle height multiplied by crossing speed squared. Each fall adds a fixed recovery delay. Robot poses, torso projection and course timing visualize the rule with scripted geometry. The results describe this replay; hardware performance and gait dynamics are outside the model.
 
 Run `node --test web/arena.test.js` to check event timing and the tradeoff across hurdle heights.
+
+## Open Robot Bench
+
+**[Run the Open Robot Bench](https://mosslandopendevs.github.io/physical-sim-lab/robots/).** Pick a task and run the shared MuJoCo WASM baseline. The viewer renders the model's collision geometry. The browser and command-line benchmark use the same model binaries and controller.
+
+[![The FR3 workbench shows the displaced parcel and the published baseline scores.](docs/open-robot-bench.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/)
+
+| Task | Reference result |
+| --- | --- |
+| Unitree Go2 crouch and rise | Lowest body height 14.7 cm, four feet in contact at the end |
+| Unitree Go2 landing | First foot contact 0.15 s, four feet in contact at the end |
+| Franka FR3 parcel push | Robot–parcel contact detected, 27.1 cm final parcel displacement |
+| Franka FR3 free-space sweep | Robot–parcel contact absent, less than 1 mm parcel displacement |
+
+The pinned [MuJoCo Menagerie revision](https://github.com/google-deepmind/mujoco_menagerie/tree/526cc497b73413ecd990200b926be9357c6e6b26) provides the public Go2 (12 actuated joints) and FR3 (7 arm joints) models. The build trims decorative visual meshes, preserves robot collision shapes and joint models, and adds the lab floor and the FR3 parcel fixture. The color-rendered browser view uses the resulting collision geometry. The Go2 baseline uses joint PD targets for standing and crouching; the FR3 baseline commands its existing position actuators. The reference scores describe the simulated tasks. See the model-specific [Go2 license](web/public/robots/assets/go2-LICENSE.txt) and [FR3 license](web/public/robots/assets/fr3-LICENSE.txt).
+
+### Reproduce a result
+
+```sh
+npm --prefix web ci
+node web/run-robot-bench.js
+node --test web/robots.test.js
+```
+
+The [baseline JSON](web/public/robots/baselines.json) records task, model revision, model file hashes, engine, time step and metrics. To evaluate a local controller, export a default object mapping task IDs (`crouch`, `landing`, `push`, `sweep`) to functions taking `{time, model, data, task}`. The runner calls the function every 2 ms. Read the simulated state and write the action to `data.ctrl`. Tasks without an override use the reference controller.
+
+```sh
+node web/run-robot-bench.js ./controller.mjs ./results.json
+.venv/bin/python scripts/build_open_robots.py  # optional asset regeneration with MuJoCo 4.1.0
+```
+
+### Challenge candidates
+
+| Public model | Challenge | Evaluation |
+| --- | --- | --- |
+| Unitree Go2 | Recover from a drop and settle within a target body-height band. | Time to stable support, minimum body height, and final foot contacts |
+| Franka FR3 | Push the same parcel into a marked zone across multiple initial placements. | Target position error, completion time, and unintended contact |
+| Unitree G1 | Track a speed command on a fixed course using a public locomotion policy as the baseline. | Speed-tracking error, falls, and finish distance. [Unitree policy and MuJoCo setup](https://github.com/unitreerobotics/unitree_rl_gym) |
+| Unitree Z1 / Franka FR3 | Reach the same socket pose with a column in the way. Use a locked/free joint pair on FR3 to isolate the added freedom. | Tool pose error, minimum clearance and planning success. [Open arm models](https://github.com/google-deepmind/mujoco_menagerie#menagerie-models) |
+
+The site displays project baselines. A public leaderboard would evaluate submitted controllers against identical model versions, seeds and time limits for each task, with a reproduction record beside each score.
 
 ## Reproduce
 

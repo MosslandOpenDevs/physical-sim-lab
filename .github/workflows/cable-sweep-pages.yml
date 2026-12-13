@@ -6,6 +6,7 @@ on:
       - .github/workflows/cable-sweep-pages.yml
       - web/**
       - scripts/build_cable_site.py
+      - scripts/build_open_robots.py
       - scenes/rack-cable-cases/interactive.xml
       - results/rack-cable-*
   push:
@@ -31,7 +32,7 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm --prefix web ci
-      - name: Verify cable physics, solar shading and cooling
+      - name: Verify browser simulation models
         run: node --test web/*.test.js
       - run: python3 scripts/build_cable_site.py _site
       - if: github.ref == 'refs/heads/main'

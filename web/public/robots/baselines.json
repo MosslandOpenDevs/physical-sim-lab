@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "menagerieRevision": "526cc497b73413ecd990200b926be9357c6e6b26",
+  "engine": "MuJoCo 4.1.0 WASM",
+  "timestepS": 0.002,
+  "sampleIntervalS": 0.01,
+  "modelHashes": {
+    "go2": "e043ddc38513dfb1478a79ef77161f75eaa543976dc06439478b7169516766fd",
+    "fr3": "ab8090de9c9b287bff15d705308d8f41e8a7ab8fe704e8800aedcfcbb1df5615"
+  },
+  "results": [
+    {
+      "task": "crouch",
+      "robot": "go2",
+      "durationS": 4,
+      "controller": "reference",
+      "metrics": {
+        "minimumBodyHeightM": 0.1466,
+        "finalBodyHeightM": 0.2307,
+        "firstFootContactS": 0,
+        "finalFootContacts": 4
+      }
+    },
+    {
+      "task": "landing",
+      "robot": "go2",
+      "durationS": 3,
+      "controller": "reference",
+      "metrics": {
+        "minimumBodyHeightM": 0.2342,
+        "finalBodyHeightM": 0.2342,
+        "firstFootContactS": 0.15,
+        "finalFootContacts": 4
+      }
+    },
+    {
+      "task": "push",
+      "robot": "fr3",
+      "durationS": 3.5,
+      "controller": "reference",
+      "metrics": {
+        "parcelDisplacementM": 0.2708,
+        "robotParcelContact": true
+      }
+    },
+    {
+      "task": "sweep",
+      "robot": "fr3",
+      "durationS": 3.5,
+      "controller": "reference",
+      "metrics": {
+        "parcelDisplacementM": 0.0001,
+        "robotParcelContact": false
+      }
+    }
+  ]
+}
