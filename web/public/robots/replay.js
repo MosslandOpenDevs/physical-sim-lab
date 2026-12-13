@@ -7,14 +7,14 @@ export async function fetchAsset(url,{gzip=false}={}) {
 }
 export const seconds=value=>value===null?"—":`${value.toFixed(2)} s`;
 
-export async function mountReplay({duration,load,labels,describe,highlight}) {
+export async function mountReplay({duration,load,labels,describe,highlight,track=true}) {
   const byId=id=>document.getElementById(id);
   const play=byId("play"),reset=byId("reset"),scrub=byId("time"),clock=byId("clock");
   try {
     const runs=await load();
     const views=runs.map((run,index)=>{
       const id=index?"right":"left";
-      const viewer=createViewer(byId(`${id}-view`),{track:true});
+      const viewer=createViewer(byId(`${id}-view`),{track,focus:run.focus});
       viewer.load(run);
       const metrics=byId(`${id}-metrics`);
       const values=labels.map(label=>{

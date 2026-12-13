@@ -25,8 +25,10 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Unitree G1 walking challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/#leaderboard) | Tune and compare walking controllers on the fixed 1.00 m/s trial. | [Protocol](web/public/robots/g1/challenge.js) | [Entry guide](#g1-walking-challenge) |
 | [FR3 obstacle reach](https://mosslandopendevs.github.io/physical-sim-lab/robots/reach/) | Move a column and compare tool poses with joint 3 locked and free. | [Pose solver](web/public/robots/reach/physics.js) | [Methods and results](#fr3-obstacle-reach) |
 | [FR3 column insertion](https://mosslandopendevs.github.io/physical-sim-lab/robots/insertion/) | Compare straight insertion and elbow reconfiguration, then replay ranked routes. | [Protocol](web/public/robots/insertion/challenge.js) | [Entry guide](#fr3-column-insertion) |
-| [G1 low-grip recovery](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/) | Compare a fixed command and shorter steps on a low-friction strip. | [Controller](web/public/robots/slip/model.js) | [Results](#g1-low-grip-recovery) |
+| [G1 low-grip recovery challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/#leaderboard) | Evaluate controllers on four low-grip courses and replay each result. | [Controller](web/public/robots/slip/model.js) | [Results](#g1-low-grip-recovery) |
 | [Go2 stair ascent](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs/) | Watch a fixed swing and a lift-first swing approach the same three risers. | [Model](web/public/robots/stairs/model.js) | [Results](#go2-stair-ascent) |
+| [Go2 stair dynamics](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs-dynamics/) | Compare two foothold schedules with joint torques, gravity and contact at three riser heights. | [Model](web/public/robots/stairs-dynamics/model.js) | [Results](#go2-stair-dynamics) |
+| [FR3 contact insertion](https://mosslandopendevs.github.io/physical-sim-lab/robots/socket/) | Replay a physical plug and socket with four lateral offsets. | [Model](web/public/robots/socket/model.js) | [Results](#fr3-contact-insertion) |
 | [Humanoid cart delivery](https://mosslandopendevs.github.io/physical-sim-lab/robots/cart/) | Compare holding the lane and slowing and centering a loaded cart at a doorway. | [Model](web/public/robots/cart/model.js) | [Results](#humanoid-cart-delivery) |
 | [Go2 landing challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/) | Tune, submit and compare controllers on a fixed drop-and-recovery task. | [Protocol](web/public/robots/landing/challenge.js) | [Entry guide](#go2-landing-challenge) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
@@ -479,6 +481,21 @@ node web/run-fr3-board.js
 
 The fixed command falls at **3.408 s** without clearing the patch upright. The shorter-step controller exits upright at **4.58 s** and travels **6.12 m** in 8 s. Base height below 0.50 m records a fall. Entry and exit are sampled every 20 ms using the base X position. The course uses the pinned G1 model and policy from the G1 walking benchmark.
 
+### Low-grip challenge
+
+| Condition | Sliding friction | Strip length | Approach command |
+| --- | ---: | ---: | ---: |
+| Reference | 0.08 | 1.70 m | 1.00 m/s |
+| Slick | 0.06 | 1.70 m | 1.00 m/s |
+| Short | 0.08 | 1.00 m | 1.00 m/s |
+| Fast | 0.08 | 1.70 m | 1.15 m/s |
+
+[![Low-grip comparison with a fall, an upright crossing and the multi-condition leaderboard.](docs/g1-slip-challenge.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/#leaderboard)
+
+All runs use the same initial pose, 8 s duration and 2 ms simulation step. Clearance requires an upright exit and no fall by the end of the trial. Entries rank by most completed courses, then fewest falls, then lowest mean crossing time across completed courses. The fixed command cleared **1/4** with **3 falls**. Shorter steps cleared **2/4** with **2 falls**. Each result links to its replay, including the weakest condition.
+
+To enter, set the approach-speed multiplier, hip-pitch scale and trigger position in **Try a controller**. Load the controller to preview each condition, then download the JSON and submit it to `web/slip-entries/<github-handle>.json` by pull request. CI scores the entry and publishes merged results. [Entry guide](web/slip-entries/README.md)
+
 ## Go2 stair ascent
 
 **[Run the Go2 stair ascent](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs/).** Compare the same prescribed base motion and foot landing positions over three 75 mm steps. The fixed swing interpolates between landings with a 27 mm lift. The terrain-aware swing first raises the foot above the higher tread, advances it over the riser, and then lowers it.
@@ -486,6 +503,44 @@ The fixed command falls at **3.408 s** without clearing the patch upright. The s
 [![Two Go2 models on the upper landing, with each gait's riser contact count below the 3D view.](docs/go2-stair-ascent.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs/)
 
 The fixed swing produces **12** foot–riser overlap events, while the lift-first swing produces **0**. All four feet pass the final riser at **6.10 s** in both runs. The pinned Go2 model uses inverse kinematics. Contact events count starts of foot overlap near a riser exceeding 2 mm, sampled every 20 ms. The prescribed motion continues after overlap and serves as a geometric foot-clearance benchmark.
+
+## Go2 stair dynamics
+
+**[Run the Go2 dynamics trial](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs-dynamics/).** The public Go2 starts from the same pose and forward velocity in each comparison. Both controllers use the same joint PD gains and actuator limits to track the fixed-swing or lift-first joint references. The base is free under gravity. MuJoCo advances the body, joints and foot contacts every 2 ms with no external body support.
+
+[![Two unassisted Go2 trials compare planted-foot slip and falls at the 75 mm height.](docs/go2-stair-dynamics.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs-dynamics/)
+
+| Riser | Fixed swing | Lift first | Planted-foot slip, fixed / lift-first |
+| --- | --- | --- | ---: |
+| 45 mm | Incomplete | Fell at 2.76 s | 1.33 / 0.58 m |
+| 75 mm | Incomplete | Fell at 5.88 s | 1.29 / 2.04 m |
+| 100 mm | Incomplete | Fell at 2.86 s | 1.37 / 0.82 m |
+
+Each controller completes **0/3** heights in the 7.2 s trials. A step is cleared once the base and all four feet have passed its leading edge without a recorded fall. A base less than 105 mm above the local tread or a tilt above 0.85 rad records a fall. Slip sums planar foot displacements over consecutive contact samples taken every 20 ms, with a 2 mm per-sample threshold. These are initial unassisted tracking baselines.
+
+## FR3 contact insertion
+
+**[Run the FR3 physical socket trial](https://mosslandopendevs.github.io/physical-sim-lab/robots/socket/).** The 7-axis arm inserts a rigid 10 mm square plug into a 14 mm aperture modeled as four contact walls. Select a lateral target offset to compare it with the aligned case. The close-up uses translucent wall rendering and highlights contact.
+
+[![Close-up of the aligned plug seating and the 5 mm offset plug jamming at the socket entrance.](docs/fr3-contact-insertion.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/socket/)
+
+| Lateral offset | Outcome | Final tip depth | Peak wall load |
+| --- | --- | ---: | ---: |
+| 0 mm | Seated | 25.97 mm | 0.0 N |
+| 1 mm | Seated | 25.97 mm | 0.0 N |
+| 3 mm | Wall contact, outside seating tolerance | 25.03 mm | 120.5 N |
+| 5 mm | Jammed at entrance | 0.46 mm | 159.6 N |
+
+A trial seats at 24 mm or greater tip depth and at most 2 mm measured lateral center error. The 4 s trial uses joint position actuators with model-based bias compensation at a 2 ms MuJoCo step. Peak wall load is the largest per-step sum of plug–wall normal forces. Forces depend on the simulated parameters. The deterministic offset sweep seats in two of four cases.
+
+```sh
+npm --prefix web ci
+node web/run-slip-board.js
+node web/run-contact-sweeps.js
+node --test web/robot-scenarios.test.js
+```
+
+Regenerate the shorter G1 course with `scripts/build_g1_policy.py <pinned-unitree-checkout> --short-slip-course`. The Go2 height variants and FR3 socket are generated by `scripts/build_open_robots.py`.
 
 ## Humanoid cart delivery
 

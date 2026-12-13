@@ -43,6 +43,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout", type=Path)
     parser.add_argument("--slip-course", action="store_true")
+    parser.add_argument("--short-slip-course", action="store_true")
     args = parser.parse_args()
     checkout = args.checkout.resolve()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip()
@@ -67,10 +68,11 @@ def main():
             item.set("file", compact_name)
     world = xml.find("worldbody")
     floor = ET.SubElement(world, "geom", name="floor", size="0 0 0.05", type="plane")
-    if args.slip_course:
+    if args.slip_course or args.short_slip_course:
         floor.set("pos", "0 0 -0.10")
+        patch_end = 2.5 if args.short_slip_course else 3.2
         for name, start, end, friction in (
-            ("dry-entry", -12, 1.5, "1"), ("low-grip", 1.5, 3.2, "0.08"), ("dry-exit", 3.2, 15, "1"),
+            ("dry-entry", -12, 1.5, "1"), ("low-grip", 1.5, patch_end, "0.08"), ("dry-exit", patch_end, 15, "1"),
         ):
             ET.SubElement(world, "geom", name=name, type="box", priority="1",
                           pos=f"{(start + end) / 2} 0 -0.04",
@@ -86,9 +88,10 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         compiled = Path(directory) / "g1.mjb"
         mujoco.mj_saveModel(model, str(compiled), None)
-        filename = "g1-slip.mjb.gz" if args.slip_course else "g1.mjb.gz"
+        filename = ("g1-slip-short.mjb.gz" if args.short_slip_course else
+                    "g1-slip.mjb.gz" if args.slip_course else "g1.mjb.gz")
         (OUTPUT / filename).write_bytes(gzip.compress(compiled.read_bytes(), mtime=0))
-    if args.slip_course:
+    if args.slip_course or args.short_slip_course:
         return
     policy = torch.jit.load(str(checkout / "deploy/pre_train/g1/motion.pt"))
     weights = policy.state_dict()

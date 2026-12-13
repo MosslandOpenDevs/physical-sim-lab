@@ -18,10 +18,10 @@ const fixtureColors={
   "stair-1":"#4a6378","stair-2":"#52758a","stair-3":"#608599",
   "cart-deck":"#6cbdc2","cart-handle":"#a3d8d0","cart-support":"#81b7b6",
   "door-left":"#5b768c","door-right":"#5b768c",threshold:"#bd995e",
-  cargo:"#f2a857",bay:"#34766b",
+  cargo:"#f2a857",bay:"#34766b",plug:"#ffc36d",
 };
 
-export function createViewer(container,{track=false}={}) {
+export function createViewer(container,{track=false,focus}={}) {
   const renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.domElement.setAttribute("aria-label","Live MuJoCo scene");
@@ -82,7 +82,13 @@ export function createViewer(container,{track=false}={}) {
       const changedRobot=instance?.spec.robot!==rehearsal.spec.robot;
       instance=rehearsal;
       if (changedRobot) {
-        if (instance.spec.robot==="go2") {
+        if (focus) {
+          orbit.target.fromArray(focus);
+          camera.position.copy(orbit.target).add(new THREE.Vector3(0.04,-0.20,-0.10));
+          orbit.minDistance=0.07;
+          camera.near=0.01;
+          camera.updateProjectionMatrix();
+        } else if (instance.spec.robot==="go2") {
           camera.position.set(track?-1.55:0.94,track?-1.95:-1.27,track?1.16:0.68);
           orbit.target.set(track?-0.12:0,0,0.20);
         } else if (instance.spec.robot==="cart") {
@@ -103,9 +109,14 @@ export function createViewer(container,{track=false}={}) {
         const shape=geometry(model,mujoco.mjtGeom,index);
         if (!shape) continue;
         const name=mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM.value,index) || "";
-        const color=fixtureColors[name]??(name.startsWith("wheel-")?"#314453":
+        const color=fixtureColors[name]??(name.startsWith("socket-wall-")?"#64b5b8":name.startsWith("wheel-")?"#314453":
           spec.robot==="go2"?(name?"#76dfcf":index===0?"#d9e9ef":"#82a7ba"):"#d8e6e9");
         const mesh=new THREE.Mesh(shape,new THREE.MeshStandardMaterial({color,roughness:0.68,side:THREE.DoubleSide}));
+        if (name.startsWith("socket-wall-")) {
+          mesh.material.transparent=true;
+          mesh.material.opacity=0.47;
+          mesh.material.depthWrite=false;
+        }
         group.add(mesh);
         meshes.push({mesh,index,name});
       }
@@ -138,7 +149,7 @@ export function createViewer(container,{track=false}={}) {
     },
     highlight(prefix,enabled) {
       for (const {mesh,name} of meshes) {
-        if (name.startsWith(prefix)) mesh.material.color.set(enabled?"#ee8876":fixtureColors[name]);
+        if (name.startsWith(prefix)) mesh.material.color.set(enabled?"#ee8876":fixtureColors[name]??"#64b5b8");
       }
     },
     draw() {

@@ -138,11 +138,24 @@ export async function createReach(bytes) {
     const detour=route(tuned);
     return {direct,detour,socket:socket.position,axis};
   }
+  function planSocket(lateral) {
+    const goal=pose(lockedData,nominal);
+    const axis=[goal.rotation[2],goal.rotation[5],goal.rotation[8]];
+    const side=[goal.rotation[0],goal.rotation[3],goal.rotation[6]];
+    let q=nominal;
+    const positions=Array.from({length:81},(_,index)=>{
+      const progress=index/80, ramp=progress*progress*(3-2*progress);
+      const position=goal.position.map((value,i)=>value-axis[i]*.075*(1-ramp)+side[i]*lateral);
+      q=match(q,nominal[2],{position,rotation:goal.rotation});
+      return q;
+    });
+    return {positions,origin:Array.from(goal.position,(value,i)=>value+.020*axis[i]),axis,side};
+  }
   function displayInsertion(direct,detour) {
     pose(lockedData,direct.q);
     pose(data,detour.q);
   }
   const view=state=>({mujoco,model,data:state,spec:{robot:"fr3"}});
-  return {compare,planInsertion,displayInsertion,lockedView:view(lockedData),freeView:view(data),
+  return {compare,planSocket,planInsertion,displayInsertion,lockedView:view(lockedData),freeView:view(data),
     dispose(){lockedData.delete();data.delete();model.delete();}};
 }

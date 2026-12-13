@@ -7,6 +7,7 @@ on:
       - web/**
       - scripts/build_cable_site.py
       - scripts/build_open_robots.py
+      - scripts/build_g1_policy.py
       - scenes/rack-cable-cases/interactive.xml
       - results/rack-cable-*
   push:
@@ -57,6 +58,15 @@ jobs:
           {
             printf '### FR3 insertion scores\n\n```json\n'
             cat _site/robots/insertion/leaderboard.json
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Evaluate low-grip challenge and contact sweeps
+        run: |
+          node web/run-slip-board.js _site/robots/slip/leaderboard.json
+          node web/run-contact-sweeps.js _site
+          {
+            printf '### G1 low-grip scores\n\n```json\n'
+            cat _site/robots/slip/leaderboard.json
             printf '```\n'
           } >> "$GITHUB_STEP_SUMMARY"
       - if: github.ref == 'refs/heads/main'

@@ -39,11 +39,12 @@ def collision_model(directory, filename, fixture):
     options.set("integrator", "implicitfast")
     world = model.find("worldbody")
     ET.SubElement(world, "geom", name="floor", type="plane", size="0 0 0.05")
-    if fixture == "go2-stairs":
+    if fixture.startswith("go2-stairs"):
+        rise = {"go2-stairs-low": 0.045, "go2-stairs-high": 0.10}.get(fixture, 0.075)
         for index in range(3):
             start = 0.30 + 0.32 * index
             end = start + (0.32 if index < 2 else 1.25)
-            height = 0.075 * (index + 1)
+            height = rise * (index + 1)
             ET.SubElement(world, "geom", name=f"stair-{index + 1}", type="box",
                           pos=f"{(start + end) / 2} 0 {height / 2}",
                           size=f"{(end - start) / 2} 0.70 {height / 2}")
@@ -62,6 +63,34 @@ def collision_model(directory, filename, fixture):
                       pos="0 0 0.107", mass="0.025", rgba="0.34 0.86 0.7 1")
         model.find(".//key[@name='home']").set("qpos",
             model.find(".//key[@name='home']").get("qpos") + " 0.54 0.215 0.605 1 0 0 0")
+    if fixture == "fr3-socket":
+        bare = mujoco.MjModel.from_xml_string(ET.tostring(model, encoding="unicode"), assets)
+        data = mujoco.MjData(bare)
+        data.qpos[:] = [0, 0.38, 0.12, -1.65, 0.22, 1.7, -0.68]
+        mujoco.mj_forward(bare, data)
+        site = data.site("attachment_site")
+        axes = site.xmat.reshape(3, 3)
+        vector = lambda values: " ".join(f"{value:.12g}" for value in values)
+        socket = ET.SubElement(world, "body", name="socket",
+                               pos=vector(site.xpos + axes[:, 2] * 0.020),
+                               xyaxes=vector([*axes[:, 0], *axes[:, 1]]))
+        for axis in range(2):
+            for sign in (-1, 1):
+                pos = [0, 0, 0.015]
+                pos[axis] = sign * 0.010
+                size = [0.013, 0.013, 0.015]
+                size[axis] = 0.003
+                ET.SubElement(socket, "geom", name=f"socket-wall-{axis}-{sign}", type="box",
+                              pos=vector(pos), size=vector(size), contype="32", conaffinity="16")
+        attachment = model.find(".//site[@name='attachment_site']")
+        wrist = next(body for body in model.iter("body") if attachment in list(body))
+        peg_mount = ET.SubElement(wrist, "body", name="peg-mount")
+        for key in ("pos", "quat", "euler", "axisangle", "xyaxes", "zaxis"):
+            if key in attachment.attrib:
+                peg_mount.set(key, attachment.get(key))
+        ET.SubElement(peg_mount, "geom", name="plug", type="box", pos="0 0 0.026",
+                      size="0.005 0.005 0.020", mass="0.012", contype="16", conaffinity="32",
+                      friction="0.35 0.005 0.0001")
     return mujoco.MjModel.from_xml_string(ET.tostring(model, encoding="unicode"), assets)
 
 
@@ -69,7 +98,8 @@ def main():
     DESTINATION.mkdir(parents=True, exist_ok=True)
     for directory, filename, label in (
         ("unitree_go2", "go2.xml", "go2"), ("franka_fr3", "fr3.xml", "fr3"),
-        ("franka_fr3", "fr3.xml", "fr3-post"), ("unitree_go2", "go2.xml", "go2-stairs"),
+        ("franka_fr3", "fr3.xml", "fr3-post"), ("franka_fr3", "fr3.xml", "fr3-socket"), ("unitree_go2", "go2.xml", "go2-stairs"),
+        ("unitree_go2", "go2.xml", "go2-stairs-low"), ("unitree_go2", "go2.xml", "go2-stairs-high"),
     ):
         model = collision_model(directory, filename, label)
         mujoco.mj_saveModel(model, str(DESTINATION / f"{label}.mjb"), None)

@@ -4,14 +4,14 @@ export const duration=7.2;
 const interval=0.02, stride=0.32, period=1.6, radius=0.022;
 const ledges=[0.30,0.62,0.94];
 const level=x=>ledges.filter(edge=>x>=edge).length;
-const top=x=>level(x)*0.075;
+
 const clamp=t=>Math.min(1,Math.max(0,t));
 const smooth=t=>{const v=clamp(t);return v*v*(3-2*v);};
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const dot=(a,b)=>a.reduce((sum,value,i)=>sum+value*b[i],0);
 let runtime;
 
-export async function createStairs(bytes,adaptive) {
+export async function createStairs(bytes,adaptive,rise=0.075) {
   runtime ??=loadMujoco();
   const mujoco=await runtime, vfs=new mujoco.MjVFS();
   let model;
@@ -22,6 +22,7 @@ export async function createStairs(bytes,adaptive) {
   const data=new mujoco.MjData(model);
   const id=name=>mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_GEOM.value,name);
   const feet=["FL","FR","RL","RR"].map(id), steps=ledges.map((_,i)=>id(`stair-${i+1}`));
+  const top=x=>level(x)*rise;
   const delays=[0,0.38,0.25,0.57];
   const footPose=()=>feet.map(geom=>Array.from(data.geom_xpos.slice(geom*3,geom*3+3)));
   let start,frame,next,priorHits,hits,passed,finished;
@@ -55,7 +56,7 @@ export async function createStairs(bytes,adaptive) {
   function sample(time) {
     const x=time*stride/period;
     data.qpos[0]=x;
-    data.qpos[2]=0.287+ledges.reduce((height,edge)=>height+0.075*smooth((x-edge+0.25)/0.54),0);
+    data.qpos[2]=0.287+ledges.reduce((height,edge)=>height+rise*smooth((x-edge+0.25)/0.54),0);
     const goals=start.map(([initial,y],leg)=>{
       const progress=Math.max(0,(time-delays[leg])/period);
       const cycle=Math.floor(progress), phase=progress-cycle;

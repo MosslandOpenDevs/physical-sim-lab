@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go2 stair dynamics | Mossland Physical Simulation Lab</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../fire/style.css"><link rel="stylesheet" href="../compare.css"><link rel="stylesheet" href="../landing/style.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="./main.js"></script></head><body>
+<header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="brand" href="../">Open Robot Bench</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#go2-stair-dynamics">Methods and source ↗</a></nav></header>
+<main class="shell"><h1>Go2 stair dynamics</h1><p class="intro">Replay two foot swing patterns with the same joint gains and a freely moving body. Gravity and foot contacts determine whether either controller reaches the upper landing.</p>
+<div class="experiment commands"><button id="play" disabled>Play both</button><button id="reset" disabled>Reset</button><label>Riser height<select id="condition"><option value='low'>45 mm</option><option value='medium'>75 mm</option><option value='high'>100 mm</option></select></label><label>Replay <input type="range" id="time" min="0" max="1" step="0.01" value="0" disabled></label><output id="clock">0.00 s</output></div>
+<p id="status" class="view-note" role="status">Loading MuJoCo…</p>
+<section class="compare" aria-label="Side-by-side trials">
+<article class="panel"><header><h2>Fixed swing</h2><span class="state" id="left-state"></span></header><div id="left-view" class="viewport"></div><dl class="readings" id="left-metrics"></dl></article>
+<article class="panel"><header><h2 id="right-title">Lift-first swing</h2><span class="state" id="right-state"></span></header><div id="right-view" class="viewport"></div><dl class="readings" id="right-metrics"></dl></article>
+</section><p class="view-note">The experiment applies joint torques only. Slip sums horizontal displacements greater than 2 mm across consecutive 20 ms samples of foot contact.</p>
+<section class="panel"><header><h2>Condition sweep</h2><a href="./sweep.json" download>Download results</a></header>
+<div class="board-scroll"><table><thead><tr><th>Riser</th><th>Fixed outcome</th><th>Fixed slip</th><th>Lift-first outcome</th><th>Lift-first slip</th></tr></thead><tbody id="sweep"></tbody></table></div><p id="sweep-status" class="view-note" role="status">Loading sweep…</p></section>
+</main></body></html>
