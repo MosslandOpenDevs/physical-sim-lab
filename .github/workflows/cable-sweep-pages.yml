@@ -44,6 +44,13 @@ jobs:
             cat _site/robots/landing/leaderboard.json
             printf '```\n'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Evaluate G1 walking leaderboard
+        run: |
+          node web/run-g1-board.js _site/robots/g1/leaderboard.json
+          {
+            printf '### G1 walking scores\n\n'
+            node --input-type=module -e 'import {readFileSync} from "node:fs"; const {results}=JSON.parse(readFileSync("_site/robots/g1/leaderboard.json")); for (const row of results) console.log("- " + row.id + " · " + row.outcome + " · RMSE " + (row.rmse ?? "—") + " m/s · Rank " + (row.rank ?? "—"));'
+          } >> "$GITHUB_STEP_SUMMARY"
       - if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:

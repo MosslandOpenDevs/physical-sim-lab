@@ -22,6 +22,7 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Humanoid obstacle arena](https://mosslandopendevs.github.io/physical-sim-lab/arena/) | Compare maintaining pace and slowing before hurdles on the same course. | [Model](web/public/arena/model.js) | [Results](#humanoid-obstacle-arena) |
 | [Open Robot Bench](https://mosslandopendevs.github.io/physical-sim-lab/robots/) | Run public Go2 and FR3 models with live joint actuation and contacts. | [Controller](web/public/robots/physics.js) | [Benchmark](#open-robot-bench) |
 | [Unitree G1 speed tracking](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/) | Compare the same public walking policy at two commanded speeds. | [Controller](web/public/robots/g1/physics.js) | [Methods and results](#g1-speed-tracking) |
+| [Unitree G1 walking challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/#leaderboard) | Tune and compare walking controllers on the fixed 1.00 m/s trial. | [Protocol](web/public/robots/g1/challenge.js) | [Entry guide](#g1-walking-challenge) |
 | [FR3 obstacle reach](https://mosslandopendevs.github.io/physical-sim-lab/robots/reach/) | Move a column and compare tool poses with joint 3 locked and free. | [Pose solver](web/public/robots/reach/physics.js) | [Methods and results](#fr3-obstacle-reach) |
 | [Go2 landing challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/) | Tune, submit and compare controllers on a fixed drop-and-recovery task. | [Protocol](web/public/robots/landing/challenge.js) | [Entry guide](#go2-landing-challenge) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
@@ -393,7 +394,7 @@ node web/run-robot-bench.js ./controller.mjs ./results.json
 | Unitree G1 | [Track two speed commands with the public walking policy](#g1-speed-tracking). | Speed-tracking error, falls, and finish distance |
 | Franka FR3 | [Reach the same tool pose alongside a column](#fr3-obstacle-reach). | Tool pose error and signed endpoint clearance with joint 3 locked and free |
 
-The Go2 landing challenge below evaluates public entries against a fixed model and identical starting conditions.
+The [Go2 landing challenge](#go2-landing-challenge) and [G1 walking challenge](#g1-walking-challenge) evaluate public entries under fixed starting conditions.
 
 ## G1 speed tracking
 
@@ -407,6 +408,32 @@ The Go2 landing challenge below evaluates public entries against a fixed model a
 | 1.00 m/s | 6.893 m | −0.710 m | 0.100 m/s | None |
 
 The benchmark uses the [Unitree RL Gym 12-action G1 policy and robot at revision `276801e`](https://github.com/unitreerobotics/unitree_rl_gym/tree/276801e46c5d433564f24658bac64f254b7d2d4b). A JavaScript LSTM uses weights exported from the public TorchScript policy. It updates commands at 50 Hz while MuJoCo advances every 2 ms. The checked policy fixture compares five recurrent inference steps against TorchScript. The lab uses convex hulls generated from the source collision meshes, removes visual meshes, and adds a plain floor. These changes can affect trajectories. Results describe walking on level ground in this model. The fall threshold is 0.50 m base height. Speed RMSE uses world-forward velocity from 1 s through the end of the trial. See the [model and policy license](web/public/robots/g1/UNITREE-LICENSE.txt).
+
+## G1 walking challenge
+
+**[Open the public G1 leaderboard](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/#leaderboard).** Select a controller to replay it beside the Unitree reference at the fixed speed. The board shows speed RMSE and whether the robot stayed upright or fell.
+
+[![The G1 leaderboard and a side-by-side replay showing the Unitree policy upright and the neutral joint hold after a fall.](docs/g1-walking-challenge.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/#leaderboard)
+
+### Enter the G1 challenge
+
+1. Open **Try a controller**, enter a name, and tune the six action scales and joint target offsets. Each setting applies to the matching joints on both legs. Select **Evaluate here** to replay your entry locally.
+2. Download the JSON, rename it to `<github-handle>.json` in lowercase, and add it under `web/g1-entries/` in your fork. Open a pull request with this file. Edit the same file for a new attempt. [Entry format and example](web/g1-entries/README.md)
+3. The **Publish browser demos** workflow scores the entry on the PR and lists the result in its summary. After review and merge, CI rebuilds the public leaderboard.
+
+Challenge v1 tunes the pinned public Unitree locomotion policy. Entries set six scales (0–1.5) and six offsets (−0.15 to +0.15 rad). The evaluator forms each PD target as `neutral + 0.25 * learnedAction * scale + offset`. Policy weights, observation layout, PD gains and simulator settings are fixed.
+
+### G1 scoring
+
+Each entry starts from the compiled G1 model's default joint and base pose, with zero velocity and cleared policy memory. It receives a **1.00 m/s forward command** with zero lateral and yaw commands on level ground for **8 s**. MuJoCo advances at **2 ms**, and the controller updates targets at **50 Hz**.
+
+The score is the root mean square difference between world X velocity and the commanded speed from **1.00 s through 8.00 s**, sampled every physics step. Lower is better. The evaluator rounds scores to six decimals for ranking and identical scores share a rank. A base height below **0.50 m** at any point records a fall and its first timestamp. Falls remain visible with their full-trial speed error and an empty rank. A numerically unstable run has an empty score and rank. The published JSON includes the protocol and the evaluated model and policy hashes.
+
+```sh
+npm --prefix web ci
+node web/run-g1-board.js
+node --test web/g1-board.test.js
+```
 
 ## FR3 obstacle reach
 

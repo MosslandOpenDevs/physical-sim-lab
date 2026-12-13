@@ -1,0 +1,6 @@
+.board-note { padding:0 13px 12px; }
+.g1-editor { margin-top:14px; }
+.g1-editor header a { font-size:.8rem; }
+.g1-entry input[type="number"] { width:100%; min-width:62px; }
+#leaderboard button { text-align:left; }
+#replay, #leaderboard, #try-controller { scroll-margin-top:1rem; }
