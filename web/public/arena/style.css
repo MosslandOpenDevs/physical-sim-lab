@@ -1,0 +1,6 @@
+.height-control { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:13px 0 10px; font-size:0.84rem; }
+.height-control input { accent-color:var(--normal); width:min(200px,48vw); }
+.height-control output { color:var(--normal); font-variant-numeric:tabular-nums; }
+.arena-metrics { row-gap:11px; }
+.scenario header { min-height:48px; }
+@media(max-width:540px) { .scenario header { min-height:73px; } }

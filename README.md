@@ -19,6 +19,7 @@ Reproducible OpenUSD physics experiments and browser-based building performance 
 | [Parcel loading and unloading](https://mosslandopendevs.github.io/physical-sim-lab/parcel/) | Compare a fixed retry pose and rechecking the box position after a slip. | [Model](web/public/parcel/model.js) | [Results](#parcel-loading-and-unloading) |
 | [Hotel housekeeping](https://mosslandopendevs.github.io/physical-sim-lab/housekeeping/) | Compare holding a caught sheet with releasing and regrasping it. | [Model](web/public/housekeeping/model.js) | [Results](#hotel-housekeeping) |
 | [Robot barista](https://mosslandopendevs.github.io/physical-sim-lab/barista/) | Compare pouring into an offset cup with checking and repositioning it first. | [Model](web/public/barista/model.js) | [Results](#robot-barista) |
+| [Humanoid obstacle arena](https://mosslandopendevs.github.io/physical-sim-lab/arena/) | Compare maintaining pace and slowing before hurdles on the same course. | [Model](web/public/arena/model.js) | [Results](#humanoid-obstacle-arena) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
 | [Building self-shadow and cooling](https://mosslandopendevs.github.io/physical-sim-lab/solar/) | Compare window irradiance and cooling with and without building self-shadow. | [Model](web/public/solar/model.js) | [Results](#building-self-shadow-and-cooling) |
@@ -336,6 +337,18 @@ The sheet mesh deforms along scripted corner trajectories. The replay illustrate
 The illustrative model dispenses 180 mL at 30 mL/s. Each frame partitions it by the overlap between a 14 mm radius circular stream footprint and a 34 mm radius cup opening. The repositioning strategy reads the simulated cup position and centers it before starting the pour. The mesh and tray pool illustrate the volume balance. Splashes, overflow, sensor error and real robot motion timing are outside this model.
 
 Run `node --test web/barista.test.js` for the boundary and volume-balance checks.
+
+## Humanoid obstacle arena
+
+**[Open the non-contact 3D race](https://mosslandopendevs.github.io/physical-sim-lab/arena/).** Set the hurdle height and play or scrub the shared timeline. Both lanes have the same 12 m course and three hurdles. The two views show distance, falls, recovery time and finish time. The floor marker tracks the projected torso position.
+
+[![The faster approach is in its recovery animation while the other runner steps over a hurdle.](docs/obstacle-arena.png)](https://mosslandopendevs.github.io/physical-sim-lab/arena/)
+
+At the default 22 cm base hurdle height, maintaining pace finishes in **11.47 s** with **2 falls** and **4.20 s** of recovery. Slowing at the hurdles finishes in **9.08 s** with **0 falls**. At 12 cm, both complete without a fall, and maintaining pace finishes first (**7.27 s**).
+
+This illustrative model applies a threshold to hurdle height multiplied by crossing speed squared. Each fall adds a fixed recovery delay. Robot poses, torso projection and course timing visualize the rule with scripted geometry. The results describe this replay; hardware performance and gait dynamics are outside the model.
+
+Run `node --test web/arena.test.js` to check event timing and the tradeoff across hurdle heights.
 
 ## Reproduce
 

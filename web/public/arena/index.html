@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoid obstacle arena | Mossland Physical Simulation Lab</title>
+<link rel="stylesheet" href="../fire/style.css"><link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js"}}</script>
+<script type="module" src="./main.js"></script>
+</head><body>
+<header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="brand" href="https://github.com/MosslandOpenDevs/physical-sim-lab">Mossland Physical Simulation Lab</a><a href="../barista/">Barista demo ↗</a></nav></header>
+<main class="shell">
+<h1>Humanoid obstacle arena</h1>
+<p class="intro">Two independent runs on the same three-hurdle course. Compare maintaining pace with slowing down at each obstacle.</p>
+<section class="timeline" aria-label="Replay controls">
+<div class="commands"><button id="play" type="button">Play</button><button id="restart" type="button">Restart</button></div>
+<div class="scrub"><label for="time">Race time</label><input id="time" type="range" min="0" step="0.01" value="0"><div class="ticks" id="ticks" aria-hidden="true"></div></div>
+<div class="current"><output id="clock" for="time"></output><span>Shared timeline</span></div>
+</section>
+<div class="height-control"><label for="height">Base hurdle height</label><input id="height" type="range" min="12" max="32" value="22"><output id="height-value" for="height">22 cm</output></div>
+<section class="scenarios" id="views" aria-label="Obstacle course strategies"></section>
+<p class="view-note">The colored dot shows the torso’s projection onto the lane. Drag or zoom to move both cameras.</p>
+<p class="notice" id="error" hidden>3D needs WebGL 2. Race metrics remain available.</p>
+<details class="model-note"><summary>Model assumptions</summary><p>The same geometric course is replayed under two speed profiles. A height-and-speed rule triggers the fall animation and adds a fixed recovery delay. Robot poses are illustrative.</p></details>
+</main>
+<template id="case"><article class="scenario"><header><h2></h2><span class="state"></span></header><div class="viewport"></div><dl class="readings arena-metrics"><div><dt>Distance</dt><dd class="distance"></dd></div><div><dt>Falls</dt><dd class="falls"></dd></div><div><dt>Recovery time</dt><dd class="recovery"></dd></div><div><dt>Finish time</dt><dd class="finish"></dd></div></dl></article></template>
+</body></html>
