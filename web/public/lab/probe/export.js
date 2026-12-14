@@ -1,6 +1,8 @@
 import {palette} from "../../ui/colors.js";
-import {names,coordinates,link} from "./controls.js";
-import {aperture,channels,graph,spanFor,gapSpan} from "./charts.js";
+import {link} from "./controls.js";
+import {names,coordinates,timed,downloadName,heading,gapLabel} from "./profile.js";
+import {streams,study} from "../transfer/protocol.js";
+import {aperture,channels,graph,spanFor,gapSpan,unit} from "./charts.js";
 
 export function download(name,type,content){
   const blob=content instanceof Blob?content:new Blob([content],{type});
@@ -11,24 +13,29 @@ export function download(name,type,content){
 export function traceCsv(state,runs){
   const rows=["case,controller,clearanceMm,timeMs,stepUs,dxMm,dyMm,frame,timeS,phase,depthMm,marginMm,"+
     "tipXmm,tipYmm,fit,forceN,fxN,fyN,fzN,txNmm,tyNmm,tzNmm,normalLoadN,contactX_m,contactY_m,contactZ_m,"+
-    "q1Rad,q2Rad,q3Rad,q4Rad,q5Rad,q6Rad,q7Rad"];
+    "q1Rad,q2Rad,q3Rad,q4Rad,q5Rad,q6Rad,q7Rad"+(timed?","+streams.slice(6).join(","):"")];
   const {clearanceMm,timeMs,dxMm,dyMm}=state.fixture;
   runs.forEach((run,i)=>{
     run.trace.forEach((s,frame)=>rows.push([i?"B":"A",state.policies[i],clearanceMm,timeMs,state.step,dxMm,dyMm,
       frame,s.time,s.phase,s.depth,s.margin,s.tip[0],s.tip[1],s.seated,s.forceN,...s.wrench,s.load,
-      ...(s.point??[null,null,null]),...s.q].join(",")));
+      ...(s.point??[null,null,null]),...s.q,...(s.joints??[])].join(",")));
   });
   return rows.join("\r\n")+"\r\n";
 }
 export function runJson(state,runs){
   return JSON.stringify({version:1,engine:"MuJoCo WASM 4.1.0",view:link(state),
     model:"fr3-probe.mjb",modelSha256:runs[0].modelSha256,fixture:state.fixture,
-    controlStepSeconds:.002,solverStepUs:state.step,triggerN:5,windowSampleSeconds:.01,
+    controlStepSeconds:.002,solverStepUs:state.step,windowSampleSeconds:.01,
+    ...(timed?{study,sensingStartSeconds:1.88,sampleAt:"start of control tick",
+      finalReading:"4 s endpoint is for display only",windowChannels:streams}:
+      {triggerN:5,sampleAt:"reported at end of control tick"}),
     units:{tip:"mm, socket frame",center:"mm, socket frame",basis:"row-major plug orientation in socket frame",
       depth:"mm",margin:"mm",forceN:"N",load:"N, sum of normal loads",point:"m, world frame",
       tare:"raw stationary bias, N and N m",wrench:"tared Fx Fy Fz in N, Tx Ty Tz in N mm",
       q:"rad",time:"s",shiftX:"mm",shiftY:"mm",predictions:"mm",impulseNs:"N s",
-      triggerTime:"s",peakTime:"s",window:"same channels as wrench, starting at 5 N trigger"},
+      triggerTime:"s",peakTime:"s",...(timed?{window:"see windowChannels",
+        joints:"target minus angle in mrad (1…7), then velocity in rad/s (1…7)"}:
+        {window:"same channels as wrench, starting at 5 N trigger"})},
     runs:runs.map(({summary,window,modelHashes,predictions,tare,trace},i)=>({
       case:i?"B":"A",controller:state.policies[i],modelHashes,summary,window,predictions,tare,trace}))});
 }
@@ -54,10 +61,10 @@ export function saveFigure(state,runs,cards){
   const theme=getComputedStyle(document.documentElement);
   const bg=theme.getPropertyValue("--page"),paper=theme.getPropertyValue("--panel");
   fill(bg,0,0,1800,1250);
-  label(t("FR3 / SIX-AXIS FORCE & TORQUE"),64,64,1190,37,palette.ink,750);
+  label(t(heading),64,64,1190,37,palette.ink,750);
   label((state.frame*.002).toFixed(3)+" s  ·  "+t({cut:"Cutaway",top:"Top view",gap:"Closest wall",arm:"Full arm"}[state.view]),
     1360,62,370,25,palette.muted);
-  label([coordinates(dxMm,dyMm),t("Clearance per side")+" "+clearanceMm.toFixed(2)+" mm",
+  label([coordinates(dxMm,dyMm),t("Clearance per side")+" "+gapLabel(clearanceMm)+" mm",
     t("Time constant")+" "+timeMs+" ms",t("Physics step")+" "+state.step/1000+" ms"].join("     /     "),
     64,120,1672,27,palette.muted);
   const projection=state.view==="top"||state.view==="gap";
@@ -84,7 +91,7 @@ export function saveFigure(state,runs,cards){
     }
   });
   fill(paper,64,754,1672,382);
-  const signal=channels[state.channel]+"  /  "+(state.channel<4?"N":"N·mm");
+  const signal=channels[state.channel]+"  /  "+unit(state.channel);
   label(signal,98,810,410,30,palette.ink,650);
   runs.forEach(({summary},i)=>{
     label((i?"B":"A")+"   "+t("Peak")+" |F|   "+summary.peakN.toFixed(1)+" N",690+520*i,810,500,25,i?palette.b:palette.a);
@@ -94,5 +101,5 @@ export function saveFigure(state,runs,cards){
   label("Mossland Physical Simulation Lab    /    MuJoCo WASM 4.1.0    /    "+t("Simulated contact forces"),
     64,1189,1660,24,palette.muted);
   label("fr3-probe.mjb    SHA-256   "+runs[0].modelSha256,64,1227,1660,19,palette.muted);
-  canvas.toBlob(blob=>download("fr3-probe.png","image/png",blob));
+  canvas.toBlob(blob=>download(downloadName+".png","image/png",blob));
 }

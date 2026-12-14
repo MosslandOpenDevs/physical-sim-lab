@@ -1,6 +1,7 @@
 import {palette} from "../../ui/colors.js";
 import {corners,projection,section} from "./geometry.js";
 import {dwellSteps,endStep,stepSeconds} from "./physics.js";
+import {timed} from "./profile.js";
 
 function sized(canvas){
   const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -135,8 +136,11 @@ export function aperture(canvas,sample,clearance,mode,sharedSpan){
 }
 
 export const channels=["|F|","Fx","Fy","Fz","Tx","Ty","Tz"];
+if(timed)for(const symbol of ["Δq","ω"])for(let j=1;j<=7;j++)channels.push(symbol+j);
+export const unit=i=>i<4?"N":i<7?"N·mm":i<14?"mrad":"rad/s";
+export const precision=i=>i<7?2:4;
 export function reading(sample,channel){
-  return channel===0?sample.forceN:sample.wrench[channel-1];
+  return channel===0?sample.forceN:channel<7?sample.wrench[channel-1]:sample.joints[channel-7];
 }
 export function spanFor(runs,zoom){
   const times=runs.map(r=>r.summary.triggerTime).filter(v=>v!==null);
@@ -156,7 +160,8 @@ export function graph(canvas,runs,channel,span,frame){
     low=Math.min(value,low);high=Math.max(value,high);
   }
   const range=high-low;
-  const step=Math.max(.1,10**Math.floor(Math.log10(Math.max(range,.1)))/2);
+  const minimum=channel<7 ? .1 : .0001;
+  const step=Math.max(minimum,10**Math.floor(Math.log10(Math.max(range,minimum)))/2);
   high=Math.max(step,Math.ceil(high/step)*step);
   low=Math.floor(low/step)*step;
   const y=value=>h-24-(h-43)*(value-low)/(high-low);
@@ -173,7 +178,7 @@ export function graph(canvas,runs,channel,span,frame){
   ctx.fillStyle=palette.muted;
   for(const level of new Set([low,high,low===0?high/2:0])){
     if(level===0&&low<0&&Math.min(Math.abs(y(0)-y(low)),Math.abs(y(0)-y(high)))<12)continue;
-    ctx.fillText(Number(level.toFixed(2)),40,y(level)+4);
+    ctx.fillText(Number(level.toFixed(precision(channel))),40,y(level)+4,40);
     ctx.fillRect(x(lo),y(level),w-78,.5);
   }
   ctx.textAlign="center";

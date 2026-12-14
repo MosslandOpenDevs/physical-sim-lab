@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-study="transfer">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FR3 joint sensing · Mossland Lab</title>
+<script src="../../ui/boot.js"></script>
+<link rel="preload" as="script" href="../../ui/messages.js">
+<script defer src="../../ui/messages.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../probe/probe.css">
+<link rel="stylesheet" href="transfer.css">
+<link rel="stylesheet" href="../../ui/theme.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="../probe/main.js"></script>
+</head>
+<body>
+<nav><a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
+  <div><a href="../probe/">Contact probe</a><a href="#observations">Signals</a><a href="#generalization">Results</a><a href="#protocol">Method</a><a href="data/fr3-transfer.zip" download>Data ZIP ↓</a></div>
+</nav>
+<main>
+<div class="heading">
+  <div><small>FR3 / JOINT SENSING</small><h1>Can the joints sense contact?</h1></div>
+  <div class="buttons switches">
+    <button data-inputs="Wrench">Force + torque</button>
+    <button data-inputs="Joints">Joints only</button>
+    <button data-inputs="Fusion">All signals</button>
+    <button id="share">Copy view link</button>
+  </div>
+</div>
+<p id="intro">Both arms probe for 240 ms. Compare training at 2 ms with a mix of 2, 1 and 0.5 ms. Neither group saw the 0.25 ms test step.</p>
+<button id="edit" aria-expanded="false" aria-controls="inputs"><span id="fixtureLabel"></span><b>Settings</b></button>
+<section id="inputs" class="pane" aria-label="Shared fixture">
+  <label>Clearance per side <select id="clearance"></select></label>
+  <label>Time constant <select id="tau"></select></label>
+  <label>Physics step <select id="step"></select></label>
+  <button id="flip">Switch 13 ↔ 23 ms</button>
+  <span class="xy"><label>X <select id="dx" aria-label="Offset X"></select></label><label>Y <select id="dy" aria-label="Offset Y"></select></label></span>
+  <a href="#atlas">Pick on map ↓</a>
+</section>
+<div class="status"><p id="note" role="status">Loading trial records…</p>
+  <div class="buttons modes" id="modes">
+    <button data-mode="cut" aria-pressed="true">Cutaway</button>
+    <button data-mode="top" aria-pressed="false">Top view</button>
+    <button data-mode="gap" aria-pressed="false">Closest wall</button>
+    <button data-mode="arm" aria-pressed="false">Full arm</button>
+    <button id="home" aria-label="Fit view" title="Fit view"><span>Fit view</span></button>
+  </div>
+</div>
+<div class="workspace">
+  <section id="comparison" aria-label="Paired trials" class="pending"></section>
+  <template id="card">
+    <article class="pane">
+      <header><b class="tag"></b><select class="policy"></select><span class="badge"></span></header>
+      <div class="scene">
+        <div class="viewport"></div>
+        <canvas class="aperture" aria-label="Inserted plug silhouette and nearest wall"></canvas>
+        <button class="insert" aria-label="Enlarge both projections"><canvas></canvas></button>
+        <span class="phase"></span><span class="flag"></span>
+      </div>
+      <dl>
+        <div><dt>Tip depth</dt><dd></dd></div><div><dt>Fit margin</dt><dd></dd></div><div><dt>Force norm</dt><dd></dd></div>
+      </dl>
+      <div class="action"><span>Final shift X / Y</span> <b></b></div>
+    </article>
+  </template>
+  <aside id="atlas" class="pane">
+    <div class="map-title"><h2>Offset map</h2><button id="next">Next split</button></div>
+    <div class="counts"><b class="a" id="countA"></b><b class="b" id="countB"></b></div>
+    <div class="square">
+      <div class="yaxis"><span>−3.75</span><span>Y</span><span>+3.75</span></div>
+      <div id="cells" role="group" aria-label="Matched X and Y offsets"></div>
+      <div class="xaxis"><span>−3.75</span><span>X</span><span>+3.75 mm</span></div>
+    </div>
+    <div class="key" id="key"></div>
+    <p id="readout" aria-live="polite"></p>
+    <div class="mini-study">
+      <b>Hold by physics step</b>
+      <div id="resolutions"></div>
+      <a href="#observations">Inspect the inputs ↓</a>
+    </div>
+  </aside>
+  <section id="signals" class="pane">
+    <div class="transport"><button id="play" disabled>Replay</button><output id="clock">4.000 s</output>
+      <input type="range" id="scrub" aria-label="Simulation time" min="0" max="2000" step="1" value="2000" disabled>
+      <select id="speed" aria-label="Playback speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+    </div>
+    <div class="event-row">
+      <button id="trigger" disabled>Start sensing</button><button id="inspect" aria-pressed="false" disabled>Inspect 240 ms</button>
+      <button class="peak a" disabled></button><button class="peak b" disabled></button><button id="end" disabled>4 s</button>
+    </div>
+    <div class="signal-title">
+      <label>Sensor <select id="channel" aria-label="Sensor channel"></select></label>
+      <span id="valueA" class="a"></span><span id="valueB" class="b"></span>
+      <span id="samples"></span><a href="#observations">20 signals ↓</a>
+    </div>
+    <canvas id="signal" aria-label="Sensor history. Use the replay slider to navigate."></canvas>
+  </section>
+</div>
+<p class="hint">The badge shows the final result. A red patch in the top view means that the plug overlaps a wall. A positive margin means the inserted part fits.</p>
+<section id="observations" class="pane">
+  <div class="map-title">
+    <div><small>25 SAMPLES / 10 ms APART</small><h2>What reaches the controller?</h2></div>
+    <div class="buttons"><a href="#signals">See the trace ↑</a><a href="#generalization">All 1,024 settings ↓</a></div>
+  </div>
+  <p>Pick a cell to move the replay to that reading. A filled dot means the controller uses that channel. Color shows the sign and intensity within each row.</p>
+  <div class="evidence">
+    <div>
+      <div class="field-key">
+        <b id="sensor-value" aria-live="polite">—</b>
+        <div><span>−</span><i></i><span>+</span></div>
+      </div>
+      <div id="field" aria-label="Probe readings" role="group"></div>
+      <p class="caption">F and T are the mount forces and torques. Δq is the target angle minus the measured angle. ω is joint velocity.</p>
+    </div>
+    <div class="aim">
+      <h3>Where did the correction aim?</h3>
+      <div id="aim"></div>
+      <div id="error-list"></div>
+      <p class="caption">The origin is the ideal correction. Small dots show the three training seeds. The dashed box shows the clearance for a perfectly aligned plug. The actual fit also depends on tilt and motion.</p>
+    </div>
+  </div>
+</section>
+<section class="pane" id="generalization">
+  <div class="map-title">
+    <div><small>1,024 MATCHED SETTINGS / EACH STEP</small><h2>Does mixing physics steps help?</h2></div>
+    <a href="#table">Selected settings ↓</a>
+  </div>
+  <p>Select a pair of bars to replay the comparison at your current offset. Each count covers the entire test grid. The 0.25 ms step was held out from all training and validation.</p>
+  <div class="bar-key"><b class="a">A · Trained at 2 ms</b><b class="b">B · Trained at 2, 1 and 0.5 ms</b></div>
+  <div id="pairs" aria-label="Hold counts by signal and physics step" role="group"></div>
+  <p id="pair-count" aria-live="polite"></p>
+  <p id="comparison-caveat">Training and testing here use the same simulation engine. A smaller step is a numerical check. It does not tell us how a physical robot would perform.</p>
+</section>
+<section class="pane" id="table">
+  <div class="map-title"><div><small>256 OFFSETS / SELECTED SETTINGS</small><h2>Which corrections hold?</h2></div>
+    <div class="buttons"><button id="csv" disabled>Trace CSV ↓</button><button id="json" disabled>Run JSON ↓</button><button id="figure" disabled>Save figure ↓</button></div>
+  </div>
+  <p>Choose A or B on a row to load that controller. Each rate uses all 256 offsets. The last column counts offsets where the final hold changes across four physics steps.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Controller results"><table>
+    <thead><tr><th>Compare</th><th>Controller</th><th>Held for 0.20 s</th><th>Final fit</th><th>P95 peak</th><th>Mean ∫|F| dt</th><th>Step-sensitive</th></tr></thead>
+    <tbody id="board"></tbody>
+  </table></div>
+  <div class="specific">
+    <h3>How consistent are the three fits?</h3>
+    <p>Each learned controller averages three corrections. The counts below replay each fit on its own at the same offset, clearance and time constant. The comparison always uses a 0.25 ms physics step.</p>
+    <p id="seedNote"></p>
+  </div>
+</section>
+<section id="protocol" class="pane">
+  <h2>How the experiment works</h2>
+  <div class="notes">
+    <div><h3>Same motion, different inputs</h3>
+      <p>The arm always probes at 1.880 s, even if it feels no force. Every 10 ms it records a reading, including both ends of the 240 ms window. The simulated wrist and joints follow the same trajectory until the correction.</p>
+      <p>The controller receives 6 force and torque channels, 14 joint channels, or all 20. It also knows the clearance. The socket offset, contact time constant and integration step are hidden.</p>
+    </div>
+    <div><h3>Same training budget</h3>
+      <p>Each model trains on 4,608 positions. Fixed uses 2 ms throughout. Mixed uses one of three integration steps at each position in equal proportions. All fits use the same 576 validation cases at 2 ms.</p>
+      <p>Each axis is tested from −3.75 to +3.75 mm in 0.50 mm steps. The test clearances, time constants and offsets are absent from training. The command period stays at 2 ms.</p>
+    </div>
+    <div><h3>What counts as a hold?</h3>
+      <p>The tip must reach 24 mm and the inserted segment must fit between all four walls at every 2 ms sample from 3.80 to 4.00 s. A late fit meets the criteria at 4 s but misses at least one earlier sample in this interval.</p>
+      <p>Repeat in place withdraws and tries again without shifting. Known offset gets the true correction. Both perform the same probe as the learned controllers.</p>
+    </div>
+  </div>
+  <div class="buttons"><a href="data/fr3-transfer.zip" download>Data ZIP ↓</a><a href="data/dt-250us.csv" download>0.25 ms CSV ↓</a>
+    <a href="data/manifest.json">Manifest</a><a href="data/SHA256SUMS">SHA-256</a>
+    <a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-transfer.md">Source &amp; protocol ↗</a>
+  </div>
+</section>
+</main>
+</body></html>

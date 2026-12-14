@@ -1,5 +1,5 @@
 // Run on a built site. See docs/display.md. Only hosted experiments are opened.
-const { chromium } = require("playwright");
+const {launch,mobile}=require("./check-browser.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -25,8 +25,8 @@ async function checkPages(browser) {
   for (const item of experiments) if (item.art) {
     pages.add(new URL(item.url, base+"explore/").href.slice(base.length));
   }
-  assert.equal(new Set([...pages].map(u=>u.split(/[?#]/)[0])).size,25);
-  const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  assert.equal(new Set([...pages].map(u=>u.split(/[?#]/)[0])).size,26);
+  const context = await browser.newContext({viewport:{width:390,height:844},...mobile(true)});
   for (const url of pages) {
     const p = await context.newPage();
     listen(p);
@@ -125,7 +125,7 @@ async function interactions(browser) {
 
 (async()=>{
   if (output) await fs.mkdir(output,{recursive:true});
-  const browser = await chromium.launch({executablePath:process.env.CHROME_BIN,args:["--enable-unsafe-swiftshader"]});
+  const browser = await launch();
   try {
     await interactions(browser);
     console.log("Interactive switching, filtering, evaluation and sharing OK");

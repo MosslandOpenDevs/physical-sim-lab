@@ -27,17 +27,17 @@ export function keyOf(f){
   return [f.clearanceMm,f.timeMs,f.dxMm,f.dyMm].join("/");
 }
 
-export function groupResults(rows){
+export function groupResults(rows,controllers=policies){
   const map=new Map();
   for(const row of rows){
     const key=keyOf(row);
     if(!map.has(key))map.set(key,{});
     const group=map.get(key);
-    if(!policies.includes(row.controller)||group[row.controller])throw new Error("Missing or duplicate policy");
+    if(!controllers.includes(row.controller)||group[row.controller])throw new Error("Missing or duplicate policy");
     group[row.controller]=row;
   }
   const groups=Array.from(map.values());
-  if(groups.some(group=>policies.some(name=>!group[name])))throw new Error("Incomplete comparison");
+  if(groups.some(group=>controllers.some(name=>!group[name])))throw new Error("Incomplete comparison");
   return groups;
 }
 

@@ -97,7 +97,17 @@ export function setupDirections(query,settings,refresh,download){
     slider.setAttribute("aria-valuetext",[label,"A",a.state,format(a[key]),"B",b.state,format(b[key])].join(" · "));
   }
   slider.oninput=measure.onchange=plot;
-  slider.onchange=()=>{match(settings[1],Number(slider.value)/10);refresh();};
+  // Some touch range controls emit input and pointerup but no change event.
+  // Commit once on release, keeping the live preview cheap while dragging.
+  const commit=()=>{
+    const magnitude=Number(slider.value)/10;
+    if(active&&magnitude!==settings[1].offset&&match(settings[1],magnitude))refresh();
+  };
+  slider.onchange=slider.onpointerup=commit;
+  slider.onpointercancel=()=>{
+    slider.value=Math.round(settings[1].offset*10);
+    plot();
+  };
   el("pairsCsv").onclick=()=>download(new Blob([pairCsv(pairs)],{type:"text/csv"}),
     "fr3-pairs-"+settings[1].controller+"-"+settings[1].timeMs+"ms.csv");
   toggle.onclick=()=>{

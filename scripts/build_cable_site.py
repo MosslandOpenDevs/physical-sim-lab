@@ -87,6 +87,7 @@ def main():
 
     build_research_bundle(output)
     build_probe_bundle(output)
+    build_probe_bundle(output, timed=True)
 
     vendor = output / "vendor"
     vendor.mkdir(exist_ok=True)

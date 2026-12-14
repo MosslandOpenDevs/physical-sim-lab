@@ -27,21 +27,24 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def dataset():
-    meta = json.loads((DATA / "observations.json").read_text())
-    blobs = {name: (DATA / name).read_bytes() for name in ("fixtures.csv", "windows.bin")}
+def dataset(directory=DATA, *, timed=False):
+    meta = json.loads((directory / "observations.json").read_text())
+    blobs = {name: (directory / name).read_bytes() for name in ("fixtures.csv", "windows.bin")}
     for name, data in blobs.items():
         if sha(data) != meta["files"][name]:
             raise ValueError("Observation hash mismatch for " + name)
     rows = list(csv.DictReader(io.StringIO(blobs["fixtures.csv"].decode())))
     rows = [r for r in rows if r["windowIndex"]]
     windows = np.frombuffer(blobs["windows.bin"], dtype="<f4").reshape(meta["shape"])
-    assert len(rows) == len(windows) and windows.shape[1:] == (2, 25, 6)
+    assert len(rows) == len(windows) and windows.shape[1:] == (2, 25, 20 if timed else 6)
     assert all(int(r["windowIndex"]) == i for i, r in enumerate(rows))
     assert all(r["split"] in ("train", "validation") for r in rows)
     assert all(int(r["timeMs"]) in (10, 20, 30) for r in rows)
-    assert all(float(r[k]) * 2 % 1 != 0 for r in rows for k in ("dxMm", "dyMm"))
-    assert np.array_equal(windows[:, 0, 0], windows[:, 1, 0])
+    grid = 4 if timed else 2
+    assert all(float(r[k]) * grid % 1 != 0 for r in rows for k in ("dxMm", "dyMm"))
+    assert all(float(r["clearanceMm"]) in (.25, .5, 1) for r in rows)
+    if not timed:
+        assert np.array_equal(windows[:, 0, 0], windows[:, 1, 0])
     train = np.array([r["split"] == "train" for r in rows])
     labels = np.array([[float(r["labelX"]), float(r["labelY"])] for r in rows], dtype="float32")
     clearance = np.array([[float(r["clearanceMm"])] for r in rows], dtype="float32")
@@ -56,6 +59,10 @@ def inputs(mode, windows, fit, clearance):
         samples[:, 1:] = 0
     if mode == "Axial":
         samples[:, :, [0, 1, 3, 4, 5]] = 0
+    return normalize(samples, fit, clearance)
+
+
+def normalize(samples, fit, clearance):
     raw = np.column_stack([samples.reshape(len(samples), -1), clearance])
     mean = raw[fit].mean(0, dtype="float64").astype("float32")
     std = raw[fit].std(0, dtype="float64").astype("float32")
@@ -72,13 +79,13 @@ def predict(model, inputs):
     return torch.clamp(state * SCALE, -5, 5)
 
 
-def train_flow(x, y, train, seed):
+def train_flow(x, y, train, seed, widths):
     torch.manual_seed(seed)
     network = nn.Sequential(
-        nn.Linear(WIDTHS[0], WIDTHS[1]), nn.SiLU(),
-        nn.Linear(WIDTHS[1], WIDTHS[2]), nn.SiLU(),
-        nn.Linear(WIDTHS[2], WIDTHS[3]), nn.SiLU(),
-        nn.Linear(WIDTHS[3], WIDTHS[4]),
+        nn.Linear(widths[0], widths[1]), nn.SiLU(),
+        nn.Linear(widths[1], widths[2]), nn.SiLU(),
+        nn.Linear(widths[2], widths[3]), nn.SiLU(),
+        nn.Linear(widths[3], widths[4]),
     )
     optimizer = torch.optim.AdamW(network.parameters(), lr=.002, weight_decay=.001)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, EPOCHS, eta_min=.0001)
@@ -119,36 +126,37 @@ def ridge(x, y, train):
     return [solution[:-1].T.numpy(), solution[-1].numpy()], predicted, {"alpha": 1.0}
 
 
-def main():
+def fit_models(directory, modes, widths, prepare, data, **metadata):
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
-    rows, windows, train, targets, clearance, observations = dataset()
+    _, windows, train, targets, clearance, observations = data
     validation_ids = np.flatnonzero(~train)
     meta = {"version": 1, "torch": str(torch.__version__), "numpy": str(np.__version__),
             "modelSha256": observations["modelSha256"], "inputs": observations["files"],
-            "flowWidths": WIDTHS, "flowSteps": STEPS, "actionScaleMm": SCALE,
-            "seeds": SEEDS, "models": {}, "validationChecks": validation_ids[:6].tolist()}
-    for mode in MODES + ["Ridge"]:
-        x, normalization = inputs(mode, windows, train, clearance)
+            "flowWidths": widths, "flowSteps": STEPS, "actionScaleMm": SCALE,
+            "seeds": SEEDS, "models": {}, "validationChecks": validation_ids[:6].tolist(), **metadata}
+    for mode in modes:
+        x, normalization = prepare(mode, windows, train, clearance)
+        assert x.shape[1] + 3 == widths[0] and torch.isfinite(x).all()
         group = []
-        for seed in SEEDS if mode in MODES else [None]:
+        for seed in SEEDS if mode != "Ridge" else [None]:
             if seed is None:
                 params, pred, info = ridge(x, targets, train)
             else:
-                params, pred, info = train_flow(x, targets, train, seed)
+                params, pred, info = train_flow(x, targets, train, seed, widths)
             delta = (pred - targets[~train]).norm(dim=1)
             params = normalization + params
             binary = b"".join(np.ascontiguousarray(t, dtype="<f4").tobytes() for t in params)
             name = mode.lower() + ("-" + str(seed) if seed is not None else "") + ".bin"
-            (DATA / name).write_bytes(binary)
+            (directory / name).write_bytes(binary)
             group.append({"seed": seed, "file": name, "sha256": sha(binary),
                           "bytes": len(binary), "validationMeanMm": delta.mean().item(),
                           "checks": pred[:6].tolist(), **info})
             print(name, "validation mean Euclidean error (mm)", round(delta.mean().item(), 5),
                   "epoch", info.get("epoch", "n/a"), flush=True)
         meta["models"][mode] = group
-    (DATA / "models.json").write_text(json.dumps(meta, indent=2) + "\n")
+    (directory / "models.json").write_text(json.dumps(meta, indent=2) + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    fit_models(DATA, MODES + ["Ridge"], WIDTHS, inputs, dataset())

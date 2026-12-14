@@ -1,11 +1,11 @@
-const {chromium}=require("playwright");
+const {launch,mobile}=require("./check-browser.cjs");
 const fs=require("node:fs/promises");
 const assert=require("node:assert/strict");
 const root=process.argv[2]||"http://127.0.0.1:8997/";
 const output=process.argv[3];
 const errors=[];
 async function check(browser,width,lang,theme){
-  const page=await browser.newPage({viewport:{width,height:width===1440?1070:880},isMobile:width<500,hasTouch:width<500});
+  const page=await browser.newPage({viewport:{width,height:width===1440?1070:880},...mobile(width<500)});
   const find=css=>page.locator(css);
   page.on("pageerror",e=>errors.push(e.message));
   page.on("console",m=>{if(m.type()==="error")errors.push(m.text().slice(0,180));});
@@ -68,7 +68,7 @@ async function check(browser,width,lang,theme){
 }
 (async()=>{
   if(output)await fs.mkdir(output,{recursive:true});
-  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:["--enable-unsafe-swiftshader"]});
+  const browser=await launch();
   try{
     await check(browser,1440,"en","dark");
     await check(browser,390,"ko","light");

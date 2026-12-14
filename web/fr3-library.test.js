@@ -1,0 +1,91 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {readFileSync} from "node:fs";
+import {collection,collections,describe,distribution,group,isWeight,metricKeys,metricNote,parseSheet,stepUs,subsetCsv,
+  trialLink,validPath,verdict} from "./public/lab/data/library.js";
+const insertion=["study.csv",...["continuous","train","test","bias"].map(n=>"feedback/"+n+".csv"),
+  ...[15,50,100].map(n=>"stress/sweep-"+n+".csv"),...[17,37,79,101].map(n=>"seeds/flow-"+n+".csv")];
+const instrumented=["scores.csv","dt-1000us.csv","dt-500us.csv","dt-250us.csv","seeds.csv","fixtures.csv"];
+const files={insertion,probe:instrumented,transfer:instrumented};
+const page=new URL("https://example.org/lab/data/");
+
+test("Only recognized relative data paths and experiment identifiers can be selected",()=>{
+  for(const path of ["../data.zip","https://host/a.bin","//host/file.json","path\\file.csv","a.csv?b","%2e%2e/t.csv","w.js"]){
+    assert.equal(validPath(path),false);
+  }
+  assert.equal(collection("missing"),collections[0]);
+  assert.equal(collection("probe").trial,"scores.csv");
+  assert.equal(collection("transfer").trial,"dt-250us.csv");
+  assert.equal(isWeight({path:"windows.bin"}),false);
+  assert.equal(isWeight({path:"sweep-17.bin"}),true);
+  assert.equal(group({path:"wrenchmix-37.bin"}),"Weights");
+  assert.equal(group({path:"native.json"}),"Checks");
+  assert.equal(describe({path:"jointsmix-37.bin"}),"Joints · mixed · seed 37");
+  assert.throws(()=>parseSheet("a,b\n1\n",{rows:1,columns:["a","b"]}),/Malformed/);
+  assert.throws(()=>parseSheet("a,b\n1,2\n",{rows:2,columns:["a","b"]}),/metadata/);
+});
+
+test("Distribution bins include their lower boundary and the last maximum, while blank values stay separate",()=>{
+  const rows=["-1","-0.5","0","0.5","1","","NaN"].map(value=>({value}));
+  const summary=distribution(rows,"value",4);
+  assert.deepEqual(summary.bins.map(x=>x.rows.length),[1,1,1,2]);
+  assert.deepEqual(summary.missing,rows.slice(-2));
+  assert.equal(summary.median,0);
+  assert.equal(distribution(rows.slice(0,2),"value").median,-.75);
+  assert.equal(distribution(rows.slice(2,3),"value").bins.length,1);
+  assert.equal(distribution([],"value").median,null);
+  assert.equal(distribution(rows.slice(-2),"value").n,0);
+});
+
+for(const source of collections)test("All "+source.key+" tables preserve rows, labels and exact replay links",()=>{
+  let n=0,playable=0;
+  for(const path of files[source.key]){
+    assert.ok(validPath(path));
+    const url=new URL("./public/lab/data/"+source.base+path,import.meta.url);
+    const csv=readFileSync(url,"utf8");
+    const lines=csv.trimEnd().split(/\r?\n/);
+    const sheet=parseSheet(csv,{path,rows:lines.length-1,columns:lines[0].split(",")});
+    const keys=metricKeys(sheet.fields);
+    assert.ok(keys.length);
+    for(const key of keys)assert.ok(metricNote(key,source));
+    const metric=sheet.fields.includes("marginMm")?"marginMm":keys[0];
+    const result=distribution(sheet.records,metric);
+    assert.equal(result.bins.reduce((s,b)=>s+b.rows.length,0)+result.missing.length,sheet.records.length);
+    for(const b of result.bins)for(const r of b.rows){
+      const v=Number(r[metric]);
+      assert.ok(v>=b.lo&&(b.last?v<=b.hi:v<b.hi));
+    }
+    assert.equal(subsetCsv(sheet,sheet.records).replaceAll("\r",""),lines.join("\n")+"\n");
+    for(const r of sheet.records){
+      n++;
+      assert.ok(verdict(r));
+      const href=trialLink(source,path,r);
+      if(["fixtures.csv","seeds.csv","feedback/train.csv"].includes(path)){assert.equal(href,null);continue;}
+      playable++;
+      const target=new URL(href,page);
+      assert.equal(target.origin,page.origin);
+      const query=target.searchParams;
+      if(source.key==="insertion"){
+        const controller=path.startsWith("seeds/")?"Flow "+path.match(/\d+/)[0]:r.controller;
+        assert.equal(query.get("ac"),controller);
+        assert.equal(query.get("offset")??query.get("a"),r.offset);
+        assert.equal(query.get("tau")??query.get("at"),r.timeMs);
+        if(r.friction){
+          assert.equal(query.get("study"),"stress");
+          assert.equal(query.get("mu"),r.friction);
+          assert.equal(query.get("tilt"),r.tiltDeg);
+        }
+        if(path.endsWith("bias.csv"))assert.equal(query.get("bias"),"0.75");
+      }else{
+        assert.equal(target.pathname,"/lab/"+source.key+"/");
+        assert.equal(query.get("a"),r.controller);
+        for(const [field,key] of [["x","dxMm"],["y","dyMm"],["c","clearanceMm"],["t","timeMs"]]){
+          assert.equal(query.get(field),r[key]);
+        }
+        assert.equal(Number(query.get("us")),stepUs(path,source));
+      }
+    }
+  }
+  assert.equal(n,{insertion:16605,probe:74544,transfer:56384}[source.key]);
+  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768}[source.key]);
+});

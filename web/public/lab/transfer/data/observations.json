@@ -1,0 +1,76 @@
+{
+  "study": "timed-probe-v1",
+  "engine": "MuJoCo WASM 4.1.0",
+  "model": "fr3-probe.mjb",
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "splitSeed": 260415,
+  "controlSeconds": 0.002,
+  "sensingStartSeconds": 1.8800000000000001,
+  "windowSeconds": 0.24,
+  "sampleSeconds": 0.01,
+  "sampleAlignment": "start of control interval",
+  "jointError": "target minus angle",
+  "layout": [
+    "windowIndex",
+    "trainingRegime",
+    "sample",
+    "channel"
+  ],
+  "shape": [
+    5184,
+    2,
+    25,
+    20
+  ],
+  "encoding": "float32 little-endian",
+  "trainingRegime": [
+    "2000us",
+    "mixedUs"
+  ],
+  "channels": [
+    "Fx_N",
+    "Fy_N",
+    "Fz_N",
+    "Tx_Nmm",
+    "Ty_Nmm",
+    "Tz_Nmm",
+    "error1_mrad",
+    "error2_mrad",
+    "error3_mrad",
+    "error4_mrad",
+    "error5_mrad",
+    "error6_mrad",
+    "error7_mrad",
+    "velocity1_rad_s",
+    "velocity2_rad_s",
+    "velocity3_rad_s",
+    "velocity4_rad_s",
+    "velocity5_rad_s",
+    "velocity6_rad_s",
+    "velocity7_rad_s"
+  ],
+  "rows": 5184,
+  "selection": {
+    "train": {
+      "fixtures": 4608,
+      "mixedSteps": {
+        "500": 1536,
+        "1000": 1536,
+        "2000": 1536
+      }
+    },
+    "validation": {
+      "fixtures": 576,
+      "mixedSteps": {
+        "500": 192,
+        "1000": 192,
+        "2000": 192
+      }
+    }
+  },
+  "validationRegime": "2000us",
+  "files": {
+    "fixtures.csv": "0bdae8b0ce1538d0da7a5512e187e5d414c7202837ddb3d5b2995b73d1a1e99b",
+    "windows.bin": "4bb9d6d6ca4a78f189b2fbb58010c1927712c0711e62bd6395084056f22eb5e7"
+  }
+}

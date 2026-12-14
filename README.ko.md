@@ -2,7 +2,7 @@
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
-[실험 34개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 35개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -37,11 +37,27 @@
 
 [모바일 실험 화면](docs/display/probe-ko.webp) · [벽과의 간격 확대](docs/display/probe-gap-ko.webp) · [네 가지 적분 간격 비교](docs/fr3-probe-stability.svg) · [모의 실험 69,360건과 센서 기록 내려받기](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/fr3-probe.zip) · [재현 방법](docs/fr3-probe.md)
 
+## 관절 정보만으로 소켓의 위치를 찾을 수 있을까요?
+
+[관절 감각 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?lang=ko)을 열면 왼쪽 플러그는 입구에서 0.27 mm 들어간 채 멈추고, 오른쪽 플러그는 25.98 mm까지 들어가 안착합니다. [적분 간격을 2 ms로 바꾸면](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?lang=ko&us=2000) 양쪽 모두 안착합니다. 두 팔은 보정 전까지 240 ms 동안 똑같이 움직이며 접촉을 탐색합니다.
+
+[![세 종류의 입력과 네 가지 적분 간격에서 고정 학습과 혼합 학습의 안착 유지 횟수를 비교한 그래프](docs/display/transfer-ko.svg)](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?lang=ko#generalization)
+
+학습에 쓰지 않은 0.25 ms에서 관절 정보만으로 안착을 유지한 경우는 1,024개 중 **24개에서 245개**로 늘었습니다. 적분 간격을 2 ms로 고정해 학습한 모델과 2, 1, 0.5 ms를 섞어 학습한 모델을 비교한 결과입니다. 관절과 손목 신호를 모두 썼을 때는 **6개에서 512개**로 늘었고, 손목의 힘·토크만 쓴 혼합 학습 모델은 **592개**에서 안착을 유지했습니다. 반대로 2 ms에서는 세 가지 입력 모두 고정 학습의 성적이 더 좋았습니다. 같은 시뮬레이터에서 적분 간격을 바꿔 본 결과이며, 실물 로봇의 성능은 확인하지 않았습니다.
+
+[20개 신호 중 하나를 골라 두 팔의 같은 시점 보기](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?lang=ko&a=Joints&b=JointsMix&ch=8&frame=1030&zoom=1#observations) · [모바일 화면](docs/display/transfer-ko.webp) · [발표용 그래프 예시](docs/display/transfer-figure-ko.webp) · [센서 기록 5,184쌍과 모의실험 51,200건](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/fr3-transfer.zip) · [실험 방법과 예시 선정 기준](docs/fr3-transfer.md)
+
 ## 착지 조건을 바꿔도 같은 제어기가 더 빠를까요?
 
 [![Go2 착지 1.8초 후 한쪽은 네 발로 서고 다른 쪽은 넘어진 장면](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ko)
 
 [Go2 착지 회복 지도](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ko)에서 낙하 자세 780개 중 하나를 고르세요. 높이 40 cm, 기울기 8°에서는 감쇠형 PD가 20 ms 빨랐지만 28°에서는 기준 PD가 38 ms 빨랐습니다. 두 제어기는 강성과 감쇠 이득이 모두 다릅니다. [시행 1,560건 내려받기](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [휴대폰 화면](docs/display/go2-ko.webp)
+
+## 실험 결과에서 3D 화면으로
+
+[안착을 유지한 512개 조건](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=transfer&file=dt-250us.csv&metric=marginMm&controller=FusionMix&result=Held#viewer)에서 플러그와 벽 사이의 최소 여유를 살펴보세요. 막대를 누르면 그 구간의 행만 남습니다. 각 행의 **3D**를 누르면 해당 조건이 왼쪽에 재생됩니다. 선택한 행만 CSV로 저장하거나, 받은 파일의 SHA-256이 공개된 값과 일치하는지 브라우저 안에서 확인할 수도 있습니다.
+
+[모바일 데이터 탐색 화면](docs/display/library-subset-ko.webp) · [6축 접촉 탐색 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=probe) · [관절·손목 센서 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=transfer)
 
 ## 직접 시험할 수 있는 질문
 

@@ -1,17 +1,14 @@
-import {clearances,offsets,policies,testTimes} from "./protocol.js";
-import {channels} from "./charts.js";
+import {clearances,columns,coordinates,defaults,gapLabel,mapSize,names,offsets,policies,
+  signed,testTimes,timed} from "./profile.js";
+import {channels,unit} from "./charts.js";
 import {category,pairedCounts,summarize} from "./results.js";
 
 const el=id=>document.getElementById(id);
-export const names={Straight:"Straight",Snapshot:"Single sample",Dwell:"Dwell",Axial:"Axial only",
-  Sweep:"Lateral probe",Ridge:"Ridge fit",Oracle:"Known offset"};
 export const steps=[2000,1000,500,250];
 const allowedViews=["cut","top","gap","arm"];
 const outcomes=["Neither held","Only A held","Only B held","Both held"];
 const symbols=["","A","B","+"];
 const choose=(value,list,fallback)=>list.includes(value)?value:fallback;
-const signed=n=>(n>0?"+":"")+n.toFixed(1);
-export const coordinates=(x,y)=>"X "+signed(x)+" mm · Y "+signed(y)+" mm";
 function append(parent,tag,content){
   const child=document.createElement(tag);
   parent.append(child);
@@ -32,10 +29,10 @@ export function initial(query){
   const distance=camera?.length===3?Math.hypot(...camera.map((v,i)=>v-target[i])):NaN;
   if(!Number.isFinite(distance)||(view==="arm"?distance<.32||distance>3.6:distance<45||distance>330))camera=null;
   return {
-    fixture:{dxMm:number("x",offsets,1),dyMm:number("y",offsets,2),clearanceMm:number("c",clearances,.5),
-      timeMs:number("t",testTimes,15)},
-    policies:[choose(query.get("a"),policies,"Dwell"),choose(query.get("b"),policies,"Sweep")],
-    step:number("us",steps,2000),view,frame:Number.isInteger(frame)&&frame>=0&&frame<=2000?frame:2000,
+    fixture:{dxMm:number("x",offsets,defaults.dxMm),dyMm:number("y",offsets,defaults.dyMm),
+      clearanceMm:number("c",clearances,defaults.clearanceMm),timeMs:number("t",testTimes,defaults.timeMs)},
+    policies:[choose(query.get("a"),policies,defaults.a),choose(query.get("b"),policies,defaults.b)],
+    step:number("us",steps,defaults.step),view,frame:Number.isInteger(frame)&&frame>=0&&frame<=2000?frame:2000,
     camera,channel:number("ch",channels.map((_,i)=>i),0),inspect:query.get("zoom")==="1",
     speed:number("speed",[.1,.25,.5,1],1),
   };
@@ -57,12 +54,12 @@ export function controls(state,refresh){
   const {fixture}=state;
   for(const [id,key,values] of [["clearance","clearanceMm",clearances],["tau","timeMs",testTimes],
       ["dx","dxMm",offsets],["dy","dyMm",offsets]]){
-    menu(el(id),values,n=>id==="tau"?n+" ms":(id==="clearance"?n.toFixed(2):signed(n))+" mm",fixture[key]);
+    menu(el(id),values,n=>id==="tau"?n+" ms":(id==="clearance"?gapLabel(n):signed(n))+" mm",fixture[key]);
     el(id).onchange=()=>{fixture[key]=Number(el(id).value);refresh();};
   }
   menu(el("step"),steps,n=>n/1000+" ms",state.step);
   el("step").onchange=()=>{state.step=Number(el("step").value);refresh();};
-  menu(el("channel"),channels.map((_,i)=>i),i=>channels[i]+(i<4?" · N":" · N·mm"),state.channel);
+  menu(el("channel"),channels.map((_,i)=>i),i=>channels[i]+" · "+unit(i),state.channel);
   el("speed").value=state.speed;
   el("edit").onclick=()=>{
     const expanded=el("edit").getAttribute("aria-expanded")==="true";
@@ -79,17 +76,28 @@ export function controls(state,refresh){
     get(".policy").onchange=()=>{state.policies[i]=get(".policy").value;refresh();};
     return {get,dd:card.querySelectorAll("dd"),label,card};
   });
-  el("flip").onclick=()=>{fixture.timeMs=fixture.timeMs===15?25:15;refresh();};
+  el("flip").onclick=()=>{fixture.timeMs=fixture.timeMs===testTimes[0]?testTimes[1]:testTimes[0];refresh();};
   function preset(a,x,y,c){
     Object.assign(fixture,{dxMm:x,dyMm:y,clearanceMm:c,timeMs:15});
     state.policies=[a,"Sweep"];
     Object.assign(state,{step:2000,frame:2000,inspect:false});
     refresh();
   }
-  el("tight").onclick=()=>preset("Dwell",.5,-3,.25);
-  el("axial").onclick=()=>preset("Axial",4,.5,.5);
+  if(timed){
+    for(const button of document.querySelectorAll("[data-inputs]")){
+      const a=button.dataset.inputs;
+      button.onclick=()=>{state.policies=[a,a+"Mix"];refresh();};
+    }
+  }else{
+    el("tight").onclick=()=>preset("Dwell",.5,-3,.25);
+    el("axial").onclick=()=>preset("Axial",4,.5,.5);
+  }
   function sync(){
-    el("fixtureLabel").textContent=fixture.clearanceMm.toFixed(2)+" mm · τ "+fixture.timeMs+
+    for(const button of document.querySelectorAll("[data-inputs]")){
+      const a=button.dataset.inputs;
+      button.setAttribute("aria-pressed",String(state.policies[0]===a&&state.policies[1]===a+"Mix"));
+    }
+    el("fixtureLabel").textContent=gapLabel(fixture.clearanceMm)+" mm · τ "+fixture.timeMs+
       " ms · Δt "+state.step/1000+" ms\n"+coordinates(fixture.dxMm,fixture.dyMm);
     el("dx").value=fixture.dxMm;
     el("dy").value=fixture.dyMm;
@@ -107,8 +115,8 @@ export function controls(state,refresh){
 export function renderTables(groups,selected,state,refresh){
   const [a,b]=state.policies;
   const counts=pairedCounts(groups,a,b);
-  el("countA").textContent="A · "+(counts[1]+counts[3])+"/289";
-  el("countB").textContent="B · "+(counts[2]+counts[3])+"/289";
+  el("countA").textContent="A · "+(counts[1]+counts[3])+"/"+mapSize;
+  el("countB").textContent="B · "+(counts[2]+counts[3])+"/"+mapSize;
   el("key").replaceChildren();
   counts.forEach((count,i)=>{
     const cell=append(el("key"),"div","");
@@ -141,8 +149,9 @@ export function renderTables(groups,selected,state,refresh){
     if(current===i)readout.textContent=desc;
     button.onpointerenter=button.onfocus=()=>{readout.textContent=desc;};
     button.onkeydown=event=>{
-      const col=i%17;
-      const move={ArrowLeft:col?-1:0,ArrowRight:col<16?1:0,ArrowUp:-17,ArrowDown:17,Home:-col,End:16-col}[event.key];
+      const col=i%columns;
+      const move={ArrowLeft:col?-1:0,ArrowRight:col+1<columns?1:0,ArrowUp:-columns,ArrowDown:columns,
+        Home:-col,End:columns-1-col}[event.key];
       if(move===undefined)return;
       event.preventDefault();
       const to=buttons[i+move];
@@ -174,11 +183,11 @@ export function renderTables(groups,selected,state,refresh){
       };
     }
     append(tr,"th",names[name]).scope="row";
-    append(tr,"td",summary.held+" / 289").style.setProperty("--rate",summary.held/2.89+"%");
-    append(tr,"td",summary.seated+" / 289");
+    append(tr,"td",summary.held+" / "+mapSize).style.setProperty("--rate",100*summary.held/mapSize+"%");
+    append(tr,"td",summary.seated+" / "+mapSize);
     append(tr,"td",summary.p95PeakN.toFixed(1)+" N");
     append(tr,"td",summary.meanImpulseNs.toFixed(2)+" N·s");
-    append(tr,"td",rows.filter(r=>r.stepMask!==0&&r.stepMask!==15).length+" / 289");
+    append(tr,"td",rows.filter(r=>r.stepMask!==0&&r.stepMask!==15).length+" / "+mapSize);
   }
   el("resolutions").replaceChildren();
   steps.forEach((us,i)=>{
@@ -194,5 +203,6 @@ export function renderTables(groups,selected,state,refresh){
     button.onclick=()=>{state.step=us;refresh();};
   });
   const votes=[selected[a].votes,selected[b].votes].map(n=>n===null?"—":n+" / 3");
-  el("seedNote").textContent="Single-seed holds at 2 ms · A "+votes[0]+" · B "+votes[1];
+  const label=timed?"Single-seed holds at 0.25 ms":"Single-seed holds at 2 ms";
+  el("seedNote").textContent=label+" · A "+votes[0]+" · B "+votes[1];
 }

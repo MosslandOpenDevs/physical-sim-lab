@@ -23,7 +23,7 @@ function radicalInverse(index,base){
 
 // A deterministic low-discrepancy design. Keep both coordinates off the test
 // grid, even after rounding to micrometres, and never reuse a training pair.
-export function fittingFixtures(){
+export function fittingFixtures(excludeMicrometres=500){
   const rows=[],seen=new Set();
   let i=0;
   for(const split of ["train","validation"]){
@@ -33,7 +33,7 @@ export function fittingFixtures(){
         i++;
         const [x,y]=[2,3].map(base=>Math.round(9000*radicalInverse(i,base)-4500));
         const key=x+"/"+y;
-        if(x%500===0||y%500===0||seen.has(key))continue;
+        if(x%excludeMicrometres===0||y%excludeMicrometres===0||seen.has(key))continue;
         seen.add(key);
         rows.push({id:i,split,clearanceMm,timeMs,dxMm:x/1000,dyMm:y/1000});
         remaining--;

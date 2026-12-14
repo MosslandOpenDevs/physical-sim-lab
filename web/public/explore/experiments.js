@@ -31,6 +31,7 @@ const live=[
   [industry,"Wafer transfer","wafer-transfer"],[industry,"Automotive fixture fit","fixture-fit"],
 ];
 export const experiments=[
+  [robot,dynamics,"FR3 sensor transfer","Compare joint signals, wrist sensing and both together at an unseen integration step.","lab/transfer/","transfer"],
   [robot,dynamics,"FR3 contact probe","Change the socket position and compare seven controllers using six-axis sensor traces.","lab/probe/","probe"],
   [robot,dynamics,"FR3 insertion microscope","Compare 909 trials, scrub contact loads and export joint trajectories.","lab/","microscope"],
   [robot,dynamics,"FR3 contact policy test","Test fixed, affine and flow matching corrections on unseen offsets and biased observations.","lab/?study=policy","policy"],

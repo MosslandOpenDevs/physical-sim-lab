@@ -6,6 +6,9 @@ on:
       - .github/workflows/cable-sweep-pages.yml
       - web/**
       - scripts/build_cable_site.py
+      - scripts/probe_bundle.py
+      - scripts/verify_lab_downloads.py
+      - docs/fr3-*.md
       - scripts/build_open_robots.py
       - scripts/build_g1_policy.py
       - scenes/rack-cable-cases/interactive.xml
@@ -36,6 +39,8 @@ jobs:
       - name: Verify browser simulation models
         run: node --test web/*.test.js
       - run: python3 scripts/build_cable_site.py _site
+      - name: Check research archives against the source files
+        run: python3 scripts/verify_lab_downloads.py --site _site
       - name: Evaluate Go2 landing leaderboard
         run: |
           node web/run-landing-board.js _site/robots/landing/leaderboard.json

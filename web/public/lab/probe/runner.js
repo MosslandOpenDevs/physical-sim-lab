@@ -1,6 +1,6 @@
 import {keyOf} from "./results.js";
 
-export function createRunner(){
+export function createRunner(timed=false){
   let worker,sequence=0,local;
   const pending=new Map(),recent=new Map();
   try{
@@ -25,13 +25,13 @@ export function createRunner(){
         return await new Promise((resolve,reject)=>{
           const id=++sequence;
           pending.set(id,{resolve,reject});
-          worker.postMessage({id,request});
+          worker.postMessage({id,request,timed});
         });
       }catch(error){
         if(worker)throw error;
       }
     }
-    const run=await (local??=import("./engine.js").then(m=>m.engine()));
+    const run=await (local??=import("./engine.js").then(m=>m.engine(timed)));
     return run(request);
   }
   return (fixture,controller,substeps=1)=>{

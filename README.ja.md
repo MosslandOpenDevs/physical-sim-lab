@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[34件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[35件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -37,11 +37,27 @@
 
 [タブレット幅の表示例](docs/display/probe-ja.webp) · [4種類の積分刻みで比較](docs/fr3-probe-stability.svg) · [69,360試行の結果とセンサー波形をダウンロード](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/fr3-probe.zip) · [再現手順](docs/fr3-probe.md)
 
+## 関節の情報だけで差し込み口を見つけられるか
+
+[関節センサー実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?lang=ja)を開くと、左のプラグは入口から0.27 mmのところで止まり、右は25.98 mmまで入ってその位置を保ちます。[積分刻みを2 msに切り替える](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?lang=ja&us=2000)と、今度は両方とも挿入を維持できます。補正に入るまでの240 ms、左右のアームは同じ動きで差し込み口を探ります。
+
+[![入力信号3種類と積分刻み4種類の組み合わせで、挿入を維持できた回数を比較したグラフ](docs/display/transfer-ja.svg)](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?lang=ja#generalization)
+
+学習時の積分刻みを2 msに固定した場合と、2、1、0.5 msの3種類を混ぜた場合を比較しました。学習に使わなかった0.25 msで評価すると、関節の情報だけで挿入を維持できたケースは、全1,024条件のうち**24条件から245条件**に増えました。関節と手首の両方を使うと**6条件から512条件**に増え、手首の力とトルクだけを使う混合学習モデルでは**592条件**で維持できました。一方、2 msで評価すると、どの入力でも固定して学習したモデルが上回りました。同じシミュレーター内で数値計算の影響を調べた結果です。実機での性能は未検証です。
+
+[20種類の信号から1つを選び、同じ時刻の動きを左右で確認](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?lang=ja&a=Joints&b=JointsMix&ch=8&frame=1030&zoom=1#observations) · [タブレットでの表示例](docs/display/transfer-ja.webp) · [入力と補正量の画面](docs/display/transfer-inputs-ja.webp) · [計測データ5,184組と51,200試行の結果](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/fr3-transfer.zip) · [実験方法と表示例の選び方](docs/fr3-transfer.md)
+
 ## 着地条件が変わると、順位も変わるか
 
 [![落下開始から1.8秒後。左は4本の脚で立ち、右は転倒しています。](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ja)
 
 [Go2の着地回復マップ](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ja)で780通りの初期姿勢から1つを選びます。高さ40 cm、傾き8°では減衰重視のPDが20 ms先に安定しましたが、28°では基準PDが38 ms先に安定しました。2つの制御器は剛性と減衰のゲインが両方とも異なります。[1,560件の試行記録](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [タブレット表示](docs/display/go2-ja.webp)
+
+## 集計結果から3Dでの再生へ
+
+[挿入を維持できた512条件](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=transfer&file=dt-250us.csv&metric=marginMm&controller=FusionMix&result=Held#viewer)について、プラグと壁の最小すきまを調べられます。棒グラフを選ぶと、その範囲に該当する行だけが残ります。各行の**3D**を押すと、左側にその条件の試行が表示されます。選択した行だけをCSVで保存したり、ダウンロードしたファイルのSHA-256をブラウザ内で照合したりすることもできます。
+
+[データの絞り込み画面](docs/display/library-subset-ja.webp) · [6軸接触探索のデータ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=probe) · [関節と手首のデータ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=transfer)
 
 ## 次に試せること
 

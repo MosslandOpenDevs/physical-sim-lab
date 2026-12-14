@@ -1,5 +1,5 @@
 // Optional browser regression check. Use the Playwright setup in docs/insertion.md.
-const {chromium}=require("playwright");
+const {launch,mobile}=require("./check-browser.cjs");
 const assert=require("node:assert/strict");
 const fs=require("node:fs/promises");
 const path=require("node:path");
@@ -17,7 +17,7 @@ const png=async(page,name,target)=>{
 };
 async function exercise(browser,width,lang,theme){
   const p=await browser.newPage({viewport:{width,height:width===1440?1230:920},
-    acceptDownloads:true,isMobile:width===390,hasTouch:width===390});
+    acceptDownloads:true,...mobile(width===390)});
   const errors=[];
   p.on("pageerror",error=>errors.push(error.message));
   p.on("response",r=>{if(r.status()>=400)errors.push(r.url()+" "+r.status());});
@@ -174,7 +174,7 @@ async function degrade(browser){
 }
 (async()=>{
   if(captures)await fs.mkdir(captures,{recursive:true});
-  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:["--enable-unsafe-swiftshader"]});
+  const browser=await launch();
   try{
     for(const options of [[1440,"en","dark"],[390,"ko","light"],[768,"ja","dark"]])await exercise(browser,...options);
     await degrade(browser);

@@ -2,6 +2,7 @@ import {createReach} from "../../robots/reach/physics.js";
 import {measurePose} from "./geometry.js";
 
 export const stepSeconds=.002, endStep=2000, dwellSteps=120, stride=5;
+export const clockStep=940;
 const smooth=v=>v*v*(3-2*v);
 const clip=v=>Math.max(0,Math.min(1,v));
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -38,7 +39,7 @@ export async function createProbe(bytes,{substeps=1}={}){
   }
   function configure({dxMm,dyMm,clearanceMm,timeMs}){
     if(![dxMm,dyMm].every(x=>Number.isFinite(x)&&Math.abs(x)<=5)||
-      ![.25,.5,1,2].includes(clearanceMm)||![10,15,20,25,30].includes(timeMs))
+      ![.25,.375,.5,.75,1,2].includes(clearanceMm)||![10,13,15,20,23,25,30].includes(timeMs))
       throw new Error("Unknown probe fixture");
     for(let i=0;i<model.ngeom;i++){
       const name=mj.mj_id2name(model,mj.mjtObj.mjOBJ_GEOM.value,i)??"";
@@ -87,8 +88,9 @@ export async function createProbe(bytes,{substeps=1}={}){
     }
     return {load,point};
   }
-  function run(fixture,{mode="direct",correct=null,record=false,observeOnly=false,commands=false}={}){
+  function run(fixture,{mode="direct",correct=null,record=false,observeOnly=false,commands=false,clocked=false}={}){
     if(!["direct","hold","probe"].includes(mode))throw new Error("Unknown probe mode");
+    if(clocked&&mode!=="probe")throw new Error("Timed study requires the probe path");
     if(mode!=="direct"&&!correct&&!observeOnly)throw new Error("Missing correction policy");
     const {origin,tare}=configure(fixture);
     const bias=data.qfrc_bias.slice();
@@ -97,6 +99,16 @@ export async function createProbe(bytes,{substeps=1}={}){
     const trace=[],window=[];
     const poses=record?new Float64Array((endStep+1)*model.ngeom*12):null;
     let trigger=null,start=0,shift=null,path=null,peakN=0,peakStep=0,impulseNs=0,stable=null,last;
+    // The timed study begins on the same control tick for every trial. It
+    // never consults the wrist sensor to decide when to collect observations.
+    if(clocked){
+      trigger=clockStep;
+      start=80*clip((clockStep-125)/1250);
+    }
+    function jointState(){
+      const error=Array.from(data.qpos,(q,j)=>(data.ctrl[j]-q)*1000);
+      return error.concat(Array.from(data.qvel));
+    }
     function capture(step,phase,wrench,forceN,contact){
       const offset=step*model.ngeom*12;
       poses.set(data.geom_xpos,offset);
@@ -110,7 +122,7 @@ export async function createProbe(bytes,{substeps=1}={}){
     for(let step=0;step<endStep;step++){
       let phase="Approach",position=80*clip((step-125)/1250);
       let first=plan.positions,second=first,blend=0;
-      if(trigger!==null&&mode!=="direct"){
+      if(trigger!==null&&step>=trigger&&mode!=="direct"){
         const elapsed=step-trigger;
         const age=elapsed-dwellSteps;
         if(age<0){
@@ -144,6 +156,8 @@ export async function createProbe(bytes,{substeps=1}={}){
       }
       // Keep command updates, bias sampling and sensor sampling on the same
       // 2 ms clock at every resolution. Hold inputs over the shorter substeps.
+      const sampling=clocked&&step>=clockStep&&step<=clockStep+dwellSteps&&(step-clockStep)%stride===0;
+      const joints=clocked&&(record||sampling)?jointState():null;
       mj.mj_step(model,data);
       bias.set(data.qfrc_bias);
       const index=step+1;
@@ -151,12 +165,17 @@ export async function createProbe(bytes,{substeps=1}={}){
       const contact=record?contacts():null;
       for(let sub=1;sub<substeps;sub++)mj.mj_step(model,data);
       const forceN=magnitude(wrench);
-      if(forceN>peakN){peakN=forceN;peakStep=index;}
+      // mj_step evaluates the wrench before integration. Align the new
+      // clocked traces exactly with the joint readings at the interval start.
+      // The original threshold study timestamps the end of the readout tick.
+      const sampleStep=clocked?step:index;
+      if(clocked&&record)Object.assign(trace[step],{joints,phase,wrench,forceN,...contact});
+      if(forceN>peakN){peakN=forceN;peakStep=sampleStep;}
       impulseNs+=forceN*stepSeconds;
       if(trigger===null&&forceN>5){trigger=index;start=position;}
-      if(trigger!==null&&index-trigger<=dwellSteps&&(index-trigger)%stride===0){
-        window.push(wrench);
-        if(index===trigger+dwellSteps&&mode!=="direct"){
+      if(trigger!==null&&sampleStep>=trigger&&sampleStep-trigger<=dwellSteps&&(sampleStep-trigger)%stride===0){
+        window.push(clocked?wrench.concat(joints):wrench);
+        if(sampleStep===trigger+dwellSteps&&mode!=="direct"){
           if(observeOnly)break;
           // This is the entire learned-policy interface. No simulator state or
           // hidden fixture offset is available through the observation.
@@ -179,6 +198,12 @@ export async function createProbe(bytes,{substeps=1}={}){
     if(!observeOnly&&Math.abs(data.time-endStep*stepSeconds)>1e-8)throw new Error("Unexpected simulation duration");
     const triggerTime=trigger===null?null:trigger*stepSeconds;
     if(observeOnly)return {window,triggerTime};
+    if(clocked&&record){
+      // A final display-only reading at 4 s, outside the left Riemann sum.
+      mj.mj_forward(model,data);
+      const wrench=tare.map((v,i)=>(data.sensordata[i]-v)*(i<3?1:1000));
+      Object.assign(trace[endStep],{joints:jointState(),wrench,forceN:magnitude(wrench),...contacts()});
+    }
     const {depth,margin,tip,seated}=last;
     const held=stable===1900;
     const outcome=held?"Held":seated?"Late":depth<24?"Shallow":"Interference";

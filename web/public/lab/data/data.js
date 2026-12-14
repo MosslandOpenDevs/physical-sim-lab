@@ -1,59 +1,188 @@
+import {collection,collections,describe,digest,group,isWeight,validPath} from "./library.js";
+import {viewer} from "./viewer.js";
+
 const id=name=>document.getElementById(name);
 const tag=(name,text)=>Object.assign(document.createElement(name),{textContent:text});
 const format=value=>value.toLocaleString("en-US");
-const titles={
-  "study.csv":"Direct and search","feedback/continuous.csv":"Continuous withdrawal",
-  "feedback/train.csv":"Teacher demonstrations","feedback/test.csv":"Nominal observations",
-  "feedback/bias.csv":"Centroid bias +0.75 mm",
-};
-function title(item){
-  if(item.group==="Weights")return "Flow network · seed "+item.seed;
-  if(item.group==="Tilt")return "Wrist tilt · μ "+Number(item.path.match(/\d+/)[0])/100;
-  if(item.group==="Seeds")return "Flow trials · seed "+item.path.match(/\d+/)[0];
-  return titles[item.path];
-}
-function row(item){
+const url=new URL(location.href);
+let active,manifest,request=0,check=0,archiveHash;
+const inspector=viewer(url);
+window.addEventListener("moss:display",()=>{
+  const current=new URL(location.href);
+  for(const key of ["lang","theme"])if(current.searchParams.has(key))url.searchParams.set(key,current.searchParams.get(key));
+});
+
+function row(item,source){
   const line=tag("article","");
   const details=tag("details","");
-  const summary=tag("summary",title(item));
-  summary.append(tag("span",item.path));
+  const summary=tag("summary",describe(item,source));
+  const path=tag("span",item.path);
+  path.setAttribute("translate","no");
+  summary.append(path);
   details.append(summary,tag("code","SHA-256   "+item.sha256));
-  if(item.columns)details.append(tag("p",item.columns.join(" · ")));
+  if(item.columns){
+    const columns=tag("p",item.columns.join(" · "));
+    columns.setAttribute("translate","no");
+    details.append(columns);
+  }
   const info=tag("div","");
-  info.append(tag("strong",item.rows?format(item.rows)+" rows":"Weights"),
+  const ext=item.path.split(".").at(-1).toUpperCase();
+  info.append(tag("strong",item.rows?format(item.rows)+" rows":isWeight(item)?"Weights":ext),
     tag("span",(item.bytes/1024).toFixed(1)+" KiB"));
-  const download=tag("a",item.rows?"CSV ↓":"JSON ↓");
+  const actions=tag("div","");
+  if(item.rows){
+    const preview=tag("button","Inspect");
+    preview.onclick=()=>inspector.open(item,source);
+    actions.append(preview);
+  }
+  const download=tag("a",ext+" ↓");
   download.setAttribute("download",item.path.split("/").at(-1));
   download.setAttribute("aria-label","Download "+item.path);
-  download.href="../"+item.path;
-  line.append(details,info,download);
+  download.href=source.base+item.path;
+  actions.append(download);
+  line.append(details,info,actions);
   return line;
 }
-try{
-  const m=await (await fetch("manifest.json")).json();
-  id("status").textContent=m.engine+" · "+m.duration+" s per trial · Simulated contact and control data";
-  id("total").textContent=format(m.rows);
-  id("tables").textContent=m.files.filter(r=>r.rows).length;
-  id("models").textContent=m.files.filter(r=>r.seed).length;
-  id("steps").textContent=m.stepSeconds*1000+" ms";
-  id("hash").textContent=m.modelSha256;
-  const groups=["All",...new Set(m.files.map(r=>r.group))];
-  function select(group){
-    const url=new URL(location.href);
-    for(const button of id("filters").children)button.setAttribute("aria-pressed",button.dataset.key===group);
-    id("files").replaceChildren(...m.files.filter(file=>group==="All"||file.group===group).map(row));
-    if(group==="All")url.searchParams.delete("group");
-    else url.searchParams.set("group",group);
+function filters(source,m){
+  const groups=["All",...new Set(m.files.map(group))];
+  function select(current){
+    for(const button of id("filters").children)button.setAttribute("aria-pressed",button.dataset.key===current);
+    id("files").replaceChildren(...m.files.filter(file=>current==="All"||group(file)===current).map(item=>row(item,source)));
+    if(current==="All")url.searchParams.delete("group");
+    else url.searchParams.set("group",current);
     history.replaceState(null,"",url);
   }
-  for(const group of groups){
-    const filter=tag("button",group);
-    filter.dataset.key=group;
-    filter.onclick=()=>select(group);
+  for(const name of groups){
+    const filter=tag("button",name);
+    filter.dataset.key=name;
+    filter.onclick=()=>select(name);
     id("filters").append(filter);
   }
-  const selected=new URL(location.href).searchParams.get("group");
-  select(groups.includes(selected)?selected:"All");
-}catch{
-  id("status").textContent="Manifest unavailable. Use the ZIP link above for the offline copy.";
+  const requested=url.searchParams.get("group");
+  select(groups.includes(requested)?requested:"All");
 }
+function questions(source){
+  const probe=source.key==="probe",first=source.key==="insertion";
+  id("original").hidden=!first;
+  id("questions").hidden=first;
+  id("questions").replaceChildren();
+  if(first)return;
+  const choices=probe?[
+    ["15 ↔ 25 ms","When does the ranking reverse?","Inspect the gap at the closest wall.","?t=25&view=gap"],
+    ["240 ms","What does the wrist measure?","Trace the torque during the lateral probe.","?t=25&zoom=1&ch=5&frame=981&speed=0.1"],
+    ["2 ↔ 1 ms","Does a shorter step matter?","Change the physics step without changing the sensor period.","?us=1000&t=25"],
+  ]:[
+    ["14 / 20","Can joint errors replace force sensing?","Select one reading to inspect the corresponding arm pose.","?a=Joints&b=JointsMix&frame=1030&ch=8&zoom=1#observations"],
+    ["0.25 ms","Which training regime holds more often?","Compare all 1,024 settings at each physics step.","#generalization"],
+    ["3 × 6","Do all three models agree?","Inspect the individual seed results at the same offset.","#table"],
+  ];
+  for(const [hint,title,explanation,path] of choices){
+    const link=tag("a","");
+    link.href="../"+source.key+"/"+path;
+    link.append(tag("small",hint),tag("h3",title+" →"),document.createTextNode(explanation));
+    id("questions").append(link);
+  }
+}
+function clearVerification(){
+  check++;
+  id("local").value="";
+  id("local").disabled=true;
+  id("checked").textContent="";
+  id("digest").hidden=true;
+  id("digest").textContent="";
+  archiveHash=null;
+}
+id("local").onchange=async()=>{
+  const file=id("local").files?.[0];
+  const token=++check;
+  id("digest").hidden=true;
+  if(!file){id("checked").textContent="";return;}
+  if(!crypto.subtle){id("checked").textContent="Use HTTPS or localhost to check file hashes.";return;}
+  if(file.size>96*1024*1024){
+    id("checked").textContent="This file is larger than any file in this study.";
+    return;
+  }
+  id("checked").textContent="Calculating SHA-256…";
+  try{
+    const hash=await digest(await file.arrayBuffer());
+    if(token!==check)return;
+    const item=manifest.files.find(entry=>entry.sha256===hash);
+    const match=hash===archiveHash?active.archive+".zip":item?.path;
+    id("digest").hidden=false;
+    id("digest").textContent=[match,hash].filter(Boolean).join("   ");
+    id("checked").textContent=match?"Match. This copy has the published checksum.":"No match in this study. Check the selected archive and file.";
+  }catch{
+    if(token===check)id("checked").textContent="The file could not be checked.";
+  }
+};
+
+async function choose(source,initial=false){
+  const token=++request;
+  active=source;
+  clearVerification();
+  if(!initial){
+    url.searchParams.delete("group");
+    url.hash="";
+    inspector.close();
+  }
+  if(source.key==="insertion")url.searchParams.delete("set");
+  else url.searchParams.set("set",source.key);
+  history.replaceState(null,"",url);
+  for(const button of id("studies").children)button.setAttribute("aria-pressed",String(button.dataset.set===source.key));
+  id("download").href=source.directory+source.archive+".zip";
+  id("sums").href=source.directory+"SHA256SUMS";
+  id("manifest").href=source.directory+"manifest.json";
+  id("card").href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/"+source.card+".md";
+  id("open").href=source.key==="insertion"?"../":"../"+source.key+"/";
+  id("inspect").disabled=true;
+  id("files").replaceChildren();
+  id("filters").replaceChildren();
+  for(const name of ["total","tables","models","steps","hash"])id(name).textContent="—";
+  id("status").textContent="Loading the data manifest…";
+  questions(source);
+  try{
+    const [reply,checksum]=await Promise.all([fetch(id("manifest").href),fetch(id("sums").href)]);
+    if(!reply.ok)throw new Error("Manifest missing");
+    const m=await reply.json();
+    const sum=checksum.ok?(await checksum.text()).split("  ")[0]:"";
+    if(token!==request)return;
+    if(!m.files.every(item=>validPath(item.path)&&/^[0-9a-f]{64}$/.test(item.sha256)))throw new Error("Invalid manifest");
+    const base=source.key==="insertion";
+    id("label-total").textContent=base?"Trial rows":"Evaluation runs";
+    id("label-steps").textContent=base?"Simulation step":"Physics steps";
+    id("status").textContent=m.engine+" · 4 s per trial · Simulated contact and control data";
+    id("total").textContent=format(base?m.rows:m.runs);
+    id("tables").textContent=m.files.filter(r=>r.rows).length;
+    id("models").textContent=m.files.filter(isWeight).length;
+    id("steps").textContent=base?m.stepSeconds*1000+" ms":m.stepMicroseconds.length;
+    id("hash").textContent=m.modelSha256;
+    manifest=m;
+    archiveHash=sum;
+    id("local").disabled=!/^[0-9a-f]{64}$/.test(sum);
+    if(id("local").disabled)id("checked").textContent="Archive checksum unavailable.";
+    filters(source,m);
+    id("inspect").disabled=false;
+    id("inspect").onclick=()=>inspector.open(m.files.find(item=>item.path===source.trial),source);
+    const selected=m.files.find(item=>item.rows&&item.path===url.searchParams.get("file"));
+    if(selected)await inspector.open(selected,source,true);
+    else if(url.searchParams.has("file"))inspector.close();
+    if(token===request&&["#viewer","#files-title","#verify"].includes(url.hash)){
+      document.querySelector(url.hash)?.scrollIntoView();
+    }
+  }catch{
+    if(token===request)id("status").textContent="Manifest unavailable. Use the ZIP link above for the offline copy.";
+  }
+}
+for(const source of collections){
+  const button=tag("button","");
+  button.dataset.set=source.key;
+  const thumb=tag("img","");
+  thumb.src="../../explore/art/"+source.image+".webp";
+  thumb.alt="";
+  const copy=tag("div","");
+  copy.append(tag("b",source.title),tag("span",source.description));
+  button.append(thumb,copy);
+  button.onclick=()=>{if(active!==source)choose(source);};
+  id("studies").append(button);
+}
+await choose(collection(url.searchParams.get("set")),true);

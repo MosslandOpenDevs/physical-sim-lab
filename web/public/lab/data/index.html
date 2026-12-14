@@ -11,33 +11,66 @@
 </head>
 <body>
 <nav><a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
-<div><a href="../probe/">Contact probe</a><a href="../">Microscope</a><a href="../?study=policy">Policies</a><a href="../?study=stress">Tilt atlas</a></div></nav>
+<div><a href="../">Microscope</a><a href="../probe/">Contact probe</a><a href="../transfer/">Joint sensing</a><a href="#files-title">Files</a></div></nav>
 <main>
 <div class="title"><div><small>SIMULATION DATA &nbsp; / &nbsp; FRANKA FR3</small><h1>Insertion data library</h1></div>
-<div class="actions"><a class="primary" href="fr3-research.zip" download>Download ZIP ↓</a><a href="manifest.json">Manifest</a><a href="SHA256SUMS" download>SHA-256</a></div></div>
+<div class="actions"><a id="download" class="primary" href="fr3-research.zip" download>Download ZIP ↓</a>
+<a id="manifest" href="manifest.json">Manifest</a><a id="sums" href="SHA256SUMS" download>SHA-256</a></div></div>
+<p>Choose a study, filter a table and open a trial in 3D. Each archive includes data, trained weights, checksums and a guide.</p>
+<div id="studies" role="group" aria-label="Research datasets"></div>
+<noscript><a href="../probe/data/fr3-probe.zip" download>Probe ZIP ↓</a> · <a href="../transfer/data/fr3-transfer.zip" download>Joint ZIP ↓</a></noscript>
 <p id="status" role="status">Loading the data manifest…</p>
 <div class="overview">
-<div><b id="total">—</b><span>Trial rows</span></div>
+<div><b id="total">—</b><span id="label-total">Trial rows</span></div>
 <div><b id="tables">—</b><span>CSV files</span></div>
 <div><b id="models">—</b><span>Weight files</span></div>
-<div><b id="steps">—</b><span>Simulation step</span></div>
+<div><b id="steps">—</b><span id="label-steps">Simulation step</span></div>
 </div>
-<section class="extra"><div><small>NEW / SIX-AXIS SENSING</small><h2>Contact probe data</h2>
-<p>A separate archive includes paired sensor windows, 13 fitted models and 69,360 simulated runs across controller and integration settings.</p></div>
-<div class="actions"><a href="../probe/">Open study →</a><a href="../probe/data/fr3-probe.zip" download>Probe ZIP ↓</a><a href="../probe/data/manifest.json">Manifest</a></div></section>
-<section><h2>Start with a question</h2>
-<div class="questions">
+<div class="actions shortcuts"><button id="inspect" disabled>Inspect trials ↓</button><a id="open" href="../">Open study →</a>
+<a id="card" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-data.md">Data card and verification script ↗</a><a href="#verify">Check a download ↓</a></div>
+<section id="viewer" hidden>
+  <div class="title"><div><small id="filename" translate="no"></small><h2>Explore the table</h2></div>
+    <div class="actions"><button id="subset" disabled>Filtered CSV ↓</button><button id="share" disabled>Copy view link</button><button id="close">Close</button></div>
+  </div>
+  <p id="load" role="status"></p>
+  <div id="preview" hidden>
+    <div class="selectors">
+      <label>Measurement <select id="metric"></select></label>
+      <label>Controller <select id="controller"></select></label>
+      <label>Result <select id="result"></select></label>
+      <button id="reset">Reset filters</button>
+    </div>
+    <p class="quiet" id="meaning"></p>
+    <div class="numbers">
+      <div><span>Rows in view</span><b id="count"></b></div>
+      <div><span>Median</span><b id="median"></b></div>
+      <div><span>Range</span><b id="range"></b></div>
+      <div><span>Missing values</span><button id="missing">0</button></div>
+    </div>
+    <div id="plot" role="group" aria-label="Distribution of the selected measurement"></div>
+    <div class="sides"><span id="start"></span><span id="selection" role="status"></span><span id="end"></span></div>
+    <p class="quiet">Select a bar to isolate that range. Select it again to clear it. The median and range exclude blank values.</p>
+    <div tabindex="0" class="scroll" role="region" aria-label="Filtered results"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+    <div class="pages"><button id="previous">Previous</button><output id="cursor"></output><button id="next">Next</button></div>
+    <p id="replay-note" class="quiet"></p>
+  </div>
+</section>
+<section id="prompts"><h2>Start with a question</h2>
+<div class="questions" id="original">
 <a href="../?a=3.3&b=3.3&bc=Search"><small>01 &nbsp; / &nbsp; RECOVERY</small><h3>Does search rescue a stall? →</h3>Pair the Direct and Search rows by offset and time constant.</a>
 <a href="../?study=policy&ac=Affine&bc=Flow&bias=0.75"><small>02 &nbsp; / &nbsp; SENSOR BIAS</small><h3>Does the ranking reverse? →</h3>Compare the same model and grid with and without centroid bias.</a>
 <a href="../?study=stress&replicas=1"><small>03 &nbsp; / &nbsp; REPLICATION</small><h3>Does the seed matter? →</h3>Compare the same physical settings across five training runs.</a>
-</div></section>
-<section><div class="title"><h2>Files</h2><div class="actions" id="filters"></div></div>
+</div>
+<div id="questions" class="questions" hidden></div>
+</section>
+<section><div class="title"><h2 id="files-title">Files</h2><div class="actions" id="filters"></div></div>
 <p>Expand a file for its checksum and columns. Rows include repeated conditions. Keep matched trials together when splitting the data.</p>
 <div id="files"></div>
 </section>
-<section><h2>Use and verify</h2>
-<p>These are deterministic simulations on one square socket. There is no hardware calibration. The ZIP includes the summary tables, weights, manifest, data card and license. For the raw 2 ms time series, open a comparison and select <b>Download A/B traces</b>.</p>
+<section id="verify"><h2>Check a downloaded file</h2>
+<p>Choose the ZIP or an individual data file from the selected study. The browser calculates its SHA-256 locally. Your file stays on this device.</p>
+<input type="file" id="local" aria-label="Downloaded file" disabled>
+<p role="status" id="checked"></p><code id="digest" hidden></code>
 <p>Robot binary SHA-256</p><code id="hash"></code>
-<p><a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-data.md">Data card and verification script ↗</a></p>
-</section>
+<p>All three studies use simulated contact. There is no hardware calibration.</p></section>
 </main></body></html>

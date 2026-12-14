@@ -1,13 +1,14 @@
 import {initial,link,controls,renderTables} from "./controls.js";
 import {parseResults,groupResults,keyOf,verify} from "./results.js";
 import {createRunner} from "./runner.js";
-import {aperture,graph,spanFor,reading,gapSpan} from "./charts.js";
+import {aperture,graph,spanFor,reading,gapSpan,unit,precision} from "./charts.js";
 import {download,traceCsv,runJson,saveFigure} from "./export.js";
+import {timed,policies,mapSize,downloadName} from "./profile.js";
 
 const el=name=>document.getElementById(name);
 const state=initial(new URLSearchParams(location.search));
 const {cards,sync}=controls(state,refresh);
-const simulate=createRunner();
+const simulate=createRunner(timed);
 const slices=new Map();
 const phaseLabels={Dwell:"Dwell",Explore:"Probing",Approach:"Approach",Withdraw:"Withdrawing",
   Shift:"Correcting",Reinsert:"Inserting again"};
@@ -19,6 +20,7 @@ const sign=value=>(value>0?"+":"")+value.toFixed(2);
 let generation=0,runs=[],animation=null,ready=false,stages=null,loadGraphics;
 let startFrame=0,started=0;
 const span=()=>spanFor(runs,state.inspect);
+const analysis=timed?(await import("../transfer/analysis.js")).setup(state,refresh,seek):null;
 
 async function loadStages(){
   try{
@@ -88,12 +90,13 @@ function draw(){
     if(close)aperture(get(".aperture"),sample,fixture.clearanceMm,view,gapSpan(runs,frame));
     else stages?.[i].draw(run,frame,fixture.clearanceMm,lift);
     if(view==="cut")aperture(get(".insert canvas"),sample,fixture.clearanceMm,"inset");
-    el("value"+label).textContent=label+" "+reading(sample,channel).toFixed(2)+(channel<4?" N":" N·mm");
+    el("value"+label).textContent=label+" "+reading(sample,channel).toFixed(precision(channel))+" "+unit(channel);
   });
   graph(el("signal"),runs,channel,[lo,hi],frame);
   const trigger=runs[0].summary.triggerTime;
   const count=trigger===null?null:Math.max(0,Math.min(25,1+Math.floor((frame-Math.round(trigger*500))/5)));
   el("samples").textContent=count===null?"No trigger":"Samples · "+count+"/25";
+  analysis?.track(frame,channel);
 }
 function pause(){
   cancelAnimationFrame(animation);
@@ -127,12 +130,12 @@ function togglePlay(){
   animation=requestAnimationFrame(tick);
 }
 function readSlice(fixture,step){
-  const id=[Math.round(fixture.clearanceMm*100),fixture.timeMs,step].join("-");
+  const id=[Math.round(fixture.clearanceMm*(timed?1000:100)),fixture.timeMs,step].join("-");
   if(slices.has(id))return slices.get(id);
   const request=fetch("slices/"+id+".csv").then(async response=>{
     if(!response.ok)throw new Error("Missing matched trials");
-    const groups=groupResults(parseResults(await response.text()));
-    if(groups.length!==289)throw new Error("Incomplete offset map");
+    const groups=groupResults(parseResults(await response.text()),policies);
+    if(groups.length!==mapSize)throw new Error("Incomplete offset map");
     return groups;
   }).catch(error=>{slices.delete(id);throw error;});
   slices.set(id,request);
@@ -142,6 +145,7 @@ function readSlice(fixture,step){
 async function refresh(){
   const token=++generation;
   ready=false;pause();sync();
+  analysis?.clear();
   const fixture={...state.fixture},picked=[...state.policies];
   const step=state.step;
   el("comparison").classList.add("pending");
@@ -161,7 +165,8 @@ async function refresh(){
   try{
     const groups=await readSlice(fixture,step);
     if(token!==generation)return;
-    group=groups.find(g=>keyOf(g.Straight)===keyOf(fixture));
+    group=groups.find(g=>keyOf(g[policies[0]])===keyOf(fixture));
+    if(!group)throw new Error("Unknown fixture");
     renderTables(groups,group,state,refresh);
     el("cells").inert=false;
     cards.forEach((card,i)=>rowInfo(card,group[picked[i]]));
@@ -183,6 +188,7 @@ async function refresh(){
       button.onclick=()=>jump(Math.round(runs[i].summary.peakTime*500));
     });
     ready=true;
+    analysis?.show(runs);
     pause();draw();
     el("note").textContent=!stages?"WebGL unavailable. The projections and sensor traces still work.":
       runs[0].summary.triggerTime===null?"Neither trace crossed 5 N. No correction was triggered.":
@@ -237,8 +243,8 @@ el("share").onclick=async()=>{
   try{await navigator.clipboard.writeText(url);el("note").textContent="View link copied.";}
   catch{el("note").textContent="Copy the updated URL from the address bar.";}
 };
-el("csv").onclick=()=>download("fr3-probe.csv","text/csv",traceCsv(state,runs));
-el("json").onclick=()=>download("fr3-probe.json","application/json",runJson(state,runs));
+el("csv").onclick=()=>download(downloadName+".csv","text/csv",traceCsv(state,runs));
+el("json").onclick=()=>download(downloadName+".json","application/json",runJson(state,runs));
 el("figure").onclick=()=>{pause();draw();saveFigure(state,runs,cards);};
 window.addEventListener("moss:display",draw);
 const observer=new ResizeObserver(draw);

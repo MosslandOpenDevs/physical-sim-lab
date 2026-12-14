@@ -1,0 +1,177 @@
+// DOM-free helpers used by the archive browser and its round-trip tests.
+import {names} from "../probe/profile.js";
+
+export const collections=[
+  {key:"insertion",directory:"",base:"../",archive:"fr3-research",card:"fr3-data",trial:"study.csv",
+    image:"microscope",title:"Insertion and tilt",description:"Offsets, sensor bias, wrist tilt and friction."},
+  {key:"probe",directory:"../probe/data/",base:"../probe/data/",archive:"fr3-probe",card:"fr3-probe",trial:"scores.csv",
+    image:"probe",title:"Six-axis contact probe",description:"Contact-triggered sensing and seven controllers."},
+  {key:"transfer",directory:"../transfer/data/",base:"../transfer/data/",archive:"fr3-transfer",card:"fr3-transfer",
+    trial:"dt-250us.csv",image:"transfer",title:"Joint and wrist sensing",description:"Twenty signals at four integration steps."},
+];
+export const collection=key=>collections.find(c=>c.key===key)??collections[0];
+export const policy=name=>names[name]??name;
+const modes=["Snapshot","Dwell","Axial","Sweep","Joints","JointsMix","Wrench","WrenchMix","Fusion","FusionMix"];
+const fixedTitles={
+  "study.csv":"Direct and search","feedback/continuous.csv":"Continuous withdrawal",
+  "feedback/train.csv":"Teacher demonstrations","feedback/test.csv":"Nominal observations",
+  "feedback/bias.csv":"Centroid bias +0.75 mm","fixtures.csv":"Fitting positions",
+  "windows.bin":"Paired observation windows","models.json":"Training and model checks",
+  "observations.json":"Observation layout","native.json":"Native replay checks",
+  "overview.json":"Matched hold counts","seeds.csv":"Individual model trials","ridge.bin":"Ridge fit",
+};
+
+export function validPath(path){
+  return typeof path==="string"&&/^(?:[\w-]+\/)*[\w-]+\.(csv|json|bin)$/.test(path);
+}
+export const isWeight=item=>item.group==="Weights"||(item.path.endsWith(".bin")&&item.path!=="windows.bin");
+export function group(item){
+  if(item.group)return item.group;
+  if(isWeight(item))return "Weights";
+  if(["fixtures.csv","windows.bin","observations.json"].includes(item.path))return "Training";
+  if(item.path==="seeds.csv")return "Seeds";
+  if(item.path.endsWith(".csv"))return "Evaluation";
+  return "Checks";
+}
+export function stepUs(file,source){
+  if(file==="seeds.csv")return source.key==="transfer"?250:2000;
+  return Number(file.match(/^dt-(\d+)us\.csv$/)?.[1]??2000);
+}
+export function describe(item,source){
+  if(fixedTitles[item.path])return fixedTitles[item.path];
+  if(item.group==="Weights")return "Flow network · seed "+item.seed;
+  if(item.group==="Tilt")return "Wrist tilt · μ "+Number(item.path.match(/\d+/)[0])/100;
+  if(item.group==="Seeds")return "Flow trials · seed "+item.path.match(/\d+/)[0];
+  if(item.path.endsWith(".bin")){
+    const [,input,seed]=item.path.match(/^([a-z]+)-(\d+)\.bin$/)??[];
+    const mode=modes.find(m=>m.toLowerCase()===input);
+    if(mode)return policy(mode)+" · seed "+seed;
+  }
+  if(item.rows)return "Physics step · "+stepUs(item.path,source)/1000+" ms";
+  return item.path;
+}
+
+// The published CSVs are generated without quoting or embedded commas.
+// Keep original strings for lossless subset export. Never parse uploaded files.
+export function parseSheet(content,item){
+  const lines=content.trimEnd().split(/\r?\n/);
+  const header=lines.shift();
+  if(lines.length!==item.rows||item.columns.join(",")!==header)throw new Error("Table metadata mismatch");
+  const fields=header.split(",");
+  const records=lines.map((line,i)=>{
+    const values=line.split(",");
+    if(values.length!==fields.length)throw new Error("Malformed result row");
+    const row={row:i+1,line};
+    for(let j=0;j<fields.length;j++)row[fields[j]]=values[j];
+    return row;
+  });
+  return {header,records,fields};
+}
+export const metricLabels={
+  peakN:"Peak force · N",depthMm:"Final depth · mm",lateralMm:"Lateral error · mm",
+  marginMm:"Fit margin · mm",impulseNs:"Force integral · N·s",offset:"Offset · mm",
+  dxMm:"X · mm",dyMm:"Y · mm",clearanceMm:"Clearance per side · mm",
+  tiltDeg:"Wrist tilt · °",contactTime:"First contact · s",triggerTime:"Start sensing · s",
+  peakTime:"Peak time · s",timeMs:"Time constant · ms",shiftX:"Shift X · mm",shiftY:"Shift Y · mm",
+  correctionMm:"Correction · mm",centroidMm:"Centroid · mm",stableFrom:"Stable from · s",
+  tipX:"Tip X · mm",tipY:"Tip Y · mm",triggerN:"Trigger load · N",attempt:"Retry count",
+  friction:"Sliding friction",mixedUs:"Mixed training step · µs",labelX:"Target X · mm",labelY:"Target Y · mm",
+};
+// Column names are shared across studies, but some sensors and clocks differ.
+export function metricNote(metric,source){
+  const base=source.key==="insertion";
+  switch(metric){
+    case "peakN":case "peakTime":return base?"Peak load is the sum of plug contact normals.":
+      "Peak force is the norm of the tared force at the plug mount.";
+    case "depthMm":return "Depth is measured from the socket entrance to the tip center at 4 s. Negative values mean the tip is still outside.";
+    case "lateralMm":return "Final distance from the plug center to the socket axis. Seating requires 2 mm or less.";
+    case "marginMm":return "Gap to the nearest wall at 4 s. A negative value means overlap. A blank means no part of the plug is inside.";
+    case "impulseNs":return base?"Sum of normal contact loads integrated over the four-second trial.":
+      "Integral of the force magnitude at the plug mount, sampled every 2 ms.";
+    case "offset":return "Signed lateral offset of the target path from the socket axis.";
+    case "dxMm":case "dyMm":return "Nominal plug position minus socket center in the socket frame.";
+    case "tipX":case "tipY":return "Tip center relative to the socket axis at 4 s.";
+    case "clearanceMm":return "Gap on each side when the plug is centered and square to the opening.";
+    case "tiltDeg":return "Commanded wrist rotation about its local Y axis.";
+    case "contactTime":return "First time the sum of normal contact loads exceeds 0.05 N.";
+    case "triggerTime":return source.key==="transfer"?"Sensing starts at 1.880 s for every trial, even without contact.":
+      "First time the force at the plug mount exceeds 5 N. A blank means the threshold was never crossed.";
+    case "timeMs":return "MuJoCo contact time constant for the plug and socket walls.";
+    case "shiftX":case "shiftY":case "correctionMm":return "Signed correction to the target path. A blank means no correction was issued.";
+    case "centroidMm":return "Contact position along the plug’s X axis, weighted by normal load.";
+    case "triggerN":return "Normal load recorded when the controller chose a correction.";
+    case "stableFrom":return "Start of the last uninterrupted seated interval ending at 4 s. A blank means the plug finished unseated.";
+    case "attempt":return "Number of retries after the first approach.";
+    case "friction":return "Sliding friction coefficient on the plug and all four socket walls.";
+    case "mixedUs":return "Integration step assigned to this sample for mixed-step training.";
+    case "labelX":case "labelY":return "Target correction used for fitting. Its sign is opposite to the initial offset.";
+    default:throw new Error("Unknown measurement");
+  }
+}
+export function metricKeys(fields){
+  return Object.keys(metricLabels).filter(name=>fields.includes(name));
+}
+export function verdict(r){
+  if(r.state)return r.state;
+  if(r.outcome)return {Held:"Held",Late:"Late fit",Shallow:"Too shallow",Interference:"Wall overlap"}[r.outcome];
+  if(r.held)return r.held==="true"?"Held":"Missed";
+  if(r.seated)return r.seated==="true"?"Seated":"Not seated";
+  return r.split==="train"?"Training":"Validation";
+}
+export function distribution(rows,field,bins=12){
+  const measured=[],missing=[];
+  let min=Infinity,max=-Infinity;
+  const numbers=[];
+  for(const r of rows){
+    const v=Number(r[field]);
+    if(r[field]===""||!Number.isFinite(v)){missing.push(r);continue;}
+    measured.push(r);
+    numbers.push(v);
+    min=Math.min(min,v);
+    max=Math.max(max,v);
+  }
+  numbers.sort((a,b)=>a-b);
+  const n=measured.length;
+  if(!n)return {bins:[],min:null,max:null,n,missing,median:null};
+  const count=min===max?1:bins;
+  const size=(max-min)/count;
+  const buckets=Array.from({length:count},(_,i)=>({
+    lo:min+size*i,hi:i===count-1?max:min+size*(i+1),rows:[],last:i===count-1,
+  }));
+  for(const r of measured){
+    const value=Number(r[field]);
+    const index=buckets.findIndex(bin=>bin.last||value<bin.hi);
+    buckets[index].rows.push(r);
+  }
+  const median=(numbers[Math.floor((n-1)/2)]+numbers[Math.floor(n/2)])/2;
+  return {bins:buckets,min,max,n,missing,median};
+}
+export function subsetCsv(sheet,rows){
+  return [sheet.header,...rows.map(row=>row.line),""].join("\r\n");
+}
+
+// Never substitute an ensemble replay for a single model's score.
+export function trialLink(source,file,r){
+  if(file==="seeds.csv"||!r.controller||r.controller==="Teacher")return null;
+  const url=(base,params)=>base+"?"+new URLSearchParams(params);
+  if(source.key!=="insertion"){
+    const timed=source.key==="transfer";
+    const defaults=timed?["Fusion","FusionMix"]:["Dwell","Sweep"];
+    return url("../"+source.key+"/",{x:r.dxMm,y:r.dyMm,c:r.clearanceMm,t:r.timeMs,us:stepUs(file,source),
+      a:r.controller,b:defaults[r.controller===defaults[1]?0:1]});
+  }
+  if(file==="study.csv"||file==="feedback/continuous.csv"){
+    return url("../",{a:r.offset,b:r.offset,at:r.timeMs,bt:r.timeMs,ac:r.controller,bc:r.controller==="Direct"?"Search":"Direct"});
+  }
+  const state={offset:r.offset,tau:r.timeMs,ac:r.controller,bc:r.controller==="Flow"?"Fixed":"Flow"};
+  if(file.startsWith("feedback/"))return url("../",{study:"policy",...state,bias:file.endsWith("bias.csv")?0.75:0});
+  if(file.startsWith("seeds/")){
+    const seed=Number(file.match(/\d+/)[0]);
+    Object.assign(state,{replicas:1,ac:"Flow "+seed,bc:"Flow 1731"});
+  }
+  return url("../",{study:"stress",...state,tilt:r.tiltDeg,mu:r.friction});
+}
+export async function digest(bytes){
+  const hash=await crypto.subtle.digest("SHA-256",bytes);
+  return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,"0")).join("");
+}

@@ -15,8 +15,9 @@ async function read(path,expected){
   return bytes;
 }
 
-export async function engine(){
-  const manifest=await read("data/models.json");
+export async function engine(timed=false){
+  const folder=timed?"../transfer/data/":"data/";
+  const manifest=await read(folder+"models.json");
   const bytes=await read("../../robots/assets/fr3-probe.mjb",manifest.modelSha256);
   const probe=await createProbe(new Uint8Array(bytes));
   const geometry=copyGeometry(probe.mujoco,probe.model);
@@ -24,13 +25,13 @@ export async function engine(){
   return async ({fixture,controller,substeps=1})=>{
     if(manifest.models[controller]&&!models[controller]){
       models[controller]=await Promise.all(manifest.models[controller].map(async item=>{
-        const buffer=await read("data/"+item.file,item.sha256);
+        const buffer=await read(folder+item.file,item.sha256);
         return decodePolicy(controller,buffer,manifest);
       }));
     }
     const engine=substeps===1?probe:await createProbe(new Uint8Array(bytes),{substeps});
     try{
-      const result=evaluate(engine,fixture,controller,models,true);
+      const result=evaluate(engine,fixture,controller,models,true,false,timed);
       const modelHashes=(manifest.models[controller]??[]).map(m=>m.sha256);
       return {...result,geometry,modelHashes,modelSha256:manifest.modelSha256};
     }finally{if(engine!==probe)engine.dispose();}

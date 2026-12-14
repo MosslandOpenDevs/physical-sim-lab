@@ -1,5 +1,5 @@
 // Optional browser check. See docs/insertion.md for setup and artifact paths.
-const {chromium}=require("playwright");
+const {launch,mobile}=require("./check-browser.cjs");
 const assert=require("node:assert/strict");
 const fs=require("node:fs/promises");
 const path=require("node:path");
@@ -11,7 +11,7 @@ const capture=async (page,name,options={})=>{
 };
 async function check(browser,width){
   const page=await browser.newPage({viewport:{width,height:width===1440?1100:860},
-    isMobile:width===390,hasTouch:width===390,acceptDownloads:true});
+    ...mobile(width===390),acceptDownloads:true});
   const errors=[];
   page.on("pageerror",e=>errors.push(e.message));
   const find=selector=>page.locator(selector);
@@ -146,7 +146,7 @@ async function check(browser,width){
   await noOverflow();
   await page.goto(base+"explore/");
   await find("#cards a").first().waitFor();
-  assert.equal(await find("#cards a").count(),34);
+  assert.equal(await find("#cards a").count(),35);
   await noOverflow();
   await page.evaluate(async()=>{
     for(const img of document.images){
@@ -170,7 +170,7 @@ async function check(browser,width){
 }
 (async()=>{
   if(output) await fs.mkdir(output,{recursive:true});
-  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:["--enable-unsafe-swiftshader"]});
+  const browser=await launch();
   try{
     for(const width of [1440,390,768])await check(browser,width);
   }finally{await browser.close();}

@@ -4,7 +4,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 34 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Six-axis probe](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Reproduce locally](#reproduce)
+**[Explore 35 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Joint sensing](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/) · [Six-axis probe](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -64,6 +64,20 @@ Across 150 nonzero pairs, the Direct controller changed failure category in **13
 
 [See the four-step comparison](docs/fr3-probe-stability.svg) · [Inspect the sensing window](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?t=25&zoom=1&ch=5&frame=981&speed=0.1) · [Full arm](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?view=arm&frame=932) · [Protocol and checks](docs/fr3-probe.md) · [Download paired sensor windows, 13 fits and 69,360 simulation runs](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/fr3-probe.zip)
 
+## FR3 joint sensing
+
+**[Can the arm find the opening from joint signals alone?](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/)** Watch both arms probe for 240 ms. The plug on the left stops 0.27 mm inside the opening. The one on the right reaches 25.98 mm. Switch the physics step from 0.25 to [2 ms](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?us=2000) and both hold.
+
+[![Two FR3 controllers at the same hidden socket position. At the held-out step, the fixed-step model stalls while the mixed-step model holds.](docs/display/transfer-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/)
+
+[Select a joint reading](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?a=Joints&b=JointsMix&ch=8&frame=1030&zoom=1#observations) to jump to that time in both replays. The dots beside the 20 signals identify the inputs each controller uses. The plot shows how far each prediction missed the ideal correction.
+
+[![Twenty measured signals, the fourteen active joint inputs and the spread of predictions from three training seeds.](docs/display/transfer-inputs-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?a=Joints&b=JointsMix&ch=8&frame=1030&zoom=1#observations)
+
+At the unseen 0.25 ms step, mixing integration steps during training raised joint-only holds from **24 to 245 of 1,024**. With all signals the count went from **6 to 512**. Wrist sensing alone reached **592** with mixed training. At 2 ms all three fixed-step models held more often. These are matched results in one simulator. The [data card](docs/fr3-transfer.md) explains how the opening example was selected and why individual outcomes still change at fine steps.
+
+[Compare all four steps](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/#generalization) · [Light figure](docs/fr3-transfer-light.svg) · [Dark figure](docs/fr3-transfer-dark.svg) · [Get 5,184 paired windows, 18 fitted models and 51,200 runs](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/fr3-transfer.zip)
+
 ## Contact policy test
 
 **[Can the arm correct an offset it never saw during training?](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy)** At +6.85 mm, the fixed 3.5 mm correction stalls. A small conditional flow matching network predicts a 6.61 mm shift toward the center and seats the plug.
@@ -118,15 +132,31 @@ Choose any cell to recompute both landings. Select a foot contact band to seek b
 
 ## Research data
 
-[Browse 12 CSV tables and five weight files](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Download the ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/SHA256SUMS) · [Data card](docs/fr3-data.md)
+[Browse the data library](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) for three downloadable FR3 studies. Each archive has a manifest, file hashes and a data card. Conditions repeat across controllers, training seeds and integration steps. Keep matched trials together.
 
-The archive contains 16,605 simulation rows. Several tables share physical conditions or repeat a training procedure. The [manifest](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/manifest.json) lists checksums, fields and row counts. For a complete time series, open a trial and select **Download A/B traces**.
+| Study | Simulation rows | Fitted models | Files |
+| --- | ---: | ---: | --- |
+| [Insertion, tilt and bias](docs/fr3-data.md) | 16,605 | 5 weight files | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/SHA256SUMS) |
+| [Six-axis contact probe](docs/fr3-probe.md) | 69,360 | 13 | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/fr3-probe.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/SHA256SUMS) |
+| [Joint and wrist sensing](docs/fr3-transfer.md) | 51,200 | 18 | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/fr3-transfer.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/SHA256SUMS) |
+
+**[Inspect the 512 mixed-training holds](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=transfer&file=dt-250us.csv&metric=marginMm&controller=FusionMix&result=Held#viewer)**. Choose a fit-margin range, download the matching rows or open one in 3D. The browser checks a selected CSV against the published digest before drawing the distribution. Use **Check a downloaded file** to verify a ZIP or data file locally.
+
+[![Research library with three FR3 archives and links to paired studies](docs/display/library-home-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=transfer)
+
+[![Filtered rows and a fit-margin histogram for the mixed controller. Each row links to the original simulated trial.](docs/display/library-subset-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=transfer&file=dt-250us.csv&metric=marginMm&controller=FusionMix&result=Held#viewer)
+
+To compare the public archives with a checkout of the deployed revision, run [the verification script](scripts/verify_lab_downloads.py). It checks ZIP and file hashes, model binaries, CSV headers and row counts, data cards and licenses without extracting the files.
+
+```sh
+python3 scripts/verify_lab_downloads.py
+```
 
 ## Run the 3D demos
 
 [English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Display settings and link options](docs/display.md)
 
-The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 25 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 26 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
 
 | [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 | --- | --- |
@@ -138,6 +168,7 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 
 | Browser demo | What to watch | Source | Browser model or results |
 | --- | --- | --- | --- |
+| [FR3 joint sensing](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/) | Switch between joint and wrist signals. Inspect a hidden offset at four physics steps. | [Trainer](scripts/train_fr3_transfer.py) | [Protocol, paired counts and checks](docs/fr3-transfer.md) |
 | [FR3 contact probe](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/) | Compare seven controllers with two-axis offsets, six sensor channels and submillimetre clearances. | [Contact model](web/public/lab/probe/physics.js) | [Data and protocol](docs/fr3-probe.md) |
 | [FR3 insertion microscope](https://mosslandopendevs.github.io/physical-sim-lab/lab/) · [Opposite offsets](https://mosslandopendevs.github.io/physical-sim-lab/lab/?pair=3.2) | Compare 303 conditions per controller. Match the offset magnitude and vary its sign. | [Model](web/public/robots/socket/model.js) | [Protocol and data](docs/insertion.md) |
 | [FR3 contact policy test](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy) | Evaluate a fixed shift, affine regression and conditional flow matching on unseen offsets. | [Policy](web/public/lab/feedback/policy.js) | [Training and results](docs/feedback.md) |

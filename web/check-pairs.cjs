@@ -1,5 +1,5 @@
 // Optional. Use a built site and the same Playwright setup as check-lab.cjs.
-const {chromium}=require("playwright");
+const {launch,mobile}=require("./check-browser.cjs");
 const assert=require("node:assert/strict");
 const fs=require("node:fs/promises");
 const path=require("node:path");
@@ -8,7 +8,7 @@ const captures=process.argv[3];
 const ready=page=>page.locator("#play:enabled").waitFor({timeout:35000});
 async function exercise(browser,width,lang,theme){
   const page=await browser.newPage({viewport:{width,height:width===1440?1140:900},
-    acceptDownloads:true,isMobile:width===390,hasTouch:width===390});
+    acceptDownloads:true,...mobile(width===390)});
   const errors=[];
   page.on("pageerror",e=>errors.push(e.message));
   page.on("response",r=>{if(r.status()>=400)errors.push(r.url());});
@@ -104,7 +104,7 @@ async function exercise(browser,width,lang,theme){
 }
 (async()=>{
   if(captures)await fs.mkdir(captures,{recursive:true});
-  const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:["--enable-unsafe-swiftshader"]});
+  const browser=await launch();
   try{
     for(const config of [[1440,"en","dark"],[390,"ko","light"],[768,"ja","dark"]])await exercise(browser,...config);
   }finally{await browser.close();}
