@@ -6,6 +6,7 @@ The script never extracts an archive into the working tree.
 
 import argparse
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -20,6 +21,7 @@ STUDIES = {
     "insertion": ("lab/data", "fr3-research", "fr3-data", "fr3-socket", 16605, 17),
     "probe": ("lab/probe/data", "fr3-probe", "fr3-probe", "fr3-probe", 69360, 23),
     "transfer": ("lab/transfer/data", "fr3-transfer", "fr3-transfer", "fr3-probe", 51200, 29),
+    "balance": ("robots/balance", "g1-balance", "g1-balance", "g1", 20484, 10),
 }
 
 
@@ -44,10 +46,15 @@ def verify(study, fetch):
     require(meta.get("runs", meta.get("rows")) == runs, f"{filename} run count mismatch")
     entries = meta["files"]
     require(len(entries) == count, f"{filename} file count mismatch")
-    model_file = f"robots/assets/{model}.mjb"
-    require(sha(fetch(model_file)) == meta["modelSha256"], f"{filename} model hash mismatch")
-    require(sha((ROOT / "web/public" / model_file).read_bytes()) == meta["modelSha256"],
-            f"{filename} model differs from checkout")
+    model_file = "robots/g1/g1.mjb.gz" if model == "g1" else f"robots/assets/{model}.mjb"
+    assets = [(model_file, "modelSha256")]
+    if model == "g1":
+        assets.append(("robots/g1/policy.f32", "policySha256"))
+    for path, key in assets:
+        downloaded = fetch(path)
+        require(downloaded == (ROOT / "web/public" / path).read_bytes(), f"{path} differs from checkout")
+        data = gzip.decompress(downloaded) if path.endswith(".gz") else downloaded
+        require(sha(data) == meta[key], f"{filename} mismatch in {path}")
     source = ROOT / "web/public" / ("lab" if study == "insertion" else folder)
     with zipfile.ZipFile(io.BytesIO(archive)) as package:
         require(package.testzip() is None, f"{filename} CRC error")
@@ -72,11 +79,12 @@ def verify(study, fetch):
                 reader = csv.reader(io.StringIO(data.decode()))
                 require(next(reader) == entry["columns"], f"{path} field mismatch")
                 require(sum(1 for _ in reader) == entry["rows"], f"{path} record count mismatch")
-    return {"name": filename, "bytes": len(archive), "sha256": digest, "runs": runs, "files": count}
+    return {"name": filename, "bytes": len(archive), "sha256": digest,
+            "runs" if "runs" in meta else "rows": runs, "files": count}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Verify published FR3 bundles without extracting files")
+    parser = argparse.ArgumentParser(description="Verify published research bundles without extracting files")
     parser.add_argument("--site", default=SITE, help="Published site URL or built directory")
     parser.add_argument("--study", choices=STUDIES)
     args = parser.parse_args()

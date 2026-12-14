@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 feedback replay · Mossland Lab</title>
+<meta name="description" content="Follow one simulated walk through three native replays. Compare recorded torque commands with feedback control at 2 ms intervals.">
+<script src="../../../ui/boot.js"></script>
+<link rel="preload" as="script" href="../../../ui/messages.js">
+<script defer src="../../../ui/messages.js"></script>
+<script defer src="../../../ui/locale.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../../ui/theme.css">
+<script type="importmap">{"imports":{"three":"../../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="main.js"></script>
+</head><body>
+<nav><a href="../../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
+<div><a href="../">G1 balance map</a><a href="../../g1/#leaderboard">G1 walking challenge</a><a href="#method">Method</a></div></nav>
+<main>
+<div class="line mast"><div><small>G1 / FEEDBACK REPLAY</small><h1>Why does the replay fall?</h1></div>
+<div class="actions"><button id="reference">Original vs. torques</button><button id="pair">Torques vs. targets</button><button id="closed">Two feedback loops</button><button id="link">Copy view link</button></div></div>
+<div class="line prelude">
+<p>One eight-second walk, replayed three ways. No push was applied.</p>
+<div class="status"><span id="state" role="status">Loading recorded motion…</span><button id="reload" hidden>Reload</button></div>
+</div>
+<div class="lab" id="compare">
+<section class="stage" aria-label="Recorded G1 motion comparison">
+<div class="split" id="twins"></div>
+<template id="trial">
+<article>
+<header class="line"><strong class="tag"></strong>
+<select class="method">
+<option value="browser">Original walk</option>
+<option value="torque">Recorded torques</option>
+<option value="target">Recorded targets + PD</option>
+<option value="policy">Walking policy + PD</option>
+</select><span class="badge"></span></header>
+<div class="picture"><div class="robot"><div class="placeholder">Loading recorded motion…</div></div><span class="runtime"></span><time></time></div>
+<dl>
+<div><dt>Pelvis height</dt><dd class="height">—</dd></div>
+<div><dt>Position error</dt><dd class="error">—</dd></div>
+<div><dt>Torque RMSE</dt><dd class="torque">—</dd></div>
+</dl>
+</article>
+</template>
+<div class="transport">
+<div class="line">
+<div class="actions">
+<button id="play" disabled>Replay</button>
+<select id="rate" aria-label="Playback speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option></select>
+<output id="clock" for="scrub">—</output>
+</div>
+<div class="actions"><select id="window" aria-label="Window">
+<option value="all">Full walk</option><option value="fall">Before and after the fall</option><option value="start">First second</option></select>
+<select id="metric" aria-label="Plot">
+<option value="deltaM">Position error · log</option><option value="pelvisZ">Pelvis height · m</option>
+<option value="commandRmseNm">Torque RMSE · N·m</option><option value="tiltDeg">Body tilt · °</option></select></div></div>
+<canvas id="history" role="img" aria-label="Measurements at two-millisecond intervals"></canvas>
+<input id="scrub" type="range" min="0" max="8000" step="2" value="4398" disabled aria-label="Simulation time">
+<div class="line bottom">
+<div class="actions">
+<select id="camera" aria-label="Camera angle">
+<option value="oblique">Three-quarter view</option><option value="front">Front view</option><option value="side">Side view</option><option value="plan">Top view</option><option value="feet">Foot close-up</option></select>
+<button id="home">Reset view</button><button id="ghost" aria-pressed="false">Overlay original</button></div>
+<div class="actions"><button id="csv" disabled>Trace CSV</button><button id="figure" disabled>Save figure</button></div>
+</div></div>
+</section>
+<aside>
+<div class="line"><h2>Where the walks diverge</h2></div>
+<p>Follow the torque replay against the original walk. Each button brings the same instant into both views.</p>
+<div class="events">
+<button data-ms="0"><time>0.000 s</time><strong>Identical start</strong>
+<span>The four runs start from the same pose and velocity.</span></button>
+<button data-ms="3662"><time>3.662 s</time><strong>First millimeter</strong>
+<span>The pelvis moves more than 1 mm away from the reference for the first time.</span></button>
+<button data-ms="4398"><time>4.398 s</time><strong>Fall threshold</strong>
+<span>Pelvis height first drops below 0.50 m.</span></button>
+<button data-ms="8000"><time>8.000 s</time><strong>End of the walk</strong>
+<span>The pelvis ends 2.71 m from the reference. With feedback, both runs finish within 0.003 mm.</span></button>
+</div>
+<p id="scale" class="hint"></p>
+</aside>
+</div>
+<div class="line caption"><p>The cameras follow each robot. The floor line traces the pelvis. Overlay the original walk to compare poses in the same world coordinates.</p><a href="../#repeat">Results for all 129 walks →</a></div>
+<section id="method">
+<div class="line"><div><small>G1 / 2 ms</small><h2>What gets recalculated?</h2></div>
+<div class="actions">
+<a href="motion.json" download>Motion layout · JSON ↓</a><a href="motion.bin.gz" download>Joint states · GZIP ↓</a>
+</div></div>
+<div class="matrix" id="report"></div>
+<div class="split notes">
+<div><h3>Independent replay</h3>
+<p>The original browser walk uses a recurrent policy to choose target angles every 20 ms. A proportional–derivative controller reads joint positions and velocities every 2 ms and commands motor torques. All four recordings use MuJoCo 4.1.0.</p>
+<p>The native torque replay follows the saved commands even when the robot drifts. The target replay uses saved angles but recalculates the torques. The full feedback replay computes both with an independent NumPy implementation.</p></div>
+<div><h3>Reading the measurements</h3>
+<p>Position error is the 3D distance from the original pelvis position. Torque RMSE compares the 12 torque commands with the original commands at the same instant, before joint limits are applied. The final frame has no outgoing command.</p>
+<p>These are measured trajectories from two builds of the same simulator. The browser reconstructs each pose from the stored joint angles. Tiny numerical differences can grow in open loop. The test does not predict hardware performance.</p></div>
+</div>
+<div class="actions links">
+<a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/g1-balance.md#feedback-replay">Protocol and reproduction ↗</a>
+<a href="../../g1/UNITREE-LICENSE.txt">Model license ↗</a>
+<a href="../">Explore 4,096 pushes →</a>
+</div>
+</section>
+<p id="toast" role="status" hidden></p>
+</main></body></html>

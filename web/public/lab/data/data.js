@@ -1,4 +1,4 @@
-import {collection,collections,describe,digest,group,isWeight,validPath} from "./library.js";
+import {collection,collections,describe,digest,group,isWeight,studyURL,validPath} from "./library.js";
 import {viewer} from "./viewer.js";
 
 const id=name=>document.getElementById(name);
@@ -67,7 +67,11 @@ function questions(source){
   id("questions").hidden=first;
   id("questions").replaceChildren();
   if(first)return;
-  const choices=probe?[
+  const choices=source.key==="balance"?[
+    ["50 ms","Does the supporting foot matter?","Compare the same push on two adjacent beats of the gait cycle.","?a=0&b=50&ms=862"],
+    ["100 ↔ 200 ms","Can a gentler push cause a fall?","Keep the impulse fixed and double the push duration.","?mode=duration&a=600&ms=772"],
+    ["4.398 s","Can recorded torques keep G1 upright?","Follow four replays of a walk without a push.","feedback/"],
+  ]:probe?[
     ["15 ↔ 25 ms","When does the ranking reverse?","Inspect the gap at the closest wall.","?t=25&view=gap"],
     ["240 ms","What does the wrist measure?","Trace the torque during the lateral probe.","?t=25&zoom=1&ch=5&frame=981&speed=0.1"],
     ["2 ↔ 1 ms","Does a shorter step matter?","Change the physics step without changing the sensor period.","?us=1000&t=25"],
@@ -78,7 +82,7 @@ function questions(source){
   ];
   for(const [hint,title,explanation,path] of choices){
     const link=tag("a","");
-    link.href="../"+source.key+"/"+path;
+    link.href=studyURL(source)+path;
     link.append(tag("small",hint),tag("h3",title+" →"),document.createTextNode(explanation));
     id("questions").append(link);
   }
@@ -133,7 +137,7 @@ async function choose(source,initial=false){
   id("sums").href=source.directory+"SHA256SUMS";
   id("manifest").href=source.directory+"manifest.json";
   id("card").href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/"+source.card+".md";
-  id("open").href=source.key==="insertion"?"../":"../"+source.key+"/";
+  id("open").href=studyURL(source);
   id("inspect").disabled=true;
   id("files").replaceChildren();
   id("filters").replaceChildren();
@@ -147,13 +151,15 @@ async function choose(source,initial=false){
     const sum=checksum.ok?(await checksum.text()).split("  ")[0]:"";
     if(token!==request)return;
     if(!m.files.every(item=>validPath(item.path)&&/^[0-9a-f]{64}$/.test(item.sha256)))throw new Error("Invalid manifest");
-    const base=source.key==="insertion";
-    id("label-total").textContent=base?"Trial rows":"Evaluation runs";
+    const base=source.key==="insertion",balance=source.key==="balance";
+    id("label-total").textContent=m.rows?"Trial rows":"Evaluation runs";
     id("label-steps").textContent=base?"Simulation step":"Physics steps";
-    id("status").textContent=m.engine+" · 4 s per trial · Simulated contact and control data";
-    id("total").textContent=format(base?m.rows:m.runs);
+    id("label-models").textContent=balance?"Distinct pushes":"Weight files";
+    id("status").textContent=balance?"MuJoCo 4.1.0 · 8 s per walk · Browser and native trials, including four native reference rows":
+      m.engine+" · 4 s per trial · Simulated contact and control data";
+    id("total").textContent=format(m.rows??m.runs);
     id("tables").textContent=m.files.filter(r=>r.rows).length;
-    id("models").textContent=m.files.filter(isWeight).length;
+    id("models").textContent=balance?format(m.fixtures):m.files.filter(isWeight).length;
     id("steps").textContent=base?m.stepSeconds*1000+" ms":m.stepMicroseconds.length;
     id("hash").textContent=m.modelSha256;
     manifest=m;

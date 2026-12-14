@@ -1,21 +1,17 @@
 """Build verified, deterministic downloads and small static browser slices."""
 
 import csv
-import hashlib
 import io
 import json
-import zipfile
 from collections import defaultdict
-from pathlib import Path
+if __package__:
+    from .lab_archive import ROOT, file_entry, package_files, sha
+else:
+    from lab_archive import ROOT, file_entry, package_files, sha
 
 
-ROOT = Path(__file__).resolve().parents[1]
 TABLES = {2000: "scores.csv", 1000: "dt-1000us.csv", 500: "dt-500us.csv", 250: "dt-250us.csv"}
 KEY = ["clearanceMm", "timeMs", "dxMm", "dyMm", "controller"]
-
-
-def sha(content):
-    return hashlib.sha256(content).hexdigest()
 
 
 def parse(content):
@@ -109,13 +105,9 @@ def build_probe_bundle(output, *, timed=False):
     files = []
     for name in [*hashes, "observations.json", "models.json", "native.json", *TABLES.values(), "seeds.csv"]:
         data = (folder / name).read_bytes()
-        digest = sha(data)
-        if name in hashes and hashes[name] != digest:
+        record = file_entry(name, data)
+        if name in hashes and hashes[name] != record["sha256"]:
             raise ValueError(f"Hash mismatch for {name}")
-        record = {"path": name, "bytes": len(data), "sha256": digest}
-        if name.endswith(".csv"):
-            record["columns"] = data.split(b"\n", 1)[0].decode().split(",")
-            record["rows"] = data.count(b"\n") - 1
         files.append(record)
         payloads[name] = data
     tables = {step: parse(payloads[name]) for step, name in TABLES.items()}
@@ -132,14 +124,4 @@ def build_probe_bundle(output, *, timed=False):
         files.append({"path": "overview.json", "bytes": len(overview), "sha256": sha(overview)})
         metadata.update(study=observations["study"], primaryStepUs=250, singleSeedStepUs=250,
                         sensingStartSeconds=1.88, samplePeriodSeconds=.01)
-    payloads["manifest.json"] = (json.dumps(metadata, indent=2) + "\n").encode()
-    (folder / "manifest.json").write_bytes(payloads["manifest.json"])
-    payloads["README.md"] = (ROOT / f"docs/fr3-{experiment}.md").read_bytes()
-    payloads["LICENSE"] = (ROOT / "LICENSE").read_bytes()
-    archive = folder / f"fr3-{experiment}.zip"
-    with zipfile.ZipFile(archive, "w") as package:
-        for name, content in payloads.items():
-            info = zipfile.ZipInfo(name)
-            info.external_attr = 0o100644 << 16
-            package.writestr(info, content, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-    (folder / "SHA256SUMS").write_text(f"{sha(archive.read_bytes())}  {archive.name}\n", encoding="utf-8")
+    package_files(folder, f"fr3-{experiment}", f"fr3-{experiment}", payloads, metadata)

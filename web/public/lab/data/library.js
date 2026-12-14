@@ -8,8 +8,11 @@ export const collections=[
     image:"probe",title:"Six-axis contact probe",description:"Contact-triggered sensing and seven controllers."},
   {key:"transfer",directory:"../transfer/data/",base:"../transfer/data/",archive:"fr3-transfer",card:"fr3-transfer",
     trial:"dt-250us.csv",image:"transfer",title:"Joint and wrist sensing",description:"Twenty signals at four integration steps."},
+  {key:"balance",directory:"../../robots/balance/",base:"../../robots/balance/",archive:"g1-balance",card:"g1-balance",
+    trial:"sweep.csv",image:"g1-balance",title:"G1 balance",description:"4,096 pushes, four physics steps and a feedback test."},
 ];
 export const collection=key=>collections.find(c=>c.key===key)??collections[0];
+export const studyURL=source=>source.key==="balance"?source.base:source.key==="insertion"?"../":"../"+source.key+"/";
 export const policy=name=>names[name]??name;
 const modes=["Snapshot","Dwell","Axial","Sweep","Joints","JointsMix","Wrench","WrenchMix","Fusion","FusionMix"];
 const fixedTitles={
@@ -19,10 +22,13 @@ const fixedTitles={
   "windows.bin":"Paired observation windows","models.json":"Training and model checks",
   "observations.json":"Observation layout","native.json":"Native replay checks",
   "overview.json":"Matched hold counts","seeds.csv":"Individual model trials","ridge.bin":"Ridge fit",
+  "sweep.csv":"G1 push map · 2 ms","protocol.json":"Walk settings and reference trial",
+  "resolution.json":"Fall times and step comparisons","feedback.json":"Feedback test · 129 walks",
+  "feedback/motion.json":"Trajectory layout and checks","feedback/motion.bin.gz":"Four recorded walks",
 };
 
 export function validPath(path){
-  return typeof path==="string"&&/^(?:[\w-]+\/)*[\w-]+\.(csv|json|bin)$/.test(path);
+  return typeof path==="string"&&/^(?:[\w-]+\/)*[\w-]+\.(csv|json|bin(?:\.gz)?)$/.test(path);
 }
 export const isWeight=item=>item.group==="Weights"||(item.path.endsWith(".bin")&&item.path!=="windows.bin");
 export function group(item){
@@ -35,7 +41,7 @@ export function group(item){
 }
 export function stepUs(file,source){
   if(file==="seeds.csv")return source.key==="transfer"?250:2000;
-  return Number(file.match(/^dt-(\d+)us\.csv$/)?.[1]??2000);
+  return Number(file.match(/^(?:native\/)?dt-(\d+)us\.csv$/)?.[1]??2000);
 }
 export function describe(item,source){
   if(fixedTitles[item.path])return fixedTitles[item.path];
@@ -68,6 +74,12 @@ export function parseSheet(content,item){
   return {header,records,fields};
 }
 export const metricLabels={
+  drift:"Final sideways drift · m",rmse:"Speed RMSE · m/s",fallTime:"First fall · s",speedReturn:"Speed return · s",
+  minHeight:"Lowest pelvis height · m",distance:"Forward displacement · m",maxDrift:"Largest sideways drift · m",
+  leftN:"Left foot · N",rightN:"Right foot · N",phaseMs:"Gait phase · ms",
+  durationMs:"Push duration · ms",directionDeg:"Push direction · °",
+  err:"Impulse error · N·s",roundedErr:"Impulse error with rounding · N·s",rawErr:"Pelvis baseline error · N·s",
+  quietRms:"Quiet RMS · N",roundedQuietRms:"Quiet RMS with rounding · N",rawQuietRms:"Pelvis baseline RMS · N",
   peakN:"Peak force · N",depthMm:"Final depth · mm",lateralMm:"Lateral error · mm",
   marginMm:"Fit margin · mm",impulseNs:"Force integral · N·s",offset:"Offset · mm",
   dxMm:"X · mm",dyMm:"Y · mm",clearanceMm:"Clearance per side · mm",
@@ -80,7 +92,22 @@ export const metricLabels={
 // Column names are shared across studies, but some sensors and clocks differ.
 export function metricNote(metric,source){
   const base=source.key==="insertion";
+  if(source.key==="balance"&&metric==="impulseNs")
+    return "Horizontal force times duration. Zero marks the reference walk in each native table.";
   switch(metric){
+    case "drift":return "Sideways displacement from the starting point at 8 s. Positive values are to the robot’s initial left.";
+    case "maxDrift":return "Largest absolute sideways displacement from the starting point over 8 s.";
+    case "distance":return "Displacement along the original forward axis at 8 s.";
+    case "rmse":return "Root mean square error relative to 1 m/s from 1 to 8 s. The clock keeps running after a fall.";
+    case "minHeight":return "Lowest pelvis height. Below 0.50 m counts as a fall.";
+    case "fallTime":return "Time from the start of the simulation to the first fall. A blank means no fall in 8 s.";
+    case "speedReturn":return "Time after the push until forward speed stays within 0.25 m/s of the command for 400 ms. A blank means it never did so before a fall or the end of the trial.";
+    case "leftN":case "rightN":return "Vertical load at this foot in the last 2 ms before the push.";
+    case "phaseMs":return "Time after 2.400 s on the 800 ms walking clock.";
+    case "directionDeg":return "World coordinates. Forward is 0° and left is 90° at the start.";
+    case "durationMs":return "Duration of the constant horizontal force at the pelvis.";
+    case "err":case "roundedErr":case "rawErr":return "Distance between applied and estimated horizontal impulse vectors over the known push interval.";
+    case "quietRms":case "roundedQuietRms":case "rawQuietRms":return "Root mean square of the estimated horizontal force from 1 s until the push begins.";
     case "peakN":case "peakTime":return base?"Peak load is the sum of plug contact normals.":
       "Peak force is the norm of the tared force at the plug mount.";
     case "depthMm":return "Depth is measured from the socket entrance to the tip center at 4 s. Negative values mean the tip is still outside.";
@@ -112,6 +139,7 @@ export function metricKeys(fields){
   return Object.keys(metricLabels).filter(name=>fields.includes(name));
 }
 export function verdict(r){
+  if(Object.hasOwn(r,"fallTime"))return r.impulseNs==="0"?"No push":r.fallTime===""?"No fall":"Fall";
   if(r.state)return r.state;
   if(r.outcome)return {Held:"Held",Late:"Late fit",Shallow:"Too shallow",Interference:"Wall overlap"}[r.outcome];
   if(r.held)return r.held==="true"?"Held":"Missed";
@@ -150,10 +178,38 @@ export function subsetCsv(sheet,rows){
   return [sheet.header,...rows.map(row=>row.line),""].join("\r\n");
 }
 
+// Preserve the published ordering within ties and leave missing values last.
+export function ordered(rows,metric,direction){
+  if(!["asc","desc"].includes(direction))return rows;
+  const sign=direction==="asc"?1:-1;
+  return rows.slice().sort((a,b)=>{
+    const x=a[metric],y=b[metric];
+    if(x===""||y==="")return Number(x==="")-Number(y==="");
+    return sign*(Number(x)-Number(y));
+  });
+}
+export const settingUnits={durationMs:" ms",directionDeg:"°",impulseNs:" N·s",phaseMs:" ms",
+  clearanceMm:" mm",timeMs:" ms",dxMm:" mm",dyMm:" mm",offset:" mm",tiltDeg:"°",friction:"",seed:""};
+export function settingsFor(sheet,source){
+  const map={};
+  for(const k of Object.keys(settingUnits)){
+    if(!sheet.fields.includes(k)||k==="impulseNs"&&source.key!=="balance")continue;
+    const values=[...new Set(sheet.records.map(r=>r[k]).filter(Boolean))];
+    // Some training coordinates vary continuously. Their exact-value lists are impractical.
+    if(values.length>1&&values.length<=128)map[k]=values.sort((a,b)=>Number(a)-Number(b));
+  }
+  return map;
+}
+
 // Never substitute an ensemble replay for a single model's score.
 export function trialLink(source,file,r){
-  if(file==="seeds.csv"||!r.controller||r.controller==="Teacher")return null;
   const url=(base,params)=>base+"?"+new URLSearchParams(params);
+  if(source.key==="balance"){
+    if(file!=="sweep.csv")return null;
+    return url(studyURL(source),{a:r.phaseMs,b:(Number(r.phaseMs)+50)%800,angle:r.directionDeg,j:r.impulseNs,
+      width:r.durationMs,...(r.fallTime?{ms:Math.round(Number(r.fallTime)*1000)-2400-Number(r.phaseMs),window:"all"}:{})});
+  }
+  if(file==="seeds.csv"||!r.controller||r.controller==="Teacher")return null;
   if(source.key!=="insertion"){
     const timed=source.key==="transfer";
     const defaults=timed?["Fusion","FusionMix"]:["Dwell","Sweep"];

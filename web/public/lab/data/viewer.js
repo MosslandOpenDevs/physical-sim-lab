@@ -1,4 +1,5 @@
-import {digest,distribution,metricKeys,metricLabels,metricNote,parseSheet,policy,subsetCsv,trialLink,verdict} from "./library.js";
+import {digest,distribution,metricKeys,metricLabels,metricNote,ordered,parseSheet,policy,settingUnits,
+  settingsFor,subsetCsv,trialLink,verdict} from "./library.js";
 
 const el=name=>document.getElementById(name);
 const format=n=>n.toLocaleString("en-US");
@@ -31,10 +32,12 @@ function toggle(disabled){
 export function viewer(url){
   let token=0,source,item,sheet,data,rows=[],page=0,bin=null;
   const panel=el("viewer");
-  const columns=["file","metric","controller","result","bin","page"];
+  let conditions={},previous=null,canMatch=false;
+  const columns=["file","metric","controller","result","bin","page","sort",...Object.keys(settingUnits)];
   const active=()=>el("metric").value;
   const key=(name,value)=>value===null||value===""?url.searchParams.delete(name):url.searchParams.set(name,value);
-  const metricName=metric=>metric==="peakN"&&source.key==="insertion"?"Peak normal load · N":metricLabels[metric];
+  const metricName=metric=>metric==="peakN"&&source.key==="insertion"?"Peak normal load · N":
+    metric==="impulseNs"&&source.key==="balance"?"Push impulse · N·s":metricLabels[metric];
   function close(){
     token++;
     panel.hidden=true;
@@ -44,6 +47,23 @@ export function viewer(url){
     if(url.hash==="#viewer")url.hash="";
     history.replaceState(null,"",url);
   }
+  function match(record){
+    if(!previous)previous=new URLSearchParams(url.search);
+    el("undo-match").hidden=false;
+    for(const k of Object.keys(conditions))el(k).value=["phaseMs","seed"].includes(k)?"":record[k];
+    el("condition-filters").open=true;
+    el("controller").value="";
+    el("result").value="";
+    filter();
+    el("undo-match").focus({preventScroll:true});
+    el("match-tools").scrollIntoView({block:"nearest"});
+  }
+  el("undo-match").onclick=()=>{
+    if(!previous)return;
+    for(const k of columns)key(k,previous.get(k));
+    start(true);
+    el("rows").querySelector("button")?.focus({preventScroll:true});
+  };
   function renderTable(){
     const n=rows.length;
     const pages=Math.ceil(n/perPage);
@@ -54,17 +74,26 @@ export function viewer(url){
     body.replaceChildren();
     const fields=[["row","#"],["controller","Controller"],["seed","Seed"],["clearanceMm","c · mm"],
       ["timeMs","τ · ms"],["friction","μ"],["tiltDeg","θ · °"],["offset","Offset · mm"],
-      ["dxMm","X · mm"],["dyMm","Y · mm"]].filter(([k])=>k==="row"||(k!==active()&&sheet.fields.includes(k)));
+      ["dxMm","X · mm"],["dyMm","Y · mm"],...(source.key==="balance"?
+        ["phaseMs","durationMs","directionDeg","impulseNs"].map(k=>[k,metricName(k)]):[])]
+      .filter(([k])=>k==="row"||(k!==active()&&sheet.fields.includes(k)&&(!conditions[k]||!el(k).value)));
     fields.splice(1,0,[active(),metricName(active())],["verdict","Result"]);
     const example=trialLink(source,item.path,sheet.records[0]);
-    if(example)fields.splice(1,0,["replay","Replay"]);
+    if(example)fields.splice(1,0,["replay","3D"]);
     const tr=add(header,"tr","");
     for(const [,heading] of fields)add(tr,"th",heading).scope="col";
     for(const record of selection){
       const tr=add(body,"tr","");
       for(const [name] of fields){
         const cell=add(tr,"td","");
-        if(name==="controller")cell.textContent=policy(record.controller);
+        if(name==="row"&&canMatch){
+          const button=add(cell,"button",String(record.row));
+          button.className="match";
+          button.title="Match physical settings";
+          button.setAttribute("aria-label","Match physical settings · "+record.row);
+          button.onclick=()=>match(record);
+        }
+        else if(name==="controller")cell.textContent=policy(record.controller);
         else if(name==="verdict")cell.textContent=verdict(record);
         else if(name==="replay"){
           const anchor=add(cell,"a","3D ↗");
@@ -81,6 +110,9 @@ export function viewer(url){
     el("next").disabled=page+1>=pages;
     el("cursor").textContent=(n?format(page*perPage+1)+"–"+format(page*perPage+selection.length):"0")+" / "+format(n);
     if(!n)el("replay-note").textContent="No rows match. Clear a filter to see more trials.";
+    else if(source.key==="balance")el("replay-note").textContent=example?
+      "Open 3D to compare A with the next 50 ms phase of the same push. The phase wraps from 750 to 0 ms.":
+      "These trials use native MuJoCo. The browser shows their fall times in the step comparison. The live 3D replay uses a 2 ms browser step.";
     else if(example)el("replay-note").textContent="Open 3D to load this row as A with a comparison controller. Values in the table are rounded for display.";
     else if(item.path==="seeds.csv")el("replay-note").textContent="These rows use one fit at a time. The 3D viewer uses the average correction from three fits.";
     else el("replay-note").textContent="These are fitting records. Only evaluation trials have 3D replay links.";
@@ -114,13 +146,17 @@ export function viewer(url){
     const result=el("result").value;
     const metric=active();
     el("meaning").textContent=metricNote(metric,source);
-    const all=sheet.records.filter(r=>(!controller||r.controller===controller)&&(!result||verdict(r)===result));
+    const constraints=Object.keys(conditions).map(k=>[k,el(k).value]).filter(([,v])=>v!=="");
+    const sort=el("sort").value;
+    const all=ordered(sheet.records.filter(r=>(!controller||r.controller===controller)&&(!result||verdict(r)===result)&&
+      constraints.every(([k,v])=>r[k]===v)),metric,sort);
     data={...distribution(all,metric),rows:all};
     if(!restore){bin=null;page=0;}
     if(bin==="missing"&&!data.missing.length||bin!=="missing"&&!data.bins[bin]?.rows.length)bin=null;
     const plot=el("plot");
     plot.replaceChildren();
     const most=Math.max(1,...data.bins.map(group=>group.rows.length));
+    plot.classList.toggle("narrow-counts",most<100);
     for(const [i,bucket] of data.bins.entries()){
       const button=add(plot,"button","");
       const n=bucket.rows.length;
@@ -142,12 +178,35 @@ export function viewer(url){
     key("controller",controller);
     key("result",result);
     key("metric",metric);
+    key("sort",sort);
+    for(const k of Object.keys(conditions))key(k,el(k).value);
     draw();
   }
   function start(restore){
     const field=name=>restore?url.searchParams.get(name):null;
     const controllers=unique(sheet.records.map(r=>r.controller).filter(Boolean));
     const results=unique(sheet.records.map(verdict));
+    previous=null;
+    el("undo-match").hidden=true;
+    const settings=el("settings");
+    settings.replaceChildren();
+    conditions=settingsFor(sheet,source);
+    for(const k of Object.keys(settingUnits)){
+      if(!conditions[k]){key(k,null);continue;}
+      const label=add(settings,"label",k==="seed"?"Seed":metricName(k));
+      const select=add(label,"select","");
+      select.id=k;
+      options(k,["",...conditions[k]],n=>n?n+settingUnits[k]:"All",field(k));
+      select.onchange=()=>filter();
+    }
+    el("condition-filters").hidden=!settings.childElementCount;
+    el("condition-filters").open=source.key==="balance"||Object.keys(conditions).some(k=>el(k).value);
+    canMatch=source.key==="balance"||controllers.length>1;
+    el("match-tools").hidden=!canMatch;
+    el("match-note").textContent=source.key==="balance"?
+      "Select a row number to compare all phases of the same push.":
+      "Select a row number to compare controllers and seeds at the same physical settings.";
+    el("sort").value=["asc","desc"].includes(field("sort"))?field("sort"):"";
     options("controller",["",...controllers],name=>name?policy(name):"All",field("controller"));
     el("controller").parentElement.hidden=!controllers.length;
     options("result",["",...results],v=>v||"All",field("result"));
@@ -194,7 +253,7 @@ export function viewer(url){
     }
   }
   el("close").onclick=()=>{close();el("inspect").focus();};
-  for(const name of ["controller","result","metric"])el(name).onchange=()=>filter();
+  for(const name of ["controller","result","metric","sort"])el(name).onchange=()=>filter();
   el("missing").onclick=()=>choose(bin==="missing"?null:"missing");
   el("reset").onclick=()=>start(false);
   el("previous").onclick=()=>{page--;renderTable();};

@@ -1,4 +1,3 @@
-import loadMujoco from "@mujoco/mujoco";
 import { createPolicy } from "./policy.js";
 
 import { protocol, references, validateEntry } from "./challenge.js";
@@ -10,7 +9,14 @@ const kp=[100,100,100,150,40,40,100,100,100,150,40,40];
 const kd=[2,2,2,4,2,2,2,2,2,4,2,2];
 let runtime;
 
-export async function createWalker(bytes,weights,{condition}={}) {
+// Workers use the vendored module because they do not inherit HTML import maps.
+async function loadMujoco(){
+  const {default:load}=await import(typeof WorkerGlobalScope==="undefined"
+    ?"@mujoco/mujoco":"../../vendor/mujoco.js");
+  return load();
+}
+
+export async function createWalker(bytes,weights,{condition,beforeStep,afterStep}={}) {
   runtime ??= loadMujoco();
   const mujoco=await runtime;
   const vfs=new mujoco.MjVFS();
@@ -61,6 +67,8 @@ export async function createWalker(bytes,weights,{condition}={}) {
     const end=Math.min(Math.round(duration/dt),Math.floor(time/dt+1e-9));
     while(step<end&&!unstable) {
       for(let i=0;i<12;i++) data.ctrl[i]=kp[i]*(target[i]-data.qpos[7+i])-kd[i]*data.qvel[6+i];
+      // The unmodified challenge supplies neither of these experiment hooks.
+      beforeStep?.(step,target);
       mujoco.mj_step(model,data);
       step++;
       if (!data.qpos.every(Number.isFinite) || !data.qvel.every(Number.isFinite) ||
@@ -71,6 +79,7 @@ export async function createWalker(bytes,weights,{condition}={}) {
       minHeight=Math.min(minHeight,data.qpos[2]);
       if(fallTime===null && data.qpos[2]<fallHeight) fallTime=step*dt;
       if(step>=Math.round(warmup/dt)) {squares+=(data.qvel[0]-speed)**2;count++;}
+      afterStep?.(step);
       if(step%controlSteps===0) infer();
     }
     if (!unstable) mujoco.mj_fwdPosition(model,data);

@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "source": {
+    "version": 1,
+    "command": 1,
+    "duration": 8,
+    "step": 0.002,
+    "controlSteps": 10,
+    "warmup": 1,
+    "fallHeight": 0.5,
+    "scoreDecimals": 6,
+    "protocol": "g1-pulse-v1",
+    "periodMs": 800,
+    "baseMs": 2400,
+    "supportN": 20,
+    "tolerance": 0.25,
+    "windowMs": 400,
+    "engine": "MuJoCo WASM 4.1.0",
+    "modelSha256": "83c571f165a5699427072871106827a753b31fbb8e1637e4d54696c18bf89bc3",
+    "policySha256": "77056bd2f7f819cba00d5b6b76eb2ec66d42d8b4a4f5b258aeac8ea655c2875a"
+  },
+  "native": "4.1.0",
+  "numpy": "2.4.6",
+  "dtype": "<f8",
+  "frames": 4001,
+  "stepSeconds": 0.002,
+  "sha256": "4d3bd757024e9b0d64de4faf52870cb061c70b6d5f2ec48b7bc22f783ecaa00e",
+  "modes": [
+    "browser",
+    "torque",
+    "target",
+    "policy"
+  ],
+  "columns": [
+    "x",
+    "y",
+    "z",
+    "qw",
+    "qx",
+    "qy",
+    "qz",
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "leftN",
+    "rightN",
+    "commandRmseNm"
+  ],
+  "geometry": {
+    "names": [
+      "world",
+      "pelvis",
+      "left_hip_pitch_link",
+      "left_hip_roll_link",
+      "left_hip_yaw_link",
+      "left_knee_link",
+      "left_ankle_pitch_link",
+      "left_ankle_roll_link",
+      "right_hip_pitch_link",
+      "right_hip_roll_link",
+      "right_hip_yaw_link",
+      "right_knee_link",
+      "right_ankle_pitch_link",
+      "right_ankle_roll_link"
+    ],
+    "center": [
+      0.0144905,
+      0.000151462,
+      0.144068
+    ],
+    "parents": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      1,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "offset": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.793
+      ],
+      [
+        0.0,
+        0.064452,
+        -0.1027
+      ],
+      [
+        0.0,
+        0.052,
+        -0.030465
+      ],
+      [
+        0.025001,
+        0.0,
+        -0.12412
+      ],
+      [
+        -0.078273,
+        0.0021489,
+        -0.17734
+      ],
+      [
+        0.0,
+        -9.4445e-05,
+        -0.30001
+      ],
+      [
+        0.0,
+        0.0,
+        -0.017558
+      ],
+      [
+        0.0,
+        -0.064452,
+        -0.1027
+      ],
+      [
+        0.0,
+        -0.052,
+        -0.030465
+      ],
+      [
+        0.025001,
+        0.0,
+        -0.12412
+      ],
+      [
+        -0.078273,
+        -0.0021489,
+        -0.17734
+      ],
+      [
+        0.0,
+        9.4445e-05,
+        -0.30001
+      ],
+      [
+        0.0,
+        0.0,
+        -0.017558
+      ]
+    ],
+    "quat": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.996178685660368,
+        0.0,
+        -0.08733857244071258,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.996178685660368,
+        0.0,
+        0.08733857244071258,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.996178685660368,
+        0.0,
+        -0.08733857244071258,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.996178685660368,
+        0.0,
+        0.08733857244071258,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "axis": [
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "checks": {
+    "torque": {
+      "onsetM": 7.246124658047709e-09,
+      "endPulseM": 2.235257730735134e-08,
+      "maxM": 2.711903414560059,
+      "endM": 2.711903414560059,
+      "firstOver1mmS": 3.662,
+      "fallS": 4.398
+    },
+    "target": {
+      "onsetM": 1.6509174157096699e-13,
+      "endPulseM": 2.1571916966660302e-13,
+      "maxM": 2.773075469694688e-06,
+      "endM": 2.773075469694688e-06,
+      "firstOver1mmS": null,
+      "fallS": null
+    },
+    "policy": {
+      "onsetM": 1.6509174157096699e-13,
+      "endPulseM": 2.1571916966660302e-13,
+      "maxM": 3.5185259199211184e-08,
+      "endM": 3.351041624490376e-08,
+      "firstOver1mmS": null,
+      "fallS": null
+    }
+  }
+}

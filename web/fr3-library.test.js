@@ -2,12 +2,25 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFileSync} from "node:fs";
 import {collection,collections,describe,distribution,group,isWeight,metricKeys,metricNote,parseSheet,stepUs,subsetCsv,
-  trialLink,validPath,verdict} from "./public/lab/data/library.js";
+  ordered,settingsFor,trialLink,validPath,verdict} from "./public/lab/data/library.js";
 const insertion=["study.csv",...["continuous","train","test","bias"].map(n=>"feedback/"+n+".csv"),
   ...[15,50,100].map(n=>"stress/sweep-"+n+".csv"),...[17,37,79,101].map(n=>"seeds/flow-"+n+".csv")];
 const instrumented=["scores.csv","dt-1000us.csv","dt-500us.csv","dt-250us.csv","seeds.csv","fixtures.csv"];
-const files={insertion,probe:instrumented,transfer:instrumented};
+const balance=["sweep.csv",...[2000,1000,500,250].map(us=>"native/dt-"+us+"us.csv")];
+const files={insertion,probe:instrumented,transfer:instrumented,balance};
 const page=new URL("https://example.org/lab/data/");
+
+test("the table sorts numbers, preserves ties and leaves blanks at the end",()=>{
+  const rows=["","7","-1","10","7",""].map((value,i)=>({value,i}));
+  const sort=direction=>ordered(rows,"value",direction).map(r=>r.i);
+  assert.deepEqual(sort("asc"),[2,1,4,3,0,5]);
+  assert.deepEqual(sort("desc"),[3,1,4,2,0,5]);
+  assert.deepEqual(sort(""),[0,1,2,3,4,5]);
+  const records=Array.from({length:150},(_,i)=>({impulseNs:String(i%2),dxMm:String(i),timeMs:String(i%3)}));
+  const sheet={records,fields:Object.keys(records[0])};
+  assert.deepEqual(settingsFor(sheet,collection("transfer")),{timeMs:["0","1","2"]});
+  assert.deepEqual(settingsFor(sheet,collection("balance")).impulseNs,["0","1"]);
+});
 
 test("Only recognized relative data paths and experiment identifiers can be selected",()=>{
   for(const path of ["../data.zip","https://host/a.bin","//host/file.json","path\\file.csv","a.csv?b","%2e%2e/t.csv","w.js"]){
@@ -20,6 +33,10 @@ test("Only recognized relative data paths and experiment identifiers can be sele
   assert.equal(isWeight({path:"sweep-17.bin"}),true);
   assert.equal(group({path:"wrenchmix-37.bin"}),"Weights");
   assert.equal(group({path:"native.json"}),"Checks");
+  assert.equal(validPath("feedback/motion.bin.gz"),true);
+  assert.equal(validPath("feedback/motion.bin.gz.gz"),false);
+  assert.equal(isWeight({path:"feedback/motion.bin.gz"}),false);
+  assert.equal(stepUs("native/dt-250us.csv",collection("balance")),250);
   assert.equal(describe({path:"jointsmix-37.bin"}),"Joints · mixed · seed 37");
   assert.throws(()=>parseSheet("a,b\n1\n",{rows:1,columns:["a","b"]}),/Malformed/);
   assert.throws(()=>parseSheet("a,b\n1,2\n",{rows:2,columns:["a","b"]}),/metadata/);
@@ -60,12 +77,21 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
       n++;
       assert.ok(verdict(r));
       const href=trialLink(source,path,r);
-      if(["fixtures.csv","seeds.csv","feedback/train.csv"].includes(path)){assert.equal(href,null);continue;}
+      if(["fixtures.csv","seeds.csv","feedback/train.csv"].includes(path)||path.startsWith("native/")){
+        assert.equal(href,null);continue;
+      }
       playable++;
       const target=new URL(href,page);
       assert.equal(target.origin,page.origin);
       const query=target.searchParams;
-      if(source.key==="insertion"){
+      if(source.key==="balance"){
+        assert.equal(target.pathname,"/robots/balance/");
+        for(const [param,key] of [["a","phaseMs"],["angle","directionDeg"],["j","impulseNs"],["width","durationMs"]])
+          assert.equal(query.get(param),r[key]);
+        assert.equal(Number(query.get("b")),(Number(r.phaseMs)+50)%800);
+        assert.equal(verdict(r),r.fallTime?"Fall":"No fall");
+        if(r.fallTime)assert.equal(Number(query.get("ms")),Math.round(1000*Number(r.fallTime))-2400-Number(r.phaseMs));
+      }else if(source.key==="insertion"){
         const controller=path.startsWith("seeds/")?"Flow "+path.match(/\d+/)[0]:r.controller;
         assert.equal(query.get("ac"),controller);
         assert.equal(query.get("offset")??query.get("a"),r.offset);
@@ -86,6 +112,6 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
       }
     }
   }
-  assert.equal(n,{insertion:16605,probe:74544,transfer:56384}[source.key]);
-  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768}[source.key]);
+  assert.equal(n,{insertion:16605,probe:74544,transfer:56384,balance:20484}[source.key]);
+  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768,balance:4096}[source.key]);
 });

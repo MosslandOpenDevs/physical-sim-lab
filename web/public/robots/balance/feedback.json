@@ -1,0 +1,4034 @@
+{
+  "modelSha256": "83c571f165a5699427072871106827a753b31fbb8e1637e4d54696c18bf89bc3",
+  "native": "4.1.0",
+  "numpy": "2.4.6",
+  "policyReferenceMaxAbs": 5.960464477539062e-07,
+  "trials": 129,
+  "stepsPerReplay": 4000,
+  "wasmFalls": 10,
+  "torque": {
+    "maxM": 4.4571466843735825,
+    "maxOnsetM": 6.913606615994502e-06,
+    "maxEndPulseM": 6.830553493403483e-05,
+    "within1mm": 0,
+    "agreeOnFall": 10,
+    "falls": 129
+  },
+  "target": {
+    "maxM": 0.041506413487031255,
+    "maxOnsetM": 1.5078722089223635e-12,
+    "maxEndPulseM": 2.753971553563354e-12,
+    "within1mm": 127,
+    "agreeOnFall": 129,
+    "falls": 10
+  },
+  "policy": {
+    "maxM": 0.17729726349665095,
+    "maxOnsetM": 1.5078722089223635e-12,
+    "maxEndPulseM": 9.032323357526341e-10,
+    "within1mm": 119,
+    "agreeOnFall": 129,
+    "falls": 10
+  },
+  "rows": [
+    {
+      "durationMs": 100,
+      "phaseMs": 0,
+      "directionDeg": 0,
+      "impulseNs": 0,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 7.246124658047709e-09,
+        "endPulseM": 2.235257730735134e-08,
+        "maxM": 2.711903414560059,
+        "endM": 2.711903414560059,
+        "firstOver1mmS": 3.662,
+        "fallS": 4.398
+      },
+      "target": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.1571916966660302e-13,
+        "maxM": 2.773075469694688e-06,
+        "endM": 2.773075469694688e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.1571916966660302e-13,
+        "maxM": 3.5185259199211184e-08,
+        "endM": 3.351041624490376e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 0,
+      "impulseNs": 4,
+      "durationMs": 100,
+      "directionDeg": 0,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 7.246124658047709e-09,
+        "endPulseM": 2.2255461131180215e-08,
+        "maxM": 2.741601804078834,
+        "endM": 2.741601804078834,
+        "firstOver1mmS": 3.672,
+        "fallS": 4.388
+      },
+      "target": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.1559549996674075e-13,
+        "maxM": 2.7665809198654113e-06,
+        "endM": 2.7665809198654113e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.1559549996674075e-13,
+        "maxM": 3.631698004270168e-08,
+        "endM": 1.5566092090639723e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 0,
+      "impulseNs": 8,
+      "durationMs": 200,
+      "directionDeg": 67.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 7.246124658047709e-09,
+        "endPulseM": 4.514388559884429e-08,
+        "maxM": 2.9016300362240113,
+        "endM": 2.9016300362240113,
+        "firstOver1mmS": 3.682,
+        "fallS": 4.4
+      },
+      "target": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.8787986725459716e-13,
+        "maxM": 2.952915726740255e-06,
+        "endM": 2.952915726740255e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.8787986725459716e-13,
+        "maxM": 8.622462823268917e-08,
+        "endM": 8.622462823268917e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 0,
+      "impulseNs": 12,
+      "durationMs": 100,
+      "directionDeg": 135,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 7.246124658047709e-09,
+        "endPulseM": 2.2270669403538737e-08,
+        "maxM": 2.4078522493769463,
+        "endM": 2.4078522493769463,
+        "firstOver1mmS": 3.81,
+        "fallS": 4.712
+      },
+      "target": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.1498446377437868e-13,
+        "maxM": 2.8607648236354926e-06,
+        "endM": 2.8607648236354926e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.1498446377437868e-13,
+        "maxM": 4.9757774849064756e-08,
+        "endM": 4.029818000616921e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 0,
+      "impulseNs": 16,
+      "durationMs": 200,
+      "directionDeg": 202.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 7.246124658047709e-09,
+        "endPulseM": 4.565722216407549e-08,
+        "maxM": 2.961508395898858,
+        "endM": 2.961508395898858,
+        "firstOver1mmS": 3.622,
+        "fallS": 4.378
+      },
+      "target": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.9095446564098946e-13,
+        "maxM": 3.159588646750156e-06,
+        "endM": 3.159588646750156e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.9095446564098946e-13,
+        "maxM": 3.6077021332214285e-08,
+        "endM": 3.6077021332214285e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 0,
+      "impulseNs": 20,
+      "durationMs": 100,
+      "directionDeg": 270,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 7.246124658047709e-09,
+        "endPulseM": 2.2644443560581396e-08,
+        "maxM": 2.8820136902692144,
+        "endM": 2.8820136902692144,
+        "firstOver1mmS": 3.5020000000000002,
+        "fallS": 4.242
+      },
+      "target": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.169514989664448e-13,
+        "maxM": 1.763699945695398e-06,
+        "endM": 1.763699945695398e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.169514989664448e-13,
+        "maxM": 2.7816674142010694e-08,
+        "endM": 2.7816674142010694e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 0,
+      "impulseNs": 24,
+      "durationMs": 200,
+      "directionDeg": 337.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 7.246124658047709e-09,
+        "endPulseM": 4.64974407219534e-08,
+        "maxM": 3.103094088132721,
+        "endM": 3.103094088132721,
+        "firstOver1mmS": 3.412,
+        "fallS": 4.144
+      },
+      "target": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.8968332581452136e-13,
+        "maxM": 1.8840857457400603e-06,
+        "endM": 1.8840857457400603e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.8968332581452136e-13,
+        "maxM": 1.1461532436588251e-07,
+        "endM": 1.1461532436588251e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 0,
+      "impulseNs": 28,
+      "durationMs": 100,
+      "directionDeg": 45,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 7.246124658047709e-09,
+        "endPulseM": 2.065806627388633e-08,
+        "maxM": 2.917887975903265,
+        "endM": 2.917887975903265,
+        "firstOver1mmS": 3.7560000000000002,
+        "fallS": 4.526
+      },
+      "target": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.1829710815652937e-13,
+        "maxM": 1.460584276912883e-06,
+        "endM": 1.460584276912883e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.1829710815652937e-13,
+        "maxM": 6.155826639644748e-08,
+        "endM": 6.155826639644748e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 0,
+      "impulseNs": 32,
+      "durationMs": 200,
+      "directionDeg": 112.5,
+      "wasmFallS": 4.426,
+      "torque": {
+        "onsetM": 7.246124658047709e-09,
+        "endPulseM": 4.2391293470600265e-08,
+        "maxM": 1.4637327672176936,
+        "endM": 1.171617952987529,
+        "firstOver1mmS": 3.63,
+        "fallS": 4.14
+      },
+      "target": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.903429434028059e-13,
+        "maxM": 0.00015441717355391563,
+        "endM": 8.959377514933169e-05,
+        "firstOver1mmS": null,
+        "fallS": 4.426
+      },
+      "policy": {
+        "onsetM": 1.6509174157096699e-13,
+        "endPulseM": 2.903429434028059e-13,
+        "maxM": 0.0027550260990030807,
+        "endM": 0.002468278868756296,
+        "firstOver1mmS": 6.79,
+        "fallS": 4.426
+      }
+    },
+    {
+      "phaseMs": 50,
+      "impulseNs": 4,
+      "durationMs": 100,
+      "directionDeg": 157.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.3875339530142618e-08,
+        "endPulseM": 3.242447426342947e-08,
+        "maxM": 2.4436470407075386,
+        "endM": 2.4436470407075386,
+        "firstOver1mmS": 3.732,
+        "fallS": 4.662
+      },
+      "target": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 2.5022826268183513e-13,
+        "maxM": 2.7081115092658363e-06,
+        "endM": 2.7081115092658363e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 2.5022826268183513e-13,
+        "maxM": 5.0775102420192275e-08,
+        "endM": 5.0775102420192275e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 50,
+      "impulseNs": 8,
+      "durationMs": 200,
+      "directionDeg": 225,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.3875339530142618e-08,
+        "endPulseM": 6.024724949698476e-08,
+        "maxM": 2.709530817678634,
+        "endM": 2.709530817678634,
+        "firstOver1mmS": 3.646,
+        "fallS": 4.378
+      },
+      "target": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 3.347492181941275e-13,
+        "maxM": 3.1126627171291137e-06,
+        "endM": 3.1126627171291137e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 3.347492181941275e-13,
+        "maxM": 1.0175399337168142e-07,
+        "endM": 1.0175399337168142e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 50,
+      "impulseNs": 12,
+      "durationMs": 100,
+      "directionDeg": 292.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.3875339530142618e-08,
+        "endPulseM": 3.2401764077873786e-08,
+        "maxM": 3.124653450845397,
+        "endM": 3.124653450845397,
+        "firstOver1mmS": 3.656,
+        "fallS": 4.388
+      },
+      "target": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 2.5124075377217026e-13,
+        "maxM": 2.555120961274104e-06,
+        "endM": 2.555120961274104e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 2.5124075377217026e-13,
+        "maxM": 7.630560478252878e-08,
+        "endM": 7.608003086508979e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 50,
+      "impulseNs": 16,
+      "durationMs": 200,
+      "directionDeg": 0,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.3875339530142618e-08,
+        "endPulseM": 6.134886534106992e-08,
+        "maxM": 3.083939769762694,
+        "endM": 3.083939769762694,
+        "firstOver1mmS": 3.682,
+        "fallS": 4.388
+      },
+      "target": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 3.312126509101976e-13,
+        "maxM": 1.9684146007746867e-06,
+        "endM": 1.9684146007746867e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 3.312126509101976e-13,
+        "maxM": 4.2216178790674184e-08,
+        "endM": 3.521359776215262e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 50,
+      "impulseNs": 20,
+      "durationMs": 100,
+      "directionDeg": 67.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.3875339530142618e-08,
+        "endPulseM": 3.157875693991721e-08,
+        "maxM": 2.8609975952605464,
+        "endM": 2.8609975952605464,
+        "firstOver1mmS": 3.634,
+        "fallS": 4.414
+      },
+      "target": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 2.5106684565779636e-13,
+        "maxM": 2.9647616359303346e-06,
+        "endM": 2.9647616359303346e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 2.5106684565779636e-13,
+        "maxM": 1.9417819423352383e-07,
+        "endM": 1.9417819423352383e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 50,
+      "impulseNs": 24,
+      "durationMs": 200,
+      "directionDeg": 135,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.3875339530142618e-08,
+        "endPulseM": 6.37659009292053e-08,
+        "maxM": 2.591946801954585,
+        "endM": 2.591946801954585,
+        "firstOver1mmS": 3.5340000000000003,
+        "fallS": 4.3100000000000005
+      },
+      "target": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 3.3487880145304947e-13,
+        "maxM": 3.17182887708079e-06,
+        "endM": 3.17182887708079e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 3.3487880145304947e-13,
+        "maxM": 3.155363781357971e-08,
+        "endM": 3.0698289568098106e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 50,
+      "impulseNs": 28,
+      "durationMs": 100,
+      "directionDeg": 202.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.3875339530142618e-08,
+        "endPulseM": 3.2835254392167266e-08,
+        "maxM": 4.4571466843735825,
+        "endM": 4.4571466843735825,
+        "firstOver1mmS": 3.176,
+        "fallS": 3.628
+      },
+      "target": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 2.4701287179971174e-13,
+        "maxM": 2.5352070868018606e-06,
+        "endM": 2.5352070868018606e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 2.4701287179971174e-13,
+        "maxM": 4.92295741550113e-08,
+        "endM": 4.92295741550113e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 50,
+      "impulseNs": 32,
+      "durationMs": 200,
+      "directionDeg": 270,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.3875339530142618e-08,
+        "endPulseM": 6.651386570446359e-08,
+        "maxM": 2.722904245282779,
+        "endM": 2.722904245282779,
+        "firstOver1mmS": 3.646,
+        "fallS": 4.888
+      },
+      "target": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 3.2736347282099737e-13,
+        "maxM": 1.0586107855341891e-06,
+        "endM": 1.0586107855341891e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.9148440714174341e-13,
+        "endPulseM": 3.2736347282099737e-13,
+        "maxM": 5.262965444055918e-08,
+        "endM": 3.519635564366606e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 100,
+      "impulseNs": 4,
+      "durationMs": 200,
+      "directionDeg": 315,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.235257730735134e-08,
+        "endPulseM": 1.0261090930538852e-07,
+        "maxM": 2.8185870974066667,
+        "endM": 2.8185870974066667,
+        "firstOver1mmS": 3.648,
+        "fallS": 4.368
+      },
+      "target": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 3.879314977899999e-13,
+        "maxM": 3.1185408588730488e-06,
+        "endM": 3.1185408588730488e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 3.879314977899999e-13,
+        "maxM": 5.858734852387704e-08,
+        "endM": 5.7116175161696425e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 100,
+      "impulseNs": 8,
+      "durationMs": 100,
+      "directionDeg": 22.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.235257730735134e-08,
+        "endPulseM": 4.564597261147341e-08,
+        "maxM": 2.8226629150842464,
+        "endM": 2.8226629150842464,
+        "firstOver1mmS": 3.668,
+        "fallS": 4.382
+      },
+      "target": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 2.900572154602675e-13,
+        "maxM": 2.7409770349292235e-06,
+        "endM": 2.7409770349292235e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 2.900572154602675e-13,
+        "maxM": 8.236069589220609e-08,
+        "endM": 8.236069589220609e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 100,
+      "impulseNs": 12,
+      "durationMs": 200,
+      "directionDeg": 90,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.235257730735134e-08,
+        "endPulseM": 9.997262944211959e-08,
+        "maxM": 3.6515102979646694,
+        "endM": 3.6515102979646694,
+        "firstOver1mmS": 3.626,
+        "fallS": 4.352
+      },
+      "target": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 3.8808979123847953e-13,
+        "maxM": 2.7505554004536352e-06,
+        "endM": 2.7505554004536352e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 3.8808979123847953e-13,
+        "maxM": 3.617308641609688e-08,
+        "endM": 3.617308641609688e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 100,
+      "impulseNs": 16,
+      "durationMs": 100,
+      "directionDeg": 157.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.235257730735134e-08,
+        "endPulseM": 4.534092011656014e-08,
+        "maxM": 3.054319907468949,
+        "endM": 3.054319907468949,
+        "firstOver1mmS": 3.658,
+        "fallS": 4.39
+      },
+      "target": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 2.884666500434166e-13,
+        "maxM": 2.631399918567556e-06,
+        "endM": 2.631399918567556e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 2.884666500434166e-13,
+        "maxM": 9.776730891922342e-08,
+        "endM": 9.776730891922342e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 100,
+      "impulseNs": 20,
+      "durationMs": 200,
+      "directionDeg": 225,
+      "wasmFallS": 3.734,
+      "torque": {
+        "onsetM": 2.235257730735134e-08,
+        "endPulseM": 9.93539696220726e-08,
+        "maxM": 0.8539059602202473,
+        "endM": 0.6634399363966813,
+        "firstOver1mmS": 3.3160000000000003,
+        "fallS": 3.682
+      },
+      "target": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 3.8388714057856223e-13,
+        "maxM": 0.041506413487031255,
+        "endM": 0.041506413487031255,
+        "firstOver1mmS": 6.0920000000000005,
+        "fallS": 3.734
+      },
+      "policy": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 3.8388714057856223e-13,
+        "maxM": 0.11251164319015415,
+        "endM": 0.07303214976745277,
+        "firstOver1mmS": 5.154,
+        "fallS": 3.734
+      }
+    },
+    {
+      "phaseMs": 100,
+      "impulseNs": 24,
+      "durationMs": 100,
+      "directionDeg": 292.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.235257730735134e-08,
+        "endPulseM": 4.617818187996192e-08,
+        "maxM": 3.1021992497155897,
+        "endM": 3.1021992497155897,
+        "firstOver1mmS": 3.586,
+        "fallS": 4.324
+      },
+      "target": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 2.8874632101876654e-13,
+        "maxM": 1.8856778392788813e-06,
+        "endM": 1.8856778392788813e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 2.8874632101876654e-13,
+        "maxM": 5.4076091746940017e-08,
+        "endM": 3.797129993957644e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 100,
+      "impulseNs": 28,
+      "durationMs": 200,
+      "directionDeg": 0,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.235257730735134e-08,
+        "endPulseM": 1.0342200634757157e-07,
+        "maxM": 3.333766061829389,
+        "endM": 3.333766061829389,
+        "firstOver1mmS": 3.654,
+        "fallS": 4.192
+      },
+      "target": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 3.9295720245174937e-13,
+        "maxM": 1.576853835172035e-06,
+        "endM": 1.576853835172035e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 3.9295720245174937e-13,
+        "maxM": 4.033171204873408e-08,
+        "endM": 2.1399019784270054e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 100,
+      "impulseNs": 32,
+      "durationMs": 100,
+      "directionDeg": 67.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.235257730735134e-08,
+        "endPulseM": 4.389997140328522e-08,
+        "maxM": 3.5676152900336144,
+        "endM": 3.5676152900336144,
+        "firstOver1mmS": 3.66,
+        "fallS": 4.042
+      },
+      "target": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 2.904760173814329e-13,
+        "maxM": 1.8737206138014828e-06,
+        "endM": 1.8737206138014828e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.1571916966660302e-13,
+        "endPulseM": 2.904760173814329e-13,
+        "maxM": 5.3326541866715837e-08,
+        "endM": 5.3326541866715837e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 150,
+      "impulseNs": 4,
+      "durationMs": 200,
+      "directionDeg": 112.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 3.2405255510670264e-08,
+        "endPulseM": 1.71140969992515e-07,
+        "maxM": 2.9732359388551974,
+        "endM": 2.9732359388551974,
+        "firstOver1mmS": 3.69,
+        "fallS": 4.442
+      },
+      "target": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 4.4747116611870104e-13,
+        "maxM": 2.940888265471324e-06,
+        "endM": 2.940888265471324e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 4.4747116611870104e-13,
+        "maxM": 3.931374472855254e-08,
+        "endM": 2.2176170156601497e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 150,
+      "impulseNs": 8,
+      "durationMs": 100,
+      "directionDeg": 180,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 3.2405255510670264e-08,
+        "endPulseM": 6.57800198433391e-08,
+        "maxM": 2.89240347079363,
+        "endM": 2.89240347079363,
+        "firstOver1mmS": 3.666,
+        "fallS": 4.402
+      },
+      "target": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 3.328503064600749e-13,
+        "maxM": 2.870769502012716e-06,
+        "endM": 2.870769502012716e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 3.328503064600749e-13,
+        "maxM": 5.776786209721016e-08,
+        "endM": 5.776786209721016e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 150,
+      "impulseNs": 12,
+      "durationMs": 200,
+      "directionDeg": 247.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 3.2405255510670264e-08,
+        "endPulseM": 1.6224025623544152e-07,
+        "maxM": 2.8591902478306492,
+        "endM": 2.8591902478306492,
+        "firstOver1mmS": 3.696,
+        "fallS": 4.392
+      },
+      "target": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 4.502627190498779e-13,
+        "maxM": 2.6063606263016105e-06,
+        "endM": 2.6063606263016105e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 4.502627190498779e-13,
+        "maxM": 4.030733427160846e-08,
+        "endM": 4.0018077955275436e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 150,
+      "impulseNs": 16,
+      "durationMs": 100,
+      "directionDeg": 315,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 3.2405255510670264e-08,
+        "endPulseM": 6.689825682718871e-08,
+        "maxM": 2.476104566387818,
+        "endM": 2.476104566387818,
+        "firstOver1mmS": 3.664,
+        "fallS": 4.456
+      },
+      "target": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 3.326953119917028e-13,
+        "maxM": 2.3760205791896553e-06,
+        "endM": 2.3760205791896553e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 3.326953119917028e-13,
+        "maxM": 2.3981304298714307e-08,
+        "endM": 1.6911030261597693e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 150,
+      "impulseNs": 20,
+      "durationMs": 200,
+      "directionDeg": 22.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 3.2405255510670264e-08,
+        "endPulseM": 1.7226561813443104e-07,
+        "maxM": 2.8413409284571296,
+        "endM": 2.8413409284571296,
+        "firstOver1mmS": 3.642,
+        "fallS": 4.42
+      },
+      "target": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 4.57402104221602e-13,
+        "maxM": 2.055067674717723e-06,
+        "endM": 2.055067674717723e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 4.57402104221602e-13,
+        "maxM": 1.0443569701996683e-07,
+        "endM": 1.0443569701996683e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 150,
+      "impulseNs": 24,
+      "durationMs": 100,
+      "directionDeg": 90,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 3.2405255510670264e-08,
+        "endPulseM": 6.589782795563875e-08,
+        "maxM": 3.0148275500793305,
+        "endM": 3.0148275500793305,
+        "firstOver1mmS": 3.5180000000000002,
+        "fallS": 4.274
+      },
+      "target": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 3.3191538754308026e-13,
+        "maxM": 2.351046881996314e-06,
+        "endM": 2.351046881996314e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 3.3191538754308026e-13,
+        "maxM": 5.148236671156767e-08,
+        "endM": 5.148236671156767e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 150,
+      "impulseNs": 28,
+      "durationMs": 200,
+      "directionDeg": 157.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 3.2405255510670264e-08,
+        "endPulseM": 1.7043251964050525e-07,
+        "maxM": 2.8525566409705236,
+        "endM": 2.8525566409705236,
+        "firstOver1mmS": 3.442,
+        "fallS": 4.2
+      },
+      "target": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 4.548850914645576e-13,
+        "maxM": 2.7297982507854214e-06,
+        "endM": 2.7297982507854214e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 4.548850914645576e-13,
+        "maxM": 4.159655496705211e-08,
+        "endM": 4.159655496705211e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 150,
+      "impulseNs": 32,
+      "durationMs": 100,
+      "directionDeg": 225,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 3.2405255510670264e-08,
+        "endPulseM": 6.493971104888616e-08,
+        "maxM": 4.222170287843128,
+        "endM": 4.222170287843128,
+        "firstOver1mmS": 3.298,
+        "fallS": 3.8360000000000003
+      },
+      "target": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 3.313716494084283e-13,
+        "maxM": 2.18732675282812e-06,
+        "endM": 2.18732675282812e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.4942007518626645e-13,
+        "endPulseM": 3.313716494084283e-13,
+        "maxM": 2.2524870122929132e-07,
+        "endM": 2.2524870122929132e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 200,
+      "impulseNs": 4,
+      "durationMs": 100,
+      "directionDeg": 270,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.580142739038725e-08,
+        "endPulseM": 1.0130061295777614e-07,
+        "maxM": 3.112693010012921,
+        "endM": 3.112693010012921,
+        "firstOver1mmS": 3.668,
+        "fallS": 4.402
+      },
+      "target": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 3.8692137719397416e-13,
+        "maxM": 3.0742115247448384e-06,
+        "endM": 3.0742115247448384e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 3.8692137719397416e-13,
+        "maxM": 4.630891169268169e-08,
+        "endM": 4.630891169268169e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 200,
+      "impulseNs": 8,
+      "durationMs": 200,
+      "directionDeg": 337.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.580142739038725e-08,
+        "endPulseM": 2.979215282415821e-07,
+        "maxM": 2.9509454529812333,
+        "endM": 2.9509454529812333,
+        "firstOver1mmS": 3.704,
+        "fallS": 4.476
+      },
+      "target": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 5.303536579735977e-13,
+        "maxM": 2.4145591632956347e-06,
+        "endM": 2.4145591632956347e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 5.303536579735977e-13,
+        "maxM": 5.28872489451958e-08,
+        "endM": 2.7344641607588802e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 200,
+      "impulseNs": 12,
+      "durationMs": 100,
+      "directionDeg": 45,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.580142739038725e-08,
+        "endPulseM": 9.968529830728258e-08,
+        "maxM": 2.7915725864413097,
+        "endM": 2.7915725864413097,
+        "firstOver1mmS": 3.616,
+        "fallS": 4.354
+      },
+      "target": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 3.851898834190351e-13,
+        "maxM": 2.5570280013288483e-06,
+        "endM": 2.5570280013288483e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 3.851898834190351e-13,
+        "maxM": 1.3333388929471706e-07,
+        "endM": 1.3333388929471706e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 200,
+      "impulseNs": 16,
+      "durationMs": 200,
+      "directionDeg": 112.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.580142739038725e-08,
+        "endPulseM": 3.0285110953431356e-07,
+        "maxM": 3.05566729621197,
+        "endM": 3.05566729621197,
+        "firstOver1mmS": 3.564,
+        "fallS": 4.3100000000000005
+      },
+      "target": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 5.273772174899678e-13,
+        "maxM": 2.746613936356435e-06,
+        "endM": 2.746613936356435e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 5.273772174899678e-13,
+        "maxM": 1.5239073883833996e-07,
+        "endM": 1.5239073883833996e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 200,
+      "impulseNs": 20,
+      "durationMs": 100,
+      "directionDeg": 180,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.580142739038725e-08,
+        "endPulseM": 1.0217000969539968e-07,
+        "maxM": 3.4804972469939095,
+        "endM": 3.4804972469939095,
+        "firstOver1mmS": 3.59,
+        "fallS": 3.982
+      },
+      "target": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 3.826366309613176e-13,
+        "maxM": 2.3348632480471255e-06,
+        "endM": 2.3348632480471255e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 3.826366309613176e-13,
+        "maxM": 8.481787865445715e-08,
+        "endM": 8.465338117489886e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 200,
+      "impulseNs": 24,
+      "durationMs": 200,
+      "directionDeg": 247.5,
+      "wasmFallS": 3.416,
+      "torque": {
+        "onsetM": 4.580142739038725e-08,
+        "endPulseM": 2.738008484337e-07,
+        "maxM": 1.0011956712416337,
+        "endM": 0.9418489827283113,
+        "firstOver1mmS": 3.27,
+        "fallS": 3.416
+      },
+      "target": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 5.2205779144948e-13,
+        "maxM": 4.661753159066675e-11,
+        "endM": 5.0022175320655606e-12,
+        "firstOver1mmS": null,
+        "fallS": 3.416
+      },
+      "policy": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 5.2205779144948e-13,
+        "maxM": 0.09480152145155019,
+        "endM": 0.07162965687083361,
+        "firstOver1mmS": 5.836,
+        "fallS": 3.416
+      }
+    },
+    {
+      "phaseMs": 200,
+      "impulseNs": 28,
+      "durationMs": 100,
+      "directionDeg": 315,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.580142739038725e-08,
+        "endPulseM": 1.0220963980544137e-07,
+        "maxM": 3.0209059931433475,
+        "endM": 3.0209059931433475,
+        "firstOver1mmS": 3.5620000000000003,
+        "fallS": 4.224
+      },
+      "target": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 3.8437403565989656e-13,
+        "maxM": 1.9598059601158625e-06,
+        "endM": 1.9598059601158625e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 3.8437403565989656e-13,
+        "maxM": 2.505641837693232e-07,
+        "endM": 2.4580685669795185e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 200,
+      "impulseNs": 32,
+      "durationMs": 200,
+      "directionDeg": 22.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.580142739038725e-08,
+        "endPulseM": 3.245556938937896e-07,
+        "maxM": 3.6397899724590794,
+        "endM": 3.6397899724590794,
+        "firstOver1mmS": 3.452,
+        "fallS": 4.026
+      },
+      "target": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 5.410341578607836e-13,
+        "maxM": 2.6263435738204706e-06,
+        "endM": 2.6263435738204706e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 2.881366729418247e-13,
+        "endPulseM": 5.410341578607836e-13,
+        "maxM": 3.823023967228301e-08,
+        "endM": 2.6522819913393916e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 250,
+      "impulseNs": 4,
+      "durationMs": 100,
+      "directionDeg": 67.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.6515882719808e-08,
+        "endPulseM": 1.6404076388715978e-07,
+        "maxM": 2.4780903962508742,
+        "endM": 2.4780903962508742,
+        "firstOver1mmS": 3.698,
+        "fallS": 4.46
+      },
+      "target": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 4.4919357493146055e-13,
+        "maxM": 2.5111474677827934e-06,
+        "endM": 2.5111474677827934e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 4.4919357493146055e-13,
+        "maxM": 2.815629967810896e-08,
+        "endM": 2.0548747723848714e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 250,
+      "impulseNs": 8,
+      "durationMs": 200,
+      "directionDeg": 135,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.6515882719808e-08,
+        "endPulseM": 5.874665561524643e-07,
+        "maxM": 3.144848529606198,
+        "endM": 3.144848529606198,
+        "firstOver1mmS": 3.662,
+        "fallS": 4.434
+      },
+      "target": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 6.217161829390389e-13,
+        "maxM": 2.475968565028762e-06,
+        "endM": 2.475968565028762e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 6.217161829390389e-13,
+        "maxM": 6.473050262570204e-08,
+        "endM": 5.5359281318139096e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 250,
+      "impulseNs": 12,
+      "durationMs": 100,
+      "directionDeg": 202.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.6515882719808e-08,
+        "endPulseM": 1.704578008909048e-07,
+        "maxM": 3.3393932049978123,
+        "endM": 3.3393932049978123,
+        "firstOver1mmS": 3.5660000000000003,
+        "fallS": 4.146
+      },
+      "target": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 4.486319281047333e-13,
+        "maxM": 2.84036526656798e-06,
+        "endM": 2.84036526656798e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 4.486319281047333e-13,
+        "maxM": 6.633524178290914e-08,
+        "endM": 6.549413232381038e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 250,
+      "impulseNs": 16,
+      "durationMs": 200,
+      "directionDeg": 270,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.6515882719808e-08,
+        "endPulseM": 4.919635614998564e-07,
+        "maxM": 2.6177707186213865,
+        "endM": 2.6177707186213865,
+        "firstOver1mmS": 3.5700000000000003,
+        "fallS": 4.346
+      },
+      "target": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 6.018123866729306e-13,
+        "maxM": 1.85673393779279e-06,
+        "endM": 1.85673393779279e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 6.018123866729306e-13,
+        "maxM": 7.146741006803876e-08,
+        "endM": 5.340733970278903e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 250,
+      "impulseNs": 20,
+      "durationMs": 100,
+      "directionDeg": 337.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.6515882719808e-08,
+        "endPulseM": 1.6848719825216324e-07,
+        "maxM": 2.620493830900041,
+        "endM": 2.620493830900041,
+        "firstOver1mmS": 3.608,
+        "fallS": 4.284
+      },
+      "target": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 4.503216373625646e-13,
+        "maxM": 1.6121830601097972e-06,
+        "endM": 1.6121830601097972e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 4.503216373625646e-13,
+        "maxM": 7.964541397093846e-08,
+        "endM": 7.964541397093846e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 250,
+      "impulseNs": 24,
+      "durationMs": 200,
+      "directionDeg": 45,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.6515882719808e-08,
+        "endPulseM": 6.608367906336927e-07,
+        "maxM": 2.7655942578933406,
+        "endM": 2.7655942578933406,
+        "firstOver1mmS": 3.572,
+        "fallS": 4.0760000000000005
+      },
+      "target": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 6.340315985786479e-13,
+        "maxM": 1.770224404696263e-06,
+        "endM": 1.770224404696263e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 6.340315985786479e-13,
+        "maxM": 9.230770519168365e-08,
+        "endM": 9.230770519168365e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 250,
+      "impulseNs": 28,
+      "durationMs": 100,
+      "directionDeg": 112.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.6515882719808e-08,
+        "endPulseM": 1.738320728564083e-07,
+        "maxM": 3.367050701235125,
+        "endM": 3.367050701235125,
+        "firstOver1mmS": 3.438,
+        "fallS": 4.158
+      },
+      "target": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 4.4823667990512743e-13,
+        "maxM": 2.6531904209478903e-06,
+        "endM": 2.6531904209478903e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 4.4823667990512743e-13,
+        "maxM": 3.147386733498974e-08,
+        "endM": 3.1417926224577233e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 250,
+      "impulseNs": 32,
+      "durationMs": 200,
+      "directionDeg": 180,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.6515882719808e-08,
+        "endPulseM": 5.359742351941015e-07,
+        "maxM": 3.520117436328121,
+        "endM": 3.520117436328121,
+        "firstOver1mmS": 3.674,
+        "fallS": 4.088
+      },
+      "target": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 6.107253562156194e-13,
+        "maxM": 2.363564918228121e-06,
+        "endM": 2.363564918228121e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.324733633027036e-13,
+        "endPulseM": 6.107253562156194e-13,
+        "maxM": 5.458703795517646e-08,
+        "endM": 5.458703795517646e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 300,
+      "impulseNs": 4,
+      "durationMs": 200,
+      "directionDeg": 225,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.016376692723453e-07,
+        "endPulseM": 8.054187375632441e-07,
+        "maxM": 3.216144371154737,
+        "endM": 3.216144371154737,
+        "firstOver1mmS": 3.686,
+        "fallS": 4.428
+      },
+      "target": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 6.999538129315605e-13,
+        "maxM": 2.71903966086591e-06,
+        "endM": 2.71903966086591e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 6.999538129315605e-13,
+        "maxM": 4.077492901951996e-08,
+        "endM": 4.077492901951996e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 300,
+      "impulseNs": 8,
+      "durationMs": 100,
+      "directionDeg": 292.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.016376692723453e-07,
+        "endPulseM": 2.914537928711745e-07,
+        "maxM": 2.900719645104478,
+        "endM": 2.900719645104478,
+        "firstOver1mmS": 3.682,
+        "fallS": 4.388
+      },
+      "target": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 5.295577623261875e-13,
+        "maxM": 2.888472905693739e-06,
+        "endM": 2.888472905693739e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 5.295577623261875e-13,
+        "maxM": 3.119713893331768e-08,
+        "endM": 1.2240326111566482e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 300,
+      "impulseNs": 12,
+      "durationMs": 200,
+      "directionDeg": 0,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.016376692723453e-07,
+        "endPulseM": 8.440689832213932e-07,
+        "maxM": 2.553778901075753,
+        "endM": 2.553778901075753,
+        "firstOver1mmS": 3.7560000000000002,
+        "fallS": 4.422
+      },
+      "target": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 7.102178952504917e-13,
+        "maxM": 2.2910533394446332e-06,
+        "endM": 2.2910533394446332e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 7.102178952504917e-13,
+        "maxM": 3.659685153737777e-08,
+        "endM": 2.9766457501962193e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 300,
+      "impulseNs": 16,
+      "durationMs": 100,
+      "directionDeg": 67.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.016376692723453e-07,
+        "endPulseM": 2.9490363422629065e-07,
+        "maxM": 2.7289801480351064,
+        "endM": 2.7289801480351064,
+        "firstOver1mmS": 3.524,
+        "fallS": 4.32
+      },
+      "target": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 5.312798198338657e-13,
+        "maxM": 2.7152200053071315e-06,
+        "endM": 2.7152200053071315e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 5.312798198338657e-13,
+        "maxM": 1.919047634958199e-07,
+        "endM": 1.919047634958199e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 300,
+      "impulseNs": 20,
+      "durationMs": 200,
+      "directionDeg": 135,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.016376692723453e-07,
+        "endPulseM": 9.362830114163432e-07,
+        "maxM": 2.7826950190185316,
+        "endM": 2.7826950190185316,
+        "firstOver1mmS": 3.564,
+        "fallS": 4.298
+      },
+      "target": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 7.102826445703143e-13,
+        "maxM": 2.5668257666960135e-06,
+        "endM": 2.5668257666960135e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 7.102826445703143e-13,
+        "maxM": 3.918500352559313e-08,
+        "endM": 3.918500352559313e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 300,
+      "impulseNs": 24,
+      "durationMs": 100,
+      "directionDeg": 202.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.016376692723453e-07,
+        "endPulseM": 2.843287312707441e-07,
+        "maxM": 4.044490117833519,
+        "endM": 4.044490117833519,
+        "firstOver1mmS": 3.34,
+        "fallS": 4.234
+      },
+      "target": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 5.271465370076531e-13,
+        "maxM": 2.23961265520721e-06,
+        "endM": 2.23961265520721e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 5.271465370076531e-13,
+        "maxM": 1.919610022579197e-07,
+        "endM": 1.919610022579197e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 300,
+      "impulseNs": 28,
+      "durationMs": 200,
+      "directionDeg": 270,
+      "wasmFallS": 3.38,
+      "torque": {
+        "onsetM": 1.016376692723453e-07,
+        "endPulseM": 7.327831609102181e-07,
+        "maxM": 0.9385564150650507,
+        "endM": 0.9027498742438524,
+        "firstOver1mmS": 3.59,
+        "fallS": 3.38
+      },
+      "target": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 6.978207442763082e-13,
+        "maxM": 7.879751104500972e-06,
+        "endM": 7.822230908544356e-06,
+        "firstOver1mmS": null,
+        "fallS": 3.38
+      },
+      "policy": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 6.978207442763082e-13,
+        "maxM": 0.06695748035097158,
+        "endM": 0.06695748035097158,
+        "firstOver1mmS": 7.596,
+        "fallS": 3.38
+      }
+    },
+    {
+      "phaseMs": 300,
+      "impulseNs": 32,
+      "durationMs": 100,
+      "directionDeg": 337.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.016376692723453e-07,
+        "endPulseM": 2.887760755187528e-07,
+        "maxM": 3.1733386908449934,
+        "endM": 3.1733386908449934,
+        "firstOver1mmS": 3.592,
+        "fallS": 4.216
+      },
+      "target": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 5.346903388636656e-13,
+        "maxM": 2.6449570290947986e-06,
+        "endM": 2.6449570290947986e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 3.8640817545331216e-13,
+        "endPulseM": 5.346903388636656e-13,
+        "maxM": 7.063487050796526e-08,
+        "endM": 7.063487050796526e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 350,
+      "impulseNs": 4,
+      "durationMs": 200,
+      "directionDeg": 22.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.648162680201374e-07,
+        "endPulseM": 1.2933520928080373e-06,
+        "maxM": 2.881634542767493,
+        "endM": 2.881634542767493,
+        "firstOver1mmS": 3.658,
+        "fallS": 4.392
+      },
+      "target": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 8.246593480626537e-13,
+        "maxM": 2.724426087082066e-06,
+        "endM": 2.724426087082066e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 8.246593480626537e-13,
+        "maxM": 1.1410344855347838e-07,
+        "endM": 1.1410344855347838e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 350,
+      "impulseNs": 8,
+      "durationMs": 100,
+      "directionDeg": 90,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.648162680201374e-07,
+        "endPulseM": 5.421110070521637e-07,
+        "maxM": 3.120712641205856,
+        "endM": 3.120712641205856,
+        "firstOver1mmS": 3.62,
+        "fallS": 4.4
+      },
+      "target": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 6.234046972667305e-13,
+        "maxM": 2.358223839245234e-06,
+        "endM": 2.358223839245234e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 6.234046972667305e-13,
+        "maxM": 6.591878169459187e-08,
+        "endM": 6.591878169459187e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 350,
+      "impulseNs": 12,
+      "durationMs": 200,
+      "directionDeg": 157.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.648162680201374e-07,
+        "endPulseM": 1.3239284655075254e-06,
+        "maxM": 2.831460981280989,
+        "endM": 2.831460981280989,
+        "firstOver1mmS": 3.63,
+        "fallS": 4.37
+      },
+      "target": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 8.2478944899001e-13,
+        "maxM": 2.736822199996018e-06,
+        "endM": 2.736822199996018e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 8.2478944899001e-13,
+        "maxM": 1.55988467125565e-07,
+        "endM": 1.55988467125565e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 350,
+      "impulseNs": 16,
+      "durationMs": 100,
+      "directionDeg": 225,
+      "wasmFallS": 4.472,
+      "torque": {
+        "onsetM": 1.648162680201374e-07,
+        "endPulseM": 5.269164693717252e-07,
+        "maxM": 1.1437236220792537,
+        "endM": 0.5791937732350435,
+        "firstOver1mmS": 3.456,
+        "fallS": 4.058
+      },
+      "target": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 6.149383578643476e-13,
+        "maxM": 3.588422203142531e-05,
+        "endM": 1.6680548761525414e-05,
+        "firstOver1mmS": null,
+        "fallS": 4.472
+      },
+      "policy": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 6.149383578643476e-13,
+        "maxM": 0.17729726349665095,
+        "endM": 0.06452291689231891,
+        "firstOver1mmS": 6.022,
+        "fallS": 4.472
+      }
+    },
+    {
+      "phaseMs": 350,
+      "impulseNs": 20,
+      "durationMs": 200,
+      "directionDeg": 292.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.648162680201374e-07,
+        "endPulseM": 1.162944313386935e-06,
+        "maxM": 3.208304310007053,
+        "endM": 3.208304310007053,
+        "firstOver1mmS": 3.666,
+        "fallS": 4.406
+      },
+      "target": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 8.217390022544928e-13,
+        "maxM": 2.3005415864648175e-06,
+        "endM": 2.3005415864648175e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 8.217390022544928e-13,
+        "maxM": 3.6153077273217294e-08,
+        "endM": 1.63587664245886e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 350,
+      "impulseNs": 24,
+      "durationMs": 100,
+      "directionDeg": 0,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.648162680201374e-07,
+        "endPulseM": 5.275278197937464e-07,
+        "maxM": 2.596832920816823,
+        "endM": 2.596832920816823,
+        "firstOver1mmS": 3.654,
+        "fallS": 4.432
+      },
+      "target": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 6.191715500443951e-13,
+        "maxM": 1.7392906330397642e-06,
+        "endM": 1.7392906330397642e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 6.191715500443951e-13,
+        "maxM": 9.86577494950221e-08,
+        "endM": 9.86577494950221e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 350,
+      "impulseNs": 28,
+      "durationMs": 200,
+      "directionDeg": 67.5,
+      "wasmFallS": 4.624,
+      "torque": {
+        "onsetM": 1.648162680201374e-07,
+        "endPulseM": 1.1361649435432342e-06,
+        "maxM": 1.2298525560902662,
+        "endM": 1.2278778773904295,
+        "firstOver1mmS": 3.638,
+        "fallS": 4.062
+      },
+      "target": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 8.321051903751219e-13,
+        "maxM": 0.003125452248868708,
+        "endM": 0.003125452248868708,
+        "firstOver1mmS": 7.8420000000000005,
+        "fallS": 4.624
+      },
+      "policy": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 8.321051903751219e-13,
+        "maxM": 0.04014858800540502,
+        "endM": 0.021583762983485116,
+        "firstOver1mmS": 7.096,
+        "fallS": 4.624
+      }
+    },
+    {
+      "phaseMs": 350,
+      "impulseNs": 32,
+      "durationMs": 100,
+      "directionDeg": 135,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.648162680201374e-07,
+        "endPulseM": 5.067271646008976e-07,
+        "maxM": 2.885361531340614,
+        "endM": 2.885361531340614,
+        "firstOver1mmS": 3.708,
+        "fallS": 4.47
+      },
+      "target": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 6.219026285975363e-13,
+        "maxM": 2.7150586444766237e-06,
+        "endM": 2.7150586444766237e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 4.510236594239038e-13,
+        "endPulseM": 6.219026285975363e-13,
+        "maxM": 5.985752527739964e-08,
+        "endM": 5.3668968376659285e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 400,
+      "impulseNs": 4,
+      "durationMs": 100,
+      "directionDeg": 180,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.965265434556881e-07,
+        "endPulseM": 8.708348365085422e-07,
+        "maxM": 2.805987807992843,
+        "endM": 2.805987807992843,
+        "firstOver1mmS": 3.642,
+        "fallS": 4.372
+      },
+      "target": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 7.08338457801681e-13,
+        "maxM": 3.1022162673502396e-06,
+        "endM": 3.1022162673502396e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 7.08338457801681e-13,
+        "maxM": 6.408872042149617e-08,
+        "endM": 6.408872042149617e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 400,
+      "impulseNs": 8,
+      "durationMs": 200,
+      "directionDeg": 247.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.965265434556881e-07,
+        "endPulseM": 1.8626688403896197e-06,
+        "maxM": 2.744937916286857,
+        "endM": 2.744937916286857,
+        "firstOver1mmS": 3.654,
+        "fallS": 4.358
+      },
+      "target": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 9.508748493377035e-13,
+        "maxM": 2.820747398325403e-06,
+        "endM": 2.820747398325403e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 7.36826623899246e-12,
+        "maxM": 8.766290984554189e-08,
+        "endM": 6.552935686904457e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 400,
+      "impulseNs": 12,
+      "durationMs": 100,
+      "directionDeg": 315,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.965265434556881e-07,
+        "endPulseM": 8.683597452974918e-07,
+        "maxM": 3.246490802175269,
+        "endM": 3.246490802175269,
+        "firstOver1mmS": 3.646,
+        "fallS": 4.368
+      },
+      "target": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 7.058109355245542e-13,
+        "maxM": 2.506519574693332e-06,
+        "endM": 2.506519574693332e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 7.058109355245542e-13,
+        "maxM": 9.307351999017967e-08,
+        "endM": 9.307351999017967e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 400,
+      "impulseNs": 16,
+      "durationMs": 200,
+      "directionDeg": 22.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.965265434556881e-07,
+        "endPulseM": 1.8958147818000282e-06,
+        "maxM": 3.1403653795664748,
+        "endM": 3.1403653795664748,
+        "firstOver1mmS": 3.586,
+        "fallS": 4.37
+      },
+      "target": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 9.553474453033286e-13,
+        "maxM": 1.858412262358808e-06,
+        "endM": 1.858412262358808e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 9.553474453033286e-13,
+        "maxM": 9.464207293076212e-08,
+        "endM": 9.464207293076212e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 400,
+      "impulseNs": 20,
+      "durationMs": 100,
+      "directionDeg": 90,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.965265434556881e-07,
+        "endPulseM": 8.85264031592987e-07,
+        "maxM": 3.101296349748555,
+        "endM": 3.101296349748555,
+        "firstOver1mmS": 3.5300000000000002,
+        "fallS": 4.152
+      },
+      "target": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 7.044541136823147e-13,
+        "maxM": 1.9778762421255343e-06,
+        "endM": 1.9778762421255343e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 7.044541136823147e-13,
+        "maxM": 5.947471963572621e-08,
+        "endM": 5.927274088310491e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 400,
+      "impulseNs": 24,
+      "durationMs": 200,
+      "directionDeg": 157.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.965265434556881e-07,
+        "endPulseM": 1.83759888154597e-06,
+        "maxM": 2.875321971237741,
+        "endM": 2.875321971237741,
+        "firstOver1mmS": 3.592,
+        "fallS": 4.338
+      },
+      "target": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 9.565434769485611e-13,
+        "maxM": 2.582561133078443e-06,
+        "endM": 2.582561133078443e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 9.565434769485611e-13,
+        "maxM": 1.475433536655097e-07,
+        "endM": 1.475433536655097e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 400,
+      "impulseNs": 28,
+      "durationMs": 100,
+      "directionDeg": 225,
+      "wasmFallS": 3.564,
+      "torque": {
+        "onsetM": 2.965265434556881e-07,
+        "endPulseM": 8.705958688049602e-07,
+        "maxM": 0.43281310958648606,
+        "endM": 0.2591014903750449,
+        "firstOver1mmS": 3.726,
+        "fallS": 3.564
+      },
+      "target": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 7.005672634745884e-13,
+        "maxM": 4.601387920329568e-07,
+        "endM": 4.087020672172916e-07,
+        "firstOver1mmS": null,
+        "fallS": 3.564
+      },
+      "policy": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 7.005672634745884e-13,
+        "maxM": 0.13617418112766824,
+        "endM": 0.12229423437566912,
+        "firstOver1mmS": 5.574,
+        "fallS": 3.564
+      }
+    },
+    {
+      "phaseMs": 400,
+      "impulseNs": 32,
+      "durationMs": 200,
+      "directionDeg": 292.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.965265434556881e-07,
+        "endPulseM": 1.777973863205582e-06,
+        "maxM": 2.9331036627868947,
+        "endM": 2.9331036627868947,
+        "firstOver1mmS": 3.5780000000000003,
+        "fallS": 4.304
+      },
+      "target": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 9.548723857680188e-13,
+        "maxM": 1.7586139952412316e-06,
+        "endM": 1.7586139952412316e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 5.307540626294435e-13,
+        "endPulseM": 9.548723857680188e-13,
+        "maxM": 2.584751434844158e-07,
+        "endM": 2.584751434844158e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 450,
+      "impulseNs": 4,
+      "durationMs": 100,
+      "directionDeg": 337.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 5.395309217671424e-07,
+        "endPulseM": 1.2207248248946488e-06,
+        "maxM": 2.6949479205192435,
+        "endM": 2.6949479205192435,
+        "firstOver1mmS": 3.658,
+        "fallS": 4.384
+      },
+      "target": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 8.251055438580309e-13,
+        "maxM": 2.3758614232827645e-06,
+        "endM": 2.3758614232827645e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 8.251055438580309e-13,
+        "maxM": 8.124686491709558e-08,
+        "endM": 8.124686491709558e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 450,
+      "impulseNs": 8,
+      "durationMs": 200,
+      "directionDeg": 45,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 5.395309217671424e-07,
+        "endPulseM": 2.3418309054487377e-06,
+        "maxM": 2.9094218876618685,
+        "endM": 2.9094218876618685,
+        "firstOver1mmS": 3.654,
+        "fallS": 4.452
+      },
+      "target": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 1.0962513926051248e-12,
+        "maxM": 2.6875506328809638e-06,
+        "endM": 2.6875506328809638e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 1.0962513926051248e-12,
+        "maxM": 5.469297823097365e-08,
+        "endM": 5.469297823097365e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 450,
+      "impulseNs": 12,
+      "durationMs": 100,
+      "directionDeg": 112.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 5.395309217671424e-07,
+        "endPulseM": 1.209881391370443e-06,
+        "maxM": 2.905406560289578,
+        "endM": 2.905406560289578,
+        "firstOver1mmS": 3.632,
+        "fallS": 4.374
+      },
+      "target": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 8.192987753879989e-13,
+        "maxM": 2.5371853034640455e-06,
+        "endM": 2.5371853034640455e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 8.192987753879989e-13,
+        "maxM": 9.961417521738115e-08,
+        "endM": 9.961417521738115e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 450,
+      "impulseNs": 16,
+      "durationMs": 200,
+      "directionDeg": 180,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 5.395309217671424e-07,
+        "endPulseM": 2.5608868760985567e-06,
+        "maxM": 2.408681626867028,
+        "endM": 2.408681626867028,
+        "firstOver1mmS": 3.704,
+        "fallS": 4.566
+      },
+      "target": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 1.1074803729312825e-12,
+        "maxM": 2.951412136173016e-06,
+        "endM": 2.951412136173016e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 1.1074803729312825e-12,
+        "maxM": 5.811017714450992e-08,
+        "endM": 5.811017714450992e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 450,
+      "impulseNs": 20,
+      "durationMs": 100,
+      "directionDeg": 247.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 5.395309217671424e-07,
+        "endPulseM": 1.191493524389854e-06,
+        "maxM": 3.9840452155254202,
+        "endM": 3.9840452155254202,
+        "firstOver1mmS": 3.326,
+        "fallS": 3.932
+      },
+      "target": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 8.227819133738421e-13,
+        "maxM": 1.5689478598200732e-06,
+        "endM": 1.5689478598200732e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 8.227819133738421e-13,
+        "maxM": 3.568648287198685e-08,
+        "endM": 3.568648287198685e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 450,
+      "impulseNs": 24,
+      "durationMs": 200,
+      "directionDeg": 315,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 5.395309217671424e-07,
+        "endPulseM": 2.4924400910625783e-06,
+        "maxM": 3.0377578778730667,
+        "endM": 3.0377578778730667,
+        "firstOver1mmS": 3.608,
+        "fallS": 4.3420000000000005
+      },
+      "target": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 1.1012435351390128e-12,
+        "maxM": 2.138634747985252e-06,
+        "endM": 2.138634747985252e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 1.1012435351390128e-12,
+        "maxM": 4.5986688560128144e-08,
+        "endM": 4.487677331240257e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 450,
+      "impulseNs": 28,
+      "durationMs": 100,
+      "directionDeg": 22.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 5.395309217671424e-07,
+        "endPulseM": 1.2185320870796866e-06,
+        "maxM": 3.0467741353126616,
+        "endM": 3.0467741353126616,
+        "firstOver1mmS": 3.596,
+        "fallS": 4.066
+      },
+      "target": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 8.284488989423835e-13,
+        "maxM": 1.437704605092148e-06,
+        "endM": 1.437704605092148e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 8.284488989423835e-13,
+        "maxM": 5.882302534909552e-08,
+        "endM": 5.882302534909552e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 450,
+      "impulseNs": 32,
+      "durationMs": 200,
+      "directionDeg": 90,
+      "wasmFallS": 4.59,
+      "torque": {
+        "onsetM": 5.395309217671424e-07,
+        "endPulseM": 2.3743418430045597e-06,
+        "maxM": 1.569402022063572,
+        "endM": 1.472566501821786,
+        "firstOver1mmS": 3.67,
+        "fallS": 4.296
+      },
+      "target": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 1.094748333421205e-12,
+        "maxM": 0.00012832508059535365,
+        "endM": 0.00012832508059535365,
+        "firstOver1mmS": null,
+        "fallS": 4.59
+      },
+      "policy": {
+        "onsetM": 6.183690604362704e-13,
+        "endPulseM": 1.094748333421205e-12,
+        "maxM": 0.10328825531132331,
+        "endM": 0.09880860730290501,
+        "firstOver1mmS": 6.782,
+        "fallS": 4.59
+      }
+    },
+    {
+      "phaseMs": 500,
+      "impulseNs": 4,
+      "durationMs": 200,
+      "directionDeg": 135,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 8.518709987052579e-07,
+        "endPulseM": 3.97732054929774e-06,
+        "maxM": 2.817362135528424,
+        "endM": 2.817362135528424,
+        "firstOver1mmS": 3.694,
+        "fallS": 4.406
+      },
+      "target": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 1.2828394962310936e-12,
+        "maxM": 3.232000687669139e-06,
+        "endM": 3.232000687669139e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 1.2828394962310936e-12,
+        "maxM": 2.8673416717883433e-08,
+        "endM": 2.728294750715881e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 500,
+      "impulseNs": 8,
+      "durationMs": 100,
+      "directionDeg": 202.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 8.518709987052579e-07,
+        "endPulseM": 1.7465806863779774e-06,
+        "maxM": 2.8079276795286003,
+        "endM": 2.8079276795286003,
+        "firstOver1mmS": 3.682,
+        "fallS": 4.494
+      },
+      "target": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 9.5302718315425e-13,
+        "maxM": 2.8815863577128553e-06,
+        "endM": 2.8815863577128553e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 9.5302718315425e-13,
+        "maxM": 2.549578250441638e-08,
+        "endM": 5.788750983372772e-09,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 500,
+      "impulseNs": 12,
+      "durationMs": 200,
+      "directionDeg": 270,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 8.518709987052579e-07,
+        "endPulseM": 3.903167023886072e-06,
+        "maxM": 3.049730066986083,
+        "endM": 3.049730066986083,
+        "firstOver1mmS": 3.66,
+        "fallS": 4.382
+      },
+      "target": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 1.286420027686527e-12,
+        "maxM": 2.8127063729829813e-06,
+        "endM": 2.8127063729829813e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 1.286420027686527e-12,
+        "maxM": 5.691201347223689e-08,
+        "endM": 5.6589351794422454e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 500,
+      "impulseNs": 16,
+      "durationMs": 100,
+      "directionDeg": 337.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 8.518709987052579e-07,
+        "endPulseM": 1.7304748296684592e-06,
+        "maxM": 2.3238441257534603,
+        "endM": 2.3238441257534603,
+        "firstOver1mmS": 3.642,
+        "fallS": 4.358
+      },
+      "target": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 9.558943974328726e-13,
+        "maxM": 2.03423273797708e-06,
+        "endM": 2.03423273797708e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 9.558943974328726e-13,
+        "maxM": 4.54197031978132e-08,
+        "endM": 4.54197031978132e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 500,
+      "impulseNs": 20,
+      "durationMs": 200,
+      "directionDeg": 45,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 8.518709987052579e-07,
+        "endPulseM": 3.7097885147313817e-06,
+        "maxM": 2.8890731766541955,
+        "endM": 2.8890731766541955,
+        "firstOver1mmS": 3.636,
+        "fallS": 4.402
+      },
+      "target": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 1.2783928825684678e-12,
+        "maxM": 1.7080176926202522e-06,
+        "endM": 1.7080176926202522e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 1.2783928825684678e-12,
+        "maxM": 5.501533555388671e-08,
+        "endM": 5.501533555388671e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 500,
+      "impulseNs": 24,
+      "durationMs": 100,
+      "directionDeg": 112.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 8.518709987052579e-07,
+        "endPulseM": 1.778788130905029e-06,
+        "maxM": 2.978607302089672,
+        "endM": 2.978607302089672,
+        "firstOver1mmS": 3.608,
+        "fallS": 4.382
+      },
+      "target": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 9.500995261540423e-13,
+        "maxM": 2.287086568284936e-06,
+        "endM": 2.287086568284936e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 9.500995261540423e-13,
+        "maxM": 3.711004325197263e-08,
+        "endM": 3.711004325197263e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 500,
+      "impulseNs": 28,
+      "durationMs": 200,
+      "directionDeg": 180,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 8.518709987052579e-07,
+        "endPulseM": 8.48544069493049e-06,
+        "maxM": 3.5000900631717067,
+        "endM": 3.5000900631717067,
+        "firstOver1mmS": 3.474,
+        "fallS": 4.046
+      },
+      "target": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 1.292297619441039e-12,
+        "maxM": 2.8206284069557184e-06,
+        "endM": 2.8206284069557184e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 1.292297619441039e-12,
+        "maxM": 3.5693162439884154e-08,
+        "endM": 3.5693162439884154e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 500,
+      "impulseNs": 32,
+      "durationMs": 100,
+      "directionDeg": 247.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 8.518709987052579e-07,
+        "endPulseM": 1.7224464721829378e-06,
+        "maxM": 2.7878901381400603,
+        "endM": 2.7878901381400603,
+        "firstOver1mmS": 3.572,
+        "fallS": 4.066
+      },
+      "target": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 9.553645303025194e-13,
+        "maxM": 1.9743141959702744e-06,
+        "endM": 1.9743141959702744e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 7.05656820495226e-13,
+        "endPulseM": 9.553645303025194e-13,
+        "maxM": 3.1290626033701196e-08,
+        "endM": 3.1290626033701196e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 550,
+      "impulseNs": 4,
+      "durationMs": 200,
+      "directionDeg": 292.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.240185702348523e-06,
+        "endPulseM": 6.396519925159475e-06,
+        "maxM": 3.1059873199253114,
+        "endM": 3.1059873199253114,
+        "firstOver1mmS": 3.66,
+        "fallS": 4.392
+      },
+      "target": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.5039573334674148e-12,
+        "maxM": 2.7600005066763886e-06,
+        "endM": 2.7600005066763886e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.5039573334674148e-12,
+        "maxM": 5.059387350695963e-08,
+        "endM": 3.342318665093354e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 550,
+      "impulseNs": 8,
+      "durationMs": 100,
+      "directionDeg": 0,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.240185702348523e-06,
+        "endPulseM": 2.5795196570007e-06,
+        "maxM": 2.6796670177966453,
+        "endM": 2.6796670177966453,
+        "firstOver1mmS": 3.674,
+        "fallS": 4.426
+      },
+      "target": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.104516833167455e-12,
+        "maxM": 2.7631761997285574e-06,
+        "endM": 2.7631761997285574e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.104516833167455e-12,
+        "maxM": 3.304422012890551e-08,
+        "endM": 3.202516460514351e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 550,
+      "impulseNs": 12,
+      "durationMs": 200,
+      "directionDeg": 67.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.240185702348523e-06,
+        "endPulseM": 6.448223242714985e-06,
+        "maxM": 2.975625302888534,
+        "endM": 2.975625302888534,
+        "firstOver1mmS": 3.64,
+        "fallS": 4.422
+      },
+      "target": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.495646334403699e-12,
+        "maxM": 2.988841533306422e-06,
+        "endM": 2.988841533306422e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.495646334403699e-12,
+        "maxM": 1.0048799686243768e-07,
+        "endM": 9.694730350578159e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 550,
+      "impulseNs": 16,
+      "durationMs": 100,
+      "directionDeg": 135,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.240185702348523e-06,
+        "endPulseM": 2.5723801701414668e-06,
+        "maxM": 2.9137859612096895,
+        "endM": 2.9137859612096895,
+        "firstOver1mmS": 3.69,
+        "fallS": 4.328
+      },
+      "target": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.1015373673789973e-12,
+        "maxM": 2.768238110943236e-06,
+        "endM": 2.768238110943236e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.1015373673789973e-12,
+        "maxM": 1.394178896369134e-07,
+        "endM": 1.394178896369134e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 550,
+      "impulseNs": 20,
+      "durationMs": 200,
+      "directionDeg": 202.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.240185702348523e-06,
+        "endPulseM": 7.1085753152116595e-06,
+        "maxM": 2.2765891783525722,
+        "endM": 2.2765891783525722,
+        "firstOver1mmS": 3.666,
+        "fallS": 4.462
+      },
+      "target": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.5060885030980287e-12,
+        "maxM": 2.6246454786208157e-06,
+        "endM": 2.6246454786208157e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.5060885030980287e-12,
+        "maxM": 7.04909073405873e-08,
+        "endM": 7.04909073405873e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 550,
+      "impulseNs": 24,
+      "durationMs": 100,
+      "directionDeg": 270,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.240185702348523e-06,
+        "endPulseM": 2.52412523926228e-06,
+        "maxM": 3.7129062991838557,
+        "endM": 3.7129062991838557,
+        "firstOver1mmS": 3.614,
+        "fallS": 4.148
+      },
+      "target": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.107140844805616e-12,
+        "maxM": 2.654714381129316e-06,
+        "endM": 2.654714381129316e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.107140844805616e-12,
+        "maxM": 4.798185068808332e-08,
+        "endM": 4.0948313485517003e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 550,
+      "impulseNs": 28,
+      "durationMs": 200,
+      "directionDeg": 337.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.240185702348523e-06,
+        "endPulseM": 7.734334103661503e-06,
+        "maxM": 2.9109491094895543,
+        "endM": 2.9109491094895543,
+        "firstOver1mmS": 3.608,
+        "fallS": 4.312
+      },
+      "target": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.539901733811751e-12,
+        "maxM": 2.7605704495767275e-06,
+        "endM": 2.7605704495767275e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.539901733811751e-12,
+        "maxM": 4.308713635786152e-05,
+        "endM": 4.308713635786152e-05,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 550,
+      "impulseNs": 32,
+      "durationMs": 100,
+      "directionDeg": 45,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.240185702348523e-06,
+        "endPulseM": 2.5675490087002454e-06,
+        "maxM": 2.759890096042811,
+        "endM": 2.759890096042811,
+        "firstOver1mmS": 3.602,
+        "fallS": 4.422
+      },
+      "target": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.1051155706948342e-12,
+        "maxM": 1.5987117471388314e-06,
+        "endM": 1.5987117471388314e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 8.230883073530976e-13,
+        "endPulseM": 1.1051155706948342e-12,
+        "maxM": 7.60680171308872e-08,
+        "endM": 7.60680171308872e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 600,
+      "impulseNs": 4,
+      "durationMs": 100,
+      "directionDeg": 90,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.763328605079611e-06,
+        "endPulseM": 3.863605078586239e-06,
+        "maxM": 2.7818878842108923,
+        "endM": 2.7818878842108923,
+        "firstOver1mmS": 3.662,
+        "fallS": 4.402
+      },
+      "target": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.2912508012000004e-12,
+        "maxM": 2.9458409120499834e-06,
+        "endM": 2.9458409120499834e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.2912508012000004e-12,
+        "maxM": 5.821998049146486e-08,
+        "endM": 5.821998049146486e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 600,
+      "impulseNs": 8,
+      "durationMs": 200,
+      "directionDeg": 157.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.763328605079611e-06,
+        "endPulseM": 1.2265346629823201e-05,
+        "maxM": 2.873700223648972,
+        "endM": 2.873700223648972,
+        "firstOver1mmS": 3.742,
+        "fallS": 4.526
+      },
+      "target": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.7676408697731806e-12,
+        "maxM": 2.916584857447111e-06,
+        "endM": 2.916584857447111e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.7676408697731806e-12,
+        "maxM": 5.469895123122652e-08,
+        "endM": 5.469895123122652e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 600,
+      "impulseNs": 12,
+      "durationMs": 100,
+      "directionDeg": 225,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.763328605079611e-06,
+        "endPulseM": 4.1242769695737245e-06,
+        "maxM": 2.772364003056791,
+        "endM": 2.772364003056791,
+        "firstOver1mmS": 3.642,
+        "fallS": 4.382
+      },
+      "target": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.2862339109646576e-12,
+        "maxM": 2.8450146925448597e-06,
+        "endM": 2.8450146925448597e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.2862339109646576e-12,
+        "maxM": 2.7570749006955234e-08,
+        "endM": 2.7570749006955234e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 600,
+      "impulseNs": 16,
+      "durationMs": 200,
+      "directionDeg": 292.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.763328605079611e-06,
+        "endPulseM": 1.3926067803886155e-05,
+        "maxM": 2.255005803921149,
+        "endM": 2.255005803921149,
+        "firstOver1mmS": 3.648,
+        "fallS": 4.36
+      },
+      "target": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.8015777633767745e-12,
+        "maxM": 2.2097833296664836e-06,
+        "endM": 2.2097833296664836e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.8015777633767745e-12,
+        "maxM": 8.242876316807949e-08,
+        "endM": 8.242876316807949e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 600,
+      "impulseNs": 20,
+      "durationMs": 100,
+      "directionDeg": 0,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.763328605079611e-06,
+        "endPulseM": 4.052938131166352e-06,
+        "maxM": 2.76992035981719,
+        "endM": 2.76992035981719,
+        "firstOver1mmS": 3.64,
+        "fallS": 4.332
+      },
+      "target": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.2938969295742002e-12,
+        "maxM": 1.7573685202770654e-06,
+        "endM": 1.7573685202770654e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.2938969295742002e-12,
+        "maxM": 4.790331839909987e-08,
+        "endM": 3.586437509479414e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 600,
+      "impulseNs": 24,
+      "durationMs": 200,
+      "directionDeg": 67.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.763328605079611e-06,
+        "endPulseM": 1.4383884275367195e-05,
+        "maxM": 3.1741693748382724,
+        "endM": 3.1741693748382724,
+        "firstOver1mmS": 3.66,
+        "fallS": 4.17
+      },
+      "target": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.7509212676456223e-12,
+        "maxM": 2.4705466098402913e-06,
+        "endM": 2.4705466098402913e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.7509212676456223e-12,
+        "maxM": 1.1221630285742227e-06,
+        "endM": 1.1221630285742227e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 600,
+      "impulseNs": 28,
+      "durationMs": 100,
+      "directionDeg": 135,
+      "wasmFallS": 4.622,
+      "torque": {
+        "onsetM": 1.763328605079611e-06,
+        "endPulseM": 4.042413117692712e-06,
+        "maxM": 2.0800289535437195,
+        "endM": 2.0797004764593003,
+        "firstOver1mmS": 3.564,
+        "fallS": 4.174
+      },
+      "target": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.2826307922229479e-12,
+        "maxM": 6.495715636961827e-05,
+        "endM": 2.3683499688360703e-05,
+        "firstOver1mmS": null,
+        "fallS": 4.622
+      },
+      "policy": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.2826307922229479e-12,
+        "maxM": 0.03673026548792307,
+        "endM": 0.020617820723034697,
+        "firstOver1mmS": 7.222,
+        "fallS": 4.622
+      }
+    },
+    {
+      "phaseMs": 600,
+      "impulseNs": 32,
+      "durationMs": 200,
+      "directionDeg": 202.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 1.763328605079611e-06,
+        "endPulseM": 1.3808904203853597e-05,
+        "maxM": 2.8517144315134066,
+        "endM": 2.8517144315134066,
+        "firstOver1mmS": 3.5620000000000003,
+        "fallS": 4.338
+      },
+      "target": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.7637707871338905e-12,
+        "maxM": 2.937813288897287e-06,
+        "endM": 2.937813288897287e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 9.56091845755489e-13,
+        "endPulseM": 1.7637707871338905e-12,
+        "maxM": 8.797827324070591e-08,
+        "endM": 8.575847164046436e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 650,
+      "impulseNs": 4,
+      "durationMs": 100,
+      "directionDeg": 247.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.586536475344962e-06,
+        "endPulseM": 6.737805843142448e-06,
+        "maxM": 2.5147165795140247,
+        "endM": 2.5147165795140247,
+        "firstOver1mmS": 3.684,
+        "fallS": 4.41
+      },
+      "target": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 1.5068371175719143e-12,
+        "maxM": 2.954780491223816e-06,
+        "endM": 2.954780491223816e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 1.5068371175719143e-12,
+        "maxM": 1.0850812700015685e-07,
+        "endM": 1.0850812700015685e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 650,
+      "impulseNs": 8,
+      "durationMs": 200,
+      "directionDeg": 315,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.586536475344962e-06,
+        "endPulseM": 2.8085038388098482e-05,
+        "maxM": 2.911139887580358,
+        "endM": 2.911139887580358,
+        "firstOver1mmS": 3.622,
+        "fallS": 4.392
+      },
+      "target": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 2.0989487457984925e-12,
+        "maxM": 2.427015265892458e-06,
+        "endM": 2.427015265892458e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 2.0989487457984925e-12,
+        "maxM": 6.057491410906831e-08,
+        "endM": 6.013619284528319e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 650,
+      "impulseNs": 12,
+      "durationMs": 100,
+      "directionDeg": 22.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.586536475344962e-06,
+        "endPulseM": 6.89317096784658e-06,
+        "maxM": 3.0747251816576173,
+        "endM": 3.0747251816576173,
+        "firstOver1mmS": 3.616,
+        "fallS": 4.234
+      },
+      "target": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 1.510199769292673e-12,
+        "maxM": 2.1127882732191694e-06,
+        "endM": 2.1127882732191694e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 1.510199769292673e-12,
+        "maxM": 1.3609883208823794e-07,
+        "endM": 1.3607034594206298e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 650,
+      "impulseNs": 16,
+      "durationMs": 200,
+      "directionDeg": 90,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.586536475344962e-06,
+        "endPulseM": 1.9129700187878302e-05,
+        "maxM": 2.575304487918007,
+        "endM": 2.575304487918007,
+        "firstOver1mmS": 3.736,
+        "fallS": 4.596
+      },
+      "target": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 1.9953769143354946e-12,
+        "maxM": 2.162252583564958e-06,
+        "endM": 2.162252583564958e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 1.9953769143354946e-12,
+        "maxM": 5.8427299983756966e-08,
+        "endM": 5.8418110234533744e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 650,
+      "impulseNs": 20,
+      "durationMs": 100,
+      "directionDeg": 157.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.586536475344962e-06,
+        "endPulseM": 7.057147532604613e-06,
+        "maxM": 3.4126763440117065,
+        "endM": 3.4126763440117065,
+        "firstOver1mmS": 3.672,
+        "fallS": 4.234
+      },
+      "target": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 1.5010119461984952e-12,
+        "maxM": 2.586039693175035e-06,
+        "endM": 2.586039693175035e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 1.5010119461984952e-12,
+        "maxM": 4.556639911358056e-08,
+        "endM": 4.540544466204758e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 650,
+      "impulseNs": 24,
+      "durationMs": 200,
+      "directionDeg": 225,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.586536475344962e-06,
+        "endPulseM": 2.9182323557288092e-05,
+        "maxM": 2.9778544750579203,
+        "endM": 2.9778544750579203,
+        "firstOver1mmS": 3.5700000000000003,
+        "fallS": 4.21
+      },
+      "target": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 2.0958910086590656e-12,
+        "maxM": 1.840124049318694e-06,
+        "endM": 1.840124049318694e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 2.0958910086590656e-12,
+        "maxM": 6.967974123252137e-08,
+        "endM": 6.967974123252137e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 650,
+      "impulseNs": 28,
+      "durationMs": 100,
+      "directionDeg": 292.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.586536475344962e-06,
+        "endPulseM": 7.156724333988585e-06,
+        "maxM": 3.1979905838510145,
+        "endM": 3.1979905838510145,
+        "firstOver1mmS": 3.532,
+        "fallS": 4.252
+      },
+      "target": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 1.518122514253778e-12,
+        "maxM": 2.652187508160584e-06,
+        "endM": 2.652187508160584e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 1.518122514253778e-12,
+        "maxM": 4.4869698454740094e-08,
+        "endM": 4.17791900165509e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 650,
+      "impulseNs": 32,
+      "durationMs": 200,
+      "directionDeg": 0,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 2.586536475344962e-06,
+        "endPulseM": 2.2641272554750117e-05,
+        "maxM": 4.15648259557527,
+        "endM": 4.15648259557527,
+        "firstOver1mmS": 3.662,
+        "fallS": 4.2780000000000005
+      },
+      "target": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 2.086557929287296e-12,
+        "maxM": 1.3592252848897087e-06,
+        "endM": 1.3592252848897087e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.1062348935789051e-12,
+        "endPulseM": 2.086557929287296e-12,
+        "maxM": 9.20196292229814e-08,
+        "endM": 9.20196292229814e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 700,
+      "impulseNs": 4,
+      "durationMs": 200,
+      "directionDeg": 45,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.083034146127739e-06,
+        "endPulseM": 3.693969395717627e-05,
+        "maxM": 2.8313182958365988,
+        "endM": 2.8313182958365988,
+        "firstOver1mmS": 3.656,
+        "fallS": 4.378
+      },
+      "target": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 2.338049322678042e-12,
+        "maxM": 2.714203006719674e-06,
+        "endM": 2.714203006719674e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 2.338049322678042e-12,
+        "maxM": 5.2749859289688653e-08,
+        "endM": 4.464889493023951e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 700,
+      "impulseNs": 8,
+      "durationMs": 100,
+      "directionDeg": 112.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.083034146127739e-06,
+        "endPulseM": 1.2984065704015951e-05,
+        "maxM": 3.3134197166903276,
+        "endM": 3.3134197166903276,
+        "firstOver1mmS": 3.646,
+        "fallS": 4.348
+      },
+      "target": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 1.7783666493926896e-12,
+        "maxM": 2.6464099920448428e-06,
+        "endM": 2.6464099920448428e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 1.7783666493926896e-12,
+        "maxM": 4.442599775077151e-08,
+        "endM": 2.503854882586761e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 700,
+      "impulseNs": 12,
+      "durationMs": 200,
+      "directionDeg": 180,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.083034146127739e-06,
+        "endPulseM": 4.247118351301668e-05,
+        "maxM": 2.869275346640582,
+        "endM": 2.869275346640582,
+        "firstOver1mmS": 3.736,
+        "fallS": 4.506
+      },
+      "target": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 2.355998868991803e-12,
+        "maxM": 3.188987623392217e-06,
+        "endM": 3.188987623392217e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 2.355998868991803e-12,
+        "maxM": 6.59204350966947e-08,
+        "endM": 6.59204350966947e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 700,
+      "impulseNs": 16,
+      "durationMs": 100,
+      "directionDeg": 247.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.083034146127739e-06,
+        "endPulseM": 1.2365061798350423e-05,
+        "maxM": 2.8313851224308926,
+        "endM": 2.8313851224308926,
+        "firstOver1mmS": 3.642,
+        "fallS": 4.274
+      },
+      "target": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 1.7807694931346477e-12,
+        "maxM": 2.2065935770298597e-06,
+        "endM": 2.2065935770298597e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 1.7807694931346477e-12,
+        "maxM": 6.877162305797703e-08,
+        "endM": 6.877162305797703e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 700,
+      "impulseNs": 20,
+      "durationMs": 200,
+      "directionDeg": 315,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.083034146127739e-06,
+        "endPulseM": 4.743962141347154e-05,
+        "maxM": 2.358388269420733,
+        "endM": 2.358388269420733,
+        "firstOver1mmS": 3.612,
+        "fallS": 4.396
+      },
+      "target": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 2.4015114759483456e-12,
+        "maxM": 1.6839802045143443e-06,
+        "endM": 1.6839802045143443e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 2.4015114759483456e-12,
+        "maxM": 1.1942359349286367e-07,
+        "endM": 1.1942359349286367e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 700,
+      "impulseNs": 24,
+      "durationMs": 100,
+      "directionDeg": 22.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.083034146127739e-06,
+        "endPulseM": 1.2877066303361688e-05,
+        "maxM": 2.9162908167558053,
+        "endM": 2.9162908167558053,
+        "firstOver1mmS": 3.658,
+        "fallS": 4.332
+      },
+      "target": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 1.792889060674159e-12,
+        "maxM": 1.4982899036738518e-06,
+        "endM": 1.4982899036738518e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 1.792889060674159e-12,
+        "maxM": 1.664203794553201e-08,
+        "endM": 1.664203794553201e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 700,
+      "impulseNs": 28,
+      "durationMs": 200,
+      "directionDeg": 90,
+      "wasmFallS": 3.7520000000000002,
+      "torque": {
+        "onsetM": 4.083034146127739e-06,
+        "endPulseM": 3.27572115728199e-05,
+        "maxM": 0.9200628878081804,
+        "endM": 0.7900986541937218,
+        "firstOver1mmS": 3.66,
+        "fallS": 3.75
+      },
+      "target": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 2.3371823580803034e-12,
+        "maxM": 9.56639063535302e-06,
+        "endM": 9.56639063535302e-06,
+        "firstOver1mmS": null,
+        "fallS": 3.7520000000000002
+      },
+      "policy": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 2.3371823580803034e-12,
+        "maxM": 0.002468581077942444,
+        "endM": 0.0019120160820653822,
+        "firstOver1mmS": 7.798,
+        "fallS": 3.7520000000000002
+      }
+    },
+    {
+      "phaseMs": 700,
+      "impulseNs": 32,
+      "durationMs": 100,
+      "directionDeg": 157.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 4.083034146127739e-06,
+        "endPulseM": 1.2403339721586414e-05,
+        "maxM": 3.9046513077748086,
+        "endM": 3.9046513077748086,
+        "firstOver1mmS": 3.56,
+        "fallS": 4.05
+      },
+      "target": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 1.7592920419731581e-12,
+        "maxM": 1.2767012338156704e-06,
+        "endM": 1.2767012338156704e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.2890231219569733e-12,
+        "endPulseM": 1.7592920419731581e-12,
+        "maxM": 3.1813956662793467e-06,
+        "endM": 3.1813956662793467e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 750,
+      "impulseNs": 4,
+      "durationMs": 200,
+      "directionDeg": 202.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.913606615994502e-06,
+        "endPulseM": 6.189011129211118e-05,
+        "maxM": 2.7533046185079675,
+        "endM": 2.7533046185079675,
+        "firstOver1mmS": 3.658,
+        "fallS": 4.382
+      },
+      "target": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.7212209042789775e-12,
+        "maxM": 3.1213899777916893e-06,
+        "endM": 3.1213899777916893e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.7212209042789775e-12,
+        "maxM": 6.06426740232279e-08,
+        "endM": 6.06426740232279e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 750,
+      "impulseNs": 8,
+      "durationMs": 100,
+      "directionDeg": 270,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.913606615994502e-06,
+        "endPulseM": 2.518381598859529e-05,
+        "maxM": 2.7018229477201836,
+        "endM": 2.7018229477201836,
+        "firstOver1mmS": 3.67,
+        "fallS": 4.41
+      },
+      "target": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.081774542808184e-12,
+        "maxM": 2.630496480937394e-06,
+        "endM": 2.630496480937394e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.081774542808184e-12,
+        "maxM": 2.217569895169922e-08,
+        "endM": 1.914888718575685e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 750,
+      "impulseNs": 12,
+      "durationMs": 200,
+      "directionDeg": 337.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.913606615994502e-06,
+        "endPulseM": 5.9023980729128e-05,
+        "maxM": 2.9741882739776235,
+        "endM": 2.9741882739776235,
+        "firstOver1mmS": 3.624,
+        "fallS": 4.386
+      },
+      "target": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.753971553563354e-12,
+        "maxM": 2.3781491464939497e-06,
+        "endM": 2.3781491464939497e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.753971553563354e-12,
+        "maxM": 7.71687148979805e-08,
+        "endM": 7.71687148979805e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 750,
+      "impulseNs": 16,
+      "durationMs": 100,
+      "directionDeg": 45,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.913606615994502e-06,
+        "endPulseM": 2.4608293478856647e-05,
+        "maxM": 3.086674017728875,
+        "endM": 3.086674017728875,
+        "firstOver1mmS": 3.614,
+        "fallS": 4.372
+      },
+      "target": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.0596271136524457e-12,
+        "maxM": 2.6388840615210137e-06,
+        "endM": 2.6388840615210137e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.0596271136524457e-12,
+        "maxM": 5.489410134478383e-08,
+        "endM": 5.489410134478383e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 750,
+      "impulseNs": 20,
+      "durationMs": 200,
+      "directionDeg": 112.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.913606615994502e-06,
+        "endPulseM": 5.49661236987511e-05,
+        "maxM": 3.2844368966714295,
+        "endM": 3.2844368966714295,
+        "firstOver1mmS": 3.666,
+        "fallS": 4.312
+      },
+      "target": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.7039925667971733e-12,
+        "maxM": 3.605215013475818e-06,
+        "endM": 3.605215013475818e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 9.032323357526341e-10,
+        "maxM": 2.215047715207028e-07,
+        "endM": 2.215047715207028e-07,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 750,
+      "impulseNs": 24,
+      "durationMs": 100,
+      "directionDeg": 180,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.913606615994502e-06,
+        "endPulseM": 2.5325684680376352e-05,
+        "maxM": 3.0948529450841833,
+        "endM": 3.0948529450841833,
+        "firstOver1mmS": 3.696,
+        "fallS": 4.316
+      },
+      "target": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.063193824927414e-12,
+        "maxM": 2.795867973159171e-06,
+        "endM": 2.795867973159171e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.063193824927414e-12,
+        "maxM": 5.81519347614711e-08,
+        "endM": 5.81519347614711e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 750,
+      "impulseNs": 28,
+      "durationMs": 200,
+      "directionDeg": 247.5,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.913606615994502e-06,
+        "endPulseM": 6.830553493403483e-05,
+        "maxM": 3.5578484098638112,
+        "endM": 3.5578484098638112,
+        "firstOver1mmS": 3.434,
+        "fallS": 4.124
+      },
+      "target": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.7274993139130356e-12,
+        "maxM": 1.947165329623687e-06,
+        "endM": 1.947165329623687e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.7274993139130356e-12,
+        "maxM": 7.589388472767794e-08,
+        "endM": 7.589388472767794e-08,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    },
+    {
+      "phaseMs": 750,
+      "impulseNs": 32,
+      "durationMs": 100,
+      "directionDeg": 315,
+      "wasmFallS": null,
+      "torque": {
+        "onsetM": 6.913606615994502e-06,
+        "endPulseM": 2.7079045734671648e-05,
+        "maxM": 3.3925753282048285,
+        "endM": 3.3925753282048285,
+        "firstOver1mmS": 3.5780000000000003,
+        "fallS": 4.282
+      },
+      "target": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.1071634810553454e-12,
+        "maxM": 2.019898986841184e-06,
+        "endM": 2.019898986841184e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      },
+      "policy": {
+        "onsetM": 1.5078722089223635e-12,
+        "endPulseM": 2.1071634810553454e-12,
+        "maxM": 3.3455400767276497e-06,
+        "endM": 3.3455400767276497e-06,
+        "firstOver1mmS": null,
+        "fallS": null
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FR3 data library · Mossland Lab</title>
+<title>Robotics data library · Mossland Lab</title>
 <script src="../../ui/boot.js"></script>
 <link rel="preload" as="script" href="../../ui/messages.js">
 <script defer src="../../ui/messages.js"></script>
@@ -13,17 +13,17 @@
 <nav><a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
 <div><a href="../">Microscope</a><a href="../probe/">Contact probe</a><a href="../transfer/">Joint sensing</a><a href="#files-title">Files</a></div></nav>
 <main>
-<div class="title"><div><small>SIMULATION DATA &nbsp; / &nbsp; FRANKA FR3</small><h1>Insertion data library</h1></div>
+<div class="title"><div><small>SIMULATION DATA &nbsp; / &nbsp; FR3 + G1</small><h1>Robotics data library</h1></div>
 <div class="actions"><a id="download" class="primary" href="fr3-research.zip" download>Download ZIP ↓</a>
 <a id="manifest" href="manifest.json">Manifest</a><a id="sums" href="SHA256SUMS" download>SHA-256</a></div></div>
-<p>Choose a study, filter a table and open a trial in 3D. Each archive includes data, trained weights, checksums and a guide.</p>
+<p>Choose a study, filter a table and open a trial in 3D. Each archive includes data, checksums and a guide. The FR3 archives also include trained weights.</p>
 <div id="studies" role="group" aria-label="Research datasets"></div>
-<noscript><a href="../probe/data/fr3-probe.zip" download>Probe ZIP ↓</a> · <a href="../transfer/data/fr3-transfer.zip" download>Joint ZIP ↓</a></noscript>
+<noscript><a href="../probe/data/fr3-probe.zip" download>Probe ZIP ↓</a> · <a href="../transfer/data/fr3-transfer.zip" download>Joint ZIP ↓</a> · <a href="../../robots/balance/g1-balance.zip" download>G1 ZIP ↓</a></noscript>
 <p id="status" role="status">Loading the data manifest…</p>
 <div class="overview">
 <div><b id="total">—</b><span id="label-total">Trial rows</span></div>
 <div><b id="tables">—</b><span>CSV files</span></div>
-<div><b id="models">—</b><span>Weight files</span></div>
+<div><b id="models">—</b><span id="label-models">Weight files</span></div>
 <div><b id="steps">—</b><span id="label-steps">Simulation step</span></div>
 </div>
 <div class="actions shortcuts"><button id="inspect" disabled>Inspect trials ↓</button><a id="open" href="../">Open study →</a>
@@ -38,8 +38,15 @@
       <label>Measurement <select id="metric"></select></label>
       <label>Controller <select id="controller"></select></label>
       <label>Result <select id="result"></select></label>
+      <label>Sort by <select id="sort">
+        <option value="">Original row</option><option value="asc">Lowest first</option><option value="desc">Highest first</option>
+      </select></label>
       <button id="reset">Reset filters</button>
     </div>
+    <details id="condition-filters">
+      <summary>Physical settings</summary>
+      <div class="selectors" id="settings"></div>
+    </details>
     <p class="quiet" id="meaning"></p>
     <div class="numbers">
       <div><span>Rows in view</span><b id="count"></b></div>
@@ -50,6 +57,10 @@
     <div id="plot" role="group" aria-label="Distribution of the selected measurement"></div>
     <div class="sides"><span id="start"></span><span id="selection" role="status"></span><span id="end"></span></div>
     <p class="quiet">Select a bar to isolate that range. Select it again to clear it. The median and range exclude blank values.</p>
+    <div class="title" id="match-tools">
+      <p class="quiet" id="match-note"></p>
+      <button id="undo-match" hidden>Back to previous results</button>
+    </div>
     <div tabindex="0" class="scroll" role="region" aria-label="Filtered results"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
     <div class="pages"><button id="previous">Previous</button><output id="cursor"></output><button id="next">Next</button></div>
     <p id="replay-note" class="quiet"></p>
@@ -72,5 +83,5 @@
 <input type="file" id="local" aria-label="Downloaded file" disabled>
 <p role="status" id="checked"></p><code id="digest" hidden></code>
 <p>Robot binary SHA-256</p><code id="hash"></code>
-<p>All three studies use simulated contact. There is no hardware calibration.</p></section>
+<p>All studies use simulated contact. There is no hardware calibration.</p></section>
 </main></body></html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 balance map · Mossland Lab</title>
+<meta name="description" content="Compare 4,096 simulated pushes on a walking G1. Pick the direction and timing, replay two motions in 3D and inspect the force estimate.">
+<script src="../../ui/boot.js"></script>
+<link rel="preload" as="script" href="../../ui/messages.js">
+<script defer src="../../ui/messages.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../ui/theme.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="main.js"></script>
+</head><body>
+<nav>
+<a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
+<div><a href="../g1/#leaderboard">G1 walking challenge</a><a href="#signals">Force estimate</a><a href="#repeat">Replay checks</a><a href="#method">Method</a></div>
+</nav>
+<main>
+<div class="line mast">
+<div><small>G1 / 4,096 SIMULATED PUSHES</small><h1>When does G1 lose balance?</h1></div>
+<div class="actions" id="examples" role="group" aria-label="Examples">
+<button id="timing">50 ms apart</button><button id="duration">Twice as long</button><button id="reversal">Reverse outcome</button>
+<button id="link">Copy view link</button></div>
+</div>
+<div class="line prelude">
+<p id="brief"></p>
+<div class="status"><span id="state" role="status">Loading trial records…</span><button id="reload" hidden>Reload</button></div>
+</div>
+<div class="lab" id="compare">
+<section class="stage" aria-label="Two synchronized G1 simulations">
+<div class="split" id="twins"></div>
+<template id="trial">
+<article>
+<header class="line"><strong class="tag"></strong><b class="when"></b><button class="verdict" disabled></button></header>
+<div class="picture"><div class="robot"></div><span class="foot"></span><time></time><span class="force" hidden></span></div>
+<dl><div><dt>Pelvis height</dt><dd class="height">—</dd></div><div><dt>Body tilt</dt><dd class="tilt">—</dd></div>
+<div><dt>Sideways</dt><dd class="side">—</dd></div></dl>
+</article>
+</template>
+<div class="transport">
+<div class="line">
+<div class="actions"><button id="play" disabled>Replay push</button>
+<select id="rate" aria-label="Playback speed"><option value="0.1">0.1×</option><option value="0.25" selected>0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option></select>
+<button id="start" disabled>Push onset</button>
+<output id="clock" for="scrub">—</output></div>
+<div class="actions"><select id="window" aria-label="Window">
+<option value="push">Force detail</option><option value="step">First steps</option><option value="all">Full overlap</option></select>
+<select id="metric" aria-label="Plot"><option value="pelvisZ">Pelvis height · m</option><option value="tiltDeg">Body tilt · °</option>
+<option value="vx">Forward speed · m/s</option><option value="pelvisY">Sideways · m</option>
+<option value="leftN">Left foot · N</option><option value="rightN">Right foot · N</option></select></div>
+</div>
+<canvas id="history" role="img" aria-label="A/B measurements aligned to the start of the push"></canvas>
+<input id="scrub" type="range" min="-400" max="1600" step="2" value="0" disabled aria-label="Time from push onset">
+<div class="line bottom">
+<div class="actions">
+<select id="camera" aria-label="Camera angle"><option value="oblique">Three-quarter view</option><option value="front">Front view</option><option value="side">Side view</option><option value="plan">Top view</option><option value="feet">Foot close-up</option></select>
+<button id="home">Reset view</button><button id="ghost" aria-pressed="false">No-push overlay</button>
+<button id="geoms" aria-pressed="false">Model geometry</button></div>
+<button id="figure" disabled>Save figure</button></div>
+</div>
+</section>
+<aside id="compass">
+<div class="line">
+<h2>Push map</h2>
+<select id="mode" aria-label="Compare by"><option value="timing">Compare timing</option><option value="duration">Compare duration</option></select>
+</div>
+<div class="settings">
+<label>Direction <select id="direction"></select></label>
+<label>Impulse <select id="impulse"></select></label>
+<label id="length">Duration <select id="width"></select></label>
+<label id="shared" hidden>Gait phase <select id="phase"></select></label>
+</div>
+<div id="dial"></div>
+<p id="readout"></p>
+<div class="legend"></div>
+<p class="hint">Choose a sector to change direction. The outer rings give a stronger push. The map shows which runs stay upright for eight seconds.</p>
+</aside>
+</div>
+<div class="line caption">
+<p>Clocks show simulation time. The plot aligns the pushes at 0 ms. Rings show foot loads and the floor line follows the pelvis.</p>
+<a href="#phase-map">Move the push through the stride ↓</a>
+</div>
+<section id="phase-map">
+<div class="line">
+<div><small>01 / TIMING</small><h2>Which foot was carrying the load?</h2></div>
+<div class="actions" id="phase-select">
+<label class="a">A <select id="phaseA" aria-label="A gait phase"></select></label>
+<label class="b">B <select id="phaseB" aria-label="B gait phase"></select></label>
+</div>
+</div>
+<div id="rails"></div>
+<p class="hint" id="rail-note"></p>
+<div id="kinetics" class="split" hidden>
+<div>
+<div class="line">
+<h3>Foot loads before the push</h3>
+<div class="actions chart-key"><span class="given">Left foot</span><span>Right foot</span></div></div>
+<canvas id="stance" role="img" aria-label="Left and right foot loads during one unperturbed stride"></canvas>
+<p class="hint">The curves show the walk without a push. The markers show the last 2 ms before A and B. Choose a phase above to move a marker.</p>
+</div>
+<div>
+<div class="line">
+<h3>Where did G1 end up?</h3>
+<div class="actions chart-key"><span class="a">A</span><span class="b">B</span><span class="given">No push</span></div></div>
+<canvas id="route" role="img" aria-label="Top view of both pelvis paths over eight seconds"></canvas>
+<div class="line" id="ruler">
+<output id="route-clock" for="route-scrub"></output>
+<input id="route-scrub" type="range" step="2" aria-label="Time from push onset">
+<a href="#compare">View in 3D ↑</a>
+</div>
+<p class="hint">Select a point on either path. The dots follow the shared time range. Each square marks the final position at 8 s. A cross marks a fall. Forward is right and the robot’s initial left is up.</p>
+</div>
+</div>
+<div class="split results" id="summary"></div>
+<p class="hint">A fall is recorded the first time the pelvis drops below 0.50 m. Speed return marks the start of a 400 ms stretch within 0.25 m/s of the command after the push ends. The robot can still veer off course or fall later.</p>
+<p class="hint">The finish gap is the horizontal distance from the no-push endpoint at 8 s. In the 100 ms sweep, 1,818 walks met the speed criterion without falling. Of those, 898 ended more than a metre from the no-push endpoint.</p>
+</section>
+<section id="signals">
+<div class="line">
+<div><small>02 / FORCE</small><h2>Can joint motion reveal the push?</h2></div>
+<div class="actions"><select id="estimate" aria-label="Force estimate"><option value="estimate">Inverse dynamics</option>
+<option value="rounded">Rounded velocity</option><option value="raw">Pelvis acceleration × mass</option></select>
+<button id="focus" disabled>Inspect the push in 3D ↑</button></div>
+</div>
+<p>Compare the applied force with the estimate along the push direction. Select a point to move both robots. The estimate never drives the walking controller.</p>
+<div class="line"><div class="actions chart-key"><span class="given">Applied</span><span class="a">A · Estimate</span><span class="b">B · Estimate</span></div><span id="force-clock"></span></div>
+<div id="forces" class="split"></div>
+<p class="hint">Impulse error measures the distance between the two horizontal impulse vectors over the known push interval. The quiet period runs from 1 s until the push. Rounding affects only the velocity differences used to estimate acceleration.</p>
+<details><summary>How does the estimator work?</summary>
+<p>The estimator combines the robot model, motion and motor torques to infer loads at each foot. It subtracts both ground reactions from the total horizontal force. Only the load plots, rings and support labels use the simulator’s contact readings.</p>
+<p>Across 2,048 pushes lasting 100 ms, median impulse error fell from 4.862 N·s with the pelvis acceleration baseline to 0.009 N·s with inverse dynamics. Both methods know the push interval. The test uses the same simulated model for motion and estimation.</p></details>
+</section>
+<section id="repeat">
+<div class="line"><div><small>03 / REPRODUCIBILITY</small><h2>Does the result survive a smaller time step?</h2></div>
+<a href="#method">Protocol and files ↓</a></div>
+<p>Each step size repeats the selected pushes. The browser uses a 2 ms step. The other runs use native MuJoCo and a separate NumPy implementation of the policy. The motor loop still runs every 2 ms and the walking policy every 20 ms.</p>
+<div id="resolution"></div>
+<p id="resolution-note" class="hint"></p>
+<div id="feedback"></div>
+</section>
+<section id="method">
+<div class="line"><div><small>04 / METHOD</small><h2>Read and reproduce a trial</h2></div>
+<div class="actions">
+<button id="csv" disabled>Download A/B traces</button><button id="json" disabled>Save JSON</button>
+<a href="sweep.csv" download>All 4,096 trials · CSV ↓</a></div>
+</div>
+<div class="split notes">
+<div><h3>One policy, two timings</h3>
+<p>G1 walks for 8 s with a 1.00 m/s forward command. A rectangular horizontal force acts at the pelvis body’s center of mass. Forward is world +X and left is +Y. The robot’s heading may change. The impulse stays fixed when you double the duration and halve the force.</p>
+<p>Phase is the policy clock, measured from 2.400 s in an 800 ms cycle. Support comes from the last 2 ms before the push. A foot counts as loaded above 20 N. The examples were picked after the sweep.</p></div>
+<div><h3>Reading the results</h3>
+<p>Upright means the pelvis never crossed the fall threshold. The map reports the saved sweep. The 3D views and plots use fresh runs on this device. Small numerical differences can grow after contact.</p>
+<p>The robot has 12 powered leg joints and a rigid upper body. The display shell follows the joints. Model geometry shows the mesh inputs and four small contact spheres under each foot. Results describe simulation only and leave the walking leaderboard unchanged.</p></div>
+</div>
+<div class="actions links">
+<a href="../../lab/data/?set=balance&amp;file=sweep.csv&amp;metric=drift#viewer">Filter the G1 trials →</a>
+<a href="g1-balance.zip" download>All G1 study files · ZIP ↓</a>
+<a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/g1-balance.md">Protocol and reproduction ↗</a>
+<a href="protocol.json" download>Settings · JSON ↓</a>
+<a href="../g1/UNITREE-LICENSE.txt">Model license ↗</a>
+<a href="../../explore/">All experiments ↑</a>
+</div>
+</section>
+<p id="toast" role="status" hidden></p>
+</main></body></html>

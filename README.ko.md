@@ -2,7 +2,7 @@
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
-[실험 35개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 37개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -57,6 +57,22 @@
 
 [두 센서 실험에서 얻은 기록 120,560건을 모두 다시 계산했습니다.](docs/fr3-replay.json) 각 실험에서 2,001개 시점의 값을 기록한 뒤 깊이, 끝단의 두 좌표, 벽과의 최소 간격, 최대 힘, 충격량을 대조했습니다. 여섯 값과 최종 안착 여부, 마지막 200 ms 동안의 안착 유지 여부가 모두 저장된 결과와 일치했습니다.
 
+## G1을 50 ms 늦게 밀면 어떻게 될까요?
+
+[두 보행을 나란히 재생해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ko&theme=light) 왼쪽으로 240 N의 힘을 100 ms 동안 가합니다. 오른발로 체중을 지탱할 때 밀면 862 ms 뒤에 넘어집니다. 50 ms 늦게 밀면 왼발에 체중이 실려 있습니다. 이때는 넘어지지 않지만 8초 뒤 출발선에서 왼쪽으로 2.29 m 벗어납니다.
+
+[![같은 힘을 50 ms 간격으로 가한 두 보행의 골반 높이와 낙상 시점](docs/display/g1-balance-figure-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ko&theme=light)
+
+- [양발 하중과 8초간의 이동 경로](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ko&theme=light#phase-map)에서 시점을 바꿔 보세요. 100 ms 동안 밀었을 때 넘어지지 않고 속도까지 회복한 1,818건 중 898건은 밀지 않았을 때의 종점에서 1 m 넘게 벗어났습니다.
+- [힘을 절반으로 줄이고 미는 시간을 두 배로 늘리면](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ko&mode=duration&a=600&ms=772) 2,048쌍 중 61쌍에서는 낙상을 피했지만 36쌍에서는 새로 넘어졌습니다. 링크를 열면 약하게 오래 밀었을 때만 넘어진 예시가 나옵니다.
+- [관절 움직임과 모터 토크로 추정한 힘](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ko&window=push&ms=40&rate=0.1#signals)을 실제로 가한 힘과 비교해 보세요. 미는 구간은 미리 알고 계산했으며 추정값은 보행 제어에 쓰지 않았습니다.
+
+**기록한 토크를 그대로 재생해도 걸을 수 있을까요?** [같은 보행을 네 가지 방식으로 재생한 화면](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/feedback/?lang=ko)에서는 밀지 않아도 토크만 재생한 로봇이 4.398초에 넘어집니다. 별도 검증에서 브라우저 보행 129건의 토크 명령을 네이티브 MuJoCo에 그대로 입력하자 모두 넘어졌습니다. 목표 각도와 현재 관절 상태를 바탕으로 토크를 다시 계산하면 원래의 낙상 10건을 포함해 129건 전부 판정이 일치했습니다. 이동 경로에는 차이가 남았습니다.
+
+[![한국어로 본 토크 재생과 관절 피드백 비교](docs/display/g1-feedback-figure-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/feedback/?lang=ko&theme=light)
+
+[휴대폰 화면](docs/display/g1-balance-ko.webp) · [발 하중과 이동 경로](docs/display/g1-phase-ko.webp) · [외력 4,096조건 검색](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=balance&file=sweep.csv&metric=drift#viewer) · [실험 기록 ZIP](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/g1-balance.zip) · [재현 절차와 한계](docs/g1-balance.md)
+
 ## 착지 조건을 바꿔도 같은 제어기가 더 빠를까요?
 
 [![Go2 착지 1.8초 후 한쪽은 네 발로 서고 다른 쪽은 넘어진 장면](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ko)
@@ -64,6 +80,8 @@
 [Go2 착지 회복 지도](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ko)에서 낙하 자세 780개 중 하나를 고르세요. 높이 40 cm, 기울기 8°에서는 감쇠형 PD가 20 ms 빨랐지만 28°에서는 기준 PD가 38 ms 빨랐습니다. 두 제어기는 강성과 감쇠 이득이 모두 다릅니다. [시행 1,560건 내려받기](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [휴대폰 화면](docs/display/go2-ko.webp)
 
 ## 실험 결과에서 3D 화면으로
+
+[같은 위치에서 제어기 8종 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=transfer&file=dt-250us.csv&metric=marginMm&clearanceMm=0.375&timeMs=23&dxMm=-2.75&dyMm=-1.75#viewer) · [휴대폰 화면](docs/display/library-matched-ko.webp). 행 번호를 누르면 물리 조건이 같은 기록을 모아서 볼 수 있습니다. G1에서는 미는 조건을 고정하고 보행 위상별로 비교합니다.
 
 [안착을 유지한 512개 조건](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=transfer&file=dt-250us.csv&metric=marginMm&controller=FusionMix&result=Held#viewer)에서 플러그와 벽 사이의 최소 여유를 살펴보세요. 막대를 누르면 그 구간의 행만 남습니다. 각 행의 **3D**를 누르면 해당 조건이 왼쪽에 재생됩니다. 선택한 행만 CSV로 저장하거나, 받은 파일의 SHA-256이 공개된 값과 일치하는지 브라우저 안에서 확인할 수도 있습니다.
 

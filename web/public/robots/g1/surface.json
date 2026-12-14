@@ -1,0 +1,554 @@
+{
+  "revision": "276801e46c5d433564f24658bac64f254b7d2d4b",
+  "xmlSha256": "747ede40aa726b7352bae8353e95d0d0f908cec2257a27cbd78bc6e5a2d5a314",
+  "scaleM": 5e-05,
+  "parts": [
+    {
+      "body": "pelvis",
+      "name": "pelvis",
+      "source": "pelvis.STL",
+      "sourceSha256": "5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": true,
+      "vertices": 1905,
+      "triangles": 3800,
+      "sourceTriangles": 21216
+    },
+    {
+      "body": "pelvis",
+      "name": "pelvis_contour_link",
+      "source": "pelvis_contour_link.STL",
+      "sourceSha256": "5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": false,
+      "vertices": 4457,
+      "triangles": 8906,
+      "sourceTriangles": 36102
+    },
+    {
+      "body": "pelvis",
+      "name": "torso_link_23dof_rev_1_0",
+      "source": "torso_link_23dof_rev_1_0.STL",
+      "sourceSha256": "3cd0d56fde14b73c1623304684805029971c4f84b596f9914e823ca70a107fd2",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": false,
+      "vertices": 10573,
+      "triangles": 21191,
+      "sourceTriangles": 156507
+    },
+    {
+      "body": "pelvis",
+      "name": "head_link",
+      "source": "head_link.STL",
+      "sourceSha256": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": true,
+      "vertices": 3200,
+      "triangles": 6400,
+      "sourceTriangles": 18654
+    },
+    {
+      "body": "pelvis",
+      "name": "left_shoulder_pitch_link",
+      "source": "left_shoulder_pitch_link.STL",
+      "sourceSha256": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+      "position": [
+        -7.2e-06,
+        0.10022,
+        0.29178
+      ],
+      "quat": [
+        0.990264,
+        0.139201,
+        1.38722e-05,
+        -9.86868e-05
+      ],
+      "dark": false,
+      "vertices": 1770,
+      "triangles": 3534,
+      "sourceTriangles": 3534
+    },
+    {
+      "body": "pelvis",
+      "name": "left_shoulder_roll_link",
+      "source": "left_shoulder_roll_link.STL",
+      "sourceSha256": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+      "position": [
+        3.73942e-07,
+        0.14056,
+        0.288961
+      ],
+      "quat": [
+        1.0,
+        3.00026e-05,
+        2.74716e-05,
+        -9.57958e-05
+      ],
+      "dark": false,
+      "vertices": 1902,
+      "triangles": 3800,
+      "sourceTriangles": 8004
+    },
+    {
+      "body": "pelvis",
+      "name": "left_shoulder_yaw_link",
+      "source": "left_shoulder_yaw_link.STL",
+      "sourceSha256": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+      "position": [
+        -4.10007e-06,
+        0.146807,
+        0.185762
+      ],
+      "quat": [
+        1.0,
+        3.00026e-05,
+        2.74716e-05,
+        -9.57958e-05
+      ],
+      "dark": false,
+      "vertices": 1902,
+      "triangles": 3800,
+      "sourceTriangles": 4982
+    },
+    {
+      "body": "pelvis",
+      "name": "left_elbow_link",
+      "source": "left_elbow_link.STL",
+      "sourceSha256": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+      "position": [
+        0.0157745,
+        0.146808,
+        0.105243
+      ],
+      "quat": [
+        1.0,
+        3.00026e-05,
+        2.74716e-05,
+        -9.57958e-05
+      ],
+      "dark": false,
+      "vertices": 905,
+      "triangles": 1774,
+      "sourceTriangles": 1774
+    },
+    {
+      "body": "pelvis",
+      "name": "left_wrist_roll_rubber_hand",
+      "source": "left_wrist_roll_rubber_hand.STL",
+      "sourceSha256": "e81030abd023bd9e4a308ef376d814a2c12d684d8a7670c335bbd5cd7809c909",
+      "position": [
+        0.115774,
+        0.148678,
+        0.0952374
+      ],
+      "quat": [
+        1.0,
+        3.00026e-05,
+        2.74716e-05,
+        -9.57958e-05
+      ],
+      "dark": false,
+      "vertices": 1902,
+      "triangles": 3800,
+      "sourceTriangles": 69696
+    },
+    {
+      "body": "pelvis",
+      "name": "right_shoulder_pitch_link",
+      "source": "right_shoulder_pitch_link.STL",
+      "sourceSha256": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+      "position": [
+        -7.2e-06,
+        -0.10021,
+        0.29178
+      ],
+      "quat": [
+        0.990264,
+        -0.139201,
+        1.38722e-05,
+        9.86868e-05
+      ],
+      "dark": false,
+      "vertices": 1770,
+      "triangles": 3534,
+      "sourceTriangles": 3534
+    },
+    {
+      "body": "pelvis",
+      "name": "right_shoulder_roll_link",
+      "source": "right_shoulder_roll_link.STL",
+      "sourceSha256": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+      "position": [
+        3.73942e-07,
+        -0.14055,
+        0.288961
+      ],
+      "quat": [
+        1.0,
+        -3.00026e-05,
+        2.74716e-05,
+        9.57958e-05
+      ],
+      "dark": false,
+      "vertices": 1902,
+      "triangles": 3800,
+      "sourceTriangles": 8036
+    },
+    {
+      "body": "pelvis",
+      "name": "right_shoulder_yaw_link",
+      "source": "right_shoulder_yaw_link.STL",
+      "sourceSha256": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+      "position": [
+        -4.10007e-06,
+        -0.146797,
+        0.185762
+      ],
+      "quat": [
+        1.0,
+        -3.00026e-05,
+        2.74716e-05,
+        9.57958e-05
+      ],
+      "dark": false,
+      "vertices": 1902,
+      "triangles": 3800,
+      "sourceTriangles": 4998
+    },
+    {
+      "body": "pelvis",
+      "name": "right_elbow_link",
+      "source": "right_elbow_link.STL",
+      "sourceSha256": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+      "position": [
+        0.0157745,
+        -0.146798,
+        0.105243
+      ],
+      "quat": [
+        1.0,
+        -3.00026e-05,
+        2.74716e-05,
+        9.57958e-05
+      ],
+      "dark": false,
+      "vertices": 889,
+      "triangles": 1774,
+      "sourceTriangles": 1774
+    },
+    {
+      "body": "pelvis",
+      "name": "right_wrist_roll_rubber_hand",
+      "source": "right_wrist_roll_rubber_hand.STL",
+      "sourceSha256": "0729aff1ac4356f9314de13a46906267642e58bc47f0d8a7f17f6590a6242ccf",
+      "position": [
+        0.115774,
+        -0.148668,
+        0.0952374
+      ],
+      "quat": [
+        1.0,
+        -3.00026e-05,
+        2.74716e-05,
+        9.57958e-05
+      ],
+      "dark": false,
+      "vertices": 1902,
+      "triangles": 3800,
+      "sourceTriangles": 69630
+    },
+    {
+      "body": "left_hip_pitch_link",
+      "name": "left_hip_pitch_link",
+      "source": "left_hip_pitch_link.STL",
+      "sourceSha256": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": true,
+      "vertices": 1811,
+      "triangles": 3632,
+      "sourceTriangles": 3632
+    },
+    {
+      "body": "left_hip_roll_link",
+      "name": "left_hip_roll_link",
+      "source": "left_hip_roll_link.STL",
+      "sourceSha256": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": false,
+      "vertices": 1904,
+      "triangles": 3800,
+      "sourceTriangles": 3842
+    },
+    {
+      "body": "left_hip_yaw_link",
+      "name": "left_hip_yaw_link",
+      "source": "left_hip_yaw_link.STL",
+      "sourceSha256": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": false,
+      "vertices": 1916,
+      "triangles": 3799,
+      "sourceTriangles": 5924
+    },
+    {
+      "body": "left_knee_link",
+      "name": "left_knee_link",
+      "source": "left_knee_link.STL",
+      "sourceSha256": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": false,
+      "vertices": 1910,
+      "triangles": 3800,
+      "sourceTriangles": 17096
+    },
+    {
+      "body": "left_ankle_pitch_link",
+      "name": "left_ankle_pitch_link",
+      "source": "left_ankle_pitch_link.STL",
+      "sourceSha256": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": false,
+      "vertices": 714,
+      "triangles": 1422,
+      "sourceTriangles": 1422
+    },
+    {
+      "body": "left_ankle_roll_link",
+      "name": "left_ankle_roll_link",
+      "source": "left_ankle_roll_link.STL",
+      "sourceSha256": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": true,
+      "vertices": 1906,
+      "triangles": 3799,
+      "sourceTriangles": 13066
+    },
+    {
+      "body": "right_hip_pitch_link",
+      "name": "right_hip_pitch_link",
+      "source": "right_hip_pitch_link.STL",
+      "sourceSha256": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": true,
+      "vertices": 1807,
+      "triangles": 3624,
+      "sourceTriangles": 3624
+    },
+    {
+      "body": "right_hip_roll_link",
+      "name": "right_hip_roll_link",
+      "source": "right_hip_roll_link.STL",
+      "sourceSha256": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": false,
+      "vertices": 1904,
+      "triangles": 3800,
+      "sourceTriangles": 3852
+    },
+    {
+      "body": "right_hip_yaw_link",
+      "name": "right_hip_yaw_link",
+      "source": "right_hip_yaw_link.STL",
+      "sourceSha256": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": false,
+      "vertices": 1915,
+      "triangles": 3799,
+      "sourceTriangles": 5924
+    },
+    {
+      "body": "right_knee_link",
+      "name": "right_knee_link",
+      "source": "right_knee_link.STL",
+      "sourceSha256": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": false,
+      "vertices": 1910,
+      "triangles": 3800,
+      "sourceTriangles": 17044
+    },
+    {
+      "body": "right_ankle_pitch_link",
+      "name": "right_ankle_pitch_link",
+      "source": "right_ankle_pitch_link.STL",
+      "sourceSha256": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": false,
+      "vertices": 714,
+      "triangles": 1422,
+      "sourceTriangles": 1422
+    },
+    {
+      "body": "right_ankle_roll_link",
+      "name": "right_ankle_roll_link",
+      "source": "right_ankle_roll_link.STL",
+      "sourceSha256": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dark": true,
+      "vertices": 1906,
+      "triangles": 3799,
+      "sourceTriangles": 13074
+    }
+  ],
+  "sha256": "1e21aa4ef6b3da595fd69f012c33462802f776580d1e9766da12123ea2a9decb"
+}

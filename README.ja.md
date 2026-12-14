@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[35件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[37件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -57,6 +57,22 @@
 
 [2つのセンサー実験を全120,560試行分、再計算しました。](docs/fr3-replay.json)各試行で2,001時点の値を記録し、挿入深さ、先端の2つの座標、壁との最小すき間、最大荷重、力積を照合しました。6つの値に加え、終了時に挿入が完了していたか、最後の200 msにわたってその状態を保てたかという判定も、すべて保存済みの結果と一致しました。
 
+## G1 を押すタイミングを 50 ms ずらすと？
+
+[2 つの歩行を並べて再生します。](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ja&theme=dark) 左向きに 240 N の力を 100 ms 加えます。右足で体重を支えているときに押すと、862 ms 後に転倒します。50 ms 遅らせると、すでに左足に体重が移っています。この場合は転倒を免れますが、8 秒後には出発時の進路から左に 2.29 m 外れます。
+
+[![50 ms の差で変わる G1 の姿勢と骨盤の高さ](docs/display/g1-balance-figure-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ja&theme=dark)
+
+- [左右の足の荷重と 8 秒間の軌跡](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ja#phase-map)を見ながら、押すタイミングを選んでください。100 ms 押した試行のうち、転倒せずに速度が目標範囲に戻ったのは 1,818 件。そのうち 898 件は、押さずに歩いた場合の終点から 1 m を超えて離れました。
+- [力を半分にして押す時間を 2 倍にする](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ja&mode=duration&a=600&ms=772)と、2,048 組のうち 61 組で転倒を免れ、36 組で新たに転倒しました。リンク先では弱い力で長く押したときだけ倒れます。
+- [関節の動きとモータートルクから推定した力](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ja&window=push&ms=40&rate=0.1#signals)を、実際に加えた力と比べられます。押した時間帯は既知とし、推定値は歩行制御に使っていません。
+
+**トルクを記録どおりに再生すれば、歩き続けられるか。** [同じ歩行を 4 通りの方法で再生](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/feedback/?lang=ja)すると、トルク指令だけを再生した場合は、押さなくても 4.398 秒で転倒します。別の検証では、ブラウザで記録したトルク指令をネイティブ版 MuJoCo に与えると、129 件すべてで転倒しました。目標角度と現在の関節の状態からトルクを計算し直すと、元の転倒 10 件を含む全 129 件で判定が一致しました。軌跡には差が残ります。
+
+[![記録したトルクの再生と関節フィードバックを比較する画面](docs/display/g1-feedback-figure-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/feedback/?lang=ja)
+
+[足の荷重と移動経路](docs/display/g1-phase-ja.webp) · [外力 4,096 条件を絞り込む](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=balance&file=sweep.csv&metric=drift#viewer) · [実験データ ZIP](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/g1-balance.zip) · [再現手順と制約](docs/g1-balance.md)
+
 ## 着地条件が変わると、順位も変わるか
 
 [![落下開始から1.8秒後。左は4本の脚で立ち、右は転倒しています。](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ja)
@@ -64,6 +80,8 @@
 [Go2の着地回復マップ](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ja)で780通りの初期姿勢から1つを選びます。高さ40 cm、傾き8°では減衰重視のPDが20 ms先に安定しましたが、28°では基準PDが38 ms先に安定しました。2つの制御器は剛性と減衰のゲインが両方とも異なります。[1,560件の試行記録](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [タブレット表示](docs/display/go2-ja.webp)
 
 ## 集計結果から3Dでの再生へ
+
+[同じ位置で 8 種類の制御器を比較する](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=transfer&file=dt-250us.csv&metric=marginMm&clearanceMm=0.375&timeMs=23&dxMm=-2.75&dyMm=-1.75#viewer) · [タブレット画面](docs/display/library-matched-ja.webp)。行番号を選ぶと、同じ実験条件の試行をまとめて確認できます。G1 では押し方をそろえて歩行位相ごとの結果を比べます。
 
 [挿入を維持できた512条件](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=transfer&file=dt-250us.csv&metric=marginMm&controller=FusionMix&result=Held#viewer)について、プラグと壁の最小すきまを調べられます。棒グラフを選ぶと、その範囲に該当する行だけが残ります。各行の**3D**を押すと、左側にその条件の試行が表示されます。選択した行だけをCSVで保存したり、ダウンロードしたファイルのSHA-256をブラウザ内で照合したりすることもできます。
 

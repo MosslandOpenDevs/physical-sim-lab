@@ -1,0 +1,50 @@
+.lab{grid-template-columns:minmax(0,2.2fr) minmax(335px,1fr)}
+.picture{min-height:clamp(295px,25.6vw,400px)}
+.picture .runtime{top:10px;left:11px;font-family:system-ui,sans-serif}
+.badge{font-weight:650;color:var(--tone);font-size:13px;margin-left:auto}
+.badge[data-fall=true],.error[data-critical=true]{color:var(--bad)}
+.method{max-width:70%;font-size:14px}
+#history{height:155px}
+aside h2{font-size:25px}
+aside p{font-size:14px}
+.events{display:flex;flex-direction:column;gap:9px}
+.events button{text-align:left;display:block;padding:13px 15px}
+.events span{display:block;margin-top:4px;color:var(--muted)}
+.events time{display:inline-block;font:600 14px var(--mono);color:var(--a);margin-right:13px}
+.events strong{font-size:15px;color:var(--ink)}
+.events button[aria-pressed=true]{border-color:var(--a);box-shadow:inset 3px 0 var(--a)}
+#report{margin-top:16px}
+#report :is(td,th){padding:12px 8px}
+#report [data-fall=true]{color:var(--bad)}
+@media(max-width:1200px){
+  header.line{gap:5px}.method{font-size:13px;padding:5px;max-width:68%}
+  .badge{font-size:12px}.events button{padding:9px}.events span{font-size:13px}
+  .lab{grid-template-columns:minmax(0,2fr) minmax(294px,1fr)}
+}
+@media(max-width:1030px){
+  .lab{grid-template-columns:1fr}
+  .events{display:grid;grid-template-columns:1fr 1fr}
+  .picture{min-height:clamp(233px,39vw,345px)}
+  .events button{height:100%;padding:12px}
+  .events time{margin-right:9px}
+}
+@media(max-width:645px){
+  .method{order:3;max-width:100%;width:100%;font-size:12px}
+  .picture{min-height:clamp(220px,57vw,290px)}
+  .picture .runtime{top:5px;left:5px}
+  .stage dl{padding:7px 8px}
+  .stage dd{font-size:12px}
+  #history{height:134px}
+  .transport .bottom .actions{display:contents}
+  .events button{align-content:start;min-height:100px}
+  .events time{display:block;margin-bottom:6px}
+  .events time,.events strong{font-size:14px}
+  .events span{font-size:12px}
+  #report :is(td,th){padding:8px 6px}
+}
+@media(max-width:420px){
+  .stage dl dt{font-size:11px}
+  .stage dd{font-size:11px}
+  .stage dl div{gap:3px}
+}
+@media(max-width:355px){.events{grid-template-columns:1fr}}
