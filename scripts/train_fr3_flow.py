@@ -1,4 +1,5 @@
 """Fit two one-step correction policies to successful, privileged FR3 demonstrations."""
+import argparse
 import csv
 import hashlib
 import json
@@ -11,8 +12,8 @@ OUTPUT = Path(__file__).resolve().parents[1] / "web/public/lab/feedback"
 SEED = 1731
 
 
-def train():
-    torch.manual_seed(SEED)
+def train(seed=SEED):
+    torch.manual_seed(seed)
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     path = OUTPUT / "train.csv"
@@ -48,12 +49,15 @@ def train():
         for i in range(16):
             z += network(torch.cat([observations, z, torch.full_like(z, i / 16)], dim=1)) / 16
     print("training examples", len(rows), "training MAE (mm)", (z - target).abs().mean().item())
-    artifact = {"seed": SEED, "torch": str(torch.__version__), "iterations": iterations,
+    artifact = {"seed": seed, "torch": str(torch.__version__), "iterations": iterations,
                 "count": len(rows), "trainSha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                 "affine": affine.flatten().tolist(), "steps": 16, "layers": layers}
-    (OUTPUT / "weights.json").write_text(json.dumps(artifact, separators=(",", ":")) + "\n",
-                                         encoding="utf-8")
+    path = OUTPUT / "weights.json" if seed == SEED else OUTPUT.parent / f"seeds/flow-{seed}.json"
+    path.parent.mkdir(exist_ok=True, parents=True)
+    path.write_text(json.dumps(artifact, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    train()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=SEED)
+    train(parser.parse_args().seed)

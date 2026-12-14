@@ -240,7 +240,7 @@ async function compute(){
     for(const panel of panels){
       const {selection}=panel;
       if(!panel.run){
-        const run=await runner(selection,policy?.weights);
+        const run=await runner(selection,policy?.modelFor?.(selection)??policy?.weights);
         if(token!==revision)return;
         panel.run=run;
       }

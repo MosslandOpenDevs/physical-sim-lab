@@ -1,3 +1,4 @@
+import {loadReplicas,names,replicationPanel,resultsFile} from "../seeds/replication.js";
 import {aggregate,offsets,tilts,frictionLevels} from "./metrics.js";
 import {classify,readTrials} from "../feedback/data.js";
 import {policies} from "../feedback/policy.js";
@@ -13,12 +14,14 @@ const format=(x,n=2)=>x.toFixed(n);
 const select=(query,key,options,initial)=>query.has(key)&&options.includes(Number(query.get(key)))?Number(query.get(key)):initial;
 
 export function setupAtlas(query,settings,refresh){
-  let weights,rows,pairs=[];
+  const replication=query.get("replicas")==="1";
+  const choices=replication?names:policies;
+  let weights,rows,models,pairs=[];
   const state={
-    offset:select(query,"offset",offsets,6.85),
-    tiltDeg:select(query,"tilt",tilts,-4),
-    friction:select(query,"mu",frictionLevels,.5),
-    timeMs:select(query,"tau",[15,25],25),
+    offset:select(query,"offset",offsets,replication?3.25:6.85),
+    tiltDeg:select(query,"tilt",tilts,replication?2:-4),
+    friction:select(query,"mu",frictionLevels,replication?1:.5),
+    timeMs:select(query,"tau",[15,25],replication?15:25),
   };
   const label=(a,b)=>a.controller+" vs "+b.controller;
   document.title="FR3 tilt and friction atlas · Mossland Lab";
@@ -43,11 +46,15 @@ export function setupAtlas(query,settings,refresh){
     field.append(menu);
     controls.append(field);
   });
+  const toggle=document.createElement("a");
+  toggle.textContent=replication?"Compare policy types →":"Compare five training seeds →";
+  toggle.href=replication?"?study=stress":"?study=stress&replicas=1";
+  controls.append(toggle);
   id("compare").before(controls);
   const template=id("card").content;
   template.querySelector("label").remove();
   template.querySelector(".tau").remove();
-  template.querySelector(".policy").replaceChildren(...policies.map(p=>new Option(p,p)));
+  template.querySelector(".policy").replaceChildren(...choices.map(p=>new Option(p,p)));
   const decision=document.createElement("span");
   decision.className="decision";
   template.querySelector("header").append(decision);
@@ -70,6 +77,14 @@ export function setupAtlas(query,settings,refresh){
     <a href="${repo}docs/stress.md">Protocol ↗</a></div>`;
   id("method").querySelector(".actions").prepend(download);
 
+  if(replication){
+    document.title="FR3 training seeds · Mossland Lab";
+    document.querySelector("h1").textContent="Training seed comparison";
+    id("note").textContent="Loading five matched Flow experiments…";
+    id("map").querySelector("h2").textContent="Where do the two fits disagree?";
+    id("method").querySelector("h2").textContent="Retrain on the same demonstrations";
+    id("method").querySelector("p").textContent="These five Flow networks differ in random initialization, training batches, noise and interpolation times. All receive the same contact features and start inference with a zero latent. The CSV files below include the original seed 1731. Additional seed files are available in the results table.";
+  }
   function update(values){
     Object.assign(state,values);
     for(const trial of settings)Object.assign(trial,state);
@@ -78,7 +93,7 @@ export function setupAtlas(query,settings,refresh){
   }
   settings.forEach((trial,i)=>{
     const requested=query.get(i?"bc":"ac");
-    trial.controller=policies.includes(requested)?requested:i?"Flow":"Fixed";
+    trial.controller=choices.includes(requested)?requested:replication?names[i]:i?"Flow":"Fixed";
   });
   update({});
   function choose(pair){
@@ -94,6 +109,11 @@ export function setupAtlas(query,settings,refresh){
   id("retry").disabled=id("trade").disabled=true;
   function render(){
     const metric=id("metric").value;
+    if(replication){
+      const seed=models.get(settings[1].controller).seed;
+      id("csv").href=seed===1731?csv(state.friction):resultsFile(seed);
+      id("csv").textContent=seed===1731?"μ slice ↓":"B · CSV ↓";
+    }
     const subset=rows.filter(row=>row.timeMs===state.timeMs&&row.friction===state.friction);
     const bySide=settings.map(s=>subset.filter(r=>r.controller===s.controller));
     const totals=id("totals");
@@ -170,17 +190,24 @@ export function setupAtlas(query,settings,refresh){
   }
   return {
     async load(){
-      const files=await Promise.all([...frictionLevels.map(csv),"feedback/weights.json"].map(async url=>{
+      const read=async url=>{
         const response=await fetch(url);
         if(!response.ok)throw new Error("Missing atlas data");
         return response.text();
-      }));
+      };
+      const files=await Promise.all([...frictionLevels.map(csv),"feedback/weights.json"].map(read));
       weights=JSON.parse(files.pop());
-      rows=files.flatMap(readTrials).map(row=>({...row,state:classify(row)}));
+      rows=files.flatMap(readTrials);
+      if(replication){
+        ({rows,models}=await loadReplicas(rows,weights,read));
+        id("method").before(replicationPanel(rows));
+      }
+      rows=rows.map(row=>({...row,state:classify(row)}));
     },
     lookup(s){return rows.find(r=>r.controller===s.controller&&keys.every(k=>r[k]===s[k]));},
-    get weights(){return weights;},
+    modelFor(selection){return replication?models.get(selection.controller):weights;},
     params(params){
+      if(replication)params.set("replicas","1");
       params.set("study","stress");params.set("tilt",state.tiltDeg);params.set("mu",state.friction);
       params.set("offset",state.offset);params.set("tau",state.timeMs);params.set("metric",id("metric").value);
     },

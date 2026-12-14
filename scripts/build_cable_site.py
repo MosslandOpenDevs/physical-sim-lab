@@ -1,7 +1,9 @@
 import argparse
 import csv
+import hashlib
 import json
 import shutil
+import zipfile
 from pathlib import Path
 
 
@@ -17,12 +19,68 @@ def first_contact_time(row):
     return min(contact_times, default=None)
 
 
+def build_research_bundle(output):
+    """Package the committed FR3 tables without duplicating the robot binary."""
+    lab = output / "lab"
+    folder = lab / "data"
+    folder.mkdir(exist_ok=True)
+    report = json.loads((lab / "study.json").read_text(encoding="utf-8"))
+    model = output / "robots/assets/fr3-socket.mjb"
+    if hashlib.sha256(model.read_bytes()).hexdigest() != report["modelSha256"]:
+        raise ValueError("FR3 model hash differs from the study")
+    files = [
+        ("Insertion", "study.csv"),
+        ("Insertion", "feedback/continuous.csv"),
+        ("Training", "feedback/train.csv"),
+        ("Policy", "feedback/test.csv"),
+        ("Policy", "feedback/bias.csv"),
+        *(("Tilt", f"stress/sweep-{value}.csv") for value in (15, 50, 100)),
+        *(("Seeds", f"seeds/flow-{value}.csv") for value in (17, 37, 79, 101)),
+        ("Weights", "feedback/weights.json"),
+        *(("Weights", f"seeds/flow-{value}.json") for value in (17, 37, 79, 101)),
+    ]
+    records = []
+    payloads = {}
+    for group, name in files:
+        content = (lab / name).read_bytes()
+        item = {"group": group, "path": name, "bytes": len(content),
+                "sha256": hashlib.sha256(content).hexdigest()}
+        if name.endswith(".csv"):
+            lines = content.decode("utf-8").splitlines()
+            item["columns"] = lines[0].split(",")
+            item["rows"] = len(lines) - 1
+        else:
+            weights = json.loads(content)
+            item["seed"] = weights["seed"]
+            if weights["trainSha256"] != hashlib.sha256(payloads["feedback/train.csv"]).hexdigest():
+                raise ValueError(f"Training data hash mismatch in {name}")
+        payloads[name] = content
+        records.append(item)
+    manifest = {key: report[key] for key in ("engine", "stepSeconds", "duration", "modelSha256")}
+    manifest.update({"version": 1, "files": records,
+                     "rows": sum(item.get("rows", 0) for item in records)})
+    payloads["manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode()
+    payloads["README.md"] = (ROOT / "docs/fr3-data.md").read_bytes()
+    payloads["LICENSE"] = (ROOT / "LICENSE").read_bytes()
+    (folder / "manifest.json").write_bytes(payloads["manifest.json"])
+    archive = folder / "fr3-research.zip"
+    with zipfile.ZipFile(archive, "w") as package:
+        for name, content in payloads.items():
+            info = zipfile.ZipInfo(name)
+            info.external_attr = 0o100644 << 16
+            package.writestr(info, content, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    (folder / "SHA256SUMS").write_text(f"{digest}  {archive.name}\n", encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build the static browser demos")
     parser.add_argument("output", type=Path)
     output = parser.parse_args().output
     web = ROOT / "web"
     shutil.copytree(web / "public", output, dirs_exist_ok=True)
+
+    build_research_bundle(output)
 
     vendor = output / "vendor"
     vendor.mkdir(exist_ok=True)

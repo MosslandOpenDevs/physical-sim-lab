@@ -4,8 +4,9 @@ import {predict} from "./feedback/policy.js";
 // A worker owns the MuJoCo objects. Return only plain samples and pose buffers.
 export async function simulate(bytes,selection,weights){
   const {controller,offset,timeMs,bias,tiltDeg,friction}=selection;
+  const name=controller==="Flow "+weights?.seed?"Flow":controller;
   const options=weights?{
-    search:true,continuous:true,correct:input=>predict(controller,weights,input,bias),
+    search:true,continuous:true,correct:input=>predict(name,weights,input,bias),
   }:{search:controller!=="Direct",continuous:controller==="Continuous"};
   const run=await createSocket(bytes,offset,{timeMs,tiltDeg,friction,...options,record:true});
   try{

@@ -86,3 +86,14 @@ pre{color:#a1b2c0;overflow:auto}
 #matrix button{font:600 11px ui-monospace,monospace}
 #matrix button.chosen{outline:2px solid #fff;box-shadow:inset 0 0 0 2px #0d1b25}
 @media(max-width:900px){.scroll .axis{min-width:885px}.hold{margin-left:10px}.scroll #matrix button{height:36px}}
+.controls a{margin-left:auto;font-weight:550;font-size:14px}
+.replication{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:14px}
+.replication p b{color:var(--a)}
+.replication table{min-width:960px;width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.replication caption{text-align:left;font-size:15px;padding:12px 0}
+.replication td,.replication th{border-bottom:1px solid #354757;padding:10px 6px;text-align:right}
+.replication th:first-child{text-align:left}
+.votes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.votes div{padding:8px 12px;display:grid;color:var(--mute);font-size:13px;background:linear-gradient(to right,#214b4e var(--share),#0d1c28 var(--share));border-radius:4px}
+.votes b{color:var(--ink);font:20px ui-monospace,monospace}
+@media(max-width:700px){.votes{grid-template-columns:repeat(3,minmax(0,1fr))}.votes div{font-size:11px;padding:6px}.replication{padding:12px}.controls a{margin:3px}}

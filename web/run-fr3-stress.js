@@ -5,15 +5,22 @@ import {tilts,frictionLevels,times,offsets,summarizeTrace,aggregate} from "./pub
 
 const lab=new URL("./public/lab/",import.meta.url);
 const bytes=await readFile(new URL("../robots/assets/fr3-socket.mjb",lab));
-const weights=JSON.parse(await readFile(new URL("feedback/weights.json",lab)));
-const levels=process.argv.length>2?[Number(process.argv[2])]:frictionLevels;
+const replica=process.argv[2]==="--seed";
+const seed=replica?Number(process.argv[3]):1731;
+if(replica&&(!Number.isInteger(seed)||seed<0||seed===1731))throw new Error("Choose a new training seed");
+const file=replica?"seeds/flow-"+seed+".json":"feedback/weights.json";
+const weights=JSON.parse(await readFile(new URL(file,lab)));
+if(weights.seed!==seed)throw new Error("Weight seed mismatch");
+const controllers=replica?["Flow"]:policies;
+const replication=[];
+const levels=!replica&&process.argv.length>2?[Number(process.argv[2])]:frictionLevels;
 for(const friction of levels){
   if(!frictionLevels.includes(friction))throw new Error("Choose 0.15, 0.5 or 1");
   const rows=[];
   for(const tiltDeg of tilts){
     for(const timeMs of times){
       for(const offset of offsets){
-        for(const controller of policies){
+        for(const controller of controllers){
           const correct=data=>predict(controller,weights,data);
           const run=await createSocket(bytes,offset,{timeMs,search:true,continuous:true,record:true,correct,tiltDeg,friction});
           try{
@@ -33,7 +40,13 @@ for(const friction of levels){
       console.log({friction,tiltDeg,timeMs,rows:rows.length});
     }
   }
+  if(replica)replication.push(...rows);
+  else await save("stress/sweep-"+Math.round(friction*100)+".csv",rows);
+}
+if(replica)await save("seeds/flow-"+seed+".csv",replication);
+
+async function save(path,rows){
   const csv=[Object.keys(rows[0]).join(","),...rows.map(row=>Object.values(row).join(","))];
-  await writeFile(new URL("stress/sweep-"+Math.round(friction*100)+".csv",lab),csv.join("\n")+"\n");
-  for(const policy of policies)console.log(policy,aggregate(rows.filter(r=>r.controller===policy)));
+  await writeFile(new URL(path,lab),csv.join("\n")+"\n");
+  for(const policy of controllers)console.log(policy,aggregate(rows.filter(r=>r.controller===policy)));
 }

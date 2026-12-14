@@ -2,7 +2,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 32 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [FR3 dataset](web/public/lab/study.csv) · [Reproduce locally](#reproduce)
+**[Explore 32 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -75,6 +75,18 @@ A hold requires uninterrupted seating for the final 0.20 s. The 6,390 trials use
 [Inspect a late seat](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&offset=-5.65&tilt=0&tau=15&mu=0.15&frame=1930). Fixed meets both limits from 3.86 s, leaving only 0.14 s before the trial ends. Switch the map between hold outcome, peak load and normal impulse to find other disagreements.
 
 [Protocol and three CSV files](docs/stress.md) · [3D screenshot](docs/fr3-stress.png) · [Sweep code](web/run-fr3-stress.js)
+
+### Does training randomness change the result?
+
+[Replay the same contact with two training seeds](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1&offset=3.25&tilt=2&mu=1&tau=15). The networks observe the same 2.207 mm centroid and 26.86 N load. Their corrections differ by 0.298 mm. One holds and the other misses the lateral tolerance.
+
+We trained Flow five times on the same 183 corrections. Across 2,130 matched physical settings, **1,359 held with every seed**, 723 failed to hold with any seed and 48 changed outcome. Individual fits held in 1,363 to 1,406 settings. [Training variability protocol](docs/stress.md#repeat-the-training)
+
+## Research data
+
+[Browse 12 CSV tables and five weight files](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Download the ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/SHA256SUMS) · [Data card](docs/fr3-data.md)
+
+The archive contains 16,605 simulation rows. Several tables share physical conditions or repeat a training procedure. The [manifest](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/manifest.json) lists checksums, fields and row counts. For a complete time series, open a trial and select **Download A/B traces**.
 
 ## Run the 3D demos
 

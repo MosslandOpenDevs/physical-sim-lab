@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FR3 data library · Mossland Lab</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="data.css">
+<script type="module" src="data.js"></script></head>
+<body>
+<nav><a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
+<div><a href="../">Microscope</a><a href="../?study=policy">Policies</a><a href="../?study=stress">Tilt atlas</a></div></nav>
+<main>
+<div class="title"><div><small>SIMULATION DATA &nbsp; / &nbsp; FRANKA FR3</small><h1>Insertion data library</h1></div>
+<div class="actions"><a class="primary" href="fr3-research.zip" download>Download ZIP ↓</a><a href="manifest.json">Manifest</a><a href="SHA256SUMS" download>SHA-256</a></div></div>
+<p id="status" role="status">Loading the data manifest…</p>
+<div class="overview">
+<div><b id="total">—</b><span>Trial rows</span></div>
+<div><b id="tables">—</b><span>CSV files</span></div>
+<div><b id="models">—</b><span>Weight files</span></div>
+<div><b id="steps">—</b><span>Simulation step</span></div>
+</div>
+<section><h2>Start with a question</h2>
+<div class="questions">
+<a href="../?a=3.3&b=3.3&bc=Search"><small>01 &nbsp; / &nbsp; RECOVERY</small><h3>Does search rescue a stall? →</h3>Pair the Direct and Search rows by offset and time constant.</a>
+<a href="../?study=policy&ac=Affine&bc=Flow&bias=0.75"><small>02 &nbsp; / &nbsp; SENSOR BIAS</small><h3>Does the ranking reverse? →</h3>Compare the same model and grid with and without centroid bias.</a>
+<a href="../?study=stress&replicas=1"><small>03 &nbsp; / &nbsp; REPLICATION</small><h3>Does the seed matter? →</h3>Compare the same physical settings across five training runs.</a>
+</div></section>
+<section><div class="title"><h2>Files</h2><div class="actions" id="filters"></div></div>
+<p>Expand a file for its checksum and columns. Rows include repeated conditions. Keep matched trials together when splitting the data.</p>
+<div id="files"></div>
+</section>
+<section><h2>Use and verify</h2>
+<p>These are deterministic simulations on one square socket. There is no hardware calibration. The ZIP includes the summary tables, weights, manifest, data card and license. For the raw 2 ms time series, open a comparison and select <b>Download A/B traces</b>.</p>
+<p>Robot binary SHA-256</p><code id="hash"></code>
+<p><a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-data.md">Data card and verification script ↗</a></p>
+</section>
+</main></body></html>

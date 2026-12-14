@@ -63,3 +63,32 @@ node --test web/fr3-stress.test.js
 ```
 
 The tests check row completeness, recover the previous nominal results, verify the commanded tilt sign against the pose matrices, exercise the 0.20 s boundary and re-integrate the load traces for selected cases. This study covers a limited family of aligned square fixtures. It does not establish field reliability, component strength or safe robot settings.
+
+## Repeat the training
+
+[Compare five training seeds](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1). In this mode each dropdown selects a Flow network trained from scratch on the same 183 corrections. The map still fixes friction and time constant. The table below it groups all 2,130 matched settings by the number of networks that held. Click **Find a split** to inspect a case where the two selected fits disagree, if one exists in the current slice.
+
+The additional seeds are 17, 37, 79 and 101. They change network initialization, minibatches, noise and interpolation times. Each uses the same model architecture, 5,000 optimizer steps and a fixed zero latent at inference. The original seed is 1731. Its 2,130 Flow trials are reused from the stress sweep. The other four fits contribute 8,520 new trials. There are still only 2,130 physical settings.
+
+| Training seed | Held at zero tilt / 426 | Held across all tilts / 2,130 |
+| --- | ---: | ---: |
+| 1731 | 389 | 1,406 |
+| 17 | 377 | 1,367 |
+| 37 | 377 | 1,363 |
+| 79 | 379 | 1,365 |
+| 101 | 379 | 1,378 |
+
+All five models held more often than Fixed at zero tilt and less often across the full grid. Of 2,130 matched settings, the number that held with 0, 1, 2, 3, 4 or 5 models was 723, 29, 5, 11, 3 and 1,359 respectively.
+
+Use the [training environment](feedback.md#reproduce) and run these commands from the repository root. The training command writes one weights file for each seed. The rollout command writes one CSV spanning all friction levels.
+
+```sh
+for seed in 17 37 79 101
+do
+  .venv-flow/bin/python scripts/train_fr3_flow.py --seed "$seed"
+  node web/run-fr3-stress.js --seed "$seed"
+done
+node --test web/fr3-seeds.test.js
+```
+
+The test verifies identical pre-correction observations and physical inputs for each matched setting. It checks model hashes against the training CSV, reevaluates the stored correction from the weights and replays selected cases through MuJoCo. Differences between these five fits describe training variability under the chosen protocol. They provide no estimate of real-world uncertainty.

@@ -113,11 +113,42 @@ async function check(browser,width){
     assert.match(await find("dd").first().innerText(),/25.97/);
     assert.ok(await find("#export").isDisabled());
   }
+  await page.unroute("**/fr3-socket.mjb");
+  await page.goto(base+"lab/?study=stress&replicas=1");
+  await ready(page);await noOverflow();
+  assert.equal(await find(".votes div").count(),6);
+  assert.equal(await find(".replication tbody tr").count(),5);
+  await find(".policy").last().selectOption("Flow 37");
+  await ready(page);
+  await find("#share").click();await page.waitForURL(/frame=/);
+  await page.reload();await ready(page);
+  assert.equal(await find(".policy").last().inputValue(),"Flow 37");
+  await page.goto(base+"lab/data/");
+  await find("#files article").first().waitFor();await noOverflow();
+  assert.equal(await find("#total").innerText(),"16,605");
+  assert.equal(await find("#files article").count(),17);
+  if(width===1440){
+    await capture(page,"fr3-data");
+    const [bundle]=await Promise.all([page.waitForEvent("download"),find(".primary").click()]);
+    const digest=require("node:crypto").createHash("sha256").update(await fs.readFile(await bundle.path())).digest("hex");
+    const expected=await (await page.request.get(base+"lab/data/SHA256SUMS")).text();
+    assert.equal(digest,expected.split(" ")[0]);
+  }
+  await find("#filters button").last().click();
+  assert.equal(await find("#files article").count(),5);
+  await find("#files summary").first().click();
+  await noOverflow();
   await page.goto(base+"explore/");
   await find("#cards a").first().waitFor();
   assert.equal(await find("#cards a").count(),32);
   await noOverflow();
-  await page.evaluate(async()=>Promise.all([...document.images].map(img=>{img.loading="eager";return img.decode();})));
+  await page.evaluate(async()=>{
+    for(const img of document.images){
+      img.loading="eager";
+      try{await img.decode();}
+      catch{throw new Error("Cannot decode "+img.src);}
+    }
+  });
   await capture(page,"catalog-"+width);
   await find("#filters button").last().click();
   assert.equal(await find("#cards article").count(),4);
