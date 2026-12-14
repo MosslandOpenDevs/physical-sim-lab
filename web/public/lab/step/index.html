@@ -109,32 +109,32 @@
 <div class="panel block">
 <div id="paired"></div>
 <div class="key" id="counts"></div>
-<div class="row"><h3>Three training seeds</h3><div class="actions"><select id="summary" aria-label="Signal and physics for the results table"></select><a href="../data/?set=step&amp;file=clean.csv#viewer" id="library">Open trial data →</a></div></div>
+<div class="row"><h3 id="matrixTitle">Three training seeds</h3><div class="actions"><select id="summary" aria-label="Signal and physics for the results table"></select><a href="../data/?set=step&amp;file=clean.csv#viewer" id="library">Open trial data →</a></div></div>
 <p>Each number counts holds for one training seed. Choose a number to load that controller on side B. The two references need no training.</p>
-<div class="overflow"><table id="matrix"><thead><tr><th>Controller</th><th>Calls</th><th>1731</th><th>17</th><th>37</th></tr></thead><tbody></tbody></table></div>
+<div class="overflow" role="region" aria-labelledby="matrixTitle"><table id="matrix"><thead><tr><th>Controller</th><th>Calls</th><th>1731</th><th>17</th><th>37</th></tr></thead><tbody></tbody></table></div>
 <p>With the full signal and a 0.25 ms physics step, direct regression held most often among the learned controllers for each seed. The two flow budgets share a checkpoint chosen at 16 steps.</p>
-<div class="subhead"><h3>How large are the errors?</h3><p id="compareNote"></p></div>
-<div class="overflow"><table id="measures"><thead><tr>
+<div class="subhead"><h3 id="measuresTitle">How large are the errors?</h3><p id="compareNote"></p></div>
+<div class="overflow" role="region" aria-labelledby="measuresTitle"><table id="measures"><thead><tr>
 <th>Side</th><th>Held</th><th>Mean error · mm</th><th>Median · mm</th><th>P95 · mm</th><th>P95 peak · N</th><th>Mean impulse · N·s</th></tr></thead><tbody></tbody></table></div>
 <p>Errors are distances from the ideal correction. P95 is the 95th percentile. Wrist force includes loads during the probe and the retry.</p>
-<div class="subhead"><h3>Can we reproduce this pair?</h3>
+<div class="subhead"><h3 id="runtimeTitle">Can we reproduce this pair?</h3>
 <p>Each row below comes from a full simulation. Both implementations use the same MuJoCo model. Python runs the arm controller and network independently.</p></div>
-<div class="overflow"><table id="runtime"><thead><tr>
+<div class="overflow" role="region" aria-labelledby="runtimeTitle"><table id="runtime"><thead><tr>
 <th>Side</th><th>Implementation</th><th>X · mm</th><th>Y · mm</th><th>Final depth · mm</th><th>Gap · mm</th><th>Peak · N</th><th>Outcome</th>
 </tr></thead><tbody></tbody></table></div>
 <div class="row"><p id="audit"></p><a href="data/native/checks.json">Full audit →</a></div>
-<div class="subhead" id="boundary"><div class="row"><h3>Seven trials that changed the verdict</h3>
+<div class="subhead" id="boundary"><div class="row"><h3 id="exchangeTitle">Seven trials that changed the verdict</h3>
 <div class="actions"><select id="case" aria-label="Disagreement"></select><button id="loadCase" disabled>Replay on A</button></div></div>
 <p>In seven trials the two implementations disagreed on the hold. Run each correction in both simulators and the verdict follows the correction in all seven. The gaps here are numerical diagnostics.</p>
 <p id="crossInfo"></p>
 <canvas id="agreement" role="img" aria-label="Four seating histories using exchanged corrections"></canvas>
 <input id="at" type="range" min="0" max="100" aria-label="Sample in the final 200 ms">
 <div class="row"><div class="keys"><span>Simulator / Command</span><b>W = WASM</b><b>P = Python</b></div><button id="first">First different sample</button></div>
-<div class="overflow"><table id="exchange"><thead><tr><th>Simulator / Command</th><th id="moment"></th><th>Wall gap · µm</th><th>Fit samples</th><th>Held</th></tr></thead><tbody></tbody></table></div>
+<div class="overflow" role="region" aria-labelledby="exchangeTitle"><table id="exchange"><thead><tr><th>Simulator / Command</th><th id="moment"></th><th>Wall gap · µm</th><th>Fit samples</th><th>Held</th></tr></thead><tbody></tbody></table></div>
 <p>Each short bar is a fit and each tall bar is a miss. The four rows cover all 101 samples, from 3.800 to 4.000 s.</p>
 </div>
 <div id="sensitivity" class="subhead">
-<div class="row"><h3>How much does the gap rule matter?</h3>
+<div class="row"><h3 id="criteriaTitle">How much does the gap rule matter?</h3>
 <div class="actions"><label for="limit">Minimum gap</label><select disabled id="limit"></select>
 <button id="standard" disabled>Reset to zero</button></div></div>
 <p>Rescore the final 200 ms without moving the robot. Depth must still reach 24 mm throughout. Negative values allow some overlap. Positive values require extra clearance. This check leaves the map and original scores unchanged.</p>
@@ -142,7 +142,7 @@
 <div id="activeRule" hidden>
 <div class="row"><b id="scope"></b><span>Browser holds out of 1,024 · gap in µm</span></div>
 <div id="scoreBars" role="group" aria-label="Hold counts by gap threshold"></div>
-<div class="overflow"><table id="criteria"><thead><tr>
+<div class="overflow" role="region" aria-labelledby="criteriaTitle"><table id="criteria"><thead><tr>
 <th>Side</th><th>Controller</th><th>Original</th><th>Rescored</th><th>Change</th><th>Python</th><th>Disagreements</th><th>This gap · µm</th><th>Held</th>
 </tr></thead><tbody></tbody></table></div>
 <div class="row"><span>The final two columns describe the selected tile in the browser.</span>
@@ -153,10 +153,10 @@
 <div class="sectionline"><small>03 / REPRODUCE</small><h2>Try the same networks here</h2></div>
 <div class="pair last">
 <section class="panel block" id="timing">
-<div class="row"><h3>Time a prediction</h3><button id="bench" disabled>Run on this device</button></div>
+<div class="row"><h3 id="timesTitle">Time a prediction</h3><button id="bench" disabled>Run on this device</button></div>
 <p>Seed 1731. After warm-up, each of 31 rounds measures 128 calls to the controller. Each time is a block average per correction, including scaling and clipping. Simulation and loading are excluded.</p>
 <progress id="operation" max="1" value="0" hidden aria-label="Timing progress"></progress>
-<div class="overflow"><table id="times"><thead><tr><th>Controller</th><th>Median · ms</th><th>P95 · ms</th></tr></thead><tbody></tbody></table></div>
+<div class="overflow" role="region" aria-labelledby="timesTitle"><table id="times"><thead><tr><th>Controller</th><th>Median · ms</th><th>P95 · ms</th></tr></thead><tbody></tbody></table></div>
 <div class="row"><span id="timed" role="status">Keep this tab in front while timing.</span><button id="timingData" hidden>Timing JSON</button></div>
 </section>
 <section class="panel block" id="method">

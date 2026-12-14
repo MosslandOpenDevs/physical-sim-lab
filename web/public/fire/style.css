@@ -72,6 +72,7 @@ tbody td { min-width: 23%; font-variant-numeric: tabular-nums; }
 tbody td strong { display: block; }
 .command { color: var(--dim); font-size: 0.7rem; }
 td.mismatch { background: #623c293e; color: #ffcc96; }
+:root[data-theme="light"] td.mismatch { background: #fff2df; }
 tbody th::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 2px; background: var(--circuit); }
 .series-legend { margin: 0 13px; }
 #pressure-chart { display: block; width: 100%; height: 190px; }

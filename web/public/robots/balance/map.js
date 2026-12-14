@@ -119,7 +119,7 @@ export function drawRail(view,records,choose){
       const button=document.createElement("button");
       const title=side+" · "+phaseMs+" ms · "+label+" · "+load+" · "+t(verdict);
       button.setAttribute("aria-pressed",String(current));
-      button.setAttribute("aria-label",title);
+      button.setAttribute("aria-description",title);
       button.title=title;
       button.tabIndex=current?0:-1;
       button.dataset.phase=phaseMs;
@@ -127,7 +127,7 @@ export function drawRail(view,records,choose){
       const span=document.createElement("span");
       span.textContent=t(({"Left foot":"L foot","Right foot":"R foot","Both feet":"Both","Neither foot":"None"})[foot])+
         (row.fallTime===null?" ·":" ×");
-      button.append(String(phaseMs),span);
+      button.append(phaseMs+" ",span);
       const move=(p,keyboard)=>choose({[i&&timing?"b":"a"]:p},"rails ."+side.toLowerCase(),keyboard);
       button.addEventListener("click",event=>move(phaseMs,event.detail===0));
       button.addEventListener("keydown",event=>{

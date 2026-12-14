@@ -10,3 +10,23 @@ exports.launch=async()=>{
 };
 // Firefox supports the viewport and touch options, but not mobile emulation.
 exports.mobile=small=>({isMobile:name!=="firefox"&&small,hasTouch:small});
+
+// Each experiment with a local image is hosted by this site. Keep query
+// and fragment variants because some controls appear only in those views.
+exports.hostedRoutes=async base=>{
+  const {experiments}=await import("./public/explore/experiments.js");
+  const routes=new Set(["explore/","lab/data/","lab/?study=stress&replicas=1"]);
+  for(const item of experiments)if(item.art){
+    const url=new URL(item.url,base+"explore/").href;
+    if(!url.startsWith(base))throw Error("Expected a locally hosted experiment");
+    routes.add(url.slice(base.length));
+  }
+  return routes;
+};
+exports.waitForDemo=async(p,url)=>{
+  await p.waitForSelector("#lab-language:enabled");
+  if(url.startsWith("lab/data/"))await p.waitForSelector("#files article");
+  else if(url.startsWith("lab/")||url.startsWith("robots/balance/")||url.startsWith("robots/foothold/"))
+    await p.waitForSelector("#play:enabled");
+  else if(url.startsWith("robots/"))await p.waitForSelector(".viewport canvas");
+};

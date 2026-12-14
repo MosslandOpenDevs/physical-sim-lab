@@ -1,5 +1,5 @@
 // Run on a built site. See docs/display.md. Only hosted experiments are opened.
-const {launch,mobile}=require("./check-browser.cjs");
+const {launch,mobile,hostedRoutes,waitForDemo}=require("./check-browser.cjs");
 const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
@@ -20,22 +20,15 @@ function listen(p) {
   });
 }
 async function checkPages(browser) {
-  const {experiments} = await import("./public/explore/experiments.js");
-  const pages = new Set(["explore/","lab/data/","lab/?study=stress&replicas=1"]);
-  for (const item of experiments) if (item.art) {
-    pages.add(new URL(item.url, base+"explore/").href.slice(base.length));
-  }
+  const pages = await hostedRoutes(base);
+  assert.equal(pages.size,36);
   assert.equal(new Set([...pages].map(u=>u.split(/[?#]/)[0])).size,32);
   const context = await browser.newContext({viewport:{width:390,height:844},...mobile(true)});
   for (const url of pages) {
     const p = await context.newPage();
     listen(p);
     await p.goto(base+url);
-    await p.waitForSelector("#lab-language:enabled");
-    if (url.startsWith("lab/data")) await p.waitForSelector("#files article");
-    else if (url.startsWith("lab/")) await p.waitForSelector("#play:enabled");
-    else if (url.startsWith("robots/balance/")||url.startsWith("robots/foothold/")) await p.waitForSelector("#play:enabled");
-    else if (url.startsWith("robots/")) await p.waitForSelector(".viewport canvas");
+    await waitForDemo(p,url);
     const [lang,theme,heading] = await display(p);
     assert.deepEqual([lang,theme],["en","dark"],url);
     const values = () => p.locator("main select").evaluateAll(nodes=>nodes.map(n=>n.value));

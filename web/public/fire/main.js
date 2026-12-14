@@ -67,7 +67,7 @@ const jumps = events.map(event => {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = event.time + " s";
-  button.setAttribute("aria-label", event.time + " seconds · " + event.label);
+  button.setAttribute("aria-label", button.textContent + " · " + event.label);
   button.addEventListener("click", () => {
     if (event.time === feedbackTime) return inspect();
     pause();

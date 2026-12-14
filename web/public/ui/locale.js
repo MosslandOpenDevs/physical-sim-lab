@@ -5,7 +5,7 @@
   const messages = window.MossMessages ?? {};
   if (!window.MossMessages) root.lang = "en";
   const sources = new WeakMap();
-  const attributes = ["aria-label", "aria-valuetext", "title", "placeholder", "alt"];
+  const attributes = ["aria-label", "aria-description", "aria-valuetext", "title", "placeholder", "alt"];
   const excluded = "script,style,code,pre,textarea,noscript,[translate=no]";
   const normalize = text => text.replace(/\s+/g, " ").trim();
   function translate(text) {

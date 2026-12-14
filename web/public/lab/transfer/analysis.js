@@ -168,8 +168,9 @@ async function overview(state,refresh){
       const cell=append(parent,"button",null,"bar-pair");
       cell.dataset.us=us;
       cell.dataset.input=policy;
-      cell.setAttribute("aria-label",label+" · "+us/1000+" ms · A "+values.fixed+" / 1024 · B "+values.mixed+" / 1024");
+      cell.setAttribute("aria-description",label+" · "+us/1000+" ms · A "+values.fixed+" / 1024 · B "+values.mixed+" / 1024");
       for(const [i,n] of [values.fixed,values.mixed].entries()){
+        if(i)cell.append(" ");
         const bar=append(cell,"span",null,i?"b":"a");
         const track=append(bar,"i",null);
         track.style.setProperty("--percent",100*n/1024+"%");

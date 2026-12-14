@@ -44,12 +44,14 @@ function clearDownload() {
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
   downloadUrl=undefined;
   download.removeAttribute("href");
+  download.setAttribute("aria-disabled","true");
 }
 
 function setupDownload(entry) {
   clearDownload();
   downloadUrl=URL.createObjectURL(new Blob([JSON.stringify(entry,null,2)+"\n"],{type:"application/json"}));
   download.href=downloadUrl;
+  download.removeAttribute("aria-disabled");
 }
 
 function pause() {

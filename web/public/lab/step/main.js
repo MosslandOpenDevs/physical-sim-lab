@@ -10,6 +10,32 @@ import {$,text,num,dot,option,counts,matrix,recordTable,crossTable,showCase,timi
 import {save,savePair,figure} from "./exports.js";
 import {threshold} from "./threshold.js";
 
+// Add a keyboard stop only while this table actually needs horizontal scrolling.
+// A language change can resize the table without changing the outer viewport.
+for(const region of document.querySelectorAll(".overflow")){
+  const update=()=>{
+    if(region.scrollWidth>region.clientWidth+1)region.tabIndex=0;
+    else region.removeAttribute("tabindex");
+  };
+  if(typeof ResizeObserver==="function"){
+    const observer=new ResizeObserver(update);
+    observer.observe(region);
+    observer.observe(region.querySelector("table"));
+  }else region.tabIndex=0;
+  // Some touch browsers focus a scroll region but do not scroll it on
+  // hardware arrow keys. Keep those keys local to the focused table.
+  region.addEventListener("keydown",event=>{
+    if(event.target!==region||event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
+    const end=region.scrollWidth-region.clientWidth;
+    if(end<=1)return;
+    const dir=event.key==="ArrowLeft"?-1:event.key==="ArrowRight"?1:0;
+    if(!dir&&event.key!=="Home"&&event.key!=="End")return;
+    event.preventDefault();
+    region.scrollLeft=dir?region.scrollLeft+dir*Math.max(56,Math.round(region.clientWidth/3)):
+      event.key==="End"?end:0;
+  });
+}
+
 const tr=chart.tr;
 let v=parse(new URLSearchParams(location.search)),colors=chart.palette();
 let trials=null,data=null,rows=null,stages=null,stamp=0,webGL=true,hover=null,animation=null;

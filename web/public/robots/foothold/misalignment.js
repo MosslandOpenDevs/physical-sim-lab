@@ -42,7 +42,7 @@ export function registration(data,read,choose){
         button.disabled=false;
         text(button,score.toFixed(4));
         const hint=dot(pitch+" mm",coordinates(dx,dy),"Brier "+score.toFixed(5));
-        button.setAttribute("aria-label",hint);
+        button.setAttribute("aria-label",dot(score.toFixed(4),pitch+" mm",coordinates(dx,dy),tr("Brier")));
         button.title=hint;
         button.style.setProperty("--cell",heat(level));
         button.style.setProperty("--letter",heatInk(level));

@@ -27,7 +27,7 @@
     <form id="controller">
       <label for="name">Entry name</label><input id="name" maxlength="40" required>
       <table><thead><tr><th scope="col">Parameter</th><th scope="col">Hip</th><th scope="col">Thigh</th><th scope="col">Calf</th></tr></thead><tbody id="params"></tbody></table>
-      <div class="commands controller-actions"><button type="submit" id="evaluate" disabled>Evaluate here</button><a id="download" download="go2-entry.json">Download entry</a></div>
+      <div class="commands controller-actions"><button type="submit" id="evaluate" disabled>Evaluate here</button><a id="download" aria-disabled="true" download="go2-entry.json">Download entry</a></div>
       <p class="view-note" id="form-note" role="status"></p>
     </form>
     <dl class="readings"><div><dt>Feet touching</dt><dd id="feet">—</dd></div><div><dt>Body tilt</dt><dd id="tilt">—</dd></div></dl>

@@ -100,3 +100,19 @@ The paired-offset check taps the magnitude profile in a 390 px touch viewport. I
 The [G1 timing check](../web/check-clocks.cjs) pairs 3D replays, reopens saved controls and verifies the exported CSV, JSON and PNG. It changes the timing matrix, checks 7,056 observations at a single placement, inspects a 1,201-frame difference between runtimes and checks all 1,132 rounding experiments in the CSV. The test also disables WebGL, workers and individual resources to exercise recovery. [Timing protocol](g1-clocks.md) · [Phone view](display/g1-clocks-ko-phone.webp).
 
 The [G1 support check](../web/check-foothold.cjs) changes terrain, angle and sensor offset in three languages. It checks camera controls, paired timing, prediction downloads, the weighting diagram and all 384 drops at one site. It also tests unavailable WebGL, worker, model, reference and network data. See [the experiment guide](g1-foothold.md) for the full browser sweeps and loop capture commands.
+
+### Audit labels, keyboard scrolling and contrast
+
+The [optional accessibility check](../web/check-accessibility.cjs) opens the same 36 routes plus a filtered G1 results table. At 390 and 1,440 CSS pixels it checks all six language and theme combinations, for **444 page states per browser**. It also checks horizontal overflow and keyboard access to the FR3 results table on narrow screens. Focus the table and use Left, Right, Home or End without moving the replay cursor. It runs axe-core on the built pages using the WCAG 2.0 and 2.1 A and AA rule tags.
+
+Run the commands below after building the site and generating the leaderboards and contact sweeps above. The test loads axe-core from a temporary local directory. The public pages have no dependency on the audit package.
+
+```sh
+npm install --prefix "$pw" --ignore-scripts axe-core@4.14.1
+for engine in chromium webkit; do
+  NODE_PATH="$pw/node_modules" PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" LAB_BROWSER="$engine" \
+    node web/check-accessibility.cjs http://127.0.0.1:8995/ "$pw/access-$engine"
+done
+```
+
+The resulting `accessibility.json` includes the versions, tested routes, issue counts and sample selectors. To test a different width, append one or more widths to the command. Automated checks cover only the sampled states. Reading order, chart interpretation and touch ergonomics still need human review with assistive technology and on physical devices.

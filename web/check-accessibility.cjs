@@ -1,0 +1,108 @@
+// Optional audit against a locally built site. See docs/display.md.
+// axe-core stays in the development environment and is never shipped.
+const {launch,mobile,hostedRoutes,waitForDemo}=require("./check-browser.cjs");
+const assert=require("node:assert/strict");
+const fs=require("node:fs/promises");
+const path=require("node:path");
+const base=new URL(process.argv[2]||"http://127.0.0.1:8995/").href;
+const output=process.argv[3];
+const widths=process.argv.length>4?process.argv.slice(4).map(Number):[390,1440];
+const tags=["wcag2a","wcag2aa","wcag21a","wcag21aa"];
+const engine=require("axe-core");
+const results=[],errors=[];
+const extra="lab/data/?set=clocks&file=switches.csv#viewer";
+const browsers=process.env.LAB_BROWSER||"chromium";
+async function waitForLayout(page){
+  await page.evaluate(async()=>{
+    await document.fonts.ready;
+    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+  });
+}
+async function keyboard(page){
+  const region=page.locator(".overflow").filter({has:page.locator("#exchange")});
+  const metrics=await region.evaluate(el=>[el.tabIndex,el.scrollWidth-el.clientWidth]);
+  if(metrics[1]>1){
+    assert.equal(metrics[0],0);
+    const cursor=await page.inputValue("#scrub");
+    const pos=()=>region.evaluate(el=>el.scrollLeft);
+    await region.focus();
+    await page.keyboard.press("Home");
+    assert.equal(await pos(),0);
+    await page.keyboard.press("ArrowRight");
+    assert.ok(await pos()>0);
+    await page.keyboard.press("End");
+    assert.ok(Math.abs(await pos()-metrics[1])<=1);
+    await page.keyboard.press("ArrowLeft");
+    assert.ok(await pos()<metrics[1]);
+    await page.keyboard.press("Home");
+    assert.equal(await pos(),0);
+    assert.equal(await page.inputValue("#scrub"),cursor);
+  }else assert.equal(metrics[0],-1);
+}
+async function examine(browser,{route,width}){
+  const phone=width<600;
+  const p=await browser.newPage({viewport:{width,height:phone?844:960},...mobile(phone),reducedMotion:"reduce"});
+  p.on("pageerror",e=>errors.push({route,width,message:e.message}));
+  p.on("response",res=>{if(res.status()>=400)errors.push({route,width,url:res.url(),code:res.status()});});
+  try{
+    await p.goto(base+route);
+    await waitForDemo(p,route);
+    if(route===extra)await p.waitForSelector("#rows a");
+    if(route==="robots/foothold/clocks/")await p.waitForSelector("#ulpChart:visible");
+    await p.addScriptTag({content:engine.source});
+    for(const lang of ["en","ko","ja"]){
+      await p.selectOption("#lab-language",lang);
+      for(const theme of ["dark","light"]){
+        if(await p.getAttribute("html","data-theme")!==theme)await p.click("#lab-theme");
+        await waitForLayout(p);
+        const detail=await p.evaluate(async tags=>{
+          const findings=await window.axe.run(document,{runOnly:{type:"tag",values:tags},resultTypes:["violations"]});
+          const violations=findings.violations.map(x=>({
+            rule:x.id,impact:x.impact,count:x.nodes.length,
+            examples:x.nodes.slice(0,3).map(n=>({target:n.target,reason:n.failureSummary})),
+          }));
+          const root=document.documentElement;
+          return {violations,lang:root.lang,theme:root.dataset.theme,
+            overflow:root.scrollWidth-window.innerWidth,passes:findings.passes.length};
+        },tags);
+        assert.equal(detail.lang,lang);
+        assert.equal(detail.theme,theme);
+        results.push({route,width,...detail});
+        if(detail.violations.length||detail.overflow>1)
+          console.error(width,lang,theme,route,JSON.stringify(detail.violations),detail.overflow);
+      }
+    }
+    if(route==="lab/step/")await keyboard(p);
+    console.log(width,route||"/");
+  }catch(e){
+    errors.push({width,route,message:e.message});
+    console.error(width,route,e.message);
+  }finally{await p.close();}
+}
+(async()=>{
+  const local=new URL(base);
+  assert.ok(["127.0.0.1","localhost","[::1]"].includes(local.hostname)&&/^https?:$/.test(local.protocol),
+    "Serve a local build for this audit");
+  assert.ok(base.endsWith("/")&&widths.every(n=>Number.isInteger(n)&&n>=320&&n<=4096));
+  const routes=await hostedRoutes(base);
+  routes.add(extra);
+  const queue=widths.flatMap(width=>[...routes].map(route=>({width,route})));
+  const browser=await launch(),version=browser.version();
+  try{
+    async function worker(){
+      while(queue.length)await examine(browser,queue.shift());
+    }
+    await Promise.all([worker(),worker()]);
+  }finally{await browser.close();}
+  const summary={browser:browsers,version,axe:engine.version,tags,widths,routes:routes.size,views:results.length,
+    issues:results.reduce((n,d)=>n+d.violations.length,0),overflow:results.filter(r=>r.overflow>1).length,errors};
+  console.log(JSON.stringify(summary));
+  if(output){
+    await fs.mkdir(output,{recursive:true});
+    const sorted=results.sort((a,b)=>a.width-b.width||a.route.localeCompare(b.route,"en"));
+    await fs.writeFile(path.join(output,"accessibility.json"),JSON.stringify({summary,results:sorted},null,2)+"\n");
+  }
+  assert.deepEqual(errors,[]);
+  assert.equal(results.length,routes.size*widths.length*6);
+  assert.equal(summary.issues+summary.overflow,0);
+})().catch(e=>{console.error(e);process.exitCode=1;});
