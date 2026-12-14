@@ -2,7 +2,7 @@
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
-[실험 38개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 39개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -34,6 +34,25 @@
 [−3.2 mm와 +3.2 mm를 나란히 재생해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ko&pair=3.2) 접촉 시정수가 20 ms일 때 삽입 깊이는 각각 **15.33 mm와 24.80 mm**입니다. 둘 다 안착에 실패했지만 한쪽은 중간에서 멈추고 다른 쪽은 중심을 벗어난 채 깊숙이 들어갔습니다.
 
 그래프를 드래그하면 두 오차의 크기가 함께 바뀝니다. [±2.0 mm에서 재시도 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ko&pair=2&bc=Continuous&measure=attempt)에서는 −방향만 두 번 다시 시도합니다. **50쌍 · CSV**를 누르면 양쪽 수치와 차이를 내려받을 수 있습니다. [휴대폰 비교 화면](docs/display/fr3-pairs-ko.webp)
+
+## 센서가 멈췄을 때 측정값 하나를 되살린다면?
+
+[두 로봇에 같은 모델을 적용해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?i=206&a=Attention&b=Attention&s=tail&seed=1731&at=23&restore=23&pair=1&lang=ko) 손목 센서가 마지막 50 ms 동안 직전 값을 반복합니다. B에만 2.110초의 측정값을 한 번 돌려주면, A는 **0.32 mm** 깊이에서 멈추고 B는 **25.98 mm**까지 들어가 안착을 유지합니다. [복원 전후 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko#repair)에서 실패로 바뀐 건수를 누르면 값을 되살린 뒤 오히려 실패한 위치도 찾을 수 있습니다.
+
+[![플러그 단면 두 개와 손목 센서 여섯 축의 측정값, 시점별 가중치와 삽입 깊이](docs/display/fr3-wrist-pair-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?i=206&a=Attention&b=Attention&s=tail&seed=1731&at=23&restore=23&pair=1&lang=ko)
+
+같은 시드에서 2.110초 측정값 하나를 복원하면 **168곳에서 새로 안착을 유지했고 10곳에서는 오히려 실패했습니다**. 복원 실험 30,720건을 종합하면, 가중치가 가장 큰 시점을 고른 결과는 두 학습 방식과 세 시드 모두에서 무작위 선택의 기댓값을 밑돌았습니다.
+
+[신호가 멈춘 시간을 바꿔 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko&scanMs=60#duration) 짧은 신호 정지를 학습한 두 모델을 같은 1,024개 위치에서 비교했습니다. **50 ms**에서는 세 학습 시드 모두 MLP가 안착을 더 자주 유지했습니다. **60 ms**에서는 시드마다 순위가 달랐고, **70 ms**에서는 세 시드 모두 트랜스포머가 앞섰습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/fr3-wrist-ko-dark.svg">
+  <img alt="신호 정지 시간 13개와 시드 3개에 따른 안착 유지 횟수. 50 ms에서는 MLP가, 70 ms에서는 트랜스포머가 모두 앞섭니다." src="docs/fr3-wrist-ko-light.svg">
+</picture>
+
+**직접 예측한 보정량도 시험할 수 있습니다.** [NumPy 실습 자료](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/data/fr3-wrist-kit.zip)를 풀고 `python fr3_wrist_example.py`를 실행하세요. [브라우저 채점 화면](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko#practice)에서 `commands.json`을 열어 64개 위치로 먼저 확인한 다음 전체 1,024개를 채점합니다. `propose` 함수를 바꾸면 내 알고리즘으로 비교할 수 있습니다. 파일과 순위는 이 탭에만 남습니다. 평가 조건이 공개된 실습입니다.
+
+[한국어 휴대폰 화면](docs/display/fr3-wrist-main-ko.webp) · [복원 전후](docs/display/fr3-wrist-restore-ko.webp) · [실습 화면](docs/display/fr3-wrist-practice-ko.webp) · [실험 방법과 재현 명령](docs/fr3-wrist.md)
 
 ## 삽입 보정, 추론 한 번이면 될까요?
 
@@ -95,6 +114,8 @@
 [Go2 착지 회복 지도](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ko)에서 낙하 자세 780개 중 하나를 고르세요. 높이 40 cm, 기울기 8°에서는 감쇠형 PD가 20 ms 빨랐지만 28°에서는 기준 PD가 38 ms 빨랐습니다. 두 제어기는 강성과 감쇠 이득이 모두 다릅니다. [시행 1,560건 내려받기](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [휴대폰 화면](docs/display/go2-ko.webp)
 
 ## 실험 결과에서 3D 화면으로
+
+[손목 센서 실험 145,408건](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=wrist&file=tail.csv&metric=errorMm#viewer) 중에서 조건을 고르세요. 측정값을 한 번 복원한 기록을 열면 A에 복원 전, B에 복원 후가 표시됩니다.
 
 [같은 위치에서 제어기 8종 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=transfer&file=dt-250us.csv&metric=marginMm&clearanceMm=0.375&timeMs=23&dxMm=-2.75&dyMm=-1.75#viewer) · [휴대폰 화면](docs/display/library-matched-ko.webp). 행 번호를 누르면 물리 조건이 같은 기록을 모아서 볼 수 있습니다. G1에서는 미는 조건을 고정하고 보행 위상별로 비교합니다.
 

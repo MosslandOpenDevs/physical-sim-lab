@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFileSync} from "node:fs";
+import {grid,cases,signals,added,delayFile,restored,restoreFile} from "./public/lab/wrist/protocol.js";
+import {parse as parseWrist} from "./public/lab/wrist/view.js";
 import {collection,collections,describe,distribution,group,isWeight,metricKeys,metricNote,parseSheet,stepUs,subsetCsv,
   ordered,settingsFor,trialLink,validPath,verdict} from "./public/lab/data/library.js";
 const insertion=["study.csv",...["continuous","train","test","bias"].map(n=>"feedback/"+n+".csv"),
@@ -8,7 +10,8 @@ const insertion=["study.csv",...["continuous","train","test","bias"].map(n=>"fee
 const instrumented=["scores.csv","dt-1000us.csv","dt-500us.csv","dt-250us.csv","seeds.csv","fixtures.csv"];
 const balance=["sweep.csv",...[2000,1000,500,250].map(us=>"native/dt-"+us+"us.csv")];
 const step=["grid.csv",...["clean","coarse","frozen"].flatMap(s=>[s+".csv","native/"+s+".csv"])];
-const files={insertion,probe:instrumented,transfer:instrumented,balance,step};
+const wrist=["ridge.csv",...Object.keys(cases).map(s=>s+".csv"),...added.map(delayFile),...restored.map(restoreFile)];
+const files={insertion,probe:instrumented,transfer:instrumented,balance,step,wrist};
 const page=new URL("https://example.org/lab/data/");
 
 test("the table sorts numbers, preserves ties and leaves blanks at the end",()=>{
@@ -92,6 +95,22 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
         assert.equal(Number(query.get("b")),(Number(r.phaseMs)+50)%800);
         assert.equal(verdict(r),r.fallTime?"Fall":"No fall");
         if(r.fallTime)assert.equal(Number(query.get("ms")),Math.round(1000*Number(r.fallTime))-2400-Number(r.phaseMs));
+      }else if(source.key==="wrist"){
+        const v=parseWrist(query);
+        assert.equal(target.pathname,"/lab/wrist/");
+        assert.equal(v.a,r.controller);
+        assert.equal(v.seed,Number(r.seed||1731));
+        for(const [k,num] of Object.entries(grid[v.index]))assert.equal(num,Number(r[k]));
+        if(path==="ridge.csv"){
+          assert.equal(cases[v.s].start,Number(r.start));
+          assert.equal(cases[v.s].length,Number(r.length));
+        }else if(path.startsWith("duration/"))assert.equal(path,delayFile(signals[v.s].length*10));
+        else if(path.startsWith("restore/")){
+          assert.equal(path,restoreFile(v.restore));
+          assert.equal(v.a,v.b);
+          assert.equal(v.s,"tail");
+          assert.ok(v.pair);
+        }else assert.equal(path,v.s+".csv");
       }else if(source.key==="insertion"){
         const controller=path.startsWith("seeds/")?"Flow "+path.match(/\d+/)[0]:r.controller;
         assert.equal(query.get("ac"),controller);
@@ -117,6 +136,6 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
       }
     }
   }
-  assert.equal(n,{insertion:16605,probe:74544,transfer:56384,balance:20484,step:101376}[source.key]);
-  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768,balance:4096,step:50176}[source.key]);
+  assert.equal(n,{insertion:16605,probe:74544,transfer:56384,balance:20484,step:101376,wrist:145408}[source.key]);
+  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768,balance:4096,step:50176,wrist:145408}[source.key]);
 });

@@ -1,6 +1,7 @@
 // DOM-free helpers used by the archive browser and its round-trip tests.
 import {names} from "../probe/profile.js";
-import {titleOf,scenarioName} from "../step/analysis.js";
+import {titleOf,scenarioName,indexOf} from "../step/analysis.js";
+import {cases,delayKey,label,signals} from "../wrist/protocol.js";
 
 export const collections=[
   {key:"insertion",directory:"",base:"../",archive:"fr3-research",card:"fr3-data",trial:"study.csv",
@@ -13,10 +14,13 @@ export const collections=[
     trial:"sweep.csv",image:"g1-balance",title:"G1 balance",description:"4,096 pushes, four physics steps and a feedback test."},
   {key:"step",directory:"../step/data/",base:"../step/data/",archive:"fr3-step",card:"fr3-step",
     trial:"clean.csv",image:"fr3-step",title:"FR3 inference budget",description:"One or sixteen predictions and a 50 ms sensor freeze."},
+  {key:"wrist",directory:"../wrist/data/",base:"../wrist/data/",archive:"fr3-wrist",card:"fr3-wrist",
+    trial:"tail.csv",image:"fr3-wrist",title:"FR3 wrist signal",description:"Simulated sensor outages, learned corrections and a local exercise."},
 ];
 export const collection=key=>collections.find(c=>c.key===key)??collections[0];
 export const studyURL=source=>source.key==="balance"?source.base:source.key==="insertion"?"../":"../"+source.key+"/";
-export const policy=(name,source)=>(source?.key==="step"?titleOf[name]:names[name])??name;
+const wristNames={...label,Ridge:"Ridge regression"};
+export const policy=(name,source)=>(source?.key==="step"?titleOf[name]:source?.key==="wrist"?wristNames[name]:names[name])??name;
 const modes=["Snapshot","Dwell","Axial","Sweep","Joints","JointsMix","Wrench","WrenchMix","Fusion","FusionMix"];
 const fixedTitles={
   "study.csv":"Direct and search","feedback/continuous.csv":"Continuous withdrawal",
@@ -31,12 +35,17 @@ const fixedTitles={
   "grid.csv":"Evaluation settings","evaluation.bin":"Test windows · 25 × 6","evaluation.json":"Test window layout",
   "native/checks.json":"Native trials and prediction checks","native/cross.json":"Swapped commands · final 200 ms",
   "hold.json":"Wall-gap thresholds","hold.bin":"Minimum depth and gap over 200 ms","report.json":"Matched results and map labels",
+  "pooling.json":"Pooling weights and storage order","pooling.bin":"Pooling weights · 24,576 histories",
+  "duration.json":"Outage duration and paired outcomes","duration-checks.json":"Prediction checks · 61,440 commands",
+  "ridge.json":"Example commands","ridge.csv":"Linear model · four signal conditions",
+  "torch.json":"Prediction checks · 49,152 commands",
+  "restore.json":"Single readings and pooling weights","restore-checks.json":"Prediction checks · 30,720 commands",
 };
 
 export function validPath(path){
   return typeof path==="string"&&/^(?:[\w-]+\/)*[\w-]+\.(csv|json|bin(?:\.gz)?)$/.test(path);
 }
-export const isWeight=item=>item.group==="Weights"||(item.path.endsWith(".bin")&&!["windows.bin","evaluation.bin","hold.bin"].includes(item.path));
+export const isWeight=item=>item.group?item.group==="Weights":item.path.endsWith(".bin")&&!["windows.bin","evaluation.bin","hold.bin","pooling.bin"].includes(item.path);
 export function group(item){
   if(item.group)return item.group;
   if(isWeight(item))return "Weights";
@@ -46,12 +55,19 @@ export function group(item){
   return "Checks";
 }
 export function stepUs(file,source){
+  if(source.key==="wrist")return 250;
   if(source.key==="step")return file.endsWith("coarse.csv")?2000:250;
   if(file==="seeds.csv")return source.key==="transfer"?250:2000;
   return Number(file.match(/^(?:native\/)?dt-(\d+)us\.csv$/)?.[1]??2000);
 }
 export function describe(item,source){
   if(fixedTitles[item.path])return fixedTitles[item.path];
+  if(source?.key==="wrist"){
+    if(item.group==="Weights")return policy(item.controller,source)+" · seed "+item.seed;
+    const index=item.path.match(/^restore\/(\d+)\.csv$/)?.[1];
+    if(index)return "Restored on B · "+(1.88+.01*index).toFixed(3)+" s";
+    if(item.rows)return signals[scenarioFor(item.path)].label;
+  }
   if(source?.key==="step"){
     const scenario=scenarioName[item.path.split("/").at(-1).split(".")[0]];
     if(scenario)return (item.group==="Native"?"Python":"WASM")+" · "+scenario;
@@ -137,7 +153,7 @@ export function metricNote(metric,source){
     case "tiltDeg":return "Commanded wrist rotation about its local Y axis.";
     case "contactTime":return "First time the sum of normal contact loads exceeds 0.05 N.";
     case "errorMm":return "Distance between the commanded shift and the exact two-axis correction.";
-    case "triggerTime":return ["step","transfer"].includes(source.key)?"Sensing starts at 1.880 s for every trial, even without contact.":
+    case "triggerTime":return ["step","transfer","wrist"].includes(source.key)?"Sensing starts at 1.880 s for every trial, even without contact.":
       "First time the force at the plug mount exceeds 5 N. A blank means the threshold was never crossed.";
     case "timeMs":return "MuJoCo contact time constant for the plug and socket walls.";
     case "shiftX":case "shiftY":case "correctionMm":return "Signed correction to the target path. A blank means no correction was issued.";
@@ -218,6 +234,11 @@ export function settingsFor(sheet,source){
   return map;
 }
 
+export function scenarioFor(file,row){
+  if(file==="ridge.csv")return Object.keys(cases).find(s=>cases[s].start===Number(row.start)&&cases[s].length===Number(row.length));
+  const ms=file.match(/^duration\/(\d+)ms\.csv$/);
+  return ms?delayKey(Number(ms[1])):file.split(".")[0];
+}
 // Never substitute an ensemble replay for a single model's score.
 export function trialLink(source,file,r){
   const url=(base,params)=>base+"?"+new URLSearchParams(params);
@@ -227,6 +248,13 @@ export function trialLink(source,file,r){
       width:r.durationMs,...(r.fallTime?{ms:Math.round(Number(r.fallTime)*1000)-2400-Number(r.phaseMs),window:"all"}:{})});
   }
   if(file==="seeds.csv"||!r.controller||r.controller==="Teacher")return null;
+  if(source.key==="wrist"){
+    const i=indexOf({dxMm:Number(r.dxMm),dyMm:Number(r.dyMm),clearanceMm:Number(r.clearanceMm),timeMs:Number(r.timeMs)});
+    const a=r.controller,b=a==="AttentionBurst"?"DenseBurst":"AttentionBurst";
+    const at=file.match(/^restore\/(\d+)\.csv$/)?.[1];
+    if(at)return url(studyURL(source),{i,s:"tail",a,b:a,seed:r.seed,pair:1,at,restore:at});
+    return url(studyURL(source),{i,s:scenarioFor(file,r),a,b,seed:r.seed||1731});
+  }
   if(source.key==="step"){
     if(!["clean.csv","frozen.csv","coarse.csv"].includes(file))return null;
     const regime=file.split(".")[0],seed=r.seed||"1731";

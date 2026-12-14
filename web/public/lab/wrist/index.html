@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the wrist signal freezes · Mossland Lab</title>
+<meta name="description" content="Compare two FR3 insertions after a sensor freezes. Restore one measurement, inspect the controller input, and score your own predictions in MuJoCo.">
+<script src="../../ui/boot.js"></script>
+<link rel="preload" as="script" href="../../ui/messages.js">
+<script defer src="../../ui/messages.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../step/style.css">
+<link rel="stylesheet" href="../../ui/theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="main.js"></script>
+</head><body>
+<nav>
+<a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
+<div><a href="#scope">Wrist signal</a><a href="#duration">Outage length</a><a href="#grid">Offset map</a><a href="#leaderboard">Results</a><a href="#practice">Try your model</a></div>
+</nav>
+<main>
+<div class="row mast">
+<div><small>FR3 / SENSOR RELIABILITY</small><h1>When the wrist signal freezes</h1></div>
+<div id="cases" role="group" aria-label="Wrist signal"></div>
+</div>
+<div class="row intro"><p id="brief">Both robots feel the same contact. Which one can still seat the plug when the readings stop updating?</p>
+<div class="actions"><span role="status" id="state">Loading trial records…</span><button id="reload" hidden>Reload</button><button id="link">Copy view link</button></div>
+</div>
+<div class="row context">
+<div class="actions">
+<button id="opening">Opening pair</button><button id="next">Next split</button>
+<label><span>Seed</span> <select id="seed"></select></label>
+<a class="inline" href="#grid" id="position"></a>
+</div>
+<div class="actions"><a class="jump" href="#scope">Restore a reading ↓</a><a href="#repair">Before and after ↓</a><a href="#practice">Score my predictions ↓</a></div>
+</div>
+<div id="experiment">
+<section class="panel" id="compare" aria-label="Two FR3 insertions">
+<div id="twins"></div>
+<template id="trial">
+<article>
+<header>
+<strong class="tag"></strong>
+<select class="policy"></select>
+<strong class="outcome"></strong>
+</header>
+<div class="picture">
+<div class="robot" hidden></div><canvas class="section" hidden role="img" aria-label="Top view of the plug in the opening"></canvas>
+<span class="phase"></span><span class="time"></span><span class="condition"></span>
+</div>
+<dl><div><dt>Tip depth</dt><dd class="depth">—</dd></div>
+<div><dt>Wall gap</dt><dd class="gap">—</dd></div>
+<div><dt>Wrist force</dt><dd class="force">—</dd></div></dl>
+</article>
+</template>
+<div class="transport">
+<div class="row">
+<div class="actions"><button id="play">Replay</button><select aria-label="Playback speed" id="speed"></select>
+<button id="probe">Probe</button><button id="decision">Predict</button><button id="insert">Reinsert</button></div>
+<div class="actions"><button id="zoom">Zoom to signal</button><select aria-label="Graph" id="metric"></select></div>
+</div>
+<canvas id="chart" role="img" aria-label="Both trajectories over time"></canvas>
+<input type="range" id="scrub" aria-label="Simulation time" min="0" max="2000" value="2000">
+<div class="row">
+<div class="actions"><select aria-label="Camera" id="view"></select><button id="home">Reset view</button>
+<button id="peakA">A peak</button><button id="peakB">B peak</button></div>
+<div class="actions"><button id="figure">Save figure</button><button id="json">JSON</button><button id="csv">CSV</button></div>
+</div>
+<p id="hint"></p>
+</div>
+</section>
+
+<section id="scope" class="panel">
+<div class="row"><h2>What did the robot feel?</h2><b id="time"></b></div>
+<div class="keys"><span class="signal">Received</span><span>Measured</span><span class="missing">Frozen</span></div>
+<canvas id="wave" aria-label="Six wrist channels and two histories of pooling weights" role="img"></canvas>
+<div><input type="range" id="sample" min="0" max="24" value="23" aria-label="Wrist sample">
+<div class="row"><b id="sampleName"></b><button id="show">Show in 3D</button></div></div>
+<div id="restorePanel">
+<div class="row"><span id="availability"></span><button id="restore">Restore one reading</button></div>
+<p id="explain"></p>
+</div>
+</section>
+</div>
+
+<div class="row sectionline" id="outcomes">
+<div><small>01 / SIGNAL TO MOTION</small><h2>Did a different command change the outcome?</h2></div>
+<a href="#method">How the model works ↓</a>
+</div>
+<div class="panel block pair" id="outcomeBlock">
+<div class="measure">
+<div class="row"><h3>Where did the arm aim?</h3><span id="aim"></span></div>
+<canvas id="path" role="img" aria-label="Target and predicted corrections"></canvas>
+<p>The diamond marks the ideal correction. Both axes show millimetres. A small command error can still leave the plug touching a wall.</p>
+</div>
+<div class="measure">
+<div class="row"><h3>Measured in simulation</h3><b id="classification"></b></div>
+<div class="overflow"><table id="measurements"><thead><tr><th>Quantity</th><th class="A">A</th><th class="B">B</th></tr></thead><tbody></tbody></table></div>
+<p id="resultNote"></p>
+<p id="attribution">The two lower strips show how the transformer combines all 25 encoded time steps. A larger pooling weight does not establish the effect of a single reading.</p>
+</div>
+</div>
+
+<div class="row sectionline" id="duration">
+<div><small>FOLLOW-UP / 0–120 ms</small><h2>How long can the sensor go quiet?</h2></div>
+<div class="actions"><label>Seed <select id="scanSeed"></select></label><select id="scanMeasure" aria-label="Comparison metric"></select><button id="scanCSV">CSV</button></div>
+</div>
+<section class="panel block" id="scan">
+<p>With the last 50 ms frozen, the MLP held more often in all three training runs. At 80 ms the transformer led in all three. We tested ten more durations after seeing this reversal.</p>
+<div class="scanPair">
+<div>
+<div class="row"><div class="keys"><span class="A">MLP + outages</span><span class="B">Transformer + outages</span></div><b id="scanValue"></b></div>
+<canvas id="curve" aria-label="Holds as a function of outage length" role="img"></canvas>
+<input id="durationValue" aria-label="Outage length" type="range" min="0" max="120" value="50" step="10">
+<p>The bands span all three seeds. The lines follow the selected seed. During training, the longest outage was 50 ms.</p>
+</div>
+<div class="specimen">
+<div class="row"><h3>Same position, longer outage</h3><strong id="scanID"></strong></div>
+<div id="ribbon"></div>
+<p>Each column is one duration at the current position. A filled circle means the plug held. A cross means it did not.</p>
+<div class="row"><b id="scanMeta"></b><button id="loadDelay">Compare in 3D</button></div>
+<div id="scanDetails">
+<div class="A"><span>MLP + outages</span><strong id="leftScore"></strong><span id="leftState"></span></div>
+<div class="B"><span>Transformer + outages</span><strong id="rightScore"></strong><span id="rightState"></span></div>
+</div>
+<div class="row"><span id="delta"></span><button id="otherDelay">Next split</button></div>
+</div>
+</div>
+</section>
+
+<div class="row sectionline" id="repair">
+<div><small>FOLLOW-UP / 30,720 TRIALS</small><h2>Which reading would you bring back?</h2></div>
+<div class="actions"><select id="repairModel" aria-label="Transformer training"></select><label>Seed <select id="repairSeed"></select></label><button id="repairCSV">CSV</button></div>
+</div>
+<section id="replace" class="panel block">
+<p>The last five readings stopped updating. Restore just one in B. A keeps the frozen values. Both sides now use the same model and seed.</p>
+<div class="repairPair">
+<div>
+<div class="row"><h3>What changed across 1,024 placements?</h3><span id="repairIndex"></span></div>
+<div id="shifts"></div>
+<p>Choose a time to replay the current position. Select a gain or a loss to find a placement where that reading changed the outcome.</p>
+</div>
+<div class="specimen">
+<h3>Can pooling weights pick the time?</h3>
+<p class="finding">For both transformers and all three seeds, choosing the largest weight yielded fewer holds than expected from a random choice.</p>
+<div id="strategies"></div>
+<button id="largest">Use the largest weight</button>
+<p>We compare the five weights before replacement. Random choice is the expected number of holds with equal odds at each time. The upper limit uses all five outcomes in hindsight.</p>
+</div>
+</div>
+</section>
+
+<div class="row sectionline" id="gridTitle">
+<div><small>02 / 1,024 PLACEMENTS</small><h2>Where does the outcome change?</h2></div>
+<div class="actions"><button id="onlyA">Only A held</button><button id="onlyB">Only B held</button><button id="reopen">Show in 3D</button></div>
+</div>
+<section class="panel block" id="grid">
+<div class="row"><p id="conditions"></p><b id="mapInfo"></b></div>
+<div class="inputs"><label>X offset · mm<select id="x"></select></label><label>Y offset · mm<select id="y"></select></label>
+<label>Side gap · mm<select id="c"></select></label><label>Contact · ms<select id="t"></select></label></div>
+<div id="mapView">
+<div id="maps"></div>
+<div class="key" id="counts"></div>
+<p id="hover" aria-live="polite"></p>
+</div>
+<p id="mapPending" hidden>Score the full grid to see all outcomes for your commands. You can already choose individual placements above.</p>
+<p id="ordinaryMap">Each tile is a simulated placement. Select a tile or move with the arrow keys. These maps use the original test signal, before any individual reading is restored.</p>
+<p id="pairMap" hidden>The maps compare the frozen signal in A with one reading restored in B. Select a tile or use the arrow keys to move.</p>
+</section>
+
+<div class="row sectionline" id="leaderboard">
+<div><small>03 / MATCHED RESULTS</small><h2>Which training method holds up?</h2></div>
+<div class="actions"><label>Seed <select id="tableSeed"></select></label><label>Sort by <select id="sort"></select></label></div>
+</div>
+<section class="panel block" id="board">
+<div class="row"><h3>Holds out of 1,024</h3><span id="activeCase"></span></div>
+<p id="onlyExtended" hidden>The duration scan covers the two networks trained with outages. Choose a main signal above to see the other models.</p>
+<p>Pick a score to put that method on side B. Both sides use the selected signal and training seed. The linear model uses a single fit.</p>
+<div class="overflow"><table id="scores"><thead></thead><tbody></tbody></table></div>
+<div class="row subhead"><h3>New holds and lost holds</h3><b id="pairedCaption"></b></div>
+<div class="overflow"><table id="contrasts"><thead><tr><th>Training comparison</th><th>Gained</th><th>Lost</th><th>Net change</th><th>Both held</th><th>Neither held</th><th>Replay</th></tr></thead><tbody></tbody></table></div>
+<p>Counts use identical placements on both sides. A gain means only B held. Training with outages replaces a short stretch of measurements with the last good reading. A 70 or 80 ms gap is longer than any simulated training outage.</p>
+</section>
+
+<div class="row sectionline" id="practice">
+<div><small>04 / LOCAL EXERCISE</small><h2>Can your model do better?</h2></div>
+<a href="data/fr3-wrist-kit.zip" download>Download the NumPy kit ↓</a>
+</div>
+<div class="pair" id="practiceBody">
+<section class="panel block">
+<h3>From six wrist channels to two numbers</h3>
+<p>Unzip the kit and install NumPy in your Python environment. The example learns a linear correction from 4,608 training placements. Try changing the predictor, then run the script in the extracted folder.</p>
+<pre><code>python fr3_wrist_example.py</code></pre>
+<p>For each placement, use only 25 wrist readings and the known side clearance. Return an X and Y correction in mm. The example limits each axis to ±5 mm.</p>
+<p>Open commands.json here. It contains four sets of 1,024 pairs of numbers. Your file stays in this tab. The site does not run your Python code or publish a score.</p>
+<div class="links"><a href="data/fr3-wrist-kit.zip" download>Download kit</a><a href="data/ridge.json" download>Example JSON</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-wrist.md#local-exercise">File format ↗</a></div>
+</section>
+<section class="panel block" id="entry">
+<h3>Run a local comparison</h3>
+<div class="actions"><button id="open">Open commands.json</button><input id="file" hidden type="file" accept="application/json,.json"><button id="example">Use example</button><button id="discard" hidden>Clear file</button></div>
+<p id="fileState" role="status">Choose a file or try the example. Only numeric commands from the kit format are accepted.</p>
+<div class="actions"><select id="evaluation" aria-label="Signal to score"></select><button id="one">Replay one</button></div>
+<div class="actions"><button id="preview">Score 64</button><button id="all">Score 1,024</button><button id="cancel" hidden>Cancel</button></div>
+<progress id="progress" value="0" max="64" aria-label="Scoring progress" hidden></progress>
+<p id="scoreStatus" role="status">Start with the same 64 placements for every method. A full pass can take several minutes.</p>
+</section>
+</div>
+<section id="local" hidden class="panel block">
+<div class="row"><h3 id="localTitle"></h3><div class="actions"><button id="showLocal">Compare in 3D</button><button id="localCSV">Save scores</button></div></div>
+<div id="localMeta"></div>
+<div class="overflow"><table id="localTable"><thead><tr><th>Rank</th><th>Controller</th><th>Seed</th><th>Held</th><th>Mean error · mm</th><th>P95 peak · N</th><th>Compare</th></tr></thead><tbody></tbody></table></div>
+<p>These results are for practice on a public grid. All targets can be recovered from the published data. A tie shares the same rank.</p>
+</section>
+
+<div class="row sectionline" id="method">
+<div><small>05 / EXPERIMENT NOTES</small><h2>What this test measures</h2></div>
+</div>
+<section class="panel block">
+<p>Every run uses the same MuJoCo model at a 0.25 ms integration step. The arm probes for 240 ms. It receives a reading every 10 ms and predicts one correction at 2.120 s. A sensor outage changes only the input to the predictor.</p>
+<p>We trained a multilayer perceptron and a transformer, each with and without simulated outages, using three seeds. Within each seed the models see the same examples in the same order. The models marked “+ outages” train on a mixture of complete and interrupted signals.</p>
+<p>A hold requires at least 24 mm depth with no wall overlap at all 101 recorded samples in the final 200 ms. This is a simulation on a fixed public grid. It reuses 6,144 baseline runs from the inference study. No physical robot was tested.</p>
+<p>To try a single replacement, move the cursor to the shaded interval and restore one measured value on all six channels. The other missing samples stay frozen. This extra run is excluded from the maps and rankings.</p>
+<div class="links"><a href="data/fr3-wrist.zip" download>Study ZIP ↓</a><a href="data/manifest.json">Manifest</a><a href="../data/?set=wrist&amp;file=tail.csv&amp;metric=errorMm#viewer">Browse results</a><a href="../step/">FR3 inference budget</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-wrist.md">Research notes ↗</a></div>
+</section>
+<footer><a href="../../explore/">All experiments</a><a href="../data/">Research data</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab">GitHub ↗</a></footer>
+</main>
+</body></html>

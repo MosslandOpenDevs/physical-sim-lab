@@ -1,0 +1,424 @@
+{
+  "study": "fr3-wrist-v1",
+  "modelsSha256": "101beb553cb54810812ec70e455bfd7fb5086b3657bfc872488ae2b2d0fdc148",
+  "evaluationSha256": "b33b95e117965c80d7be26f48937b27304e132fac48d0c7d6556a817d8e98e33",
+  "torch": "2.9.1",
+  "numpy": "2.4.6",
+  "runs": 61440,
+  "commandMm": {
+    "maxAbs": 1.2386573407408008e-05,
+    "rms": 6.857954703770783e-07
+  },
+  "groups": {
+    "duration/10ms": {
+      "sha256": "4fc3044c3e043b60a275d10790c638a5b9951b62b673d69c752d12c2c8a862a5",
+      "layers": {
+        "DenseBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.394669299578879e-06,
+            "rms": 7.33621315701241e-07
+          }
+        },
+        "DenseBurst-17": {
+          "commandMm": {
+            "maxAbs": 3.4550287235646238e-06,
+            "rms": 7.000900462507105e-07
+          }
+        },
+        "DenseBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.1472611037308695e-06,
+            "rms": 6.911712925131273e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 1.2386573407408008e-05,
+            "rms": 7.719556264223965e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 5.425962915417415e-06,
+            "rms": 7.07290231641607e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.357741750420473e-06,
+            "rms": 5.838172583691308e-07
+          }
+        }
+      }
+    },
+    "duration/20ms": {
+      "sha256": "34bf7f51bdba1fce69e5a871b93964fdb428fe8e2ce1e4d727d8e90a6914fb07",
+      "layers": {
+        "DenseBurst-1731": {
+          "commandMm": {
+            "maxAbs": 3.7327625708183376e-06,
+            "rms": 7.344742450382505e-07
+          }
+        },
+        "DenseBurst-17": {
+          "commandMm": {
+            "maxAbs": 3.2149860977881417e-06,
+            "rms": 7.288383402770449e-07
+          }
+        },
+        "DenseBurst-37": {
+          "commandMm": {
+            "maxAbs": 4.214795198020926e-06,
+            "rms": 6.681929599181055e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 8.230191886005045e-06,
+            "rms": 7.269926004614112e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 6.615857618186283e-06,
+            "rms": 7.191020495897711e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.099556588281871e-06,
+            "rms": 6.005636162486031e-07
+          }
+        }
+      }
+    },
+    "duration/30ms": {
+      "sha256": "aa29c50e701adaaa4f208d83b532e89f1d478a026bd89f04e4920702cc98a7ae",
+      "layers": {
+        "DenseBurst-1731": {
+          "commandMm": {
+            "maxAbs": 3.0760740680202403e-06,
+            "rms": 7.051500861176567e-07
+          }
+        },
+        "DenseBurst-17": {
+          "commandMm": {
+            "maxAbs": 4.4083764407787385e-06,
+            "rms": 7.2536381693655e-07
+          }
+        },
+        "DenseBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.178183328164663e-06,
+            "rms": 6.889723698168953e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.8035399378143495e-06,
+            "rms": 7.053212536301836e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 7.184309736452121e-06,
+            "rms": 6.579404420872839e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.4088070499649348e-06,
+            "rms": 6.173622061068338e-07
+          }
+        }
+      }
+    },
+    "duration/40ms": {
+      "sha256": "90365d8efb2e9c4cac0994c99c549afad432388ec3159fc87e70e08c7cd765f3",
+      "layers": {
+        "DenseBurst-1731": {
+          "commandMm": {
+            "maxAbs": 3.8413851326524195e-06,
+            "rms": 7.19007844664041e-07
+          }
+        },
+        "DenseBurst-17": {
+          "commandMm": {
+            "maxAbs": 3.162616995844303e-06,
+            "rms": 7.187285212650366e-07
+          }
+        },
+        "DenseBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.9016528146362806e-06,
+            "rms": 7.070041730476592e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.5448070133957685e-06,
+            "rms": 7.065581217844446e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 5.706723825049664e-06,
+            "rms": 6.758955120264255e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 4.158438762891237e-06,
+            "rms": 6.518459079800527e-07
+          }
+        }
+      }
+    },
+    "duration/60ms": {
+      "sha256": "407bff838597108b215148d207b2ce1e887808515529f0848eae43dbd200a38f",
+      "layers": {
+        "DenseBurst-1731": {
+          "commandMm": {
+            "maxAbs": 3.0452690369386914e-06,
+            "rms": 7.039116295185075e-07
+          }
+        },
+        "DenseBurst-17": {
+          "commandMm": {
+            "maxAbs": 3.6288148366203643e-06,
+            "rms": 7.354531023891271e-07
+          }
+        },
+        "DenseBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.9432161651475894e-06,
+            "rms": 6.814613809614008e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.975282199559672e-06,
+            "rms": 6.881649199085814e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 6.322192211527522e-06,
+            "rms": 6.397821671815948e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 4.457193737317233e-06,
+            "rms": 6.349743441669428e-07
+          }
+        }
+      }
+    },
+    "duration/70ms": {
+      "sha256": "db716d9734221280df877571c249313a093bb5a9c4205e4c8ecc30951fae4241",
+      "layers": {
+        "DenseBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.943514767319357e-06,
+            "rms": 7.324936002111089e-07
+          }
+        },
+        "DenseBurst-17": {
+          "commandMm": {
+            "maxAbs": 3.115538107056892e-06,
+            "rms": 7.421150948310078e-07
+          }
+        },
+        "DenseBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.904214262107075e-06,
+            "rms": 6.265711817151153e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.812736636772286e-06,
+            "rms": 6.781827285473028e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 6.372375565444344e-06,
+            "rms": 6.914974040327681e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 4.068237555276966e-06,
+            "rms": 6.480244405014605e-07
+          }
+        }
+      }
+    },
+    "duration/90ms": {
+      "sha256": "189d4119e436af64b6db835749147fc8aa721070f9d73585bbafa231e7f16bb7",
+      "layers": {
+        "DenseBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.36345509413627e-06,
+            "rms": 7.517865246960942e-07
+          }
+        },
+        "DenseBurst-17": {
+          "commandMm": {
+            "maxAbs": 3.3289329275376645e-06,
+            "rms": 7.163982894487264e-07
+          }
+        },
+        "DenseBurst-37": {
+          "commandMm": {
+            "maxAbs": 2.509109726211989e-06,
+            "rms": 5.213449585348104e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 7.356620466580921e-06,
+            "rms": 6.70948873558691e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 5.392904981249558e-06,
+            "rms": 6.345969347527776e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.877362976689724e-06,
+            "rms": 6.663116189990049e-07
+          }
+        }
+      }
+    },
+    "duration/100ms": {
+      "sha256": "c35c6e5583787c56bfd6d580bae3059298f0afe13f9b8c5dc9ea20fb5c3cfc89",
+      "layers": {
+        "DenseBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.627009421387385e-06,
+            "rms": 7.72201879860864e-07
+          }
+        },
+        "DenseBurst-17": {
+          "commandMm": {
+            "maxAbs": 3.013565769371951e-06,
+            "rms": 7.325444246307531e-07
+          }
+        },
+        "DenseBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.812050573426262e-06,
+            "rms": 6.082435642905476e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 5.986039668837151e-06,
+            "rms": 6.729080335820574e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 5.067744888731518e-06,
+            "rms": 6.385135921904509e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 4.076491805893312e-06,
+            "rms": 6.466658939196995e-07
+          }
+        }
+      }
+    },
+    "duration/110ms": {
+      "sha256": "0d5656010b9553c1668b97a4cf968bf6f3aebcdc2dcc849e8d442f93696abffd",
+      "layers": {
+        "DenseBurst-1731": {
+          "commandMm": {
+            "maxAbs": 3.817810444672887e-06,
+            "rms": 7.527206179609747e-07
+          }
+        },
+        "DenseBurst-17": {
+          "commandMm": {
+            "maxAbs": 4.13218455785902e-06,
+            "rms": 7.459833882673895e-07
+          }
+        },
+        "DenseBurst-37": {
+          "commandMm": {
+            "maxAbs": 2.5080909749064517e-06,
+            "rms": 5.811908384256017e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 5.495355946738556e-06,
+            "rms": 6.948252476574907e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 6.510424157113448e-06,
+            "rms": 6.786460574239185e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 5.759944566641195e-06,
+            "rms": 7.443029777008339e-07
+          }
+        }
+      }
+    },
+    "duration/120ms": {
+      "sha256": "60911ce7a21fb06a26a65802819122fcabdf4fa93ef028a3b55be8db43633197",
+      "layers": {
+        "DenseBurst-1731": {
+          "commandMm": {
+            "maxAbs": 2.816556793905356e-06,
+            "rms": 6.610063909925773e-07
+          }
+        },
+        "DenseBurst-17": {
+          "commandMm": {
+            "maxAbs": 3.7258042198118346e-06,
+            "rms": 7.989764146037234e-07
+          }
+        },
+        "DenseBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.7172800730900235e-06,
+            "rms": 6.785662283402801e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 3.409535699550048e-06,
+            "rms": 6.07296240128924e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 3.658870704192907e-06,
+            "rms": 5.749916111584382e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.7954552558616683e-06,
+            "rms": 6.178484577686574e-07
+          }
+        }
+      }
+    }
+  }
+}

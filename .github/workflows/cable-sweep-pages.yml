@@ -8,6 +8,9 @@ on:
       - scripts/build_cable_site.py
       - scripts/probe_bundle.py
       - scripts/step_bundle.py
+      - scripts/wrist_bundle.py
+      - scripts/fr3_wrist_kit.py
+      - scripts/fr3_wrist_example.py
       - scripts/lab_archive.py
       - scripts/verify_lab_downloads.py
       - docs/fr3-*.md

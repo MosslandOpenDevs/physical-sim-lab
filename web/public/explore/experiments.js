@@ -31,6 +31,7 @@ const live=[
   [industry,"Wafer transfer","wafer-transfer"],[industry,"Automotive fixture fit","fixture-fit"],
 ];
 export const experiments=[
+  [robot,dynamics,"FR3 wrist signal","Restore one missing wrist reading. Watch both robots try again or score your own predictions.","lab/wrist/","fr3-wrist"],
   [robot,dynamics,"FR3 inference budget","Guide a plug by touch. Compare one prediction with sixteen and replay a sensor freeze.","lab/step/","fr3-step"],
   [robot,dynamics,"G1 balance map","Apply the same impulse at different points in a stride. Compare 4,096 pushes and inspect foot loads.","robots/balance/","g1-balance"],
   [robot,dynamics,"G1 feedback replay","Compare the same walk with saved torques, saved targets and full feedback. Find the first millimeter of drift.","robots/balance/feedback/","g1-feedback"],

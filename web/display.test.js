@@ -28,7 +28,7 @@ test("catalog metadata and prose have Korean and Japanese entries",()=>{
 
 test("all hosted pages link the preference scripts and theme relative to the site",()=>{
   const files=readdirSync(root,{recursive:true}).filter(file=>file.endsWith(".html"));
-  assert.equal(files.length,29);
+  assert.equal(files.length,30);
   for (const file of files) {
     const html=readFileSync(join(root,file),"utf8");
     for (const asset of ["boot.js","theme.css","locale.js","messages.js"]) {

@@ -4,7 +4,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 38 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [One prediction or sixteen?](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/) · [G1 balance](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/) · [Joint sensing](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/) · [Six-axis probe](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Reproduce locally](#reproduce)
+**[Explore 39 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Wrist sensor experiment](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/) · [One prediction or sixteen?](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/) · [G1 balance](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/) · [Joint sensing](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/) · [Six-axis probe](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -57,6 +57,27 @@ Across 150 nonzero pairs, the Direct controller changed failure category in **13
 ### What caused the load spike?
 
 [Compare the two withdrawal commands](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.3&b=3.3&ac=Search&bc=Continuous&frame=933). Search starts withdrawal at a fixed waypoint. Continuous starts at the previous commanded waypoint. Both seated in all 303 trials. The median peak fell from 63.4 to 22.6 N. The largest increase was 0.0144 N or less. [Download the additional 303 trials](web/public/lab/feedback/continuous.csv).
+
+## When the wrist signal freezes
+
+**[Can one fresh reading save an insertion?](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?i=206&a=Attention&b=Attention&s=tail&seed=1731&at=23&restore=23&pair=1)** In the last 50 ms the wrist sensor repeats its previous value. Same controller, same socket, one change. B receives a fresh measurement at 2.110 s. Watch A stop at **0.32 mm** while B holds at **25.98 mm**. [Find a case where it hurts](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/#repair) by clicking a loss.
+
+[![The two FR3 cutaways with six wrist channels, learned time weights and the depth of each plug.](docs/display/fr3-wrist-pair-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?i=206&a=Attention&b=Attention&s=tail&seed=1731&at=23&restore=23&pair=1)
+
+At this time and seed, restoring the reading gained **168 holds** and lost **10** across the grid. Across 30,720 replacement trials, choosing the largest pooling weight yielded fewer holds than expected from a random choice for both training methods and all three seeds.
+
+[Compare outage lengths](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?scanMs=60#duration) on 1,024 placements. With short outages simulated during training, the MLP held more often at **50 ms**, seeds disagreed at **60 ms**, and the transformer led on all three seeds at **70 ms**. The change in ranking depends on these contacts, training examples and sensor timings.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/fr3-wrist-dark.svg">
+  <img alt="Holds out of 1,024 at thirteen outage lengths. All seeds favor the MLP at 50 ms and the transformer at 70 ms." src="docs/fr3-wrist-light.svg">
+</picture>
+
+### Score your own corrections
+
+[Get the NumPy kit](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/data/fr3-wrist-kit.zip), extract it and run `python fr3_wrist_example.py`. Open `commands.json` in the [local scoring panel](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/#practice). Start with 64 placements, then score all 1,024. Edit `propose` to test your own method. The browser reads numbers, runs MuJoCo on your device and keeps the scores in the tab. The evaluation grid is public.
+
+[Protocol and reproduction](docs/fr3-wrist.md) · [Before and after](docs/display/fr3-wrist-restore-en.webp) · [Trial table](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=wrist&file=tail.csv&controller=AttentionBurst&seed=1731#viewer) · [Scoring screenshot](docs/display/fr3-wrist-practice-en.webp)
 
 ## FR3 inference budget
 
@@ -184,10 +205,11 @@ Choose any cell to recompute both landings. Select a foot contact band to seek b
 | [Insertion, tilt and bias](docs/fr3-data.md) | 16,605 | 5 weight files | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/SHA256SUMS) |
 | [Six-axis contact probe](docs/fr3-probe.md) | 69,360 | 13 | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/fr3-probe.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/SHA256SUMS) |
 | [Joint and wrist sensing](docs/fr3-transfer.md) | 51,200 | 18 | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/fr3-transfer.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/SHA256SUMS) |
+| [FR3 wrist signal](docs/fr3-wrist.md) | 145,408 | 12 + linear example | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/data/fr3-wrist.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/data/SHA256SUMS) |
 | [FR3 inference budget](docs/fr3-step.md) | 50,176 browser + 50,176 native | 12 | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/data/fr3-step.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/data/SHA256SUMS) |
 | [G1 balance and feedback](docs/g1-balance.md) | 20,484 | [Fixed policy](web/public/robots/g1/policy.f32) | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/g1-balance.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/SHA256SUMS) |
 
-The library has 36 tables with 269,393 rows, including sensor records used for training. The counts above cover the published trial tables for each study. The browser links 152,011 rows to their exact 3D settings. Native-only simulations, training rows and individual fits without a matching player remain available as data.
+The library has 56 tables with 414,801 rows, including sensor records used for training. The counts above cover the published trial tables for each study. The browser links 297,419 rows to their exact 3D settings. Native-only simulations, training rows and individual fits without a matching player remain available as data.
 
 **[Compare all eight controllers at one socket position](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=transfer&file=dt-250us.csv&metric=marginMm&clearanceMm=0.375&timeMs=23&dxMm=-2.75&dyMm=-1.75#viewer)**. Select a row number to hold the physical settings fixed. Switch between the original order and a ranking by any measurement. [Try the same interaction with 16 walking phases](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=balance&file=sweep.csv&metric=drift&durationMs=100&directionDeg=90&impulseNs=24#viewer).
 
@@ -211,7 +233,7 @@ python3 scripts/verify_lab_downloads.py
 
 [English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Display settings and link options](docs/display.md)
 
-The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 29 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 30 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
 
 | [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 | --- | --- |
@@ -223,6 +245,7 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 
 | Browser demo | What to watch | Source | Browser model or results |
 | --- | --- | --- | --- |
+| [FR3 wrist signal](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/) | [Restore one reading](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?i=206&a=Attention&b=Attention&s=tail&seed=1731&at=23&restore=23&pair=1), change the duration or [score your predictor](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/#practice). | [Trainer](scripts/train_fr3_wrist.py) | [145,408 trials](docs/fr3-wrist.md) |
 | [FR3 inference budget](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/) | Compare one and sixteen flow steps, direct regression and MeanFlow. Inspect a 50 ms wrist signal freeze. | [Trainer](scripts/train_fr3_step.py) | [50,176 paired replays](docs/fr3-step.md) |
 | [G1 balance map](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/) | Push the walking robot at two points in a stride. Compare support, falls, force estimates and time steps. | [Experiment](web/public/robots/balance/experiment.js) | [4,096 pushes](docs/g1-balance.md) |
 | [G1 feedback replay](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/feedback/) | Follow the first millimeter of drift in a recorded walk. Compare feedback and torque replay. | [Native replays](scripts/build_g1_replay.py) | [Joint traces](docs/g1-balance.md#which-feedback-is-needed-to-reproduce-a-walk) |

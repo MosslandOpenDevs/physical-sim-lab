@@ -30,7 +30,7 @@ async function exercise(browser,width,lang,theme){
   await ready();await checkWidth();
   assert.equal(await text("#total"),"16,605");
   assert.equal(await find("#files article").count(),17);
-  assert.equal(await find("#studies button").count(),5);
+  assert.equal(await find("#studies button").count(),6);
   await find("#inspect").click();await shown();
   assert.equal(await text("#count"),"606");
   assert.equal(await find("#rows a").count(),8);
@@ -114,6 +114,33 @@ async function exercise(browser,width,lang,theme){
   assert.equal(await text("#count"),"15,360");
   assert.equal(await find("#rows a").count(),0);
   await checkWidth();
+  await find('[data-set="wrist"]').click();await ready();await checkWidth();
+  assert.equal(await text("#total"),"145,408");
+  assert.equal(await text("#tables"),"20");
+  assert.equal(await text("#models"),"12");
+  assert.equal(await text("#steps"),"1");
+  await find("#inspect").click();await shown();
+  assert.equal(await text("#count"),"12,288");
+  await find("#metric").selectOption("errorMm");
+  await find("#controller").selectOption("AttentionBurst");
+  await find("#condition-filters").evaluate(node=>node.open=true);
+  await find("#seed").selectOption("1731");
+  await find("#result").selectOption("Held");
+  assert.equal(await text("#count"),"524");
+  await find("#rows .match").first().click();
+  assert.equal(await text("#count"),"12");
+  await find("#files article").filter({hasText:"duration/60ms.csv"}).locator("button").click();await shown();
+  assert.equal(await text("#count"),"6,144");
+  const wrist=new URL(await find("#rows a").first().getAttribute("href"),root);
+  assert.equal(wrist.pathname,new URL(base+"lab/wrist/").pathname);
+  assert.deepEqual(["i","s","a","b","seed"].map(k=>wrist.searchParams.get(k)),["0","end60","DenseBurst","AttentionBurst","1731"]);
+  await find("#files article").filter({hasText:"restore/21.csv"}).locator("button").click();await shown();
+  const restored=new URL(await find("#rows a").first().getAttribute("href"),root);
+  assert.deepEqual(["i","s","a","b","restore","pair"].map(k=>restored.searchParams.get(k)),["0","tail","Attention","Attention","21","1"]);
+  await find("#files article").filter({hasText:"ridge.csv"}).locator("button").click();await shown();
+  assert.equal(await text("#count"),"4,096");
+  assert.equal(new URL(await find("#rows a").first().getAttribute("href"),root).searchParams.get("s"),"full");
+  await checkWidth();
   await find('[data-set="transfer"]').click();await ready();await checkWidth();
   assert.equal(await text("#total"),"51,200");
   assert.equal(await text("#tables"),"6");
@@ -196,7 +223,7 @@ async function exercise(browser,width,lang,theme){
   assert.equal(await find(".badge").first().getAttribute("data-held"),"true");
   assert.deepEqual(failures,[]);
   await page.close();
-  console.log("OK",width,lang,theme,"5 archives, 250 native falls, 638 single-model holds, 512 holds, subset, share, local hash check, 3D replay");
+  console.log("OK",width,lang,theme,"6 archives, 250 native falls, 638 regression holds, 524 wrist holds, 512 holds, subset, share, local hash check, 3D replay");
 }
 async function faults(browser){
   const p=await browser.newPage();

@@ -1,5 +1,6 @@
 import {digest,distribution,metricKeys,metricLabels,metricNote,ordered,parseSheet,policy,settingUnits,
-  settingsFor,subsetCsv,trialLink,verdict} from "./library.js";
+  settingsFor,subsetCsv,trialLink,verdict,scenarioFor} from "./library.js";
+import {cases} from "../wrist/protocol.js";
 
 const el=name=>document.getElementById(name);
 const format=n=>n.toLocaleString("en-US");
@@ -78,6 +79,7 @@ export function viewer(url){
         ["phaseMs","durationMs","directionDeg","impulseNs"].map(k=>[k,metricName(k)]):[])]
       .filter(([k])=>k==="row"||(k!==active()&&sheet.fields.includes(k)&&(!conditions[k]||!el(k).value)));
     fields.splice(1,0,[active(),metricName(active())],["verdict","Result"]);
+    if(item.path==="ridge.csv")fields.splice(3,0,["signal","Wrist signal"]);
     const example=trialLink(source,item.path,sheet.records[0]);
     if(example)fields.splice(1,0,["replay","3D"]);
     const tr=add(header,"tr","");
@@ -94,6 +96,7 @@ export function viewer(url){
           button.onclick=()=>match(record);
         }
         else if(name==="controller")cell.textContent=policy(record.controller,source);
+        else if(name==="signal")cell.textContent=cases[scenarioFor(item.path,record)].label;
         else if(name==="verdict")cell.textContent=verdict(record);
         else if(name==="replay"){
           const anchor=add(cell,"a","3D ↗");
@@ -116,6 +119,8 @@ export function viewer(url){
     else if(source.key==="step"&&!example)el("replay-note").textContent=item.path==="grid.csv"?
       "This table defines test settings. Select an evaluation table to replay the arm.":
       "These are independent Python results. Open the matching WASM table for 3D replay.";
+    else if(source.key==="wrist"&&item.path.startsWith("restore/"))
+      el("replay-note").textContent="Open 3D to see this row as B. A keeps all five frozen readings.";
     else if(example)el("replay-note").textContent="Open 3D to load this row as A with a comparison controller. Values in the table are rounded for display.";
     else if(item.path==="seeds.csv")el("replay-note").textContent="These rows use one fit at a time. The 3D viewer uses the average correction from three fits.";
     else el("replay-note").textContent="These are fitting records. Only evaluation trials have 3D replay links.";

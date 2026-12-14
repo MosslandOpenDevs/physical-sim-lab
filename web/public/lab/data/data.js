@@ -67,7 +67,11 @@ function questions(source){
   id("questions").hidden=first;
   id("questions").replaceChildren();
   if(first)return;
-  const choices=source.key==="step"?[
+  const choices=source.key==="wrist"?[
+    ["1 / 25","Restore one reading","Try restoring a single sample at 2.110 s.","?i=206&at=23#scope"],
+    ["0–120 ms","How long can the sensor go quiet?","Follow the same plug through thirteen outage lengths.","#duration"],
+    ["64 → 1,024","Can your model do better?","Score your predictions locally in MuJoCo.","#practice"],
+  ]:source.key==="step"?[
     ["1 ↔ 16","One prediction or sixteen?","Trace the correction from the same weights at two budgets.","?a=Flow1&b=Flow16"],
     ["50 ms","What the controller saw","Freeze the last five inputs and inspect the original signal.","?a=Regressor&b=Regressor&rb=frozen&x=-3.6&y=-1.2&c=0.7&t=14&frame=1060#signals"],
     ["7 / 50,176","Seven trials that changed the verdict","Compare all 101 samples with the commands exchanged.","#boundary"],
@@ -115,7 +119,8 @@ id("local").onchange=async()=>{
     const hash=await digest(await file.arrayBuffer());
     if(token!==check)return;
     const item=manifest.files.find(entry=>entry.sha256===hash);
-    const match=hash===archiveHash?active.archive+".zip":item?.path;
+    const match=hash===archiveHash?active.archive+".zip":item?.path??
+      Object.keys(manifest.kit??{}).find(k=>manifest.kit[k]===hash);
     id("digest").hidden=false;
     id("digest").textContent=[match,hash].filter(Boolean).join("   ");
     id("checked").textContent=match?"Match. This copy has the published checksum.":"No match in this study. Check the selected archive and file.";
@@ -159,7 +164,8 @@ async function choose(source,initial=false){
     id("label-total").textContent=m.rows?"Trial rows":"Evaluation runs";
     id("label-steps").textContent=base?"Simulation step":"Physics steps";
     id("label-models").textContent=balance?"Distinct pushes":"Weight files";
-    id("status").textContent=source.key==="step"?"MuJoCo 4.1.0 · 50,176 browser trials and 50,176 independent Python trials":
+    id("status").textContent=source.key==="wrist"?"MuJoCo 4.1.0 · 0.25 ms · 141,312 neural predictions and 4,096 linear predictions":
+      source.key==="step"?"MuJoCo 4.1.0 · 50,176 browser trials and 50,176 independent Python trials":
       balance?"MuJoCo 4.1.0 · 8 s per walk · Browser and native trials, including four native reference rows":
       m.engine+" · 4 s per trial · Simulated contact and control data";
     id("total").textContent=format(m.rows??m.runs);

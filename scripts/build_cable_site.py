@@ -9,11 +9,13 @@ if __package__:
     from .lab_archive import file_entry, package_files, sha
     from .probe_bundle import build_probe_bundle
     from .step_bundle import build_step_bundle
+    from .wrist_bundle import build_wrist_bundle
 else:
     from g1_bundle import build_g1_bundle
     from lab_archive import file_entry, package_files, sha
     from probe_bundle import build_probe_bundle
     from step_bundle import build_step_bundle
+    from wrist_bundle import build_wrist_bundle
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,6 +80,7 @@ def main():
     build_probe_bundle(output, timed=True)
     build_g1_bundle(output)
     build_step_bundle(output)
+    build_wrist_bundle(output)
 
     vendor = output / "vendor"
     vendor.mkdir(exist_ok=True)

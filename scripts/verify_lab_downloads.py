@@ -15,6 +15,11 @@ from pathlib import Path
 from urllib.parse import urljoin
 from urllib.request import urlopen
 
+if __package__:
+    from .fr3_wrist_kit import kit_data
+else:
+    from fr3_wrist_kit import kit_data
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://mosslandopendevs.github.io/physical-sim-lab/"
 STUDIES = {
@@ -23,6 +28,7 @@ STUDIES = {
     "transfer": ("lab/transfer/data", "fr3-transfer", "fr3-transfer", "fr3-probe", 51200, 29),
     "balance": ("robots/balance", "g1-balance", "g1-balance", "g1", 20484, 10),
     "step": ("lab/step/data", "fr3-step", "fr3-step", "fr3-probe", 50176, 27),
+    "wrist": ("lab/wrist/data", "fr3-wrist", "fr3-wrist", "fr3-probe", 145408, 42),
 }
 
 
@@ -46,9 +52,24 @@ def verify(study, fetch):
     meta = json.loads(manifest)
     require(meta.get("runs", meta.get("rows")) == runs, f"{filename} run count mismatch")
     entries = meta["files"]
+    if study in ("step", "wrist"):
+        require(len(meta["slices"]["sha256"]) * meta["slices"]["size"] == 1024, "Missing slice hashes")
     if study == "step":
         require(meta.get("nativeRuns") == runs, "Native comparison count mismatch")
-        require(len(meta["slices"]["sha256"]) * meta["slices"]["size"] == 1024, "Missing slice hashes")
+    if study == "wrist":
+        require(meta["learnedRuns"] == 49152 and meta["durationRuns"] == 61440 and
+                meta["restoredRuns"] == 30720, "Wrist panel dimensions")
+        kit = fetch(f"{folder}/fr3-wrist-kit.zip")
+        require(sha(kit) == meta["kit"]["fr3-wrist-kit.zip"], "Wrist kit checksum")
+        expected = kit_data(ROOT/"web/public/lab")
+        for key, blob in expected.items():
+            require(meta["kit"][key] == sha(blob), "Wrong kit input digest")
+        expected["fr3_wrist_example.py"] = (ROOT/"scripts/fr3_wrist_example.py").read_bytes()
+        expected["LICENSE"] = (ROOT/"LICENSE").read_bytes()
+        with zipfile.ZipFile(io.BytesIO(kit)) as files:
+            require(sorted(files.namelist()) == sorted(expected), "Wrist kit file list")
+            for key, content in expected.items():
+                require(files.read(key) == content, f"{key} differs from the source")
     require(len(entries) == count, f"{filename} file count mismatch")
     model_file = "robots/g1/g1.mjb.gz" if model == "g1" else f"robots/assets/{model}.mjb"
     assets = [(model_file, "modelSha256")]

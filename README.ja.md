@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[38件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[39件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -34,6 +34,25 @@
 [−3.2 mm と +3.2 mm の試行を並べて再生します。](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&pair=3.2)接触の時定数が20 msの場合、挿入深さはそれぞれ **15.33 mm と 24.80 mm** です。片方は途中で止まり、もう片方は深く入っても中心からずれたままです。どちらも完了条件を満たしません。
 
 グラフをドラッグすると、左右のずれ幅が一緒に変わります。[±2.0 mm で再試行回数を比べる](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&pair=2&bc=Continuous&measure=attempt)と、マイナス側だけが2回やり直しています。**50組のCSV** には両方の測定値とその差が入っています。[タブレット幅での表示例](docs/display/fr3-pairs-ja.webp)
+
+## 測定値を1回分だけ復元すると？
+
+[同じモデル、同じ位置で2台を比べます。](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?i=206&a=Attention&b=Attention&s=tail&seed=1731&at=23&restore=23&pair=1&lang=ja)最後の50 msは手首の測定値が更新されません。Bにだけ2.110秒の測定値を渡すと、Aは深さ**0.32 mm**で止まり、Bは**25.98 mm**まで入って挿入状態を維持します。[復元前後の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja#repair)で失敗に転じた件数を選ぶと、復元が裏目に出た位置も確認できます。
+
+[![2台のプラグの断面と手首の6軸信号、時点ごとの重み、挿入深さ](docs/display/fr3-wrist-pair-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?i=206&a=Attention&b=Attention&s=tail&seed=1731&at=23&restore=23&pair=1&lang=ja)
+
+同じシードで2.110秒の測定値を復元すると、**168か所で新たに挿入を維持でき、10か所で失敗に転じました**。計30,720件の復元実験では、2通りの学習方法のいずれも、全3シードで重みが最大の時点を選んだときの維持回数が無作為に選んだ場合の期待値を下回りました。
+
+[信号の停止時間を変えてみましょう。](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja&scanMs=60#duration)学習中に短い信号停止を経験した2モデルを、同じ1,024か所で試しました。**50 ms**では全シードでMLPの方が挿入状態を多く維持できました。**60 ms**ではシードによって順位が分かれ、**70 ms**では3シードともトランスフォーマーが上回りました。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/fr3-wrist-ja-dark.svg">
+  <img alt="13通りの信号停止時間と3シードで比較した挿入維持回数。50 msではMLPが、70 msではトランスフォーマーが全シードで上回ります。" src="docs/fr3-wrist-ja-light.svg">
+</picture>
+
+**自分の予測も試せます。** [NumPy実習キット](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/data/fr3-wrist-kit.zip)を展開し、`python fr3_wrist_example.py`を実行します。[ブラウザの採点画面](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja#practice)で`commands.json`を開き、まず64か所、次に全1,024か所で試してください。`propose`を書き換えれば自分の手法と比較できます。ファイルと順位はこのタブだけに残ります。評価条件を公開した練習用の課題です。
+
+[タブレット画面](docs/display/fr3-wrist-main-ja.webp) · [復元前後](docs/display/fr3-wrist-restore-ja.webp) · [採点画面](docs/display/fr3-wrist-practice-ja.webp) · [実験方法と再現手順](docs/fr3-wrist.md)
 
 ## 挿入の位置補正に、推論は何回必要？
 
@@ -95,6 +114,8 @@
 [Go2の着地回復マップ](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ja)で780通りの初期姿勢から1つを選びます。高さ40 cm、傾き8°では減衰重視のPDが20 ms先に安定しましたが、28°では基準PDが38 ms先に安定しました。2つの制御器は剛性と減衰のゲインが両方とも異なります。[1,560件の試行記録](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [タブレット表示](docs/display/go2-ja.webp)
 
 ## 集計結果から3Dでの再生へ
+
+[手首センサーの実験145,408件](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=wrist&file=tail.csv&metric=errorMm#viewer)から条件を選べます。1回分の測定値を復元した記録を開くと、Aに復元前、Bに復元後を表示します。
 
 [同じ位置で 8 種類の制御器を比較する](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=transfer&file=dt-250us.csv&metric=marginMm&clearanceMm=0.375&timeMs=23&dxMm=-2.75&dyMm=-1.75#viewer) · [タブレット画面](docs/display/library-matched-ja.webp)。行番号を選ぶと、同じ実験条件の試行をまとめて確認できます。G1 では押し方をそろえて歩行位相ごとの結果を比べます。
 

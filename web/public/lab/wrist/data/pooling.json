@@ -1,0 +1,50 @@
+{
+  "study": "fr3-wrist-v1",
+  "modelsSha256": "101beb553cb54810812ec70e455bfd7fb5086b3657bfc872488ae2b2d0fdc148",
+  "evaluationSha256": "b33b95e117965c80d7be26f48937b27304e132fac48d0c7d6556a817d8e98e33",
+  "dtype": "<f4",
+  "scenarios": [
+    "full",
+    "tail",
+    "middle",
+    "long"
+  ],
+  "channels": [
+    {
+      "method": "Attention",
+      "seed": 1731
+    },
+    {
+      "method": "Attention",
+      "seed": 17
+    },
+    {
+      "method": "Attention",
+      "seed": 37
+    },
+    {
+      "method": "AttentionBurst",
+      "seed": 1731
+    },
+    {
+      "method": "AttentionBurst",
+      "seed": 17
+    },
+    {
+      "method": "AttentionBurst",
+      "seed": 37
+    }
+  ],
+  "shape": [
+    4,
+    1024,
+    6,
+    25
+  ],
+  "validation": {
+    "count": 96,
+    "commandMm": 0.000002211286343811736,
+    "pooling": 5.476744553978286e-7
+  },
+  "sha256": "65a64a2e217014c742d48b6d56fe8e510adaa13f4ef257ec22e100a570636cce"
+}

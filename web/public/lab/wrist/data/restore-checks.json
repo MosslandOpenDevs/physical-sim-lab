@@ -1,0 +1,219 @@
+{
+  "study": "fr3-wrist-v1",
+  "modelsSha256": "101beb553cb54810812ec70e455bfd7fb5086b3657bfc872488ae2b2d0fdc148",
+  "evaluationSha256": "b33b95e117965c80d7be26f48937b27304e132fac48d0c7d6556a817d8e98e33",
+  "torch": "2.9.1",
+  "numpy": "2.4.6",
+  "runs": 30720,
+  "commandMm": {
+    "maxAbs": 1.2601705465575819e-05,
+    "rms": 6.661402178452082e-07
+  },
+  "groups": {
+    "restore/20": {
+      "sha256": "803e09289e6cecdeda3ef0819854fac5eadc798aef17d4945a7a50e6f82e944a",
+      "layers": {
+        "Attention-1731": {
+          "commandMm": {
+            "maxAbs": 3.203468459389569e-06,
+            "rms": 5.833395016292785e-07
+          }
+        },
+        "Attention-17": {
+          "commandMm": {
+            "maxAbs": 5.786626923076632e-06,
+            "rms": 6.536489882556438e-07
+          }
+        },
+        "Attention-37": {
+          "commandMm": {
+            "maxAbs": 7.301234456802419e-06,
+            "rms": 7.341989235422193e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.119859141837878e-06,
+            "rms": 6.997099661637964e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 5.093645647491485e-06,
+            "rms": 6.589540537196495e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 4.294187843534303e-06,
+            "rms": 6.458382446146223e-07
+          }
+        }
+      }
+    },
+    "restore/21": {
+      "sha256": "3da58724f6421f07425f1f1408fb3aa4a88ee6a1a81a2f0fdd731a74f3c0753d",
+      "layers": {
+        "Attention-1731": {
+          "commandMm": {
+            "maxAbs": 4.855953359417242e-06,
+            "rms": 5.676698730458017e-07
+          }
+        },
+        "Attention-17": {
+          "commandMm": {
+            "maxAbs": 5.692723289346668e-06,
+            "rms": 6.33842060666615e-07
+          }
+        },
+        "Attention-37": {
+          "commandMm": {
+            "maxAbs": 1.0776567829107186e-05,
+            "rms": 7.320556836851472e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.630669505623075e-06,
+            "rms": 6.469596736019055e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 5.925171263854168e-06,
+            "rms": 6.552388856347442e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.7265649286410962e-06,
+            "rms": 6.272850245981324e-07
+          }
+        }
+      }
+    },
+    "restore/22": {
+      "sha256": "8a33cabb7051cff6effe58946a7832c7bf71748e2b104f97d908e26b288b3c78",
+      "layers": {
+        "Attention-1731": {
+          "commandMm": {
+            "maxAbs": 4.102321664312125e-06,
+            "rms": 5.977431241215945e-07
+          }
+        },
+        "Attention-17": {
+          "commandMm": {
+            "maxAbs": 5.218636757398087e-06,
+            "rms": 6.765812859448122e-07
+          }
+        },
+        "Attention-37": {
+          "commandMm": {
+            "maxAbs": 9.120875887447255e-06,
+            "rms": 7.678546021232269e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.140345442049664e-06,
+            "rms": 6.772492519924421e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 5.590897206975143e-06,
+            "rms": 6.542910325795502e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.090171274533482e-06,
+            "rms": 6.101299476586343e-07
+          }
+        }
+      }
+    },
+    "restore/23": {
+      "sha256": "891032f4ae0a56cb1cc9efe74ee9ed3724f2c29e48c665a4f1614b43e01a83f9",
+      "layers": {
+        "Attention-1731": {
+          "commandMm": {
+            "maxAbs": 2.9676293555880306e-06,
+            "rms": 6.252837463430069e-07
+          }
+        },
+        "Attention-17": {
+          "commandMm": {
+            "maxAbs": 5.213246981994324e-06,
+            "rms": 6.588063269180673e-07
+          }
+        },
+        "Attention-37": {
+          "commandMm": {
+            "maxAbs": 1.2601705465575819e-05,
+            "rms": 8.316743347466478e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 3.576078472344868e-06,
+            "rms": 6.763023929605944e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 6.448766430189323e-06,
+            "rms": 6.304505963964185e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 5.070121781525216e-06,
+            "rms": 6.516207403720257e-07
+          }
+        }
+      }
+    },
+    "restore/24": {
+      "sha256": "ef99e4c5cfcd88364d16816181917f0b4ec89f8b5e1ffc2c63f0cf4b16bd34f1",
+      "layers": {
+        "Attention-1731": {
+          "commandMm": {
+            "maxAbs": 6.337082133045513e-06,
+            "rms": 5.74619762752016e-07
+          }
+        },
+        "Attention-17": {
+          "commandMm": {
+            "maxAbs": 7.043774130188751e-06,
+            "rms": 6.679429821795368e-07
+          }
+        },
+        "Attention-37": {
+          "commandMm": {
+            "maxAbs": 6.628917301076953e-06,
+            "rms": 8.000011937841058e-07
+          }
+        },
+        "AttentionBurst-1731": {
+          "commandMm": {
+            "maxAbs": 4.381929422869746e-06,
+            "rms": 6.758939089223167e-07
+          }
+        },
+        "AttentionBurst-17": {
+          "commandMm": {
+            "maxAbs": 4.38619994458378e-06,
+            "rms": 6.424143942267814e-07
+          }
+        },
+        "AttentionBurst-37": {
+          "commandMm": {
+            "maxAbs": 3.972283939057686e-06,
+            "rms": 6.463607206442722e-07
+          }
+        }
+      }
+    }
+  }
+}
