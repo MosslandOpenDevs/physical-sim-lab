@@ -1,6 +1,6 @@
 import {setupPolicy} from "./feedback/panel.js";
 import {readTrials,classify} from "./feedback/data.js";
-import {createSocket,duration} from "../robots/socket/model.js";
+import {createRunner} from "./runner.js";
 
 const id=name=>document.getElementById(name);
 const query=new URLSearchParams(location.search);
@@ -18,7 +18,7 @@ let frame=/^\d+$/.test(query.get("frame"))?inRange(Number(query.get("frame")),0,
 let cutaway=query.get("cut")!=="0";
 let camera=query.get("camera")?.split(",").map(Number);
 if(camera?.length!==3||!camera.every(Number.isFinite)||Math.hypot(...camera)<48||Math.hypot(...camera)>330) camera=null;
-let animation=null,previous=0,startFrame=0,bytes,report,ready=false;
+let animation=null,previous=0,startFrame=0,runner,report,ready=false;
 const policy=query.get("study")==="policy"?setupPolicy(query,settings,reset=>{
   if(reset)frame=last;
   refresh();
@@ -86,7 +86,9 @@ function renderMap(){
       const cell=document.createElement("button");
       cell.tabIndex=trial.offset===target.offset&&timeMs===target.timeMs?0:-1;
       cell.style.backgroundColor=colors[trial.state];
+      cell.dataset.outcome=trial.state;
       const description=[timeMs+" ms",trial.offset.toFixed(1)+" mm",trial.state,trial.peakN.toFixed(1)+" N peak"].join(" · ");
+      if(zoom)cell.textContent={"Seated":"●","Partial":"◆","Outside tolerance":"▲","Blocked":"×"}[trial.state];
       cell.title=description;
       cell.setAttribute("aria-label",description);
       cell.onpointerenter=()=>{id("hover").textContent=description;};
@@ -116,10 +118,11 @@ function plot(){
   const w=chart.clientWidth,h=chart.clientHeight;
   if(!w) return;
   const ratio=Math.min(devicePixelRatio,2);
-  chart.width=w*ratio;
-  chart.height=h*ratio;
+  if(chart.width!==Math.floor(w*ratio))chart.width=w*ratio;
+  if(chart.height!==Math.floor(h*ratio))chart.height=h*ratio;
   const ctx=chart.getContext("2d");
-  ctx.scale(ratio,ratio);
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.clearRect(0,0,w,h);
   const x=i=>36+(w-60)*i/last;
   const y=force=>h-24-(h-38)*force/180;
   ctx.font="12px monospace";
@@ -142,6 +145,7 @@ function plot(){
 function draw(){
   if(!ready) return;
   id("scrub").value=frame;
+  id("scrub").setAttribute("aria-valuetext",(frame*.002).toFixed(3)+" seconds");
   id("clock").textContent=(frame*.002).toFixed(3)+" s";
   id("cut").setAttribute("aria-pressed",String(cutaway));
   const clearance=Math.max(0,...panels.map(p=>-p.run.trace[frame].depth*1000));
@@ -181,8 +185,15 @@ function refresh(){
     }
     select("policy").value=selection.controller;
   }
+  const compare=id("compare");
+  compare.classList.add("pending");
+  compare.classList.toggle("preview",!policy&&cutaway&&frame===last&&!camera&&
+    settings.every((s,i)=>s.offset===(i?3.3:3.2)&&s.timeMs===20&&s.controller==="Direct"));
   if(!report) return;
   renderMap();
+  id("clock").textContent="4.000 s";
+  id("scrub").value=last;
+  chart.getContext("2d").clearRect(0,0,chart.width,chart.height);
   for(const panel of panels){
     const {selection,select}=panel;
     const trial=policy?policy.lookup(selection):report.rows.find(r=>r.timeMs===selection.timeMs&&r.offset===selection.offset&&r.controller===selection.controller);
@@ -192,19 +203,16 @@ function refresh(){
     for(const name of ["first","peak"]) select(name).disabled=true;
     select("first").textContent=trial.contactTime===undefined?"Recorded result":trial.contactTime===null?"No contact":"Contact · "+trial.contactTime.toFixed(3)+" s";
     select("peak").textContent="Peak · "+trial.peakN.toFixed(1)+" N";
-    if(!bytes){
-      panel.values.forEach((el,i)=>{el.textContent=[trial.depthMm.toFixed(2)+" mm",trial.lateralMm.toFixed(3)+" mm","—"][i];});
-      select("phase").textContent="Recorded end";
-      continue;
-    }
+    panel.values.forEach((el,i)=>{el.textContent=[trial.depthMm.toFixed(2)+" mm",trial.lateralMm.toFixed(3)+" mm","—"][i];});
+    select("phase").textContent="Recorded end";
+    if(!runner)continue;
     const key=JSON.stringify(selection);
     if(key!==panel.key){
-      panel.run?.dispose();
       panel.run=null;
       panel.key=key;
     }
   }
-  if(bytes) compute();
+  if(runner) compute();
 }
 let revision=0;
 async function compute(){
@@ -213,15 +221,22 @@ async function compute(){
   id("note").textContent="Calculating the two four-second trials…";
   try{
     for(const panel of panels){
-      const {select,selection}=panel;
+      const {selection}=panel;
       if(!panel.run){
-        const options=policy?policy.options(selection):{search:selection.controller!=="Direct",continuous:selection.controller==="Continuous"};
-        const run=await createSocket(bytes,selection.offset,{timeMs:selection.timeMs,...options,record:true});
-        if(token!==revision){run.dispose();return;}
-        run.advanceTo(duration);
+        const run=await runner(selection,policy?.weights);
+        if(token!==revision)return;
         panel.run=run;
       }
-      const {contactTime,peakTime,peak}=panel.run.metrics();
+      const {summary}=panel.run;
+      const row=policy?policy.lookup(selection):report.rows.find(r=>r.timeMs===selection.timeMs&&r.offset===selection.offset&&r.controller===selection.controller);
+      if(Math.abs(row.depthMm-summary.depth*1000)>1e-5||Math.abs(row.lateralMm-summary.lateral*1000)>1e-5||
+        Math.abs(row.peakN-summary.peak)>1e-5||(row.state==="Seated")!==summary.seated){
+        throw new Error("Replay does not match the recorded trial");
+      }
+    }
+    for(const panel of panels){
+      const {select}=panel;
+      const {contactTime,peakTime,peak}=panel.run.summary;
       const first=select("first"),maximum=select("peak");
       first.disabled=contactTime===null;
       first.textContent=contactTime===null?"No contact":"Contact · "+contactTime.toFixed(3)+" s";
@@ -231,10 +246,12 @@ async function compute(){
       maximum.onclick=()=>seek(Math.round(peakTime/.002));
     }
     ready=true;
+    id("compare").classList.remove("pending","preview");
     for(const name of ["play","scrub","export","figure"]) id(name).disabled=false;
     id("note").textContent=panels.every(p=>p.view)?"Drag to rotate both views. Select a contact or peak to align the timeline.":"WebGL unavailable. Both calculated traces and downloads are available.";
     draw();
   }catch(error){
+    if(token!==revision)return;
     id("note").textContent="Replay unavailable. Use the recorded results and CSV below.";
     console.error(error);
   }
@@ -247,7 +264,7 @@ id("play").onclick=()=>{
   animation=requestAnimationFrame(tick);
 };
 id("scrub").oninput=event=>seek(Number(event.target.value));
-chart.onclick=event=>seek(Math.round((event.offsetX-36)/(chart.clientWidth-60)*last));
+chart.onclick=event=>ready&&seek(Math.round((event.offsetX-36)/(chart.clientWidth-60)*last));
 new ResizeObserver(plot).observe(chart);
 id("cut").onclick=()=>{cutaway=!cutaway;draw();};
 id("home").onclick=()=>{camera=null;panels.forEach(panel=>panel.view?.setCamera());};
@@ -307,7 +324,7 @@ id("figure").onclick=()=>{
   panels.forEach(({letter,selection,run},i)=>{
     ctx.strokeStyle=ctx.fillStyle=i?"#ffb878":"#72e1d0";
     ctx.lineWidth=3;
-    ctx.fillText(letter+"   "+selection.controller+"   "+selection.offset.toFixed(precision)+" mm   "+selection.timeMs+" ms   Peak "+run.metrics().peak.toFixed(1)+" N",70+840*i,132);
+    ctx.fillText(letter+"   "+selection.controller+"   "+selection.offset.toFixed(precision)+" mm   "+selection.timeMs+" ms   Peak "+run.summary.peak.toFixed(1)+" N",70+840*i,132);
     ctx.beginPath();
     run.trace.forEach((sample,index)=>ctx.lineTo(130+1580*index/last,620-2.5*sample.load));
     ctx.stroke();
@@ -319,15 +336,18 @@ id("figure").onclick=()=>{
 id("export").onclick=()=>{
   const data={engine:report.engine,modelSha256:report.modelSha256,stepSeconds:.002,view:panelParams().toString(),
     units:{depth:"m",lateral:"m",side:"m",load:"N",time:"s",q:"rad",point:"m, world coordinates",offset:"mm",timeMs:"ms"},
-    runs:panels.map(p=>({settings:p.selection,summary:p.run.metrics(),feedback:p.run.feedback(),trace:p.run.trace}))};
+    runs:panels.map(p=>({settings:p.selection,summary:p.run.summary,feedback:p.run.feedback,trace:p.run.trace}))};
   download(new Blob([JSON.stringify(data)],{type:"application/json"}),"fr3-comparison.json");
 };
 if(!policy)for(const [name,color] of Object.entries(colors)){
   const span=document.createElement("span");
-  span.style.color=color;span.textContent="● "+name;id("legend").append(span);
+  const icons={"Seated":"●","Partial":"◆","Outside tolerance":"▲","Blocked":"×"};
+  span.style.color=color;span.textContent=icons[name]+" "+name;id("legend").append(span);
 }
 try{
   if(!policy)id("layer").value=settings[1].controller;
+  refresh();
+  const modelResponse=fetch("../robots/assets/fr3-socket.mjb").catch(()=>null);
   const data=await (await fetch("study.json")).json();
   if(policy)await policy.load();
   else{
@@ -335,14 +355,16 @@ try{
     data.rows.push(...continuous.map(row=>({...row,state:classify(row)})));
   }
   report=data;
+  id("note").textContent="Recorded endpoints loaded. Loading simulator…";
   refresh();
-  const response=await fetch("../robots/assets/fr3-socket.mjb");
-  if(!response.ok) throw new Error("Model unavailable");
-  bytes=new Uint8Array(await response.arrayBuffer());
+  const response=await modelResponse;
+  if(!response?.ok) throw new Error("Model unavailable");
+  const bytes=new Uint8Array(await response.arrayBuffer());
   if(crypto.subtle){
     const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
-    if(hash!==report.modelSha256){bytes=null;throw new Error("Model hash mismatch");}
+    if(hash!==report.modelSha256)throw new Error("Model hash mismatch");
   }
+  const run=createRunner(bytes);
   try{
     const {studio}=await import("./studio.js");
     for(const panel of panels){
@@ -353,6 +375,7 @@ try{
       if(camera) panel.view.setCamera(camera);
     }
   }catch{for(const panel of panels)panel.view=null;}
+  runner=run;
   refresh();
 }catch(error){
   id("note").textContent="Unable to load the experiment. Download the trial records below.";

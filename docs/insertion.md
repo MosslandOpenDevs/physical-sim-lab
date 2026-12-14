@@ -63,3 +63,20 @@ NODE_PATH="$pw/node_modules" node web/check-lab.cjs http://127.0.0.1:8995/ "$pw/
 ```
 
 The check covers 390, 768 and 1440 CSS pixels, a touch-enabled phone viewport, condition selection, export, link restoration, a missing model, invalid URL parameters and the catalog. These are desktop browser checks. Physical phones and robot hardware remain untested.
+
+## Rendering and performance checks
+
+The default view loads two small endpoint images and the recorded table first. A module worker runs MuJoCo, stores 2,001 poses and transfers the pose buffer to the renderer. The UI caches up to four selections in memory. The renderer reads the exact selected step. Changing the camera or cutaway never advances the solver. When module workers are unavailable the same simulation can run on the main thread.
+
+The playback controls activate after the recomputed depth, lateral error, peak load and seat flag match the recorded trial. A mismatch leaves the recorded summary visible and the timeline disabled. Use the model hash in the JSON when diagnosing a deployment mismatch.
+
+With the optional Playwright installation above, these commands measure the default view and regenerate the README loop. The capture command also requires `img2webp` from libwebp.
+
+```sh
+NODE_PATH="$pw/node_modules" node web/measure-lab.cjs http://127.0.0.1:8995/
+NODE_PATH="$pw/node_modules" node web/capture-fr3.cjs http://127.0.0.1:8995/ docs/fr3-loop.webp
+```
+
+The measurement runs five fresh browser contexts with a 390 × 860 CSS pixel viewport, 10 Mbps page network emulation and 40 ms latency. Preview time ends after both preview resources and 303 map buttons are present and two animation frames have elapsed. Ready time includes both recalculated timelines. Each cached seek measures a contact or peak jump through two animation frames. Playback sampling counts browser animation callbacks for 1.2 seconds. The script reports nearest-rank percentiles. An emulated viewport does not reproduce the CPU, GPU or thermal limits of a phone.
+
+On an Apple M4 Pro running macOS 27.2.1 and headless Chrome 158.0.8127.108, the uncompressed Python server produced a 0.614 s preview, 8.435 s readiness and 34.2 ms cached seek at the 75th percentile. The median callback rate was 59.9 per second. The local server and public site have different transfer sizes and cache behavior.

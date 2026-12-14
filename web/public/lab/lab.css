@@ -66,3 +66,10 @@ pre{color:#a1b2c0;overflow:auto}
 .band button:nth-child(25){border-right:2px solid #597184}
 .barAxis{display:flex;justify-content:space-between;color:var(--mute);font:12px ui-monospace,monospace}
 @media(max-width:700px){.band{gap:1px}.controls{padding:10px}#split{margin:6px 0}nav div a{margin-right:10px}}
+
+.pending canvas{visibility:hidden}
+.pending.preview .viewport{background:center / auto 100% no-repeat url("preview-a.webp")}
+.pending.preview article+article .viewport{background-image:url("preview-b.webp")}
+.row button{color:#092027;font-weight:bold}
+.row button[data-outcome="Blocked"]{background-image:repeating-linear-gradient(135deg,transparent 0 5px,#53190e40 5px 7px)}
+.row button[data-outcome="Outside tolerance"]{background-image:radial-gradient(#543e2073 1px,transparent 1.5px);background-size:7px 7px}

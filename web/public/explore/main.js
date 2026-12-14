@@ -23,6 +23,7 @@ function render(){
   }
   history.replaceState(null,"",url);
   for(const button of get("#filters").children) button.setAttribute("aria-pressed",button.textContent===active);
+  get("#participate").hidden=active!=="Challenges";
   const cards=get("#cards");
   cards.replaceChildren();
   const items=experiments.filter(item=>
@@ -35,6 +36,12 @@ function render(){
     reset.onclick=()=>{active="All";method.value=search.value="";render();search.focus();};
     cards.append(reset);
   }
+  const protocols={
+    "Go2 landing":["landing","0.40 m drop at 8° roll","Hip, thigh and calf PD gains and offsets","Earliest sustained recovery for at least 0.40 s"],
+    "G1 walking":["g1","8 s trial at 1.00 m/s","Six bilateral action scales and target offsets","Lowest speed RMSE among upright runs"],
+    "FR3 column insertion":["fr3","121 sampled poses over 4 s","Joint 3 target and preparation fraction","Largest minimum clearance on successful routes"],
+    "G1 low-grip recovery":["slip","Four courses, 8 s each","Speed ratio, hip scale and trigger position","Most clears, fewest falls, then fastest crossings"],
+  };
   for(const item of items){
     const card=document.createElement("a");
     card.href=item.url;
@@ -46,7 +53,18 @@ function render(){
     const meta=node("small",item.domain+" / "+item.method);
     if(item.challenge) meta.append(node("em","Challenge"));
     card.append(meta,node("h3",item.title+(item.art?" →":" ↗")),node("p",item.description));
-    cards.append(card);
+    if(active==="Challenges"){
+      const [path,trial,settings,metric]=protocols[item.title];
+      const group=node("article","");
+      const list=node("dl","");
+      for(const [term,value] of [["Trial",trial],["Tune",settings],["Score",metric]]){
+        list.append(node("dt",term),node("dd",value));
+      }
+      const entry=node("a","Entry format and example ↗");
+      entry.href="https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/web/"+path+"-entries";
+      group.append(card,list,entry);
+      cards.append(group);
+    }else cards.append(card);
   }
 }
 search.oninput=method.onchange=render;

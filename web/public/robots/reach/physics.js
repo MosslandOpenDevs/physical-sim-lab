@@ -1,4 +1,9 @@
-import loadMujoco from "@mujoco/mujoco";
+// Module workers do not inherit the page's import map.
+async function loadMujoco(){
+  const {default:load}=await import(typeof WorkerGlobalScope==="undefined"
+    ?"@mujoco/mujoco":"../../vendor/mujoco.js");
+  return load();
+}
 import {protocol as insertion, references, validateEntry} from "../insertion/challenge.js";
 
 const nominal=[0,0.38,insertion.startJoint3,-1.65,0.22,1.7,-0.68];

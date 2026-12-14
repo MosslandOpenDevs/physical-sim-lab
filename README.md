@@ -11,7 +11,9 @@ Run robot control experiments, inspect contact failures and download simulation 
 
 **[Why does 0.1 mm change the failure?](https://mosslandopendevs.github.io/physical-sim-lab/lab/)** At +3.2 mm the FR3 plug reaches 24.80 mm depth but misses the lateral tolerance. At +3.3 mm it stops just 0.54 mm inside the socket. **Both trials fail** with a 20 ms contact time constant.
 
-[![FR3 direct insertion at 4 seconds. The left plug is deep but off-center. The right plug stalls at the entrance. Both miss the seating criteria.](docs/fr3-lab.png)](https://mosslandopendevs.github.io/physical-sim-lab/lab/)
+[![FR3 direct insertion at 4 seconds. The left plug is deep but off-center. The right plug stalls at the entrance. Both miss the seating criteria.](docs/fr3-loop.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/)
+
+The loop shows simulation time from 1.50 to 4.00 s at half speed. [View the full still with load traces](docs/fr3-lab.png).
 
 ### Try it in 30 seconds
 

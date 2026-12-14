@@ -1,5 +1,5 @@
 import {readTrials,classify} from "./data.js";
-import {predict,policies} from "./policy.js";
+import {policies} from "./policy.js";
 
 const el=id=>document.getElementById(id);
 const number=(x,precision=2)=>x.toFixed(precision);
@@ -83,9 +83,7 @@ export function setupPolicy(query,settings,refresh){
     lookup(selection){
       return records[Number(Boolean(state.bias))].find(r=>r.timeMs===state.timeMs&&r.offset===state.offset&&r.controller===selection.controller);
     },
-    options(selection){
-      return {continuous:true,search:true,correct:input=>predict(selection.controller,weights,input,selection.bias)};
-    },
+    get weights(){return weights;},
     params(params){
       params.set("study","policy");
       params.set("offset",state.offset);

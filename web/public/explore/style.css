@@ -21,3 +21,12 @@ em{float:right;color:var(--b);font-style:normal}
 h3{margin:0 16px;letter-spacing:-.025em;font-size:19px}
 #cards p{margin:7px 16px 0;font-size:14px}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:22px;padding:6%;margin:14px 0 24px}.hero p{font-size:14px}.hero a div{font-size:11px}input{width:180px}nav div a{margin-right:8px}}
+
+#participate{border-left:3px solid var(--a);padding:12px 0 12px 4px;margin-bottom:20px;background:#12222e}
+#participate p{color:#c0cdd6;margin:8px 16px;max-width:100ch}
+#cards article{display:flex;flex-direction:column;height:100%}
+#cards article a{display:block;border:0;border-radius:0}
+#cards article a:last-child{margin-top:auto;color:var(--a);padding:14px 16px}
+#cards dl{display:block;margin:0 16px;padding:0;border-top:1px solid var(--line)}
+#cards dt{font-size:13px;color:#9fb6c4;padding-top:8px}
+#cards dd{white-space:normal;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}

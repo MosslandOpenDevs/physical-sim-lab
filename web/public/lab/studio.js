@@ -1,3 +1,4 @@
+import {poseAt} from "./pose.js";
 import * as THREE from "three";
 import {meshGeometry} from "../robots/view.js";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
@@ -77,23 +78,23 @@ export function studio(container,onOrbit){
       m[k+3],m[k+4],m[k+5],scale*p[i*3+1],
       m[k+6],m[k+7],m[k+8],scale*p[i*3+2],0,0,0,1);
   }
-  function load({mujoco,model,data,focus}){
+  function load({geometry:model,focus},data){
     if(parts.length) return;
     locator.position.fromArray(focus);
     for(let i=0;i<model.ngeom;i++){
-      if(model.geom_type[i]!==mujoco.mjtGeom.mjGEOM_MESH.value) continue;
+      if(model.geom_type[i]!==model.meshType) continue;
       const geo=meshGeometry(model,model.geom_dataid[i]);
       const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xd6e5ef,roughness:.48}));
       mesh.matrixAutoUpdate=false;
       arm.add(mesh);
       robot.push({mesh,i});
     }
-    const frame=mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_GEOM.value,"socket-wall-0-1");
+    const frame=model.names.indexOf("socket-wall-0-1");
     const inverse=transform(data,frame).clone().setPosition(...focus.map(x=>x*1000)).invert();
     socket.matrixAutoUpdate=false;
     socket.matrix.makeRotationX(Math.PI/2).multiply(inverse);
     for(let i=0;i<model.ngeom;i++){
-      const name=mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM.value,i)??"";
+      const name=model.names[i];
       const plug=name==="plug";
       if(!plug&&!name.startsWith("socket-wall-")) continue;
       const size=model.geom_size.slice(3*i,3*i+3);
@@ -133,9 +134,8 @@ export function studio(container,onOrbit){
     render();
   }
   function draw(run,frame,cutaway,clearance){
-    run.showFrame(frame);
-    const {data}=run.replay;
-    load(run.replay);
+    const data=poseAt(run,frame);
+    load(run,data);
     // Both close-ups widen in sync until the approaching plug comes into view.
     camera.fov=30+Math.min(30,clearance*.63);
     camera.updateProjectionMatrix();
