@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[32件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[33件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -21,6 +21,12 @@
 2. 条件マップからAまたはBに適用する条件を選びます。グラフをクリックすると、その時点の挿入深さと法線荷重を確認できます。
 3. 表示中の実験へのリンクをコピーするか、AとBの時系列データをダウンロードします。CSVの列名と制御器の識別子は各言語で共通です。
 
+## 着地条件が変わると、順位も変わるか
+
+[![落下開始から1.8秒後。左は4本の脚で立ち、右は転倒しています。](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ja)
+
+[Go2の着地回復マップ](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ja)で780通りの初期姿勢から1つを選びます。高さ40 cm、傾き8°では減衰重視のPDが20 ms先に安定しましたが、28°では基準PDが38 ms先に安定しました。2つの制御器は剛性と減衰のゲインが両方とも異なります。[1,560件の試行記録](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [タブレット表示](docs/display/go2-ja.webp)
+
 ## 次に試せること
 
 - [荷重中心の測定に偏りがあると、どの方策が有利になるか](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy&lang=ja)。学習に使わなかった100条件で固定補正と2つの学習モデルを比べ、観測値に0.75 mmのバイアスを加えます。
@@ -28,6 +34,6 @@
 - [自分の制御器でどれだけ早く姿勢を立て直せるか](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/?lang=ja)。Go2の着地条件を固定して関節ゲインを調整します。ランキングに参加するには、評価済みのJSONファイルをGitHubのユーザー名で保存し、[提出先](web/landing-entries)に追加してプルリクエストを送ります。マージ後に公開記録が更新されます。
 - [建物自身の影と冷房負荷の関係](https://mosslandopendevs.github.io/physical-sim-lab/solar/?lang=ja)や[前室の扉を開けたときの気流の変化](https://mosslandopendevs.github.io/physical-sim-lab/door/?lang=ja)も比較できます。
 
-[一括ダウンロード](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip)にはCSVファイル12個と学習済みの重みファイル5個が含まれます。全16,605行には同じ条件での反復試行が含まれます。実機での校正は行っていません。建物モデルは教育用の例であり、設備設計や安全性の判定には使用できません。外部ビューアで開く実験には、リンク先の表示設定が適用されます。
+[FR3データの一括ダウンロード](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip)にはCSVファイル12個と学習済みの重みファイル5個が含まれます。全16,605行には同じ条件での反復試行が含まれます。実機での校正は行っていません。建物モデルは教育用の例であり、設備設計や安全性の判定には使用できません。外部ビューアで開く実験には、リンク先の表示設定が適用されます。
 
 [再現手順](docs/insertion.md#reproduce) · [データの構成](docs/fr3-data.md) · [全実験の解説とソース](README.md#run-the-3d-demos)

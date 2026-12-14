@@ -39,10 +39,17 @@ export function validateEntry(entry) {
 }
 
 export async function createLanding(bytes, entry) {
+  return createLandingProbe(bytes, entry, protocol);
+}
+
+// The official entry point above never accepts a user-supplied launch.
+export async function createLandingProbe(bytes, entry, {height,rollDeg}) {
   validateEntry(entry);
+  if (!(Number.isFinite(height) && height>=0.36 && height<=0.80 &&
+    Number.isFinite(rollDeg) && Math.abs(rollDeg)<=32)) throw new RangeError("Invalid launch pose");
   let axes;
   const trial = await createRehearsal(bytes,"landing",{
-    initialPose:protocol,
+    initialPose:{height,rollDeg},
     controller({model,data}) {
       axes ??= Array.from({length:model.nu},(_,index)=>{
         const joint=model.actuator_trnid[2*index];
@@ -69,7 +76,7 @@ export async function createLanding(bytes, entry) {
     const held=stableStart!==undefined ? (index-stableStart)*protocol.step : 0;
     const complete=index===Math.round(protocol.duration/protocol.step);
     const valid=complete && !fallen && held+1e-9>=protocol.hold;
-    metrics={time:index*protocol.step,support:observation.support,tilt,held,fallen,complete,
+    metrics={time:index*protocol.step,support:observation.support,feet:observation.feet,tilt,held,fallen,complete,
       score:valid?stableStart*protocol.step:null,
       failure: complete&&!valid ? (fallen?"Non-foot floor contact":"No stable finish") : null};
   }

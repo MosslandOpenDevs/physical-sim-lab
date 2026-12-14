@@ -1,0 +1,59 @@
+#compare h2 {font-size:18px;letter-spacing:-.02em}
+.viewport {height:clamp(220px,19vw,288px);background:#142430;cursor:grab}
+.verdict {margin-left:auto;font-size:14px;color:var(--tone)}
+.controls label {display:flex;align-items:center;gap:8px}
+#difference {font:600 16px/1.4 system-ui;color:var(--ink);margin-left:16px}
+.tracks {padding:10px 16px 0}
+.track {display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:8px;line-height:18px;color:var(--mute);font-size:12px}
+.track canvas {height:18px;cursor:crosshair}
+.track canvas:focus-visible {outline:2px solid var(--tone)}
+#clock {min-width:72px}
+#scrub {min-height:24px}
+#compare dd {font-size:clamp(15px,1.5vw,21px)}
+.transport p,#reading,#map p {margin:11px 0 0;font-size:14px}
+#tally {display:flex;gap:8px 19px;margin:18px 0;flex-wrap:wrap;font-size:14px}
+#tally span::before {content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:var(--chip)}
+#tally b {margin-left:6px;font-variant-numeric:tabular-nums}
+.gridbox {overflow:auto;padding:4px 4px 6px}
+#grid {display:grid;gap:2px;align-items:center;grid-template-columns:34px repeat(var(--cols),minmax(0,1fr));min-width:1050px}
+#grid.zoomed {min-width:0}
+#grid span {font:12px/1.7 ui-monospace,monospace;color:var(--mute)}
+#grid .tick {display:flex;justify-content:center}
+#grid .cell {background:var(--chip);height:27px;color:#0a2029;padding:0;border:0;font:700 11px system-ui;border-radius:2px}
+#grid .cell:is([aria-pressed=true],:hover,:focus-visible) {outline:2px solid var(--ink);outline-offset:1px;position:relative;z-index:2}
+[data-code="fasterA"] {--chip:#62d7c6}
+[data-code="fasterB"] {--chip:#ffb471}
+[data-code="onlyA"] {--chip:#39aeaa}
+[data-code="onlyB"] {--chip:#e88b3e}
+[data-code="tie"] {--chip:#c8d6e1}
+[data-code="neither"] {--chip:#cb91ae}
+#grid [data-code="neither"] {background-image:repeating-linear-gradient(45deg,transparent 0 4px,#3d112b38 4px 6px)}
+#reading {color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:900px) {
+  .tracks {padding-inline:10px}
+  #difference {margin-left:0;font-size:14px}
+  #compare {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .viewport {height:clamp(136px,34vw,226px)}
+}
+@media(max-width:620px){
+  #compare h2 {font-size:14px}
+  #compare .verdict {margin-left:0;flex-basis:100%;font-size:12px}
+  #compare .tag {padding:3px 6px}
+  #compare dl {padding:7px 8px 0;gap:3px;grid-template-columns:1fr}
+  #compare dl div {display:flex;align-items:center;justify-content:space-between;gap:4px}
+  #compare dt {font-size:11px}
+  #compare dd {font-size:12px;margin:0}
+  .track {grid-template-columns:50px 1fr;font-size:10px;gap:2px}
+  .events button {padding:5px;font-size:11px}
+  .controls label {gap:3px;font-size:12px}
+  #tally {font-size:12px;gap:5px 10px}
+  #scrub {flex-basis:100%;order:2}
+  .controls a {font-size:12px}
+  #grid.zoomed .cell {height:32px}
+}
+#compare.loading :is(.viewport,dl,.tracks){visibility:hidden}
+#compare {scroll-margin-top:12px}
+#collision[aria-pressed="true"] {color:var(--a);background:var(--tint);border-color:var(--a)}
+#map a {font-size:14px}
+#map .actions {flex-wrap:wrap}
+@media(max-width:620px) {#map .actions {margin-top:6px;gap:14px}}

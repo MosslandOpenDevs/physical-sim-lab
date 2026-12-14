@@ -4,7 +4,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 32 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Reproduce locally](#reproduce)
+**[Explore 33 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -84,6 +84,16 @@ A hold requires uninterrupted seating for the final 0.20 s. The 6,390 trials use
 
 We trained Flow five times on the same 183 corrections. Across 2,130 matched physical settings, **1,359 held with every seed**, 723 failed to hold with any seed and 48 changed outcome. Individual fits held in 1,363 to 1,406 settings. [Training variability protocol](docs/stress.md#repeat-the-training)
 
+## Go2 landing map
+
+[![Two articulated Go2 models at 1.800 s. Four feet are down on the left while the robot on the right has rolled over.](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?height=48&roll=31&frame=900)
+
+**Does the winning controller stay ahead?** At [40 cm and 8°](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?height=40&roll=8&frame=83), Damped PD stabilizes 20 ms earlier. At [40 cm and 28°](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?height=40&roll=28&frame=221), Reference PD leads by 38 ms. At [48 cm and 31°](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?height=48&roll=31&frame=803), only Reference PD recovers. Both stiffness and damping gains change between controllers.
+
+[Open the 780-cell map](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/#map) · [Download 1,560 run summaries](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [See the protocol and full replay](docs/go2-recovery.md)
+
+Choose any cell to recompute both landings. Select a foot contact band to seek both views, inspect the physics shapes or download all 3,002 samples from the pair. The [public challenge](#go2-landing-challenge) retains its fixed release pose.
+
 ## Research data
 
 [Browse 12 CSV tables and five weight files](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Download the ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/SHA256SUMS) · [Data card](docs/fr3-data.md)
@@ -94,7 +104,7 @@ The archive contains 16,605 simulation rows. Several tables share physical condi
 
 [English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Display settings and link options](docs/display.md)
 
-The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 23 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 24 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
 
 | [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 | --- | --- |
@@ -131,6 +141,7 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 | [Go2 stair dynamics](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs-dynamics/) | Compare two foothold schedules with joint torques, gravity and contact at three riser heights. | [Model](web/public/robots/stairs-dynamics/model.js) | [Results](#go2-stair-dynamics) |
 | [FR3 contact insertion](https://mosslandopendevs.github.io/physical-sim-lab/robots/socket/) | Replay a physical plug and socket with four lateral offsets. | [Model](web/public/robots/socket/model.js) | [Results](#fr3-contact-insertion) |
 | [Humanoid cart delivery](https://mosslandopendevs.github.io/physical-sim-lab/robots/cart/) | Compare holding the lane and slowing and centering a loaded cart at a doorway. | [Model](web/public/robots/cart/model.js) | [Results](#humanoid-cart-delivery) |
+| [Go2 landing map](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/) | Compare foot contacts and recovery times across 780 matched release poses. | [Protocol](docs/go2-recovery.md) | [1,560 trials](web/public/robots/landing/recovery.csv) |
 | [Go2 landing challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/) | Tune, submit and compare controllers on a fixed drop-and-recovery task. | [Protocol](web/public/robots/landing/challenge.js) | [Entry guide](#go2-landing-challenge) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |

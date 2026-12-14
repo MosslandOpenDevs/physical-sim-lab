@@ -31,7 +31,7 @@ export async function createRehearsal(bytes, name, { controller, initialPose } =
   const floor = geom("floor");
   const cube = geom("parcel");
   const table = geom("table");
-  const feet = new Set(["FL","FR","RL","RR"].map(geom));
+  const feet = ["FL","FR","RL","RR"].map(geom);
   const home = Array.from(model.key_ctrl);
   const actuated = Array.from({ length:model.nu }, (_, axis) => {
     const joint=model.actuator_trnid[2*axis];
@@ -41,7 +41,7 @@ export async function createRehearsal(bytes, name, { controller, initialPose } =
 
   function readContacts() {
     const items=data.contact;
-    const support=new Set();
+    let mask=0;
     let bodyOnFloor = false;
     try {
       for (let i=0;i<items.size();i++) {
@@ -50,7 +50,8 @@ export async function createRehearsal(bytes, name, { controller, initialPose } =
           const [a,b]=contact.geom;
           if (go2) {
             const foot=a===floor?b:b===floor?a:-1;
-            if (feet.has(foot)) support.add(foot);
+            const slot=feet.indexOf(foot);
+            if (foot >= 0 && slot !== -1) mask |= 1 << slot;
             else if (foot >= 0) bodyOnFloor = true;
           } else if (a === cube || b === cube) {
             const other = a === cube ? b : a;
@@ -59,7 +60,7 @@ export async function createRehearsal(bytes, name, { controller, initialPose } =
         } finally { contact.delete(); }
       }
     } finally { items.delete(); }
-    return { support: support.size, bodyOnFloor };
+    return { support: (mask&1)+((mask>>1)&1)+((mask>>2)&1)+(mask>>3), feet:mask, bodyOnFloor };
   }
 
   function reset() {

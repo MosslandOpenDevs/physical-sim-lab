@@ -10,7 +10,7 @@ Open the [experiment catalog](https://mosslandopendevs.github.io/physical-sim-la
 
 Add `lang=en`, `lang=ko` or `lang=ja` and optionally `theme=dark` or `theme=light` to a page URL. Explicit settings replace the stored preferences. A link without these parameters uses the visitor's own choices. The microscope retains explicit display parameters in **Copy view link**. A [Japanese seed comparison](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1&lang=ja&theme=light) and the [same study in Korean](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1&lang=ko&theme=dark) use identical data.
 
-The controls cover all 23 hosted pages. A change updates labels, charts and accessible descriptions in place. The simulation camera, lighting, heatmap categories, input values and time axis stay fixed. Search accepts experiment names and descriptions in all three languages. CSV column names, JSON keys, controller identifiers, SI symbols and code stay consistent across languages. The eight links marked ↗ in the experiment grid open an external viewer with its own interface.
+The controls cover all 24 hosted pages. A change updates labels, charts and accessible descriptions in place. The simulation camera, lighting, heatmap categories, input values and time axis stay fixed. Search accepts experiment names and descriptions in all three languages. CSV column names, JSON keys, controller identifiers, SI symbols and code stay consistent across languages. The eight links marked ↗ in the experiment grid open an external viewer with its own interface.
 
 ## Maintain the translations
 
@@ -29,4 +29,4 @@ node web/run-contact-sweeps.js _site
 NODE_PATH="$pw/node_modules" node web/check-display.cjs http://127.0.0.1:8995/ "$pw/display"
 ```
 
-The check uses desktop Chrome and a 390 CSS pixel touch viewport. It opens 27 routes across 23 pages, changes languages and colors, checks heading scripts and page width, and verifies that select values survive a round trip. It also exercises localized search, Go2 form errors and evaluation, data filters, FR3 playback position and shared settings, the damper cutaway and the vestibule door. It saves three screenshots when given an output folder. These are desktop browser tests with emulated touch input. They do not establish performance on a physical phone.
+The check uses desktop Chrome and a 390 CSS pixel touch viewport. It opens 28 routes across 24 pages, changes languages and colors, checks heading scripts and page width, and verifies that select values survive a round trip. It also exercises localized search, Go2 form errors and evaluation, data filters, FR3 playback position and shared settings, the damper cutaway and the vestibule door. It saves three screenshots when given an output folder. These are desktop browser tests with emulated touch input. They do not establish performance on a physical phone.

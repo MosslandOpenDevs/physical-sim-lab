@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go2 landing map · Mossland Lab</title>
+<script src="../../ui/boot.js"></script>
+<link rel="preload" as="script" href="../../ui/messages.js">
+<script defer src="../../ui/messages.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../../lab/lab.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="main.js"></script>
+<link rel="stylesheet" href="../../ui/theme.css">
+</head><body>
+<nav><a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
+<div><a href="../landing/">Go2 landing challenge</a><a href="#map">Recovery map</a><a href="#method">Method</a>
+<a href="../landing/recovery.csv" download>CSV ↓</a></div></nav>
+<main>
+<div class="title"><div><small>GO2 / 780 MATCHED LANDINGS</small><h1>Which controller recovers faster?</h1></div>
+<div class="actions"><button id="baseline">Challenge pose</button><button id="reverse">Rank reversal</button><button id="tip">Loss of balance</button><button id="link">Copy view link</button></div></div>
+<p id="note" role="status">Loading trial records…</p>
+<div class="actions controls"><label>Base height <select id="height"></select></label><label>Initial roll <select id="roll"></select></label>
+<strong id="difference"></strong><a href="#map">Change the drop ↓</a></div>
+<section id="compare"></section>
+<template id="run">
+<article><header><b class="tag"></b><h2></h2><span class="verdict"></span></header>
+<div class="viewport"></div>
+<dl><div><dt>Body tilt</dt><dd></dd></div><div><dt>Base height</dt><dd></dd></div><div><dt>Feet touching</dt><dd></dd></div></dl>
+<div class="tracks" role="group" aria-label="Foot contact timeline"></div>
+<div class="events"><button class="first" disabled></button><button class="settle" disabled></button></div></article>
+</template>
+<section class="transport">
+<div class="actions"><button id="play" disabled>Play</button>
+<select aria-label="Playback speed" id="speed"><option value="0.1">0.1×</option><option value="0.25" selected>0.25×</option><option value="1">1×</option></select>
+<output id="clock"></output><input id="scrub" type="range" min="0" max="1500" value="0" aria-label="Shared timeline" disabled>
+<button id="front">Front view</button><button id="orbit">Fit view</button><button id="collision" aria-pressed="false">Collision shapes</button><button id="trace" disabled>Download A/B traces</button></div>
+<p>Rings mark feet touching the floor. Each band shows one foot over three seconds. Select a band to inspect that instant in both views.</p>
+</section>
+<section id="map">
+<div class="title"><div><small>12 HEIGHTS / 65 ROLL ANGLES</small><h2>Which controller settles first?</h2></div>
+<div class="actions"><a href="#compare">View both robots ↑</a><button id="zoom">Zoom around selection</button></div></div>
+<div id="tally"></div>
+<div class="gridbox"><div id="grid"></div></div>
+<p id="reading" aria-live="polite"></p>
+<p>Rows give initial base height in cm. Columns give roll in degrees. Select a cell or use the arrow keys to move between conditions.</p>
+</section>
+<section id="method">
+<h2>Read the landing</h2>
+<p>The illustrated shell follows the simulated joints. Select Collision shapes to inspect the actual contact geometry.</p>
+<p>Each pair starts from the same pose with zero velocity. Height is the base coordinate above the floor, not the distance the feet fall. The two PD controllers use different stiffness and damping gains. This comparison cannot isolate the effect of damping alone.</p>
+<p>A successful run ends with at least 0.40 s of uninterrupted stability. All four feet must touch, the base must stay at least 16 cm high and body tilt must stay within 12°. The speed limits are 0.14 m/s and 0.55 rad/s. Any non-foot floor contact invalidates the run.</p>
+<p>The reported time starts at release and ends at the start of the final stable interval. These simulated trials do not affect public scores. The challenge always uses 40 cm and 8°.</p>
+<a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/go2-recovery.md">Protocol ↗</a>
+</section></main>
+</body></html>

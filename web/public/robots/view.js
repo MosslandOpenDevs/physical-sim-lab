@@ -21,7 +21,7 @@ const fixtureColors={
   cargo:"#f2a857",bay:"#34766b",plug:"#ffc36d",
 };
 
-export function createViewer(container,{track=false,focus}={}) {
+export function createViewer(container,{track=false,focus,landing}={}) {
   const renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.domElement.setAttribute("aria-label","Live MuJoCo scene");
@@ -38,6 +38,19 @@ export function createViewer(container,{track=false,focus}={}) {
   scene.add(grid);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(track?26:10,track?26:10),new THREE.MeshStandardMaterial({color:"#263c4c"}));
   floor.position.z=-0.012;scene.add(floor);
+  if (landing) {
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=THREE.PCFShadowMap;
+    light.castShadow=true;
+    light.shadow.mapSize.set(1024,1024);
+    Object.assign(light.shadow.camera,{left:-1.6,right:1.6,bottom:-1.6,top:1.6,near:0.1,far:9});
+    light.shadow.camera.updateProjectionMatrix();
+    light.shadow.normalBias=0.005;
+    floor.receiveShadow=true;
+    const rim=new THREE.DirectionalLight("#b8eaff",2.4);
+    rim.position.set(1,2,1);
+    scene.add(rim);
+  }
   const camera=new THREE.PerspectiveCamera(38,1,0.02,70);
   camera.up.set(0,0,1);
   camera.position.set(1.65,-2.15,1.28);
@@ -75,9 +88,30 @@ export function createViewer(container,{track=false,focus}={}) {
     if (type===types.mjGEOM_ELLIPSOID.value) return new THREE.SphereGeometry(1,24,16).scale(a,b,c);
     return null;
   }
+  let syncing=false,rig;
+  if (landing) orbit.addEventListener("change",()=>{
+    if (!syncing) landing.onOrbit?.(camera.position,orbit.target);
+  });
   return {
+    setOrbit(position,target) {
+      syncing=true;
+      camera.position.copy(position);
+      orbit.target.copy(target);
+      orbit.update();
+      syncing=false;
+      render();
+    },
+    setLandingView(front,high) {
+      orbit.target.set(0,0,high?0.39:0.22);
+      camera.position.set(...(front?[high?1.66:1.32,0,0.43]:high?[1.1,-1.31,0.71]:[0.69,-0.88,0.54]));
+      orbit.update();
+      render();
+    },
     load(rehearsal) {
-      for (const {mesh} of meshes) { mesh.geometry.dispose();mesh.material.dispose(); }
+      for (const {mesh,ring} of meshes) {
+        mesh.geometry.dispose();mesh.material.dispose();
+        if (ring) {ring.geometry.dispose();ring.material.dispose();}
+      }
       group.clear();
       const changedRobot=instance?.spec.robot!==rehearsal.spec.robot;
       instance=rehearsal;
@@ -104,6 +138,10 @@ export function createViewer(container,{track=false,focus}={}) {
         orbit.update();
       }
       const {model,mujoco,spec}=instance;
+      if (landing) {
+        rig?.dispose();
+        rig=landing.buildRig(scene,instance,landing.accent);
+      }
       meshes=[];
       for (let index=0;index<model.ngeom;index++) {
         const shape=geometry(model,mujoco.mjtGeom,index);
@@ -117,8 +155,19 @@ export function createViewer(container,{track=false,focus}={}) {
           mesh.material.opacity=0.47;
           mesh.material.depthWrite=false;
         }
+        let ring,foot;
+        if (landing) {
+          mesh.castShadow=true;
+          foot=["FL","FR","RL","RR"].indexOf(name);
+          mesh.material.color.set(foot>=0?landing.accent:shape.type==="CylinderGeometry"?"#4a7a91":"#c5dce7");
+          if (foot>=0) {
+            ring=new THREE.Mesh(new THREE.RingGeometry(0.037,0.052,48),
+              new THREE.MeshBasicMaterial({color:landing.accent,side:THREE.DoubleSide}));
+            group.add(ring);
+          }
+        }
         group.add(mesh);
-        meshes.push({mesh,index,name});
+        meshes.push({mesh,index,name,foot,ring});
       }
     },
     showGoal(position,blocked) {
@@ -152,7 +201,7 @@ export function createViewer(container,{track=false,focus}={}) {
         if (name.startsWith(prefix)) mesh.material.color.set(enabled?"#ee8876":fixtureColors[name]??"#64b5b8");
       }
     },
-    draw() {
+    draw(contactMask=0,collision=false) {
       if (!instance) return;
       if (track) {
         const next=new THREE.Vector3(instance.data.qpos[0],instance.data.qpos[1],0);
@@ -160,9 +209,16 @@ export function createViewer(container,{track=false,focus}={}) {
         orbit.target.sub(tracked).add(next);
         tracked.copy(next);
       }
+      rig?.draw(instance.data,contactMask,!collision);
       const {geom_xpos:points,geom_xmat:matrices}=instance.data;
-      for (const {mesh,index} of meshes) {
+      for (const {mesh,index,foot,ring} of meshes) {
         mesh.position.fromArray(points,3*index);
+        if (rig) mesh.visible=collision;
+        if (ring) {
+          ring.position.set(mesh.position.x,mesh.position.y,0.001);
+          ring.visible=Boolean(contactMask & (1<<foot));
+          mesh.material.color.set(ring.visible?landing.accent:"#668199");
+        }
         const m=9*index;
         rotation.set(matrices[m],matrices[m+1],matrices[m+2],0,
           matrices[m+3],matrices[m+4],matrices[m+5],0,
