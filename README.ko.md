@@ -21,6 +21,12 @@
 2. 조건 지도에서 A나 B에 적용할 셀을 고르세요. 그래프를 누르면 그 순간의 삽입 깊이와 법선 하중을 확인할 수 있습니다.
 3. 화면 링크를 복사하거나 A/B 시계열을 내려받으세요. CSV 열 이름과 제어기 식별자는 언어와 관계없이 같습니다.
 
+## 좌우로 똑같이 어긋나도 결과가 다를까요?
+
+[−3.2 mm와 +3.2 mm를 나란히 재생해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ko&pair=3.2) 접촉 시정수가 20 ms일 때 삽입 깊이는 각각 **15.33 mm와 24.80 mm**입니다. 둘 다 안착에 실패했지만 한쪽은 중간에서 멈추고 다른 쪽은 중심을 벗어난 채 깊숙이 들어갔습니다.
+
+그래프를 드래그하면 두 오차의 크기가 함께 바뀝니다. [±2.0 mm에서 재시도 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ko&pair=2&bc=Continuous&measure=attempt)에서는 −방향만 두 번 다시 시도합니다. **50쌍 · CSV**를 누르면 양쪽 수치와 차이를 내려받을 수 있습니다. [휴대폰 비교 화면](docs/display/fr3-pairs-ko.webp)
+
 ## 착지 조건을 바꿔도 같은 제어기가 더 빠를까요?
 
 [![Go2 착지 1.8초 후 한쪽은 네 발로 서고 다른 쪽은 넘어진 장면](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ko)

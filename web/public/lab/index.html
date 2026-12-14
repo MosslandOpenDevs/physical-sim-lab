@@ -17,21 +17,39 @@
 <main>
 <div class="title"><div><small>FRANKA FR3 &nbsp; / &nbsp; CONTACT DYNAMICS</small>
 <h1>Insertion microscope</h1></div>
-<div class="actions"><button id="edge">0.1 mm boundary</button><button id="trade">Load trade-off</button><button id="retry">Test recovery</button><button id="share">Copy view link</button></div></div>
+<div class="actions"><button id="edge">0.1 mm boundary</button><button id="pair" aria-pressed="false" aria-controls="directions" hidden>Compare ± offsets</button><button id="trade">Load trade-off</button><button id="retry">Test recovery</button><button id="share">Copy view link</button></div></div>
 <p id="note" role="status">Loading trial records…</p>
+<section id="directions" aria-label="Opposite offsets" hidden>
+  <div class="actions">
+    <b id="magnitude"></b>
+    <select id="measure" aria-label="Measure for paired trials">
+      <option value="depthMm">Final depth</option><option value="peakN">Peak load</option>
+      <option value="lateralMm">Final lateral error</option><option value="attempt">Retry attempts</option>
+    </select>
+    <div class="pair-values"><span id="neg"></span><span id="pos"></span><span id="gap"></span></div>
+    <button id="negative">Compare −3.2 and −3.3 mm</button><button id="pairsCsv">50 pairs · CSV ↓</button>
+  </div>
+  <div class="profile">
+    <canvas id="profile" aria-hidden="true"></canvas>
+    <input type="range" id="magnitudeSlider" min="1" max="50" step="1" value="32" aria-label="Offset magnitude" aria-describedby="pairHint pairsSummary">
+  </div>
+  <div class="pair-notes"><span id="pairHint">Drag or use the arrow keys. Both trials use the same controller and time constant.</span>
+    <span id="pairsSummary"><span>Different outcomes</span> <b id="differenceCount"></b> · <span>Only one side seated</span> <b id="seatCount"></b></span>
+  </div>
+</section>
 <section id="compare"></section>
 <template id="card">
 <article>
 <header><b class="tag"></b><label>Offset <input class="offset" type="number" min="-5" max="5" step="0.1"> mm</label>
 <select class="tau"><option value="10">10 ms</option><option value="20">20 ms</option><option value="30">30 ms</option></select>
-<select class="policy"><option>Direct</option><option>Search</option><option>Continuous</option></select></header>
+<select class="policy"><option value="Direct">Direct</option><option value="Search">Search</option><option value="Continuous">Continuous</option></select></header>
 <div class="stage"><div class="viewport"></div><span class="result"></span><span class="scale">14 mm aperture</span><span class="phase"></span></div>
 <dl><div><dt>Tip depth</dt><dd></dd></div><div><dt>Lateral error</dt><dd></dd></div><div><dt>Normal load</dt><dd></dd></div></dl>
 <div class="events"><button class="first"></button><button class="peak"></button></div>
 </article>
 </template>
 <section class="transport">
-<div class="actions"><button id="play" disabled>Play</button><output id="clock"></output><input type="range" id="scrub" min="0" max="2000" step="1" value="2000" aria-label="Simulation time" disabled><button id="cut" aria-pressed="true">Cutaway</button><button id="home">Fit view</button></div>
+<div class="actions"><button id="play" disabled>Play</button><output id="clock"></output><input type="range" id="scrub" min="0" max="2000" step="1" value="2000" aria-label="Simulation time" disabled><button id="cut" aria-pressed="true">Cutaway</button><button id="home">Fit view</button><button id="stack" aria-pressed="false" aria-controls="compare">Stack views</button></div>
 <div class="plot-title"><b>Plug normal load · N</b><span>Click the chart to seek · <button id="figure" disabled>Save plot ↓</button></span></div>
 <canvas id="plot" height="126" aria-label="Normal load over four seconds. Use the replay slider to navigate."></canvas>
 </section>
@@ -39,7 +57,7 @@
 <div class="title"><div><small>303 CONDITIONS PER CONTROLLER</small><h2>Where does seating fail?</h2></div>
 <div class="actions"><label>Assign cell to <select id="target"><option>A</option><option selected>B</option></select></label>
 <button id="zoom" aria-pressed="false">Zoom ±0.5 mm</button>
-<select id="layer" aria-label="Map controller"><option>Direct</option><option>Search</option><option>Continuous</option></select></div></div>
+<select id="layer" aria-label="Map controller"><option value="Direct">Direct</option><option value="Search">Search</option><option value="Continuous">Continuous</option></select></div></div>
 <p id="summary"></p><div id="legend"></div><div id="heat"></div><div class="axis" id="axis"><span>−5 mm</span><span>−2.5</span><span>0</span><span>+2.5</span><span>+5 mm</span></div>
 <p id="hover">Choose a cell or use the arrow keys in the map. A and B select the destination.</p>
 </section>

@@ -4,6 +4,7 @@ import {summarizeTrace} from "./stress/metrics.js";
 import {setupPolicy} from "./feedback/panel.js";
 import {readTrials,classify} from "./feedback/data.js";
 import {createRunner} from "./runner.js";
+import {setupDirections} from "./directions.js";
 
 const id=name=>document.getElementById(name);
 const query=new URLSearchParams(location.search);
@@ -20,6 +21,12 @@ const settings=["a","b"].map((key,i)=>({
 }));
 let frame=/^\d+$/.test(query.get("frame"))?inRange(Number(query.get("frame")),0,last,last):last;
 let cutaway=query.get("cut")!=="0";
+function stack(enabled){
+  id("stack").setAttribute("aria-pressed",String(enabled));
+  id("compare").classList.toggle("stack",enabled);
+}
+stack(query.get("stack")==="1");
+id("stack").onclick=()=>stack(!id("compare").classList.contains("stack"));
 let camera=query.get("camera")?.split(",").map(Number);
 if(camera?.length!==3||!camera.every(Number.isFinite)||Math.hypot(...camera)<48||Math.hypot(...camera)>330) camera=null;
 let animation=null,previous=0,startFrame=0,runner,report,ready=false;
@@ -43,11 +50,16 @@ const panels=settings.map((selection,i)=>{
     input.addEventListener("change",()=>{
       if(!input.checkValidity()||!input.value){input.value=selection[key];return;}
       selection[key]=key==="controller"?input.value:Number(input.value);
+      if(directions?.active)directions.match(selection);
       refresh();
     });
   }
   return {selection,select,values:card.querySelectorAll("dd"),letter};
 });
+const directions=policy?null:setupDirections(query,settings,reset=>{
+  if(reset)frame=last;
+  refresh();
+},download);
 function panelParams(){
   const params=new URLSearchParams();
   for(const {selection,letter} of panels){
@@ -59,18 +71,21 @@ function panelParams(){
     params.set(key+"c",selection.controller);
   }
   policy?.params(params);
+  directions?.params(params);
   params.set("frame",frame);
   params.set("cut",Number(cutaway));
+  if(id("compare").classList.contains("stack"))params.set("stack","1");
   if(camera) params.set("camera",camera.map(x=>x.toFixed(4)).join(","));
   return params;
 }
 function renderMap(){
   if(policy)return policy.render();
+  directions.render(report.rows);
   const controller=id("layer").value;
   const trials=report.rows.filter(row=>row.controller===controller);
   const count=trials.filter(row=>row.state==="Seated").length;
   id("summary").textContent=controller+" seated in "+count+" of 303 conditions. Rows show contact time constants. Columns show lateral offset.";
-  const target=settings[id("target").selectedIndex];
+  const target=settings[directions.active?1:id("target").selectedIndex];
   const center=Math.max(-45,Math.min(45,Math.round(target.offset*10)));
   const lo=zoom?center-5:-50,hi=zoom?center+5:50;
   id("heat").replaceChildren();
@@ -90,6 +105,7 @@ function renderMap(){
     line.append(heading);
     for(const trial of trials.filter(row=>row.timeMs===timeMs&&row.offset*10>=lo&&row.offset*10<=hi)){
       const cell=document.createElement("button");
+      if(directions.active&&trial.offset===0)cell.disabled=true;
       cell.tabIndex=trial.offset===target.offset&&timeMs===target.timeMs?0:-1;
       cell.style.backgroundColor=colors[trial.state];
       cell.dataset.outcome=trial.state;
@@ -100,18 +116,27 @@ function renderMap(){
       cell.onpointerenter=()=>{id("hover").textContent=description;};
       cell.onfocus=cell.onpointerenter;
       cell.onkeydown=e=>{
-        const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:lo-hi-1,ArrowDown:hi-lo+1};
-        if(!(e.key in steps))return;
+        const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:lo-hi-1,ArrowDown:hi-lo+1,Home:lo-trial.offset*10,End:hi-trial.offset*10};
+        if(!Object.hasOwn(steps,e.key))return;
         e.preventDefault();
         const cells=[...id("heat").querySelectorAll("button")];
-        const next=cells[cells.indexOf(cell)+steps[e.key]];
+        const by=steps[e.key];
+        if(!by)return;
+        let next=cells[cells.indexOf(cell)+by];
+        if(next?.disabled){
+          const skip=(e.key==="Home"||e.key==="End")?-Math.sign(by):by;
+          next=cells[cells.indexOf(cell)+by+skip];
+        }
+        if(!["ArrowUp","ArrowDown"].includes(e.key)&&next?.parentElement!==line)return;
         if(next){cell.tabIndex=-1;next.tabIndex=0;next.focus();}
       };
       cell.classList.toggle("chosen",settings.some(item=>item.timeMs===timeMs&&item.offset===trial.offset&&item.controller===controller));
-      cell.onclick=()=>{
-        Object.assign(settings[id("target").selectedIndex],{timeMs,offset:trial.offset,controller});
+      cell.onclick=event=>{
+        if(directions.active)directions.match(trial);
+        else Object.assign(settings[id("target").selectedIndex],{timeMs,offset:trial.offset,controller});
         refresh();
-        id("compare").scrollIntoView();
+        if(event.detail===0)panels[directions.active?0:id("target").selectedIndex].select("offset").focus({preventScroll:true});
+        id(directions.active?"directions":"compare").scrollIntoView();
       };
       line.append(cell);
     }
@@ -307,6 +332,7 @@ if(!policy){
   };
   id("layer").onchange=id("target").onchange=()=>{if(report)renderMap();};
   function preset(offset,controller){
+    directions.clear();
     Object.assign(settings[0],{offset,timeMs:20,controller:"Direct"});
     Object.assign(settings[1],{offset:controller==="Direct"?3.3:offset,timeMs:20,controller});
     frame=last;
@@ -317,7 +343,7 @@ if(!policy){
   id("trade").onclick=()=>preset(2.1,"Search");
   document.addEventListener("keydown",e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches("input,select,button,a"))return;
-    if(["a","b"].includes(e.key.toLowerCase())){
+    if(!directions.active&&["a","b"].includes(e.key.toLowerCase())){
       id("target").value=e.key.toUpperCase();
       if(report)renderMap();
     }

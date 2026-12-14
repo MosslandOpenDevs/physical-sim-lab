@@ -1,5 +1,17 @@
 // English source → Korean, Japanese. Keep identifiers and exported data stable.
 window.MossMessages = {
+  "Stack views": ["위아래로 보기", "上下に並べる"],
+  "Compare ± offsets": ["좌우 오차 비교", "ずれの向きを比較"],
+  "Opposite offsets": ["크기가 같고 방향이 반대인 오차", "同じ幅で左右にずらした条件"],
+  "Measure for paired trials": ["좌우 비교 지표", "左右で比較する指標"],
+  "Final lateral error": ["최종 가로 오차", "終了時の横ずれ"],
+  "Compare −3.2 and −3.3 mm": ["−3.2와 −3.3 mm 비교", "−3.2 mm と −3.3 mm を比較"],
+  "50 pairs · CSV ↓": ["50쌍 · CSV ↓", "50組のCSV ↓"],
+  "Offset magnitude": ["좌우 오차의 크기", "ずれ幅の絶対値"],
+  "Drag or use the arrow keys. Both trials use the same controller and time constant.": ["그래프를 드래그하거나 방향키로 오차를 바꾸세요. 제어기와 시정수는 양쪽에 똑같이 적용됩니다.", "グラフをドラッグするか、矢印キーでずれ幅を変えられます。制御器と時定数は左右で共通です。"],
+  "Different outcomes": ["최종 판정이 다른 쌍", "判定が分かれた組"],
+  "Only one side seated": ["한쪽만 안착한 쌍", "片側だけ挿入できた組"],
+  "Choose any nonzero offset to replay both signs. The center cell has no opposite.": ["0이 아닌 칸을 선택하면 같은 크기의 좌우 오차를 함께 재생합니다. 가운데 칸은 오차가 0입니다.", "中央以外のマスを選ぶと、同じ幅で左右にずらした試行を同時に再生します。中央はずれがゼロです。"],
   "Lab navigation": ["실험실 메뉴", "実験室メニュー"],
   "Barista demo ↗": ["바리스타 데모 ↗", "バリスタのデモ ↗"],
   "Humanoid obstacle arena": ["휴머노이드 장애물 경주", "ヒューマノイドの障害物走"],

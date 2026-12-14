@@ -21,6 +21,12 @@
 2. 条件マップからAまたはBに適用する条件を選びます。グラフをクリックすると、その時点の挿入深さと法線荷重を確認できます。
 3. 表示中の実験へのリンクをコピーするか、AとBの時系列データをダウンロードします。CSVの列名と制御器の識別子は各言語で共通です。
 
+## 左右に同じ幅だけずらすと、結果も同じか
+
+[−3.2 mm と +3.2 mm の試行を並べて再生します。](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&pair=3.2)接触の時定数が20 msの場合、挿入深さはそれぞれ **15.33 mm と 24.80 mm** です。片方は途中で止まり、もう片方は深く入っても中心からずれたままです。どちらも完了条件を満たしません。
+
+グラフをドラッグすると、左右のずれ幅が一緒に変わります。[±2.0 mm で再試行回数を比べる](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&pair=2&bc=Continuous&measure=attempt)と、マイナス側だけが2回やり直しています。**50組のCSV** には両方の測定値とその差が入っています。[タブレット幅での表示例](docs/display/fr3-pairs-ja.webp)
+
 ## 着地条件が変わると、順位も変わるか
 
 [![落下開始から1.8秒後。左は4本の脚で立ち、右は転倒しています。](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ja)

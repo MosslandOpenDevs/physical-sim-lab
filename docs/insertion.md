@@ -8,6 +8,7 @@ A simulated seven-joint arm carries a 10 mm square plug toward a 14 mm square op
 
 - **Direct** uses inverse kinematics to precompute 81 joint targets on a straight approach. The arm holds until 0.25 s and advances over 2.5 s. The final pose is held for the rest of the four-second trial.
 - **Search** starts with that approach. A summed plug normal load above 5 N triggers withdrawal, a lateral shift and a probe. The two candidate shifts are −3.5 mm and +3.5 mm relative to the initial target, in that order. Each probe cycle uses 180 ms for withdrawal, 160 ms for translation and 380 ms for approach. The second probe depends on continuing load and the depth check in the [controller](../web/public/robots/socket/model.js). The withdrawal starts from a fixed path waypoint. That target change can introduce a load spike.
+- **Continuous** uses the same search order and starts withdrawal from the previous command. Its [303 recorded trials](../web/public/lab/feedback/continuous.csv) include the peak but omit event times. The browser computes those times from the replay.
 - The search rule uses simulated load and depth with no observation noise. It assumes the known approach axis and a single lateral error direction. It was designed on this geometry. The trial set has no independent train/test split.
 
 The experiment takes inspiration from the question of how contact feedback and exploration interact in [FINEST, Zhang et al.](https://arxiv.org/abs/2612.04960). The rule here is hand-written. The study does not reproduce the paper's learned policies, submillimeter clearances or hardware experiments.
@@ -19,6 +20,22 @@ Select **A** or **B**, choose the controller for the map and pick a cell. Press 
 The synchronized cameras show the collision geometry in socket coordinates. The arm inset shows the full pose. The cutaway hides one wall only in the renderer. The red marker is the world position of the strongest normal contact for a loaded step. Ticks on the right are spaced 1 mm apart. The **Final** badge always refers to the endpoint. The depth, lateral error and load update with the selected step.
 
 Click the plot, an event or the slider to move both trials. With focus outside controls, Space toggles playback and the left or right arrow steps by 2 ms. Hold Shift with an arrow to move 100 ms. **No contact** disables the contact shortcut. **Fit view** restores the camera. **Copy view link** encodes both offsets, time constants, controllers, camera, cutaway and frame. **Save plot** exports a PNG of both load histories. **Download A/B traces** exports JSON. The 303 map cells come from the committed summary. The two timelines are recomputed in the browser.
+
+## Opposite offsets
+
+[Compare ± offsets](https://mosslandopendevs.github.io/physical-sim-lab/lab/?pair=3.2) links controller and time constant across A and B. A is negative and B is positive. Drag across the profile, press the arrow keys on it or choose a nonzero map cell. While dragging, the profile previews recorded measurements. Releasing the slider loads both traces. The solid line represents A and the dashed line B. Shading indicates a different endpoint category. On narrow screens **Stack views** enlarges each view and restores the arm inset.
+
+Each slice contains 50 pairs at magnitudes from 0.1 to 5.0 mm. Zero has no opposite and is excluded. **50 pairs · CSV** includes the raw endpoints, peak load and retry count for both signs, plus signed differences B − A. The CSV and the shaded bands always describe complete trials, even when the replay is paused at first contact.
+
+| Direct time constant | Magnitudes with different categories | Pairs with a seat on only one side |
+| --- | --- | ---: |
+| 10 ms | 2.6 and 2.7 mm | 0 / 50 |
+| 20 ms | 2.9 through 3.2 mm | 0 / 50 |
+| 30 ms | 3.0 through 3.6 mm | 0 / 50 |
+
+At [±3.2 mm and 20 ms](https://mosslandopendevs.github.io/physical-sim-lab/lab/?pair=3.2) both first contacts occur at 1.864 s. A reaches 15.325 mm and B reaches 24.796 mm. The difference is 9.471 mm. The [negative boundary](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=-3.2&b=-3.3) changes from partial insertion to a 0.223 mm stall. The positive boundary goes from outside tolerance to a 0.544 mm stall.
+
+Search and Continuous seat on both sides for all 150 pairs each. For both controllers, 31 of 50 pairs at each time constant have different retry counts. [At ±2.0 mm](https://mosslandopendevs.github.io/physical-sim-lab/lab/?pair=2&bc=Continuous&measure=attempt) A retries twice and B never triggers. The arm poses and planned joint paths vary with signed target. The search order is fixed. This experiment does not isolate the cause of the asymmetry.
 
 ## Data dictionary
 
@@ -40,18 +57,22 @@ Browser traces use SI units. Each sample contains `time` in seconds, `q` in radi
 
 ## Reproduce
 
-From the repository root with Node.js 24 or later, npm and Python 3, run the following commands. Regeneration overwrites the two summary files and the SVG figure.
+From the repository root with Node.js 24 or later, npm and Python 3, run the following commands. Regeneration overwrites the signed sweeps and SVG figure. The audit alone is read-only.
 
 ```sh
 npm --prefix web ci
 node web/run-fr3-study.js
+node web/fr3-feedback.js continuous
 node web/plot-fr3-study.js
-node --test web/fr3-study.test.js
+node --test web/fr3-study.test.js web/fr3-pairs.test.js
+node web/audit-fr3-replay.js
 python3 scripts/build_cable_site.py _site
 python3 -m http.server 8995 --bind 127.0.0.1 --directory _site
 ```
 
 Open [the local experiment](http://127.0.0.1:8995/lab/). The saved sweep used Node.js 25.4.0, MuJoCo WASM 4.1.0, a 2 ms fixed step and [this binary](../web/public/robots/assets/fr3-socket.mjb). The SHA-256 is `d2ca3ec24362ff499f8b3f49a20ee2ad7b69107238df948d7e7cf008946e5ba9`. The [model builder](../scripts/build_open_robots.py) records the fixture geometry.
+
+The [exhaustive replay check](../web/audit-fr3-replay.js) runs all 909 trials with trace recording enabled. On the above runtime, maximum absolute differences from the committed endpoints were zero for tip depth, lateral error and peak load. It also checked outcome, retry count, first contact and peak timing against the traces, and compared event times to stored values where available. This verifies consistency within one simulator.
 
 For optional browser checks in a second shell, install Playwright outside the project. Use an installed Chrome executable via `CHROME_BIN` or install the matching Chromium build.
 
@@ -60,6 +81,7 @@ pw=$(mktemp -d)
 npm install --prefix "$pw" playwright@1.66.0
 "$pw/node_modules/.bin/playwright" install chromium
 NODE_PATH="$pw/node_modules" node web/check-lab.cjs http://127.0.0.1:8995/ "$pw/captures"
+NODE_PATH="$pw/node_modules" node web/check-pairs.cjs http://127.0.0.1:8995/ "$pw/captures"
 ```
 
 The check covers 390, 768 and 1440 CSS pixels, a touch-enabled phone viewport, condition selection, export, link restoration, a missing model, invalid URL parameters and the catalog. These are desktop browser checks. Physical phones and robot hardware remain untested.

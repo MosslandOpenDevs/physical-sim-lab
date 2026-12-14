@@ -97,3 +97,78 @@ pre{color:#a1b2c0;overflow:auto}
 .votes div{padding:8px 12px;display:grid;color:var(--mute);font-size:13px;background:linear-gradient(to right,#214b4e var(--share),#0d1c28 var(--share));border-radius:4px}
 .votes b{color:var(--ink);font:20px ui-monospace,monospace}
 @media(max-width:700px){.votes{grid-template-columns:repeat(3,minmax(0,1fr))}.votes div{font-size:11px;padding:6px}.replication{padding:12px}.controls a{margin:3px}}
+
+#pair[aria-pressed=true]{background:var(--tint);border-color:var(--a);color:var(--a)}
+#directions{background:var(--panel);border:1px solid var(--line);padding:12px 16px;border-radius:12px;margin-bottom:14px}
+#directions :is(button,select){padding:5px 8px;font-size:13px}
+#magnitude,.pair-values{font:15px/1.5 ui-monospace,monospace}
+.pair-values{display:flex;gap:10px 18px;flex-wrap:wrap;margin-right:auto}
+#neg{color:var(--a)}
+#pos{color:var(--b)}
+.pair-values :is(#neg,#pos)::before{content:"";display:inline-block;width:1em;border-bottom:3px solid;vertical-align:middle;margin-right:6px}
+.pair-values #pos::before{border-bottom-style:dashed}
+.profile{position:relative;margin:8px 0}
+#profile{height:90px}
+#magnitudeSlider{position:absolute;inset:0 18px 0 28px;opacity:0;width:calc(100% - 46px);margin:0;padding:0;height:100%;cursor:ew-resize;touch-action:pan-y}
+.profile:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+.pair-notes{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;color:var(--muted);font-size:13px}
+#pairsSummary>b{color:var(--ink);font-weight:600}
+#pairsSummary::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:color-mix(in srgb,var(--b) 20%,var(--panel));border:1px solid var(--b)}
+.row button:disabled{cursor:default;opacity:.3}
+@media(max-width:900px){
+  #directions{padding:10px}
+  #measure{margin-left:auto}
+  .pair-values{width:100%;gap:3px 10px;justify-content:space-between;font-size:12px}
+  #magnitude{font-size:14px}
+  #directions :is(button,select),.pair-notes{font-size:12px}
+  #directions .actions{gap:8px}
+  #profile{height:92px}
+  #pairsCsv{margin-left:auto}
+}
+
+/* Keep both cutaways in sight on a phone. Stacking restores the arm inset. */
+#stack{display:none}
+@media(max-width:900px){
+  #stack{display:inline-block}
+  #scrub{flex-basis:26%}
+  #stack[aria-pressed=true]{color:var(--a);border-color:var(--a);background:var(--tint)}
+  #compare:not(.stack){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #compare:not(.stack) article{display:flex;flex-direction:column}
+  #compare:not(.stack) .events{margin-top:auto}
+  #compare:not(.stack) .events button{flex:auto;padding:6px 4px}
+  #compare:not(.stack) header,.events{gap:6px}
+  #compare:not(.stack) .policy{flex:1}
+  #compare:not(.stack) dd{font-size:14px}
+  #compare:not(.stack) :is(.hold,.decision){font-size:12px}
+}
+@media(max-width:720px){
+  #compare:not(.stack) header{display:grid;grid-template-columns:min-content minmax(0,1fr);padding:8px}
+  #compare:not(.stack) header .tag{padding:4px 8px}
+  #compare:not(.stack) header label{grid-column:span 2;display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;white-space:nowrap}
+  #compare:not(.stack) header .offset{flex:auto;min-width:0;width:50px;font-size:16px;text-align:center}
+  #compare:not(.stack) header .tau{grid-column:span 2}
+  #compare:not(.stack) header .policy{grid-area:1/2;min-width:0}
+  #compare:not(.stack) header .decision{grid-column:span 2;margin:0}
+  #compare:not(.stack) .hold{margin:8px 8px 0;min-height:3em}
+  #compare:not(.stack) .stage .result{display:block;position:static;border-radius:0;font-size:11px;line-height:15px;padding:7px 4px;text-align:center}
+  #compare:not(.stack) .stage .phase{bottom:5px;right:6px;padding:2px 4px;background:#09141dd9;border-radius:3px}
+  #compare:not(.stack) .stage .scale{display:none}
+  #compare:not(.stack) .stage{display:flex;flex-direction:column-reverse}
+  #compare:not(.stack) .viewport{height:clamp(176px,48vw,245px)}
+  #compare:not(.stack) dl{grid-template-columns:1fr;gap:4px;padding:8px 8px 0}
+  #compare:not(.stack) dl>div{display:flex;justify-content:space-between;align-items:center;gap:3px}
+  #compare:not(.stack) dt{font-size:11px}
+  #compare:not(.stack) dd{margin:0;font-size:13px}
+  #compare:not(.stack) .events{padding:8px;display:grid}
+  #compare:not(.stack) .events button{font-size:12px}
+  #compare:not(.stack) select{padding:7px 4px}
+  #scrub{flex-basis:52%;min-height:32px}
+  #scrub~button{flex:auto}
+  .transport .actions{gap:8px}
+}
+@media(max-width:370px){
+  #compare:not(.stack) :is(.events,header,dl){padding:6px}
+  #compare:not(.stack) .stage .result{min-height:40px;padding:5px}
+  #compare:not(.stack) dl>div{display:block}
+  #compare:not(.stack) :is(select,.events button){font-size:11px}
+}

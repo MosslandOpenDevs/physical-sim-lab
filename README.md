@@ -38,6 +38,14 @@ Search increased peak load in **23 paired conditions** by more than 0.001 N. At 
 
 [Protocol and reproduction](docs/insertion.md) · [CSV](web/public/lab/study.csv) · [JSON with model hash](web/public/lab/study.json) · [Phone screenshot](docs/fr3-phone.png) · [Negative-offset boundary](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=-3.2&b=-3.3)
 
+### Does the direction of the offset matter?
+
+[Compare −3.2 and +3.2 mm](https://mosslandopendevs.github.io/physical-sim-lab/lab/?pair=3.2) at 20 ms. The two tips reach **15.33 mm and 24.80 mm**. Both miss the seating criteria. Drag the profile to change the magnitude on both sides, or switch to [retry count at ±2.0 mm](https://mosslandopendevs.github.io/physical-sim-lab/lab/?pair=2&bc=Continuous&measure=attempt). The negative trial takes two retries. The positive trial takes none.
+
+[![Signed offsets at 20 ms. The shaded band marks four pairs with different failure categories. The two linked cutaways show partial insertion and a deep but off-center plug.](docs/display/fr3-pairs-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?pair=3.2)
+
+Across 150 nonzero pairs, the Direct controller changed failure category in **13 pairs**. No pair changed from seated to failed. The [paired protocol](docs/insertion.md#opposite-offsets) explains how to download the two measurements and their difference. The starting arm pose also varies with the target.
+
 ### What caused the load spike?
 
 [Compare the two withdrawal commands](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.3&b=3.3&ac=Search&bc=Continuous&frame=933). Search starts withdrawal at a fixed waypoint. Continuous starts at the previous commanded waypoint. Both seated in all 303 trials. The median peak fell from 63.4 to 22.6 N. The largest increase was 0.0144 N or less. [Download the additional 303 trials](web/public/lab/feedback/continuous.csv).
@@ -116,7 +124,7 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 
 | Browser demo | What to watch | Source | Browser model or results |
 | --- | --- | --- | --- |
-| [FR3 insertion microscope](https://mosslandopendevs.github.io/physical-sim-lab/lab/) | Compare direct and contact-triggered insertion across 303 conditions per controller. | [Model](web/public/robots/socket/model.js) | [Protocol and data](docs/insertion.md) |
+| [FR3 insertion microscope](https://mosslandopendevs.github.io/physical-sim-lab/lab/) · [Opposite offsets](https://mosslandopendevs.github.io/physical-sim-lab/lab/?pair=3.2) | Compare 303 conditions per controller. Match the offset magnitude and vary its sign. | [Model](web/public/robots/socket/model.js) | [Protocol and data](docs/insertion.md) |
 | [FR3 contact policy test](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy) | Evaluate a fixed shift, affine regression and conditional flow matching on unseen offsets. | [Policy](web/public/lab/feedback/policy.js) | [Training and results](docs/feedback.md) |
 | [FR3 tilt and friction atlas](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress) | Change wrist tilt and friction. Inspect final hold, peak load and normal impulse. | [Sweep](web/run-fr3-stress.js) | [Protocol](docs/stress.md) |
 | [Single-cube drop](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/drop-test.xml) | A cube falls, contacts the floor and settles. | [USD](scenes/drop-test.usda) | [MJCF](scenes/drop-test.xml) |

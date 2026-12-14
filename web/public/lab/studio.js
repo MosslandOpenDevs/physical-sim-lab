@@ -48,6 +48,7 @@ export function studio(container,onOrbit){
     if(!w||!h)return;
     renderer.setViewport(0,0,w,h);
     renderer.render(scene,camera);
+    if(w<265)return;
     const size=Math.round(Math.min(h*.4,w*.24));
     renderer.setViewport(w-size-6,h-size-6,size,size);
     renderer.setScissor(w-size-6,h-size-6,size,size);
