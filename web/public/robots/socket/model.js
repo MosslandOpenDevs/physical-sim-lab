@@ -6,8 +6,8 @@ const dt=.002;
 const clip=(t,min,max)=>Math.min(max,Math.max(min,t));
 const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0);
 
-export async function createSocket(bytes,millimetres,{timeMs=20,search=false,record=false}={}) {
-  if (![10,20,30].includes(timeMs)) throw new Error("Unsupported contact time constant");
+export async function createSocket(bytes,millimetres,{timeMs=20,search=false,record=false,continuous=false,correct=null}={}) {
+  if (![10,15,20,25,30].includes(timeMs)) throw new Error("Unsupported contact time constant");
   const reference=await createReach(bytes);
   const {mujoco,model}=reference.freeView;
   const data=new mujoco.MjData(model);
@@ -18,24 +18,32 @@ export async function createSocket(bytes,millimetres,{timeMs=20,search=false,rec
     const name=mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM.value,i)??"";
     if(i===plug||name.startsWith("socket-wall-")) model.geom_solref[i*2]=timeMs/1000;
   }
-  // Precompute relative corrections. The controller observes load and depth only.
+  // The fixed search probes both sides. A supplied correction uses a single relative move.
   const paths=[plan.positions];
-  if(search){
+  if(search&&!correct){
     for(const delta of [-3.5,3.5]) paths.push(reference.planSocket((millimetres+delta)/1000).positions);
   }
   const trace=[];
+  let rewind,command,centroid,correction,observation;
   let step,peak,contactTime,peakTime,attempt,trigger,previousLoad,committed;
   function targetAt(time) {
     const normal=clip((time-.25)/2.5,0,1)*80;
     if (!search) return {position:normal,path:0};
-    if (!committed && previousLoad>5 && (trigger===null||time-trigger>=.72) && attempt<2) {
+    if (!committed && previousLoad>5 && (trigger===null||time-trigger>=.72) && attempt<(correct?1:2)) {
+      if(correct){
+        observation={centroidMm:centroid,loadN:previousLoad};
+        correction=correct({...observation});
+        if(!Number.isFinite(correction)||Math.abs(correction)>8) throw new Error("Invalid correction");
+        paths[1]=reference.planSocket((millimetres+correction)/1000).positions;
+      }
+      rewind=continuous?command:54;
       trigger=time;
       attempt++;
     }
     if (trigger===null) return {position:normal,path:0};
     const elapsed=time-trigger;
     // Unload above the rim, translate laterally, then advance to waypoint 58.
-    if(elapsed<.18) return {position:54-12*elapsed/.18,path:attempt-1};
+    if(elapsed<.18) return {position:rewind-(rewind-42)*elapsed/.18,path:attempt-1};
     if(elapsed<.34) return {position:42,path:attempt-1,blend:(elapsed-.18)/.16};
     if (elapsed<.72) return {position:42+16*(elapsed-.34)/.38,path:attempt};
     if(measure().depth>.004) committed=true;
@@ -57,7 +65,8 @@ export async function createSocket(bytes,millimetres,{timeMs=20,search=false,rec
     mujoco.mj_forward(model,data);
     step=peak=0;
     contactTime=peakTime=trigger=null;
-    attempt=previousLoad=0;
+    attempt=previousLoad=command=centroid=0;
+    observation=correction=null;
     committed=false;
     trace.length=0;
     if(record) trace.push({time:0,...measure(),load:0,point:null,q:Array.from(data.qpos),attempt});
@@ -66,6 +75,7 @@ export async function createSocket(bytes,millimetres,{timeMs=20,search=false,rec
     const end=Math.floor(Math.min(time,duration)/dt+1e-8);
     while(step<end){
       const {position,path,blend=0}=targetAt(step*dt);
+      command=position;
       const index=Math.floor(position);
       const a=paths[path][index],b=paths[path][Math.min(80,index+1)];
       for(let i=0;i<model.nu;i++){
@@ -77,7 +87,7 @@ export async function createSocket(bytes,millimetres,{timeMs=20,search=false,rec
       step++;
       if (!data.ncon&&!record&&!search) continue;
       const contacts=data.contact;
-      let total=0,strongest=0,point=null;
+      let total=0,moment=0,strongest=0,point=null;
       try {
         for (let i=0;i<contacts.size();i++){
           const contact=contacts.get(i);
@@ -86,6 +96,12 @@ export async function createSocket(bytes,millimetres,{timeMs=20,search=false,rec
             mujoco.mj_contactForce(model,data,i,force);
             const normal=force.GetView()[0];
             total+=normal;
+            if(correct&&attempt===0){
+              // Normal-load centroid along the plug's local X axis. No socket position enters this measurement.
+              for(let j=0;j<3;j++){
+                moment+=normal*(contact.pos[j]-data.geom_xpos[3*plug+j])*data.geom_xmat[9*plug+j*3];
+              }
+            }
             if(record&&normal>strongest){
               point=Array.from(contact.pos);
               strongest=normal;
@@ -95,6 +111,7 @@ export async function createSocket(bytes,millimetres,{timeMs=20,search=false,rec
       } finally {contacts.delete();}
       if (total>.05&&contactTime===null) contactTime=step*dt;
       if(total>peak) {peakTime=step*dt;peak=total;}
+      if(correct&&total>0)centroid=1000*moment/total;
       previousLoad=total;
       if(record){
         mujoco.mj_fwdPosition(model,data);
@@ -110,6 +127,7 @@ export async function createSocket(bytes,millimetres,{timeMs=20,search=false,rec
     mujoco.mj_fwdPosition(model,pose);
   }
   return {mujoco,model,data,trace,showFrame,replay:{...reference.lockedView,focus:plan.origin},focus:plan.origin,spec:{robot:"fr3"},reset,advanceTo,
+    feedback:()=>({observation,correction}),
     metrics(){
       const {depth,side,lateral}=measure();
       return {time:step*dt,depth,side,lateral,peak,contactTime,peakTime,attempt,seated:depth>=.024&&lateral<=.002};
