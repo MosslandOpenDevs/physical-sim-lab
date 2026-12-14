@@ -141,6 +141,37 @@
 </template>
 <div class="line"><p id="context"></p><button id="goPair">Replay a disagreement ↑</button></div>
 </div></section>
+<section id="weights">
+<div class="line heading">
+<div><small>02B / SAMPLING</small><h2>Does the terrain mix change the leader?</h2></div>
+<div class="buttons"><button id="saveWeights" disabled>Weighting CSV ↓</button><button id="copyWeights" disabled>Copy weighting link</button></div>
+</div>
+<div class="panel weightPanel">
+<div class="line context"><b id="weightCase"></b><span>All seven terrains, regardless of the matrix filter</span></div>
+<p>Compare support rates in percentage points (B minus A). Giving each terrain equal weight gives the four slope placements as much influence as the 1,140 slab placements.</p>
+<div class="weightGrid">
+<div>
+<div class="line"><h3>Support rate by terrain</h3><span id="weightSize"></span></div>
+<div class="weightAxis"><span>Terrain · pairs</span><span>A←0→B</span><span id="weightUnit">B − A · pp</span></div>
+<div id="weightRows"></div>
+<p>Each row uses the same scale. Positive values favor B. A tie contributes zero.</p>
+</div>
+<div>
+<div class="weightSummary" aria-live="polite" aria-atomic="true">
+<div><h3>Equal weight per placement</h3><strong id="bySite"></strong><span id="fullSite"></span></div>
+<div><h3>Equal weight per terrain</h3><strong id="byTerrain"></strong><span id="fullTerrain"></span></div>
+</div>
+<div class="line weightList"><h3>Leave out one load draw</h3><span id="weightChoice"></span></div>
+<p>Each button removes that draw at every placement. Its letter shows who leads with equal terrain weights. A diamond marks a reversal from the full set.</p>
+<div id="weightCuts"></div>
+<div class="line" id="weightActions"><button id="weightReset">Use all draws</button><button id="weightFlip">Find a reversal</button><button id="weightReplay">Replay omitted pair ↑</button></div>
+<p id="weightExample"></p>
+</div>
+</div>
+<div class="line weightNote"><p>Reversals after leaving out one draw at a time</p><b id="weightCounts"></b></div>
+<p>This checks how much individual draws affect the result. The 48 estimates share most of their data.</p>
+</div>
+</section>
 <section id="exception">
 <div class="line heading">
 <div><small>03 / NATIVE AND WEB</small><h2>One verdict changed in replay</h2></div>

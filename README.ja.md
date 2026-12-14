@@ -133,6 +133,10 @@
   <img alt="判定が分かれたのは最終時点だけで比べると1,740組、過半数を求めると301組、全21回での支持を求めると4,554組です。" src="docs/g1-clocks-ja-light.svg">
 </picture>
 
+**[地形の重み付けで順位は変わるでしょうか。](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja#weights)** 600 msの時点で、足の位置と向きの組み合わせを1通りずつ同じ重みで数えると、Bの成功率が0.0676ポイント上回ります。7種類の地形に同じ重みを付けると、今度はAが0.1017ポイント上回ります。斜面で試したのはわずか4通りです。[すべての配置で荷重条件45を除く](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&omitDraw=45#weights)と、再びBが上回ります。[除いた条件を18°の斜面で再生](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&site=2584&d=45&omitDraw=45#stage) · [計算方法](docs/g1-clocks.md#what-happens-if-every-terrain-has-the-same-influence)
+
+[![地形別の成功率の差と48通りの荷重条件。地形ごとに同じ重みを付けた場合、600 msの判定で唯一順位が逆転する45番に◇が付きます。](docs/display/g1-weights-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&theme=light&omitDraw=45#weights)
+
 7通りの設定で計算した869,568件のうち、[ネイティブ版MuJoCoとNodeの最終判定が分かれた1件](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&auditMs=515.5#exception)を開き、**このブラウザー**を選んで手元での再計算結果と比べてください。[丸めの実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&probeMs=34&neighbour=-1#precision)では、この1件でトルク計算に使う値を一度だけ変え、どの時刻に判定が変わるかを調べました。仮想荷重をかけた片足首のモデルで、実機の歩行安定性は評価できません。
 
 [刻み幅と制御周期](docs/display/g1-timing-ja.webp) · [接触点の比較](docs/display/g1-exception-ja.webp) · [丸め実験の画面](docs/display/g1-precision-ja.webp) · [48通りの荷重](docs/display/g1-loads-ja.webp) · [実験方法と再現手順](docs/g1-clocks.md)

@@ -82,6 +82,57 @@ A leads at nine instants and B at twelve. These are different definitions of suc
 
 [Opening row in the library](https://raw.githubusercontent.com/MosslandOpenDevs/physical-sim-lab/main/docs/display/library-clocks-en.webp) · [Timing matrix](https://raw.githubusercontent.com/MosslandOpenDevs/physical-sim-lab/main/docs/display/g1-timing-en.webp) · [Load map](https://raw.githubusercontent.com/MosslandOpenDevs/physical-sim-lab/main/docs/display/g1-loads-en.webp) · [Phone layout](https://raw.githubusercontent.com/MosslandOpenDevs/physical-sim-lab/main/docs/display/g1-clocks-ko-phone.webp)
 
+### What happens if every terrain has the same influence?
+
+[Compare weighting rules](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/#weights) · [Omit draw 45](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?omitDraw=45#weights) · [Replay that draw on the slope](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?site=2584&d=45&omitDraw=45#stage)
+
+The primary comparison counts every placement equally. Each placement is a position and yaw tested under the same 48 draws. A follow-up asks what happens when each of the seven terrains receives one seventh of the weight. This panel always uses all seven, regardless of the matrix filter. It uses the selected A, B and support rule. The physics and previously recorded drops stay fixed.
+
+For a terrain, subtract the number of A-only passes from the B-only count, divide by the number of pairs and multiply by 100. The result is the difference in **percentage points**, positive when B passes more often. The placement result pools counts before division. The terrain result averages the seven differences. Here A and B both integrate every 0.25 ms. A updates torque every 2 ms and B every 0.25 ms.
+
+| Observation | Matched pairs | Equal weight per placement | Equal weight per terrain |
+|---|---:|---:|---:|
+| [598 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?value=598#weights) | 124,224 | −0.04025 | +0.06786 |
+| [600 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?value=600#weights) | 124,224 | +0.06762 | −0.10171 |
+| [600 ms without draw 45](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?omitDraw=45#weights) | 121,636 | +0.06248 | +0.04292 |
+
+The two ways of weighting led to opposite rankings at 10 of 21 instants. The 18° slope has four placements, all yaw variants of one centre, compared with 1,140 on offset slabs. At 600 ms the slope alone has four A-only and one B-only passes in 192 pairs. Removing draw 45 drops two of the A-only passes. The slope contribution to the seven-terrain mean changes from −1.5625 / 7 to approximately −0.5319 / 7 percentage points.
+
+[![The diamond marks draw 45. The panel shows the comparison after removing the same draw at every placement.](display/g1-weights-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?omitDraw=45#weights)
+
+Each button removes the same draw at every placement, leaving 47 per placement. At 600 ms, draw 45 was the only removal that reversed the equal-terrain ranking. No removal reversed the placement ranking. At the [11-of-21 criterion](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?rule=votes&value=11&omitDraw=43#weights), draw 43 reverses the equal-terrain result. Ties count as ties. The 48 recalculations overlap, so their range describes sensitivity to these draws. Neither weighting represents a measured distribution of real footfalls.
+
+**Replay omitted pair** shows an original disagreement from the excluded draw. We choose the terrain with a disagreement and the largest absolute change in its own rate difference, breaking ties by terrain order and then lowest site ID. The selected draw only affects this panel. **Weighting CSV** exports 343 rows for the selected settings and rule, covering all seven terrains for the full set and all 48 omissions. The blank omitted-draw field denotes the full set. The two aggregate means repeat across seven rows. The example site belongs to the omitted column.
+
+To reproduce the 600 ms check, run the following in the extracted [timing archive](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/data/g1-clocks.zip) with Python 3. It reads the recorded masks directly.
+
+```python
+import csv, gzip
+from fractions import Fraction
+from collections import defaultdict
+
+with gzip.open("windows.bin.gz", "rb") as stream:
+    flags = stream.read()
+sites = defaultdict(list)
+with open("placements.csv", newline="") as stream:
+    for row in csv.DictReader(stream):
+        if row["a"] == "6":
+            sites[row["terrain"]].append(int(row["site"]))
+
+def passed(mode, site, draw):
+    return flags[((mode * 2588 + site) * 48 + draw) * 21 + 20] == 0
+
+for omit in (None, 45):
+    draws = [d for d in range(48) if d != omit]
+    groups = []
+    for ids in sites.values():
+        net = sum(passed(5, s, d) - passed(6, s, d) for s in ids for d in draws)
+        groups.append((net, len(ids) * len(draws)))
+    placement = Fraction(sum(k for k, n in groups), sum(n for k, n in groups))
+    terrain = sum(Fraction(k, n) for k, n in groups) / len(groups)
+    print(omit, float(100 * placement), float(100 * terrain))
+```
+
 ## Native and web replay
 
 For each runtime we recomputed all 869,568 runs, compared all 14 final fields and checked 18,260,928 time-specific masks. For draw 0 at every placement and setting, we also checked frame counts, peak force and held commands on the complete traces. That subset contains 18,116 traces with 22,533,716 frames. The reference is the native run on Apple silicon. A match in masks does not require bitwise agreement in coordinates.

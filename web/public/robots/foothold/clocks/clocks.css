@@ -303,3 +303,67 @@ html body #loads .loadGrid button:is(:hover,[aria-pressed=true]){outline:2px sol
 @media(max-width:594px){
   #ulpTime{width:calc(100% - 54px);margin-inline:28px 26px}
 }
+
+/* Leave the same load out across all seven terrains. Letters and diamonds
+   identify the leader and changes even without the two series colors. */
+#weights [data-lead="A"]{--winner:var(--a)}
+#weights [data-lead="B"]{--winner:var(--b)}
+#weights [data-lead="="]{--winner:var(--muted)}
+.weightGrid{display:grid;grid-template-columns:1fr 1.16fr;gap:3%;margin-top:20px}
+.weightGrid>div{min-width:0}
+.weightAxis,#weightRows>div{display:grid;align-items:center;grid-template-columns:31% 1fr minmax(111px,29%);gap:10px}
+.weightAxis{margin-top:11px;font-size:13px;color:var(--muted)}
+.weightAxis span:nth-child(2){text-align:center}
+.weightAxis span:last-child,#weightRows b{text-align:right}
+#weightRows>div{border-top:1px solid var(--line);font-size:14px;min-height:43px;padding-block:5px}
+#weightRows{margin:6px 0 10px}
+#weightRows i{display:block;position:relative;background:var(--surface);height:18px;border-radius:3px}
+#weightRows i:after{content:"";position:absolute;left:50%;width:1px;top:-3px;bottom:-3px;background:var(--muted)}
+#weightRows i i{position:absolute;left:50%;background:var(--winner)}
+#weightRows [data-lead="A"] i i{left:auto;right:50%}
+#weightRows b,.weightSummary strong{color:var(--winner)}
+.weightSummary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.weightSummary>div{padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.weightSummary h3{font-size:15px}
+.weightSummary strong{display:block;font-size:clamp(20px,1.9vw,30px);line-height:1.25;letter-spacing:-.02em;margin-block:6px}
+.weightSummary span,#weightSize{color:var(--muted);font-size:13px}
+.weightList{margin:15px 0 5px}
+#weightChoice{font-weight:650;color:var(--aux)}
+#weightCuts{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-block:12px}
+#weightCuts button{padding:2px 0;display:grid;justify-items:center;gap:1px;line-height:1.2}
+#weightCuts span{color:var(--muted);font-size:12px}
+#weightCuts b{font-size:14px;color:var(--winner)}
+#weightCuts [data-flip=true]{border-color:var(--aux)}
+#weightCuts [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--aux);border-color:var(--aux)}
+#weightExample:not(:empty){margin-top:6px}
+.weightNote{margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}
+#weightCounts{font-size:14px}
+#weights:lang(ja) .weightSummary strong{font-size:clamp(17px,1.55vw,25px)}
+#weights:lang(ja) #weightRows b{font-size:13px}
+@media(max-width:1130px){
+  #weightCuts{grid-template-columns:repeat(8,1fr)}
+  .weightAxis,#weightRows>div{grid-template-columns:34% 1fr 130px}
+}
+@media(max-width:960px){
+  .weightGrid{grid-template-columns:1fr;gap:19px}
+  #weightCuts{grid-template-columns:repeat(12,1fr)}
+}
+@media(max-width:630px){
+  .weightGrid{margin-top:14px}
+  .weightSummary{gap:6px}
+  .weightSummary>div{padding:10px}
+  .weightSummary h3{font-size:14px}
+  .weightSummary strong{font-size:17px}
+  #weightCuts{grid-template-columns:repeat(8,1fr)}
+  #weightCuts button{min-height:42px}
+  .weightAxis,#weightRows>div{grid-template-columns:35% 1fr 104px;gap:5px;font-size:13px}
+  #weights:lang(ja) :is(.weightAxis,#weightRows>div){grid-template-columns:37% 1fr 97px}
+  #weights:lang(ja) .weightSummary strong{font-size:15px}
+}
+@media(max-width:390px){
+  #weightCuts{grid-template-columns:repeat(6,1fr)}
+  .weightSummary{grid-template-columns:1fr}
+  .weightSummary>div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:3px 5px}
+  .weightSummary strong{margin-block:0}
+  .weightSummary span{width:100%}
+}

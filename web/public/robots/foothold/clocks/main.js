@@ -8,6 +8,7 @@ import {$,text,one,options,twin,point,pressed} from "../widgets.js";
 import {study,periods,order,times,speeds,spans,metrics,setting,opening,drift,counter,parsed,query,
   snap,stride,rowOf,nativeWindow,prepareStudy,record,clockCSV,request} from "./study.js";
 import {population} from "./pairs.js";
+import {weightPanel} from "./weight-panel.js";
 import {loadMap} from "./loads.js";
 import {precision} from "./precision.js";
 import {exception} from "./exception.js";
@@ -39,6 +40,7 @@ async function setup(){
     return parts;
   });
   const samples=population(data,()=>v,choose);
+  const weights=weightPanel(data,choose,current);
   const loads=loadMap(data,()=>v,choose);
   const probe=precision(data,()=>v,current,share);
   const diagnostic=exception(data,run,()=>v,choose,current,share);
@@ -163,7 +165,7 @@ async function setup(){
     text("lead",lead());
     for(const [preset,id] of [[opening,"intro"],[counter,"reverse"],[drift,"slip"]])pressed($(id),seq(v)===seq(preset));
     for(const [i,mode] of modes(v).entries())verdict(sides[i],mode,runs?.[i].windows);
-    samples.show(v,p);loads.show(v);diagnostic.show();probe.show();enabled();render();
+    samples.show(v,p);weights(v);loads.show(v);diagnostic.show();probe.show();enabled();render();
     const rect=one(sides[0].el,".picture").getBoundingClientRect();
     $("quick").style.top=(rect.y+rect.height/2-$("twins").getBoundingClientRect().y)+"px";
   }
@@ -300,7 +302,7 @@ async function setup(){
   $("stage").dataset.loaded=study;
   const hash=location.hash.slice(1);
   if(["precision","check","reproduce"].includes(hash))await Promise.all([auditReady,probeReady]);
-  if(["sample","grid","effect","exception","precision","check","stage","reproduce"].includes(hash))$(hash).scrollIntoView();
+  if(["sample","grid","effect","weights","exception","precision","check","stage","reproduce"].includes(hash))$(hash).scrollIntoView();
 }
 setup().catch(error=>{
   console.error(error);

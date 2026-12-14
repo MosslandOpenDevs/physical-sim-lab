@@ -20,7 +20,7 @@ export const stride=v=>Math.max(periods[v.a][0],periods[v.b][0])/1000;
 export const snap=(v,t)=>Math.max(0,Math.min(600,Math.round(t/stride(v))*stride(v)));
 export const speeds=[.005,.01,.025,.05,.125,.25,.5,1];
 export const spans={tail:"Last 40 ms",whole:"Full drop",touch:"First impact"};
-export const opening=Object.freeze({site:1879,d:13,a:6,b:5,rule:"time",value:600,terrain:"all",
+export const opening=Object.freeze({site:1879,d:13,a:6,b:5,rule:"time",value:600,terrain:"all",omitDraw:-1,
   ms:600,metric:"support",span:"tail",rate:.01,camera:null,view:"motion",auditMs:600,auditRange:"tail",runtime:"node",probeMs:34,neighbour:-1});
 export const drift=Object.freeze({...opening,site:13,d:23,metric:"maximum",span:"whole",rate:.125});
 export const counter=Object.freeze({...opening,site:343,d:24});
@@ -30,7 +30,7 @@ export function parsed(q){
     terrain:["all",...Object.keys(terrainName)],view:["motion","contact"]})){
     if(list.includes(q.get(k)))v[k]=q.get(k);
   }
-  for(const [k,max] of [["a",6],["b",6],["site",nSites-1],["d",nDraws-1]]){
+  for(const [k,max] of [["a",6],["b",6],["site",nSites-1],["d",nDraws-1],["omitDraw",nDraws-1]]){
     const val=q.get(k);
     if(/^\d{1,4}$/.test(val)&&+val<=max)v[k]=+val;
   }
@@ -57,7 +57,7 @@ export function parsed(q){
 }
 export function query(v){
   const q=new URLSearchParams();
-  for(const k of Object.keys(opening))if(v[k]!=null)q.set(k,v[k]);
+  for(const k of Object.keys(opening))if(v[k]!=null&&(k!=="omitDraw"||v[k]>=0))q.set(k,v[k]);
   return q;
 }
 export function prepareStudy(data,info,flags){

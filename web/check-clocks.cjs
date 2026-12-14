@@ -33,7 +33,7 @@ async function exercise(browser,width,lang,theme){
   };
   const noOverflow=()=>page.evaluate(()=>{
     if(document.documentElement.scrollWidth>innerWidth+1)throw new Error("Page overflow "+document.documentElement.scrollWidth);
-    for(const id of ["matrix","loads","tiles","margins","planes","ulpPairs","ulpControls"]){
+    for(const id of ["matrix","loads","tiles","margins","weightRows","weightCuts","planes","ulpPairs","ulpControls"]){
       const box=document.getElementById(id);
       if(box.scrollWidth>box.clientWidth+3)throw new Error("Overflow in "+id);
     }
@@ -74,7 +74,30 @@ async function exercise(browser,width,lang,theme){
     assert.equal(await $('#margins button[data-value="600"]').getAttribute("data-net"),"84");
     assert.ok(await $("#loads button").evaluateAll(nodes=>new Set(nodes.map(n=>getComputedStyle(n).backgroundColor)).size>3));
     await shot("clocks",null,"#grid");
-    await shot("timing","#grid","#exception");
+    await shot("timing","#grid","#weights");
+    assert.equal(await $("#weightCuts button").count(),48);
+    assert.equal(await $('#weightCuts [data-flip="true"]').count(),1);
+    assert.match(await text("bySite"),/B\s+\+0\.0676/);
+    assert.match(await text("byTerrain"),/A\s+−0\.1017/);
+    await click("#weightFlip");
+    assert.equal(data("omitDraw"),"45");
+    assert.equal(await text("weightSize"),"121,636");
+    assert.match(await text("byTerrain"),/B\s+\+0\.0429/);
+    assert.equal(await $('#weightCuts button[aria-pressed="true"]').getAttribute("data-draw"),"45");
+    assert.equal(await text("changes"),"1,740");
+    await noOverflow();
+    await shot("weights","#weights","#exception");
+    const weights=(await save("saveWeights","csv")).toString().trimEnd().split("\n");
+    assert.equal(weights.length,344);
+    assert.ok(weights.find(line=>line.startsWith("6,5,time,600,45,ramp,4,188,2,1,")));
+    await click("#weightReplay");await ready();
+    assert.equal(await value("site"),"2584");assert.equal(await value("draw"),"45");
+    await page.reload();await ready();
+    assert.match(await text("byTerrain"),/B\s+\+0\.0429/);
+    assert.equal(await value("site"),"2584");
+    await click("#weightReset");
+    assert.equal(data("omitDraw"),null);
+    await click("#intro");await ready();
     await shot("exception","#exception","#precision");
     await shot("precision","#precision","#check");
     await shot("loads","#check","#reproduce");
@@ -90,6 +113,7 @@ async function exercise(browser,width,lang,theme){
     assert.equal(await value("scrub"),"598");
     assert.equal(await $('.outcome[data-code="0"]').count(),2);
     await click("#majority");assert.equal(await text("changes"),"301");
+    assert.equal(await $('#weightCuts [data-flip="true"]').getAttribute("data-draw"),"43");
     await click("#all");assert.equal(await text("changes"),"4,554");
     await click('#tiles button[data-ms="584"]');
     assert.equal(await value("scrub"),"584");assert.equal(await value("rule"),"time");

@@ -1,4 +1,5 @@
 import test from "node:test";
+import {weightStudy,weightCSV} from "./public/robots/foothold/clocks/weighting.js";
 import assert from "node:assert/strict";
 import {sha} from "./fr3-weights.js";
 import {saved} from "./foothold-files.js";
@@ -249,4 +250,60 @@ test("One neighbouring double per control update, two directions and two indepen
   assert.equal(opts.neighbour,1);
   assert.deepEqual(parsed(query(opts)),opts);
   assert.equal(parsed(new URLSearchParams("probeMs=599&neighbour=3")).probeMs,34);
+});
+
+test("Per-placement and per-terrain rates reconstruct all 7,056 published timing rows",()=>{
+  const byKey=new Map();
+  for(const row of table("horizons")){
+    const key=[row.a,row.b,row.rule,row.value].join("/");
+    if(!byKey.has(key))byKey.set(key,[]);
+    byKey.get(key).push(row);
+  }
+  assert.equal(byKey.size,882);
+  for(const group of byKey.values()){
+    const raw=group.find(r=>r.terrain==="all");
+    const {full,cuts}=weightStudy(data,raw);
+    assert.equal(full.net,raw.onlyB-raw.onlyA);
+    assert.equal(full.total,raw.trials);
+    assert.equal(full.placement,100*(raw.onlyB-raw.onlyA)/raw.trials);
+    const expected=group.filter(r=>r!==raw);
+    assert.equal(expected.length,7);
+    const avg=expected.reduce((sum,r)=>sum+(r.onlyB-r.onlyA)/r.trials,0)*100/7;
+    assert.ok(Math.abs(full.terrain-avg)<1e-12);
+    for(const [i,r] of full.rows.entries()){
+      const original=expected.find(row=>row.terrain===r.terrain);
+      for(const field of ["trials","onlyA","onlyB"]){
+        assert.equal(r[field],original[field]);
+        // Over 48 omissions every original pair is retained exactly 47 times.
+        assert.equal(cuts.reduce((n,c)=>n+c.rows[i][field],0),47*r[field]);
+      }
+    }
+  }
+});
+
+test("Removing draw 45 reverses the equal-terrain result at 600 ms and links back to its omitted pair",()=>{
+  const results=times.map(value=>weightStudy(data,{...opening,value}));
+  assert.equal(results.filter(r=>r.full.placement*r.full.terrain<0).length,10);
+  const r=results.at(-1);
+  assert.equal(r.full.terrain.toFixed(7),"-0.1017090");
+  assert.equal(r.full.placement.toFixed(7),"0.0676198");
+  assert.deepEqual(r.terrainFlips,[45]);
+  assert.deepEqual(r.placementFlips,[]);
+  const example=r.cuts[45];
+  assert.equal(example.first,2584);assert.equal(example.total,121636);
+  assert.equal(example.terrain.toFixed(7),"0.0429153");
+  assert.equal(weightCSV(r).trimEnd().split("\n").length,344);
+  const inverse=weightStudy(data,{...opening,a:5,b:6});
+  for(const c of r.cuts){
+    assert.equal(Math.abs(inverse.cuts[c.draw].terrain+c.terrain),0);
+    assert.equal(Math.abs(inverse.cuts[c.draw].placement+c.placement),0);
+    if(c.first<0)continue;
+    const row=c.first*48+c.draw;
+    assert.notEqual(raw[offset(6,row)+20]===0,raw[offset(5,row)+20]===0);
+  }
+  const v={...opening,omitDraw:45};
+  assert.deepEqual(parsed(query(v)),v);
+  for(const val of ["48","-1","NaN","5.5",""])assert.equal(parsed(new URLSearchParams({omitDraw:val})).omitDraw,-1);
+  assert.ok(!query(opening).has("omitDraw"));
+  assert.throws(()=>weightStudy(data,{...opening,value:599}));
 });

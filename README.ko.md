@@ -133,6 +133,10 @@
   <img alt="판정이 갈린 횟수는 마지막 한 시점에서 1,740회, 과반 기준으로 301회, 21회 모두 통과해야 할 때 4,554회입니다." src="docs/g1-clocks-ko-light.svg">
 </picture>
 
+**[지형에 주는 비중에 따라 순위가 달라질까요?](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko#weights)** 600 ms에 모든 위치와 자세를 똑같이 세면 B의 성공률이 0.0676%p 높습니다. 일곱 지형에 각각 같은 비중을 주면 A가 0.1017%p 앞섭니다. 경사면에는 자세가 네 가지뿐입니다. [모든 위치에서 하중 45번을 빼면](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&omitDraw=45#weights) B가 다시 앞섭니다. [18° 경사면에서 뺀 조건을 재생하거나](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&site=2584&d=45&omitDraw=45#stage) [계산 과정을 살펴보세요.](docs/g1-clocks.md#what-happens-if-every-terrain-has-the-same-influence)
+
+[![지형별 성공률 차이와 하중 48개. 600 ms에 지형별 비중을 같게 했을 때 순위가 바뀌는 유일한 조건인 45번에 마름모가 표시됩니다.](docs/display/g1-weights-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&theme=light&omitDraw=45#weights)
+
 일곱 설정으로 계산한 869,568건 중 [네이티브 MuJoCo와 Node의 최종 판정이 달랐던 한 건](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&auditMs=515.5#exception)을 열고 **현재 브라우저**를 눌러 직접 계산한 결과와 비교해 보세요. [반올림 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&probeMs=34&neighbour=-1#precision)에서는 이 한 사례를 다시 계산해, 토크 계산에 쓰이는 값 하나를 한 번만 바꿔도 판정이 달라지는 시점을 찾았습니다. 가상 하중을 받는 발목 하나를 모델링했으므로 실제 로봇의 보행 안정성을 판단할 수는 없습니다.
 
 [휴대폰 화면](docs/display/g1-clocks-ko-phone.webp) · [계산 간격과 제어 주기](docs/display/g1-timing-ko.webp) · [접촉점 비교](docs/display/g1-exception-ko.webp) · [반올림 실험 화면](docs/display/g1-precision-ko.webp) · [하중 48가지](docs/display/g1-loads-ko.webp) · [실험 방법과 재현 명령](docs/g1-clocks.md)
