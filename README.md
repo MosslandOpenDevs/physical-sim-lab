@@ -4,7 +4,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 40 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [G1 ankle support](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/) · [Wrist sensor experiment](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/) · [One prediction or sixteen?](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/) · [G1 balance](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/) · [Joint sensing](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/) · [Six-axis probe](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Reproduce locally](#reproduce)
+**[Explore 40 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [All demos](#run-the-3d-demos) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -16,6 +16,8 @@ Run robot control experiments, inspect contact failures and download simulation 
 [![FR3 direct insertion at 4 seconds. The left plug is deep but off-center. The right plug stalls at the entrance. Both miss the seating criteria.](docs/fr3-loop.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/)
 
 The loop shows simulation time from 1.50 to 4.00 s at half speed. [View the full still with load traces](docs/fr3-lab.png).
+
+**Choose a starting point** · [FR3 wrist dropout](#when-the-wrist-signal-freezes) · [Inference budget](#fr3-inference-budget) · [G1 ankle support](#g1-ankle-support-on-uneven-ground) · [Walking balance](#g1-balance-under-a-timed-push) · [Go2 landing](#go2-landing-map) · [Classroom lists](#build-a-reading-list)
 
 ### Try it in 30 seconds
 
@@ -259,7 +261,27 @@ The first visit opens in English with dark mode. Use the language menu and sun o
 | --- | --- |
 | [![Korean experiment catalog in light mode](docs/display/catalog-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [![Japanese FR3 microscope in dark mode with both contact forces at 3.284 s](docs/display/microscope-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 
-[English catalog screenshot](docs/experiment-catalog.png) · [Japanese phone layout](docs/display/phone-ja.webp)
+[English catalog screenshot](docs/experiment-catalog.png) · [Korean phone layout](docs/display/explore-ko.webp) · [Japanese phone layout](docs/display/phone-ja.webp)
+
+### Pick a frame and open it in 3D
+
+Drag the graph in any of the five previews. Each stop pairs an actual screen capture with two readings. **Open in 3D** takes you to that experiment at the selected time. The previews use 213 sampled frames in total. The 3D pages compute the motion or daylight model again.
+
+| Start here | What to compare |
+| --- | --- |
+| [FR3 at first contact](https://mosslandopendevs.github.io/physical-sim-lab/explore/?feature=insert&sample=932) | Both tips are 0.10 mm inside at 1.864 s. Where do their depths diverge? |
+| [G1 at the first fall](https://mosslandopendevs.github.io/physical-sim-lab/explore/?feature=balance) | Pelvis height is 0.498 m versus 0.767 m at 862 ms after the push starts. |
+| [Ankle above the stone](https://mosslandopendevs.github.io/physical-sim-lab/explore/?feature=ankle) | At 510 ms the two feet have moved 143.8 and 0.3 mm from first contact. |
+| [Wrist reading at 2.110 s](https://mosslandopendevs.github.io/physical-sim-lab/explore/?feature=wrist&sample=1055) | Only B receives the new reading. Follow the two insertion depths. |
+| [Sunlight at noon](https://mosslandopendevs.github.io/physical-sim-lab/explore/?feature=sun) | The two overhangs leave 2.05 and 0.00 m² of floor in direct sun. |
+
+### Build a reading list
+
+[Contact and sensing](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=microscope,probe,transfer,fr3-step,fr3-wrist#catalog) · [Gait and support](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=g1-foothold,g1-balance,g1-feedback,g1-low-grip-recovery#catalog) · [Handling objects](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=rack-cable-cutaway,cable-retry-compare,parcel-dock,barista-compare#catalog) · [Building models](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=building-self-shadow,overhang-daylight,hvac-smoke-control,vestibule-door#catalog)
+
+Use the bookmark on each experiment. **Saved** keeps your order in this browser. **Copy saved list link** shares just the experiment IDs. A shared list opens separately and leaves each reader’s bookmarks intact. [Saved list screenshot](docs/display/explore-list-ko.webp) · [Four challenge briefs](docs/display/explore-challenges-ja.webp) · [How the previews were recorded](docs/display.md#catalog-previews)
+
+### Browser links
 
 Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Robotics#catalog), [industry](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Industry#catalog), [buildings](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Buildings#catalog) or [fundamentals](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Fundamentals#catalog). Filter by dynamics, kinematics, analytical models or rules. For a first contribution, try the [Go2 landing challenge](#go2-landing-challenge) and replay your entry before submitting it.
 

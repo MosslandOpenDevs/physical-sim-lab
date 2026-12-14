@@ -1,35 +1,88 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Experiment catalog · Mossland Physical Simulation Lab</title>
-<meta name="description" content="Explore robot control challenges, industrial contact experiments, building models and OpenUSD physics scenes.">
+<meta name="description" content="Replay five measured comparisons, open an experiment at the selected instant or build a reading list for your lab.">
 <script src="../ui/boot.js"></script>
 <link rel="preload" as="script" href="../ui/messages.js">
 <script defer src="../ui/messages.js"></script>
 <script defer src="../ui/locale.js"></script>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../lab/lab.css"><link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script><link rel="stylesheet" href="../ui/theme.css">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../ui/theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
 </head>
 <body>
-<nav><a href="./"><b>MOSSLAND</b> / Physical Simulation Lab</a><div><a href="?domain=Challenges#catalog">Challenges</a><a href="../lab/data/">Data library</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab">GitHub ↗</a></div></nav>
+<a class="skip" href="#catalog">Skip to experiments ↓</a>
+<nav>
+<a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt=""><span><b>MOSSLAND</b><span>Physical Simulation Lab</span></span></a>
+<div><a href="#catalog">Experiments</a><a href="?domain=Challenges#catalog">Challenges</a><a href="../lab/data/">Data library</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab">GitHub ↗</a></div>
+</nav>
 <main>
-<section class="hero">
-<div><small>FEATURED EXPERIMENT &nbsp; / &nbsp; FRANKA FR3</small>
-<h1>What changes<br>in 0.1 mm?</h1>
-<p>One plug slides deep into the socket. The other stalls at the rim. Neither seats. Inspect both failures, then test how the arm responds to contact.</p>
-<a class="enter" href="../lab/">Open insertion microscope →</a></div>
-<a href="../lab/" aria-label="Compare plug positions at 4 seconds"><img src="art/boundary.webp" alt="Two views of the FR3 plug at the end of direct insertion">
-<div><span>+3.2 mm · <b>Outside tolerance</b></span><span>+3.3 mm · <b>Blocked</b></span></div></a>
+<section class="hero" aria-label="Featured comparisons">
+<div class="focus">
+<div class="article">
+<div class="eyebrow"><span id="reference">01 / 05</span><span id="subject">FR3</span><span id="category">Contact dynamics</span></div>
+<h1 id="question" aria-live="polite">What can 0.1 mm change?</h1>
+<p id="explain">At +3.2 mm the plug goes deep but finishes off centre. At +3.3 mm it catches on the rim. Both miss the seating criteria.</p>
+</div>
+<div class="links">
+<a id="open" class="enter" href="../lab/">Open in 3D →</a>
+<a id="data" href="../lab/data/?file=study.csv#viewer">Research data ↗</a>
+</div>
+<figure id="film">
+<div class="screen">
+<img src="reels/insert.webp" fetchpriority="high" width="896" height="294" alt="Two plug cross-sections in the same socket at different offsets" id="poster">
+<canvas hidden width="896" height="294" aria-hidden="true"></canvas>
+<div class="side"><span>A</span><span id="leftLabel">+3.2 mm</span></div>
+<div class="side right"><span>B</span><span id="rightLabel">+3.3 mm</span></div>
+<div class="readings"><strong id="leftValue">24.80 mm</strong><span id="measurement">Tip depth</span><strong id="rightValue">0.54 mm</strong></div>
+</div>
+<div class="bar">
+<button id="run" disabled aria-label="Play preview" title="Play preview">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 4 L20 12 L6 20Z"/><path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+</button>
+<div id="signal">
+<svg viewBox="0 0 600 54" aria-hidden="true" preserveAspectRatio="none"><path id="pathA" vector-effect="non-scaling-stroke"/><path id="pathB" vector-effect="non-scaling-stroke"/></svg>
+<span id="cursor" aria-hidden="true"></span>
+<input id="seek" type="range" aria-label="Preview time" disabled>
+</div>
+<div class="read"><span id="timeLabel">Simulation time</span><output for="seek" aria-live="off" id="readTime">4.000 s</output></div>
+</div>
+<figcaption><span id="hint" role="status">Drag the trace to change the 3D start time.</span><button id="mark" disabled>First contact</button></figcaption>
+</figure>
+</div>
+<div id="features" role="group" aria-label="Featured comparisons"></div>
 </section>
-<section id="catalog">
-<div class="title"><h2>Experiments <output id="count"></output></h2>
-<div class="actions"><input type="search" placeholder="Search by robot or task" aria-label="Search experiments"><select aria-label="Model type"><option value="">All models</option><option>Dynamics</option><option>Kinematics</option><option>Analytical</option><option>Rules</option></select></div></div>
-<div class="actions" id="filters"></div>
-<details><summary>How to read the model labels</summary>
+<section id="catalog" tabindex="-1">
+<div class="heading">
+<h2><span>Experiments</span> <output id="count" role="status"></output></h2>
+<div class="actions">
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 5.8 5.8"/></svg>
+<input type="search" placeholder="Search by robot or task" aria-label="Search experiments" maxlength="100" aria-keyshortcuts="/"></label>
+<select aria-label="Model type"><option value="">All models</option><option>Dynamics</option><option>Kinematics</option><option>Analytical</option><option>Rules</option></select>
+</div>
+</div>
+<div class="tools">
+<div id="filters" role="group" aria-label="Filter experiments"></div>
+<button id="saved" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5h13v17l-6.5-4-6.5 4z"/></svg><span>Saved</span><span class="count">0</span></button>
+</div>
+<div class="row">
+<details id="types"><summary>How to read the model labels</summary>
 <p><b>Dynamics</b> advances physical states and contacts. <b>Kinematics</b> evaluates poses and geometry. <b>Analytical</b> uses simplified equations. <b>Rules</b> uses scripted events and thresholds. See individual protocols for assumptions. Building examples are educational illustrations only.</p></details>
+<div id="shareArea"><button id="copy" hidden>Copy list link</button><span id="copied" role="status"></span></div>
+</div>
+<aside id="guide" hidden>
+<strong id="listTitle"></strong><p id="note"></p>
+<button id="merge" hidden>Add these to my list</button><button id="back" hidden>Back to all experiments</button>
+</aside>
 <aside id="participate" hidden><h3>Submit a controller</h3>
 <p>Choose a task and evaluate a controller in the browser. Download its JSON, use your GitHub handle as the filename and open a pull request in the task’s entry directory. CI scores the entry. The public leaderboard updates after merge.</p></aside>
 <div id="cards"></div>
 <noscript><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#run-the-3d-demos">Browse the full list on GitHub</a></noscript>
 </section>
-</main></body></html>
+</main>
+<footer><a href="#catalog">Experiments ↑</a><a href="../lab/data/">Data library</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab">GitHub ↗</a></footer>
+</body>
+</html>

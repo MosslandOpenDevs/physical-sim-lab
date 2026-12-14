@@ -161,7 +161,7 @@ async function check(browser,width){
   assert.equal(await find("#cards article dl").count(),4);
   await noOverflow();
   if(width===1440)await capture(page,"fr3-challenges",{fullPage:true});
-  await find("input").fill("Go2");
+  await find("#catalog input").fill("Go2");
   assert.equal(await find("#cards article").count(),1);
   await page.reload();await find("#cards a").first().waitFor();
   assert.equal(await find("#cards article").count(),1);

@@ -8,6 +8,16 @@
 
 [![한국어 라이트 테마로 본 실험 목록](docs/display/catalog-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light)
 
+첫 화면의 그래프를 드래그한 뒤 **3D로 열기**를 누르면 고른 시점부터 실험을 이어 볼 수 있습니다. 다섯 미리보기는 실제 실행 화면 213장과 그때의 측정값을 담았습니다.
+
+[첫 접촉](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&sample=932) · [G1이 넘어지는 순간](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&feature=balance) · [디딤돌 위의 발목](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&feature=ankle) · [손목 신호 복원](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&feature=wrist&sample=1055) · [정오의 햇빛](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&feature=sun)
+
+### 수업이나 연구실에서 함께 보기
+
+[접촉과 센서](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=microscope,probe,transfer,fr3-step,fr3-wrist#catalog) · [보행과 발 디딤](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=g1-foothold,g1-balance,g1-feedback,g1-low-grip-recovery#catalog) · [물체 다루기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=rack-cable-cutaway,cable-retry-compare,parcel-dock,barista-compare#catalog) · [건물과 공조](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=building-self-shadow,overhang-daylight,hvac-smoke-control,vestibule-door#catalog)
+
+카드의 책갈피를 누르면 고른 순서대로 **저장함**에 모입니다. **저장 목록 링크 복사**로 공유해 보세요. 상대방의 저장함은 그대로 유지됩니다. [휴대폰 화면](docs/display/explore-ko.webp) · [저장함 예시](docs/display/explore-list-ko.webp)
+
 ## 0.1 mm 차이가 결과를 바꿀까요?
 
 [FR3 삽입 과정을 확대해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ko) 같은 로봇 팔과 소켓에서 접촉 시정수를 20 ms로 맞추고 목표 위치를 0.1 mm 바꿨습니다. **두 경우 모두 안착하지 못했지만 이유가 다릅니다.**

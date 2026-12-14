@@ -25,10 +25,14 @@ const local=[
   [building,energy,"Vestibule airflow","Open a door and track modeled air exchange and pressure.","door/","vestibule-door"],
 ];
 const live=[
-  [basics,"Single-cube drop","drop-test"],[basics,"Two-cube stack","stack-test"],
-  [basics,"Incline friction","ramp-test"],[industry,"Robot tray push","robot-tray"],
-  [industry,"Data-center cable","rack-cable"],[industry,"Cable presets","rack-cable-cases/interactive"],
-  [industry,"Wafer transfer","wafer-transfer"],[industry,"Automotive fixture fit","fixture-fit"],
+  [basics,"Single-cube drop","drop-test","Follow the cube from free fall through first contact to rest."],
+  [basics,"Two-cube stack","stack-test","Watch the blue cube land on the orange one and settle."],
+  [basics,"Incline friction","ramp-test","Release two cubes on the same slope. Which one slips?"],
+  [industry,"Robot tray push","robot-tray","Watch a gantry lower the tool and push a tray into a dock."],
+  [industry,"Data-center cable","rack-cable","Follow the bend in the cable as a robot pushes the plug into a rack."],
+  [industry,"Cable presets","rack-cable-cases/interactive","Adjust socket alignment and cable slack with the actuator sliders."],
+  [industry,"Wafer transfer","wafer-transfer","Follow a wafer from the transfer blade onto two receiving pads."],
+  [industry,"Automotive fixture fit","fixture-fit","Shift a panel by 37 mm and see where its pins catch on the fixture."],
 ];
 export const experiments=[
   [robot,dynamics,"FR3 wrist signal","Restore one missing wrist reading. Watch both robots try again or score your own predictions.","lab/wrist/","fr3-wrist"],
@@ -44,8 +48,8 @@ export const experiments=[
   [robot,dynamics,"Go2 landing map","Compare two PD controllers at 780 release poses and inspect each foot at 2 ms intervals.","robots/recovery/","go2-recovery"],
   ...local,
 ].map(([domain,method,title,description,path,art,challenge=false])=>({
-  domain,method,title,description,url:"../"+path,art:"art/"+art+".webp",challenge,
-})).concat(live.map(([domain,title,scene])=>({
-  domain,method:dynamics,title,description:"MuJoCo Live · MJCF",
+  id:art,domain,method,title,description,url:"../"+path,art:"art/"+art+".webp",challenge,
+})).concat(live.map(([domain,title,scene,description])=>({
+  id:"mjcf-"+scene.split("/").pop(),domain,method:dynamics,title,description,
   url:"https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/"+scene+".xml",
 })));

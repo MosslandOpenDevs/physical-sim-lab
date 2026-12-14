@@ -12,6 +12,47 @@ Add `lang=en`, `lang=ko` or `lang=ja` and optionally `theme=dark` or `theme=ligh
 
 The controls cover all 31 hosted pages. A change updates labels, charts and accessible descriptions in place. The camera position, heatmap categories, input values and time axis stay fixed. The G1 balance and feedback studios also adapt their floor and guide colors to the selected theme. Search accepts experiment names and descriptions in all three languages. CSV column names, JSON keys, controller identifiers, SI symbols and code stay consistent across languages. The eight links marked ↗ in the experiment grid open an external viewer with its own interface.
 
+## Catalog previews
+
+[Open the FR3 at first contact](https://mosslandopendevs.github.io/physical-sim-lab/explore/?sample=932). The graph, both images and the measured values follow a single time cursor. Drag it, use the arrow keys to step through individual captures or press Home or End. The button below the graph jumps to a named event. **Open in 3D** opens the original experiment at the displayed instant. **Research data** opens the relevant table with the comparison settings applied. The daylight example links to the daily charts.
+
+[![FR3 insertion preview with the depth traces, event button and five comparison tabs](experiment-catalog.png)](https://mosslandopendevs.github.io/physical-sim-lab/explore/)
+
+| Preview | Sampled frames | URL sample unit | Table or chart |
+| --- | ---: | --- | --- |
+| [FR3 insertion](https://mosslandopendevs.github.io/physical-sim-lab/explore/?feature=insert&sample=932) | 42 | 2 ms simulation steps | Direct, 20 ms contact time constant, 101 offsets |
+| [G1 balance](https://mosslandopendevs.github.io/physical-sim-lab/explore/?feature=balance&sample=862) | 41 | ms from each push onset | 16 gait phases with 24 N·s over 100 ms to the left |
+| [G1 ankle](https://mosslandopendevs.github.io/physical-sim-lab/explore/?feature=ankle&sample=510) | 40 | ms from release | Site 489, 2 ms physics, four mechanical configurations |
+| [FR3 wrist](https://mosslandopendevs.github.io/physical-sim-lab/explore/?feature=wrist&sample=1055) | 41 | 2 ms simulation steps | Reading 23 restored, fixture 206, seed 1731, two networks |
+| [Daylight](https://mosslandopendevs.github.io/physical-sim-lab/explore/?feature=sun&sample=144) | 49 | 5 min intervals from midnight KST | Room 1E on 21 July, overhang depths 0.25 and 0.70 m |
+
+The 213 captures come from live browser runs. Each sample stores the original control value and both rounded readouts. The trace joins those samples with straight lines. The cursor snaps to a recorded pair. **Play preview** spans about 5.6 s per clip at its own playback speed. Use the linked simulation for the full time resolution. A failure to load the preview leaves the main experiment link available.
+
+Only the posters and selected trace are needed initially. The larger WebP sheet loads on demand when you reach the playback controls. The catalog does not start a physics engine. The small MJCF thumbnails are local renders from the corresponding scene files. Their external viewer has its own controls.
+
+### Prepare a lab session
+
+Press `/` to focus search. Words can come from different languages, such as `반도체 wafer`. Choose a domain and model type or select **Challenges** to see the trial, tunable settings and score for each task.
+
+[![Three saved experiments in Korean, ordered by the time they were bookmarked](display/explore-list-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=g1-foothold,fr3-wrist,g1-balance#catalog)
+
+The bookmark on a card adds its catalog ID to local storage. **Copy saved list link** includes every saved ID in order, even if a filter hides some of them. It omits the search string, account details and simulation records. Anyone who receives the URL can see the IDs. Opening a [shared list](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=g1-foothold,g1-balance,g1-feedback#catalog) keeps it separate. **Add these to my list** appends only new entries. If storage is blocked the list lasts until the page closes or reloads. If clipboard access is blocked, open the displayed link and copy the address.
+
+### Recreate the catalog captures
+
+Use the built site and Playwright setup below. Install `ffmpeg`, `cwebp` and the repository's Python requirements for the image encoders and native renders. These commands write to a new temporary folder. The first two scripts use the website's own cameras. The third renders the eight MJCF scenes in MuJoCo with the cameras, actuator values and step counts in [render_catalog.py](../scripts/render_catalog.py).
+
+```sh
+out=$(mktemp -d)
+site=http://127.0.0.1:8995/
+NODE_PATH="$pw/node_modules" node web/capture-catalog.cjs "$site" "$out/reels"
+NODE_PATH="$pw/node_modules" node web/capture-cards.cjs "$site" "$out/art"
+python3 scripts/render_catalog.py "$out/art"
+```
+
+Compare the five JSON files against [the recorded samples](../web/public/explore/reels/). Encoded pixels can vary with the renderer or compression version. The catalog check repeats all five experiments and compares all 426 displayed measurements with the new runs. It also checks deep links, list sharing, malformed URLs, keyboard navigation, touch, and missing preview data.
+
+
 ## Maintain the translations
 
 The English source is the key in [messages.js](../web/public/ui/messages.js). Each entry holds Korean followed by Japanese. Keep a complete thought together when possible. Use [locale.js](../web/public/ui/locale.js) for sentences with changing values and units. It retains the source of each translated node and watches dynamic status updates. Keep machine-readable values independent of displayed text. Assign an explicit value to new options and use stable data attributes for filters. Place code, identifiers and uninterpreted user data in elements with `translate="no"` when appropriate.
@@ -26,6 +67,7 @@ node web/run-g1-board.js _site/robots/g1/leaderboard.json
 node web/run-fr3-board.js _site/robots/insertion/leaderboard.json
 node web/run-slip-board.js _site/robots/slip/leaderboard.json
 node web/run-contact-sweeps.js _site
+NODE_PATH="$pw/node_modules" node web/check-catalog.cjs http://127.0.0.1:8995/ "$pw/catalog"
 NODE_PATH="$pw/node_modules" node web/check-display.cjs http://127.0.0.1:8995/ "$pw/display"
 NODE_PATH="$pw/node_modules" node web/check-foothold.cjs http://127.0.0.1:8995/ "$pw/foothold"
 NODE_PATH="$pw/node_modules" node web/check-wrist.cjs http://127.0.0.1:8995/ "$pw/wrist"
@@ -46,7 +88,7 @@ The same scripts accept `LAB_BROWSER=webkit`. Install the browser in the tempora
 
 ```bash
 PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" "$pw/node_modules/.bin/playwright" install webkit
-for suite in display lab pairs timeline library probe transfer recovery balance step wrist foothold; do
+for suite in display catalog lab pairs timeline library probe transfer recovery balance step wrist foothold; do
   LAB_BROWSER=webkit PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" NODE_PATH="$pw/node_modules" \
     node "web/check-$suite.cjs" http://127.0.0.1:8995/ "$pw/webkit-$suite" || break
 done

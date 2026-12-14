@@ -19,10 +19,18 @@ const cases = designs.map(compareDesign).map((design, index) => {
   return { ...design, card, viewport, label };
 });
 for (const room of cases[0].rooms) roomSelect.add(new Option(room.name, room.id));
-roomSelect.value = "1E";
-let step = Number(slider.value);
+const query = new URLSearchParams(location.search);
+roomSelect.value = cases[0].rooms.some(room => room.id === query.get("room")) ? query.get("room") : "1E";
+const selected = query.get("step") ?? "";
+let step = /^\d{1,3}$/.test(selected) && Number(selected) <= Number(slider.max) ? Number(selected) : Number(slider.value);
 let timer;
 
+function saveView() {
+  const url = new URL(location.href);
+  url.searchParams.set("room", roomSelect.value);
+  url.searchParams.set("step", String(step));
+  history.replaceState(history.state, "", url);
+}
 function timeAt(minute) {
   return String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0");
 }
@@ -99,13 +107,15 @@ function update() {
   drawCharts();
 }
 
-roomSelect.addEventListener("change", update);
+roomSelect.addEventListener("change", () => { update(); saveView(); });
 slider.addEventListener("input", () => { step = Number(slider.value); update(); });
+slider.addEventListener("change", saveView);
 play.addEventListener("click", () => {
   if (timer !== undefined) {
     clearInterval(timer);
     timer = undefined;
     play.textContent = "Play";
+    saveView();
     return;
   }
   play.textContent = "Pause";

@@ -8,6 +8,16 @@
 
 [![日本語のダークテーマで表示したFR3の挿入過程。3.284秒時点の断面と荷重を比較](docs/display/microscope-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642)
 
+最初の画面でグラフをドラッグし、**3Dで開く**を押すと、選んだ時点から実験を再生できます。5つのプレビューは実際の実行画面213枚と各時点の測定値を組み合わせたものです。
+
+[初めて接触する瞬間](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&sample=932) · [G1が転倒する瞬間](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&feature=balance) · [飛び石の上の足首](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&feature=ankle) · [手首の信号の復元](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&feature=wrist&sample=1055) · [正午の日差し](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&feature=sun)
+
+### 授業や研究室で共有する
+
+[接触とセンサー](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=microscope,probe,transfer,fr3-step,fr3-wrist#catalog) · [歩行と足場](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=g1-foothold,g1-balance,g1-feedback,g1-low-grip-recovery#catalog) · [物を扱う動作](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=rack-cable-cutaway,cable-retry-compare,parcel-dock,barista-compare#catalog) · [建物と空調](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=building-self-shadow,overhang-daylight,hvac-smoke-control,vestibule-door#catalog)
+
+カードのしおりを押すと、選んだ順に**保存済み**に並びます。**保存リストのリンクをコピー**で一覧を共有できます。受け取った人の保存リストには影響しません。[タブレットでの表示](docs/display/explore-ja.webp) · [スマートフォンでの表示](docs/display/phone-ja.webp) · [チャレンジの参加条件](docs/display/explore-challenges-ja.webp)
+
 ## 0.1 mmの差で何が変わるか
 
 [FR3の挿入過程を拡大してみましょう。](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja)同じアームとソケットを使い、接触の時定数を20 msに固定して、目標位置を横に0.1 mmずらしました。**どちらも挿入の完了条件を満たしませんが、原因は異なります。**
