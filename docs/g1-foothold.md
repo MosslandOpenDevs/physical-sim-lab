@@ -6,6 +6,8 @@ Two spots on the same stone returned exactly the same 28 height samples. With th
 
 The opening pair was selected for its large measured difference after evaluating the full grid. We use the left ankle of the G1 and a simulated load. The rest of the robot, its gait and its balance policy are absent. The outcomes measure one particular test of local support.
 
+**[Separate the physics step from the feedback interval](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/)** in the [timing study](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/g1-clocks.md). It reuses the two AnkleUpright grids here and adds five settings. The 21 samples from 560 to 600 ms show when the verdict depends on the observation time.
+
 ## The research question
 
 [Sood et al., SOLE](https://arxiv.org/abs/2612.01397) motivated our use of an isolated foot, randomized drop tests and a predictor of local support from terrain heights. See [their method](https://arxiv.org/html/2612.01397v1#S3.SS1) and appendix B. We implemented a separate, small experiment with our own geometry, parameter distributions and tests. We did not train the paper's locomotion policy or reproduce its benchmark scores.

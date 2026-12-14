@@ -38,6 +38,7 @@ export const experiments=[
   [robot,dynamics,"FR3 wrist signal","Restore one missing wrist reading. Watch both robots try again or score your own predictions.","lab/wrist/","fr3-wrist"],
   [robot,dynamics,"FR3 inference budget","Guide a plug by touch. Compare one prediction with sixteen and replay a sensor freeze.","lab/step/","fr3-step"],
   [robot,dynamics,"G1 ankle support","Try a landing on seven terrains. Shift the height sensor and compare predicted and observed support.","robots/foothold/","g1-foothold"],
+  [robot,dynamics,"G1 timing lab","Step forward 2 ms and watch one ankle lose support. Change the control period without changing the physics step.","robots/foothold/clocks/","g1-clocks"],
   [robot,dynamics,"G1 balance map","Apply the same impulse at different points in a stride. Compare 4,096 pushes and inspect foot loads.","robots/balance/","g1-balance"],
   [robot,dynamics,"G1 feedback replay","Compare the same walk with saved torques, saved targets and full feedback. Find the first millimeter of drift.","robots/balance/feedback/","g1-feedback"],
   [robot,dynamics,"FR3 sensor transfer","Compare joint signals, wrist sensing and both together at an unseen integration step.","lab/transfer/","transfer"],

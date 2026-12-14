@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[40件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[41件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -14,7 +14,7 @@
 
 ### 授業や研究室で共有する
 
-[接触とセンサー](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=microscope,probe,transfer,fr3-step,fr3-wrist#catalog) · [歩行と足場](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=g1-foothold,g1-balance,g1-feedback,g1-low-grip-recovery#catalog) · [物を扱う動作](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=rack-cable-cutaway,cable-retry-compare,parcel-dock,barista-compare#catalog) · [建物と空調](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=building-self-shadow,overhang-daylight,hvac-smoke-control,vestibule-door#catalog)
+[接触とセンサー](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=microscope,probe,transfer,fr3-step,fr3-wrist#catalog) · [歩行と足場](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=g1-foothold,g1-clocks,g1-balance,g1-feedback,g1-low-grip-recovery#catalog) · [物を扱う動作](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=rack-cable-cutaway,cable-retry-compare,parcel-dock,barista-compare#catalog) · [建物と空調](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=building-self-shadow,overhang-daylight,hvac-smoke-control,vestibule-door#catalog)
 
 カードのしおりを押すと、選んだ順に**保存済み**に並びます。**保存リストのリンクをコピー**で一覧を共有できます。受け取った人の保存リストには影響しません。[タブレットでの表示](docs/display/explore-ja.webp) · [スマートフォンでの表示](docs/display/phone-ja.webp) · [チャレンジの参加条件](docs/display/explore-challenges-ja.webp)
 
@@ -120,6 +120,23 @@
 
 [タブレット画面](docs/display/g1-drops-ja.webp) · [位置ずれのヒートマップ](docs/display/g1-offset-ja.webp) · [重み付けと順位](docs/display/g1-mixture-ja.webp) · [接触の検証](docs/display/g1-audit-ja.webp) · [保存した図](docs/display/g1-scan-figure-ja.webp) · [実験データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=foothold) · [再現手順](docs/g1-foothold.md)
 
+## 最後の2 msで着地の判定は変わるか
+
+[G1の足を同じ足場に下ろして比べます。](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) 物理計算の刻み幅はどちらも0.25 msです。トルクの更新周期だけを変え、Aは2 ms、Bは0.25 msに設定します。[598 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&value=598)では両方とも支持条件を満たします。[600 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&value=600)になると接触点はAで1点、Bで5点。接触点を結んで三角形を作れるのはBだけです。
+
+[![同じ荷重をかけたG1の足首。最後の40 msに行った21回の判定で、Aは20回、Bは全21回で支持条件を満たしています。](docs/display/g1-clocks-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&theme=dark)
+
+足の位置と荷重をそろえた**124,224組**で比べると、支持条件を満たした回数は598 msではAが50回多く、600 msでは逆にBが84回多くなりました。最後の時点でAだけが条件を満たしたのは828組、Bだけが満たしたのは912組です。[棒グラフで判定時刻を動かす](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja#effect)ほか、判定基準を[21回中11回以上](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&rule=votes&value=11#grid)や[21回すべて](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&rule=votes&value=21#grid)に変えられます。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/g1-clocks-ja-dark.svg">
+  <img alt="判定が分かれたのは最終時点だけで比べると1,740組、過半数を求めると301組、全21回での支持を求めると4,554組です。" src="docs/g1-clocks-ja-light.svg">
+</picture>
+
+7通りの設定で計算した869,568件のうち、[ネイティブ版MuJoCoとNodeの最終判定が分かれた1件](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&auditMs=515.5#exception)を開き、**このブラウザー**を選んで手元での再計算結果と比べてください。[丸めの実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja&probeMs=34&neighbour=-1#precision)では、この1件でトルク計算に使う値を一度だけ変え、どの時刻に判定が変わるかを調べました。仮想荷重をかけた片足首のモデルで、実機の歩行安定性は評価できません。
+
+[刻み幅と制御周期](docs/display/g1-timing-ja.webp) · [接触点の比較](docs/display/g1-exception-ja.webp) · [丸め実験の画面](docs/display/g1-precision-ja.webp) · [48通りの荷重](docs/display/g1-loads-ja.webp) · [実験方法と再現手順](docs/g1-clocks.md)
+
 ## G1 を押すタイミングを 50 ms ずらすと？
 
 [2 つの歩行を並べて再生します。](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ja&theme=dark) 左向きに 240 N の力を 100 ms 加えます。右足で体重を支えているときに押すと、862 ms 後に転倒します。50 ms 遅らせると、すでに左足に体重が移っています。この場合は転倒を免れますが、8 秒後には出発時の進路から左に 2.29 m 外れます。
@@ -143,6 +160,8 @@
 [Go2の着地回復マップ](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ja)で780通りの初期姿勢から1つを選びます。高さ40 cm、傾き8°では減衰重視のPDが20 ms先に安定しましたが、28°では基準PDが38 ms先に安定しました。2つの制御器は剛性と減衰のゲインが両方とも異なります。[1,560件の試行記録](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [タブレット表示](docs/display/go2-ja.webp)
 
 ## 集計結果から3Dでの再生へ
+
+[データライブラリー](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)では8種類の研究データを公開しています。CSVファイル63点の計514,195行のうち、396,813行から該当する実験条件を3Dで開けます。[判定の分かれた1組](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=clocks&file=switches.csv&a=6&site=1879&draw=13&lang=ja#viewer)を選ぶか、[制御周期の実験データ一式](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/data/g1-clocks.zip)をダウンロードしてください。
 
 [G1の足首の実験結果](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=foothold&file=support.csv&site=489#viewer)は、1行につき同じ地点で荷重条件を48通り試した集計です。[表示例](docs/display/library-foot-ja.webp)の3Dボタンから、2 ms刻みと1 ms刻みを並べて比較できます。
 

@@ -1,5 +1,5 @@
 import {digest,distribution,metricKeys,metricLabels,metricNote,ordered,parseSheet,policy,settingUnits,terrain,
-  settingsFor,subsetCsv,trialLink,verdict,scenarioFor} from "./library.js";
+  settingsFor,subsetCsv,trialLink,verdict,scenarioFor,timingName} from "./library.js";
 import {cases} from "../wrist/protocol.js";
 
 const el=name=>document.getElementById(name);
@@ -37,7 +37,9 @@ export function viewer(url){
   const columns=["file","metric","controller","result","bin","page","sort",...Object.keys(settingUnits)];
   const active=()=>el("metric").value;
   const key=(name,value)=>value===null||value===""?url.searchParams.delete(name):url.searchParams.set(name,value);
-  const metricName=metric=>metric==="site"?"Site":metric==="terrain"?"Terrain":metric==="peakN"&&source.key==="insertion"?"Peak normal load · N":
+  const conditionNames={a:"A · step / control",b:"B · step / control",rule:"Support criterion",value:"Time (ms) or count",draw:"Draw"};
+  const metricName=metric=>Object.hasOwn(conditionNames,metric)?conditionNames[metric]:
+    metric==="site"?"Site":metric==="terrain"?"Terrain":metric==="peakN"&&source.key==="insertion"?"Peak normal load · N":
     metric==="impulseNs"&&source.key==="balance"?"Push impulse · N·s":metricLabels[metric];
   function close(){
     token++;
@@ -77,7 +79,9 @@ export function viewer(url){
       ["timeMs","τ · ms"],["friction","μ"],["tiltDeg","θ · °"],["offset","Offset · mm"],
       ["dxMm","X · mm"],["dyMm","Y · mm"],...(source.key==="foothold"?
         [["site","Site"],...["terrain","stepUs","yawDeg","xMm","yMm","xErrorMm","yErrorMm","observed","absoluteError"]
-          .map(k=>[k,metricName(k)])]:[]),...(source.key==="balance"?
+          .map(k=>[k,metricName(k)])]:[]),...(source.key==="clocks"?
+        ["a","b","rule","value","terrain","site","draw","votesA","votesB","onlyA","onlyB","holdRate"].map(k=>[k,metricName(k)]):[]),
+        ...(source.key==="balance"?
         ["phaseMs","durationMs","directionDeg","impulseNs"].map(k=>[k,metricName(k)]):[])]
       .filter(([k])=>k==="row"||(k!==active()&&sheet.fields.includes(k)&&(!conditions[k]||!el(k).value)));
     fields.splice(1,0,[active(),metricName(active())],["verdict","Result"]);
@@ -99,12 +103,13 @@ export function viewer(url){
         }
         else if(name==="controller")cell.textContent=policy(record.controller,source);
         else if(name==="terrain")cell.textContent=terrain(record.terrain);
+        else if(source.key==="clocks"&&["a","b","rule"].includes(name))cell.textContent=timingName(name,record[name]);
         else if(name==="signal")cell.textContent=cases[scenarioFor(item.path,record)].label;
         else if(name==="verdict")cell.textContent=verdict(record);
         else if(name==="replay"){
           const anchor=add(cell,"a","3D ↗");
           anchor.href=trialLink(source,item.path,record);
-          anchor.setAttribute("aria-label","Open trial in 3D · "+record.row);
+          anchor.setAttribute("aria-label","3D ↗ · Open trial in 3D · "+record.row);
         }else{
           cell.textContent=record[name]===""?"—":decimal(Number(record[name]));
           if(record[name]!=="")cell.title=record[name];
@@ -116,6 +121,9 @@ export function viewer(url){
     el("next").disabled=page+1>=pages;
     el("cursor").textContent=(n?format(page*perPage+1)+"–"+format(page*perPage+selection.length):"0")+" / "+format(n);
     if(!n)el("replay-note").textContent="No rows match. Clear a filter to see more trials.";
+    else if(source.key==="clocks")el("replay-note").textContent=item.path==="switches.csv"?
+      "Each row is a drop where changing the control period changed support at 600 ms.":
+      "Open 3D for the first disagreement in each group, or its first pair if all agree. A and B show step and control period in ms.";
     else if(source.key==="foothold")el("replay-note").textContent=item.path==="support.csv"?
       "Each row covers 48 drops. Open 3D for one load with a 2 ms step on A and 1 ms on B.":
       item.path==="registration.csv"?"Each row scores an offset across 2,588 sites. Open its largest error in the scan comparison.":
@@ -178,7 +186,7 @@ export function viewer(url){
       add(button,"b",format(n));
       add(button,"i","").style.setProperty("--level",100*n/most+"%");
       button.title=bounds(bucket)+" · "+format(n)+" rows";
-      button.setAttribute("aria-label",button.title);
+      button.setAttribute("aria-label",format(n)+" · Rows in view · "+bounds(bucket));
       button.disabled=!n;
       button.onclick=()=>choose(bin===i?null:i);
       button.onfocus=()=>{el("selection").textContent=bounds(bucket);};
@@ -224,11 +232,11 @@ export function viewer(url){
       }
       const select=add(label,"select","");
       select.id=k;
-      options(k,["",...conditions[k]],n=>n?k==="terrain"?terrain(n):n+settingUnits[k]:"All",field(k));
+      options(k,["",...conditions[k]],n=>n?k==="terrain"?terrain(n):timingName(k,n)+settingUnits[k]:"All",field(k));
       select.onchange=()=>filter();
     }
     el("condition-filters").hidden=!settings.childElementCount;
-    el("condition-filters").open=["balance","foothold"].includes(source.key)||Object.keys(conditions).some(k=>el(k).value);
+    el("condition-filters").open=["balance","foothold","clocks"].includes(source.key)||Object.keys(conditions).some(k=>el(k).value);
     canMatch=source.key==="balance"||controllers.length>1;
     el("match-tools").hidden=!canMatch;
     el("match-note").textContent=source.key==="balance"?

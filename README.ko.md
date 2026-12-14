@@ -2,7 +2,7 @@
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
-[실험 40개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 41개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -14,7 +14,7 @@
 
 ### 수업이나 연구실에서 함께 보기
 
-[접촉과 센서](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=microscope,probe,transfer,fr3-step,fr3-wrist#catalog) · [보행과 발 디딤](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=g1-foothold,g1-balance,g1-feedback,g1-low-grip-recovery#catalog) · [물체 다루기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=rack-cable-cutaway,cable-retry-compare,parcel-dock,barista-compare#catalog) · [건물과 공조](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=building-self-shadow,overhang-daylight,hvac-smoke-control,vestibule-door#catalog)
+[접촉과 센서](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=microscope,probe,transfer,fr3-step,fr3-wrist#catalog) · [보행과 발 디딤](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=g1-foothold,g1-clocks,g1-balance,g1-feedback,g1-low-grip-recovery#catalog) · [물체 다루기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=rack-cable-cutaway,cable-retry-compare,parcel-dock,barista-compare#catalog) · [건물과 공조](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=building-self-shadow,overhang-daylight,hvac-smoke-control,vestibule-door#catalog)
 
 카드의 책갈피를 누르면 고른 순서대로 **저장함**에 모입니다. **저장 목록 링크 복사**로 공유해 보세요. 상대방의 저장함은 그대로 유지됩니다. [휴대폰 화면](docs/display/explore-ko.webp) · [저장함 예시](docs/display/explore-list-ko.webp)
 
@@ -120,6 +120,23 @@
 
 [휴대폰 화면](docs/display/g1-drops-ko.webp) · [위치 오차 히트맵](docs/display/g1-offset-ko.webp) · [가중치와 순위](docs/display/g1-mixture-ko.webp) · [접촉 검증](docs/display/g1-audit-ko.webp) · [저장한 그림](docs/display/g1-scan-figure-ko.webp) · [실험 자료](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=foothold) · [재현 방법](docs/g1-foothold.md)
 
+## 마지막 2 ms에 착지 판정이 바뀔까요?
+
+[G1 발목을 같은 발판에 내려놓고 비교해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) 물리 계산 간격은 양쪽 모두 0.25 ms입니다. 토크를 갱신하는 주기만 A는 2 ms, B는 0.25 ms로 다릅니다. [598 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&value=598)에는 양쪽 모두 지지 조건을 충족합니다. [600 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&value=600)에는 접촉점이 A에 한 개, B에 다섯 개 남아 B에서만 지지 삼각형이 만들어집니다.
+
+[![엇갈린 발판 위에서 같은 하중을 받는 G1 발목 두 개. 마지막 40 ms 동안 A는 21회 중 20회, B는 21회 모두 지지 조건을 충족했습니다.](docs/display/g1-clocks-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&theme=light)
+
+**같은 위치와 하중을 짝지은 124,224쌍**에서 598 ms에는 A가 50회, 600 ms에는 B가 84회 더 많이 통과했습니다. 마지막 시점에 A만 통과한 경우가 828건, B만 통과한 경우가 912건입니다. [막대를 눌러 판정 시점을 옮기거나](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko#effect) 통과 기준을 [21회 중 11회 이상](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&rule=votes&value=11#grid) 또는 [21회 모두](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&rule=votes&value=21#grid)로 바꿔 보세요.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/g1-clocks-ko-dark.svg">
+  <img alt="판정이 갈린 횟수는 마지막 한 시점에서 1,740회, 과반 기준으로 301회, 21회 모두 통과해야 할 때 4,554회입니다." src="docs/g1-clocks-ko-light.svg">
+</picture>
+
+일곱 설정으로 계산한 869,568건 중 [네이티브 MuJoCo와 Node의 최종 판정이 달랐던 한 건](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&auditMs=515.5#exception)을 열고 **현재 브라우저**를 눌러 직접 계산한 결과와 비교해 보세요. [반올림 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko&probeMs=34&neighbour=-1#precision)에서는 이 한 사례를 다시 계산해, 토크 계산에 쓰이는 값 하나를 한 번만 바꿔도 판정이 달라지는 시점을 찾았습니다. 가상 하중을 받는 발목 하나를 모델링했으므로 실제 로봇의 보행 안정성을 판단할 수는 없습니다.
+
+[휴대폰 화면](docs/display/g1-clocks-ko-phone.webp) · [계산 간격과 제어 주기](docs/display/g1-timing-ko.webp) · [접촉점 비교](docs/display/g1-exception-ko.webp) · [반올림 실험 화면](docs/display/g1-precision-ko.webp) · [하중 48가지](docs/display/g1-loads-ko.webp) · [실험 방법과 재현 명령](docs/g1-clocks.md)
+
 ## G1을 50 ms 늦게 밀면 어떻게 될까요?
 
 [두 보행을 나란히 재생해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ko&theme=light) 왼쪽으로 240 N의 힘을 100 ms 동안 가합니다. 오른발로 체중을 지탱할 때 밀면 862 ms 뒤에 넘어집니다. 50 ms 늦게 밀면 왼발에 체중이 실려 있습니다. 이때는 넘어지지 않지만 8초 뒤 출발선에서 왼쪽으로 2.29 m 벗어납니다.
@@ -143,6 +160,8 @@
 [Go2 착지 회복 지도](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ko)에서 낙하 자세 780개 중 하나를 고르세요. 높이 40 cm, 기울기 8°에서는 감쇠형 PD가 20 ms 빨랐지만 28°에서는 기준 PD가 38 ms 빨랐습니다. 두 제어기는 강성과 감쇠 이득이 모두 다릅니다. [시행 1,560건 내려받기](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [휴대폰 화면](docs/display/go2-ko.webp)
 
 ## 실험 결과에서 3D 화면으로
+
+[데이터 라이브러리](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)에서 연구 자료 8종의 CSV 63개와 총 514,195행을 열어 볼 수 있습니다. 396,813행에서 실험 조건을 3D로 불러올 수 있습니다. [판정이 엇갈린 한 쌍](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=clocks&file=switches.csv&a=6&site=1879&draw=13&lang=ko#viewer)을 선택하거나 [제어 주기 실험 전체 자료](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/data/g1-clocks.zip)를 내려받으세요.
 
 [G1 발목 실험 결과표](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=foothold&file=support.csv&site=489#viewer)의 각 행에는 같은 위치에서 시험한 하중 조건 48개의 결과가 담겨 있습니다. [화면 예시](docs/display/library-foot-ko.webp)에서 3D를 누르면 계산 간격 2 ms와 1 ms를 나란히 비교할 수 있습니다.
 

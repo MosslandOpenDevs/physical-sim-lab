@@ -31,9 +31,22 @@ double norm_angle(double z) {
   return std::acos(std::clamp(z, -1., 1.));
 }
 
-bool simulate(mjModel* m, mjData* d, bool upright, const double* in, double* out) {
+int criteria(double first, double height, double roll, double pitch, double tilt,
+             bool limit, double area, double slide) {
+  return int(first < 0 || height < -.25)
+    | (int(std::abs(roll) > 15*rad) << 1)
+    | (int(std::abs(pitch) > 25*rad) << 2)
+    | (int(tilt > 10*rad) << 3)
+    | (int(limit) << 4)
+    | (int(area < 1e-6) << 5)
+    | (int(slide > .04) << 6);
+}
+
+bool simulate(mjModel* m, mjData* d, bool upright, const double* in, double* out,
+              int stride, double* tail, bool trace) {
   const double mass = in[10], dt = m->opt.timestep;
   const int sole = m->ngeom-1, last = std::lround(.6/dt);
+  const int sample = std::lround(.002/dt);
   m->body_mass[1] = mass;
   std::fill_n(m->body_inertia+3, 3, 0.4*mass*.095*.095);
   m->geom_friction[sole*3] = in[11];
@@ -65,7 +78,10 @@ bool simulate(mjModel* m, mjData* d, bool upright, const double* in, double* out
     external[1] = first < 0 ? 0 : fy;
     const auto B = d->xmat+9;
     tilt = norm_angle(B[8]);
-    if (upright) {
+    // For the feedback-clock comparison only, hold both commanded torques
+    // until the next tick. Contact and limit detection stay at physics rate.
+    const bool update = i % stride == 0;
+    if (upright && update) {
       // Angular velocity of a free joint is local. Express the damped
       // roll/pitch torque in the world frame used by xfrc_applied.
       double rate[3];
@@ -78,12 +94,33 @@ bool simulate(mjModel* m, mjData* d, bool upright, const double* in, double* out
     }
     for (int j = 0; j < m->nu; ++j) {
       const double q = d->qpos[7+j];
-      d->ctrl[j] = std::clamp(-40*q-2*d->qvel[6+j], -50., 50.);
+      if (update) d->ctrl[j] = std::clamp(-40*q-2*d->qvel[6+j], -50., 50.);
       if (q <= m->jnt_range[2+2*j] || q >= m->jnt_range[3+2*j]) limit = true;
     }
-    if (i == last) {
+    const bool observe = tail && (last-i) <= 20*sample && (last-i)%sample == 0;
+    if (i == last || observe || trace) {
       pitch = std::asin(std::clamp(-R[6], -1., 1.));
       roll = std::atan2(R[7], R[8]);
+      // step1 has updated the contact positions. Reading them before
+      // integration keeps the prefix identical to the unobserved run.
+      if (observe) tail[20-(last-i)/sample] =
+        criteria(first, height, roll, pitch, tilt, limit, largest_triangle(d), slide);
+      if (trace) {
+        // Record the pose, contacts and held commands before step2. The
+        // force appended below is the constraint solve at this same state.
+        const auto q = d->xquat+12;
+        const double area = largest_triangle(d);
+        const int mask = criteria(first, height, roll, pitch, tilt, limit, area, slide);
+        std::fprintf(stderr, "%.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g ",
+                     t, x, y, height, q[0], q[1], q[2], q[3]);
+        std::fprintf(stderr, "%.17g %.17g %d %.17g %.17g %.17g %.17g %d ",
+                     area, slide, mask, m->nu ? d->ctrl[0] : 0, m->nu ? d->ctrl[1] : 0,
+                     external[3], external[4], d->ncon);
+        for (int j = 0; j < d->ncon; ++j) {
+          const auto p = d->contact[j].pos;
+          std::fprintf(stderr, "%.17g %.17g %.17g ", p[0], p[1], p[2]);
+        }
+      }
     }
     // step2 solves the force at the current state before integrating.
     // At the final sample we keep the exact state for all terminal labels.
@@ -96,16 +133,12 @@ bool simulate(mjModel* m, mjData* d, bool upright, const double* in, double* out
       total += f[0];
     }
     if (total > peak) { peak = total; peak_t = t; }
+    if (trace) std::fprintf(stderr, "%.17g\n", total);
   }
   if (std::abs(d->time-.6) > 1e-8) return false;
   const double area = largest_triangle(d);
-  const int flags = int(first < 0 || height < -.25)
-    | (int(std::abs(roll) > 15*rad) << 1)
-    | (int(std::abs(pitch) > 25*rad) << 2)
-    | (int(tilt > 10*rad) << 3)
-    | (int(limit) << 4)
-    | (int(area < 1e-6) << 5)
-    | (int(slide > .04) << 6);
+  const int flags = criteria(first, height, roll, pitch, tilt, limit, area, slide);
+  if (tail && tail[20] != flags) return false;
   out[0] = (flags & 1) ? 3 : (flags & 62) ? 2 : (flags & 64) ? 1 : 0;
   out[1] = flags;
   out[2] = first;
@@ -126,18 +159,24 @@ bool simulate(mjModel* m, mjData* d, bool upright, const double* in, double* out
 
 int main(int argc, char** argv) {
   const bool points = argc == 5 && !std::strcmp(argv[4], "--points");
-  if ((argc != 4 && !points) || mj_version() != mjVERSION_HEADER) return 1;
+  const bool hold = argc >= 5 && !std::strcmp(argv[4], "--hold-2ms");
+  const bool tail = argc == 5+int(hold) && !std::strcmp(argv[argc-1], "--tail");
+  const bool trace = argc == 5+int(hold) && !std::strcmp(argv[argc-1], "--trace");
+  if (argc != 4+int(hold)+int(points)+int(tail)+int(trace) || mj_version() != mjVERSION_HEADER) return 1;
   auto m = mj_loadModel(argv[1], nullptr);
   if (!m || m->nbody != 4 || !(m->nu == 0 || m->nu == 2) ||
       m->nq != 7+m->nu || m->nv != 6+m->nu || m->njnt != 1+m->nu ||
       mj_name2id(m, mjOBJ_GEOM, "sole") != m->ngeom-1) return 2;
   m->opt.timestep = std::atof(argv[2]);
-  if (m->opt.timestep != .002 && m->opt.timestep != .001) return 3;
+  if (m->opt.timestep != .002 && m->opt.timestep != .001 &&
+      m->opt.timestep != .0005 && m->opt.timestep != .00025) return 3;
+  const int stride = hold ? std::lround(.002/m->opt.timestep) : 1;
   auto d = mj_makeData(m);
-  double in[n_inputs], out[n_outputs];
+  double in[n_inputs], out[n_outputs], history[21];
   while (auto n = std::fread(in, sizeof(double), n_inputs, stdin)) {
-    if (n != n_inputs || !simulate(m, d, std::atoi(argv[3]) != 0, in, out)) return 4;
+    if (n != n_inputs || !simulate(m, d, std::atoi(argv[3]) != 0, in, out, stride, tail ? history : nullptr, trace)) return 4;
     if (std::fwrite(out, sizeof(double), n_outputs, stdout) != n_outputs) return 5;
+    if (tail && std::fwrite(history, sizeof(double), 21, stdout) != 21) return 5;
     if (points) {
       for (int i = 0; i < d->ncon; ++i) {
         const auto p = d->contact[i].pos;

@@ -128,13 +128,15 @@ function background(light){
 }
 function path(parent,tint){
   const curve=new T.BufferGeometry();
-  curve.setAttribute("position",new T.Float32BufferAttribute(new Float32Array(601*3),3));
+  // Include both endpoints at the finest published step (250 µs).
+  curve.setAttribute("position",new T.Float32BufferAttribute(new Float32Array(2401*3),3));
   const material=new T.LineBasicMaterial({color:tint,transparent:true,opacity:.8,depthTest:false,depthWrite:false});
   const outline=new T.Line(curve,material);
   outline.frustumCulled=false;outline.renderOrder=5;parent.add(outline);
   let previous;
   return (trace,at)=>{
     if(previous!==trace){
+      if(trace.length>curve.attributes.position.count)throw new Error("Path exceeds buffer");
       previous=trace;
       for(let i=0;i<trace.length;i++)curve.attributes.position.setXYZ(i,...trace[i].center);
       curve.attributes.position.needsUpdate=true;

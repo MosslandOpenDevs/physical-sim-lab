@@ -30,7 +30,7 @@ async function exercise(browser,width,lang,theme){
   await ready();await checkWidth();
   assert.equal(await text("#total"),"16,605");
   assert.equal(await find("#files article").count(),17);
-  assert.equal(await find("#studies button").count(),7);
+  assert.equal(await find("#studies button").count(),8);
   await find("#inspect").click();await shown();
   assert.equal(await text("#count"),"606");
   assert.equal(await find("#rows a").count(),8);
@@ -189,6 +189,30 @@ async function exercise(browser,width,lang,theme){
   assert.equal(shift.hash,"#alignment");
   assert.deepEqual(["a","dx","dy","pitch"].map(k=>shift.searchParams.get(k)),["1778","-20","20","40"]);
   await checkWidth();
+  await find('[data-set="clocks"]').click();await ready();await checkWidth();
+  assert.equal(await text("#total"),"869,568");
+  assert.equal(await text("#tables"),"4");
+  assert.equal(await text("#models"),"7");
+  assert.equal(await text("#steps"),"4");
+  assert.equal(await find("#files article").count(),40);
+  await find("#inspect").click();await shown();
+  assert.equal(await text("#count"),"6,541");
+  await find("#a").selectOption("6");
+  assert.equal(await text("#count"),"1,740");
+  await find("#site").fill("1879");
+  await find("#draw").selectOption("13");
+  assert.equal(await text("#count"),"1");
+  await shot("clocks");
+  const clockURL=new URL(await find("#rows a").first().getAttribute("href"),root);
+  assert.equal(clockURL.pathname,new URL(base+"robots/foothold/clocks/").pathname);
+  assert.deepEqual(["site","d","a","b"].map(k=>clockURL.searchParams.get(k)),["1879","13","6","5"]);
+  await checkWidth();
+  await page.goto(root+"?set=clocks&file=horizons.csv&terrain=all&a=6&b=5&rule=votes&value=11&lang="+lang+"&theme="+theme+"#viewer");
+  await shown();
+  assert.equal(await text("#count"),"1");
+  const voted=new URL(await find("#rows a").first().getAttribute("href"),root);
+  assert.deepEqual(["a","b","rule","value"].map(k=>voted.searchParams.get(k)),["6","5","votes","11"]);
+  await checkWidth();
   await find('[data-set="transfer"]').click();await ready();await checkWidth();
   assert.equal(await text("#total"),"51,200");
   assert.equal(await text("#tables"),"6");
@@ -271,7 +295,7 @@ async function exercise(browser,width,lang,theme){
   assert.equal(await find(".badge").first().getAttribute("data-held"),"true");
   assert.deepEqual(failures,[]);
   await page.close();
-  console.log("OK",width,lang,theme,"7 archives, 250 native falls, 638 regression holds, 524 wrist holds, 67,513 foot rows, 512 holds, subset, share, local hash check, 3D replay");
+  console.log("OK",width,lang,theme,"8 archives, 31,881 timing rows, 250 native falls, 638 regression holds, 524 wrist holds, 67,513 foot rows, 512 holds, subset, share, local hash check, 3D replay");
 }
 async function faults(browser){
   const p=await browser.newPage();

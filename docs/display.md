@@ -10,7 +10,7 @@ Open the [experiment catalog](https://mosslandopendevs.github.io/physical-sim-la
 
 Add `lang=en`, `lang=ko` or `lang=ja` and optionally `theme=dark` or `theme=light` to a page URL. Explicit settings replace the stored preferences. A link without these parameters uses the visitor's own choices. The microscope retains explicit display parameters in **Copy view link**. A [Japanese seed comparison](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1&lang=ja&theme=light) and the [same study in Korean](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1&lang=ko&theme=dark) use identical data.
 
-The controls cover all 31 hosted pages. A change updates labels, charts and accessible descriptions in place. The camera position, heatmap categories, input values and time axis stay fixed. The G1 balance and feedback studios also adapt their floor and guide colors to the selected theme. Search accepts experiment names and descriptions in all three languages. CSV column names, JSON keys, controller identifiers, SI symbols and code stay consistent across languages. The eight links marked ↗ in the experiment grid open an external viewer with its own interface.
+The controls cover all 32 hosted pages. A change updates labels, charts and accessible descriptions in place. The camera position, heatmap categories, input values and time axis stay fixed. The G1 balance and feedback studios also adapt their floor and guide colors to the selected theme. Search accepts experiment names and descriptions in all three languages. CSV column names, JSON keys, controller identifiers, SI symbols and code stay consistent across languages. The eight links marked ↗ in the experiment grid open an external viewer with its own interface.
 
 ## Catalog previews
 
@@ -69,6 +69,7 @@ node web/run-slip-board.js _site/robots/slip/leaderboard.json
 node web/run-contact-sweeps.js _site
 NODE_PATH="$pw/node_modules" node web/check-catalog.cjs http://127.0.0.1:8995/ "$pw/catalog"
 NODE_PATH="$pw/node_modules" node web/check-display.cjs http://127.0.0.1:8995/ "$pw/display"
+NODE_PATH="$pw/node_modules" node web/check-clocks.cjs http://127.0.0.1:8995/ "$pw/clocks"
 NODE_PATH="$pw/node_modules" node web/check-foothold.cjs http://127.0.0.1:8995/ "$pw/foothold"
 NODE_PATH="$pw/node_modules" node web/check-wrist.cjs http://127.0.0.1:8995/ "$pw/wrist"
 NODE_PATH="$pw/node_modules" node web/check-step.cjs http://127.0.0.1:8995/ "$pw/step"
@@ -78,7 +79,7 @@ NODE_PATH="$pw/node_modules" node web/check-probe.cjs http://127.0.0.1:8995/ "$p
 NODE_PATH="$pw/node_modules" node web/check-transfer.cjs http://127.0.0.1:8995/ "$pw/transfer"
 ```
 
-The check uses desktop Chrome and a 390 CSS pixel touch viewport. It opens 35 routes across 31 pages, changes languages and colors, checks heading scripts and page width, and verifies that select values survive a round trip. It also exercises localized search, Go2 form errors and evaluation, data filters, FR3 playback position and shared settings, the damper cutaway and the vestibule door. It saves three screenshots when given an output folder. These are desktop browser tests with emulated touch input. They do not establish performance on a physical phone.
+The check uses desktop Chrome and a 390 CSS pixel touch viewport. It opens 36 routes across 32 pages, changes languages and colors, checks heading scripts and page width, and verifies that select values survive a round trip. It also exercises localized search, Go2 form errors and evaluation, data filters, FR3 playback position and shared settings, the damper cutaway and the vestibule door. It saves three screenshots when given an output folder. These are desktop browser tests with emulated touch input. They do not establish performance on a physical phone.
 
 The study-specific checks also cover a 768 px tablet viewport. The archive test verifies checksums locally, rejects a modified file without sending it to a server, restores a filtered page and follows a record into its 3D replay. The FR3 contact studies verify the controller inputs, plots, trace exports and degraded operation when a model or graphics context is unavailable. The G1 check compares the live walks with the sweep, checks the linked foot load and path displays, moves through the saved feedback recordings and verifies the exported samples.
 
@@ -88,12 +89,14 @@ The same scripts accept `LAB_BROWSER=webkit`. Install the browser in the tempora
 
 ```bash
 PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" "$pw/node_modules/.bin/playwright" install webkit
-for suite in display catalog lab pairs timeline library probe transfer recovery balance step wrist foothold; do
+for suite in display catalog lab pairs timeline library probe transfer recovery balance step wrist foothold clocks; do
   LAB_BROWSER=webkit PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" NODE_PATH="$pw/node_modules" \
     node "web/check-$suite.cjs" http://127.0.0.1:8995/ "$pw/webkit-$suite" || break
 done
 ```
 
 The paired-offset check taps the magnitude profile in a 390 px touch viewport. It verifies that both offsets change on release, then checks the exported CSV and the reloaded view. This catches range controls that update the preview without committing a new comparison. Browser emulation does not measure frame rate or GPU behavior on a physical phone.
+
+The [G1 timing check](../web/check-clocks.cjs) pairs 3D replays, reopens saved controls and verifies the exported CSV, JSON and PNG. It changes the timing matrix, checks 7,056 observations at a single placement, inspects a 1,201-frame difference between runtimes and checks all 1,132 rounding experiments in the CSV. The test also disables WebGL, workers and individual resources to exercise recovery. [Timing protocol](g1-clocks.md) · [Phone view](display/g1-clocks-ko-phone.webp).
 
 The [G1 support check](../web/check-foothold.cjs) changes terrain, angle and sensor offset in three languages. It checks camera controls, paired timing, prediction downloads, the weighting diagram and all 384 drops at one site. It also tests unavailable WebGL, worker, model, reference and network data. See [the experiment guide](g1-foothold.md) for the full browser sweeps and loop capture commands.

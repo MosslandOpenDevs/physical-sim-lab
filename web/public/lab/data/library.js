@@ -3,6 +3,7 @@ import {names} from "../probe/profile.js";
 import {titleOf,scenarioName,indexOf} from "../step/analysis.js";
 import {cases,delayKey,label,signals} from "../wrist/protocol.js";
 import {modes as ankleModes,terrainName,policyName,predictorName} from "../../robots/foothold/protocol.js";
+import {setting as timing} from "../../robots/foothold/clocks/study.js";
 
 export const collections=[
   {key:"insertion",directory:"",base:"../",archive:"fr3-research",card:"fr3-data",trial:"study.csv",
@@ -19,15 +20,19 @@ export const collections=[
     trial:"tail.csv",image:"fr3-wrist",title:"FR3 wrist signal",description:"Simulated sensor outages, learned corrections and a local exercise."},
   {key:"foothold",directory:"../../robots/foothold/data/",base:"../../robots/foothold/data/",archive:"g1-foothold",card:"g1-foothold",
     trial:"support.csv",image:"g1-foothold",title:"G1 ankle support",description:"Uneven terrain, contact points and sensor alignment."},
+  {key:"clocks",directory:"../../robots/foothold/clocks/data/",base:"../../robots/foothold/clocks/data/",archive:"g1-clocks",card:"g1-clocks",
+    trial:"switches.csv",image:"g1-clocks",title:"G1 timing lab",description:"Physics steps, control periods and 21 support checks."},
 ];
 export const collection=key=>collections.find(c=>c.key===key)??collections[0];
-export const studyURL=source=>source.key==="foothold"?"../../robots/foothold/":
+export const studyURL=source=>source.key==="clocks"?"../../robots/foothold/clocks/":source.key==="foothold"?"../../robots/foothold/":
   source.key==="balance"?source.base:source.key==="insertion"?"../":"../"+source.key+"/";
 const wristNames={...label,Ridge:"Ridge regression"};
 const footNames={...predictorName,...policyName};
 export const policy=(name,source)=>(source?.key==="step"?titleOf[name]:source?.key==="wrist"?wristNames[name]:
   source?.key==="foothold"?footNames[name]:names[name])??name;
-export const terrain=name=>terrainName[name]??name;
+export const terrain=name=>name==="all"?"All terrains":terrainName[name]??name;
+export const timingName=(key,name)=>key==="a"||key==="b"?timing(Number(name)):
+  key==="rule"?(name==="time"?"One instant":"Minimum checks passed"):name;
 const modes=["Snapshot","Dwell","Axial","Sweep","Joints","JointsMix","Wrench","WrenchMix","Fusion","FusionMix"];
 const fixedTitles={
   "study.csv":"Direct and search","feedback/continuous.csv":"Continuous withdrawal",
@@ -68,6 +73,17 @@ export function stepUs(file,source){
   return Number(file.match(/^(?:native\/)?dt-(\d+)us\.csv$/)?.[1]??2000);
 }
 export function describe(item,source){
+  if(source?.key==="clocks"){
+    if(item.path.startsWith("source/"))return describe({...item,path:item.path.slice(7)},collection("foothold"));
+    const clockFiles={"pairs.csv":"All pairs at 600 ms","horizons.csv":"All timing rules",
+      "switches.csv":"Changed trials","placements.csv":"Support by placement and timing",
+      "summary.json":"Timing settings and counts","runtime.json":"Node replay checks",
+      "replay-chromium.json":"Chrome · 869,568 drops","replay-webkit.json":"WebKit · 869,568 drops",
+      "trace-node.json":"Node contact sequence · site 1947","trace.json":"Native contact sequence · site 1947","windows.bin.gz":"21 support checks per drop"};
+    const m=item.path.match(/^physics-(\d+)-feedback-(\d+)\.bin$/);
+    if(m)return "Step / control · "+(+m[1]/1000)+" / "+(+m[2]/1000)+" ms";
+    return clockFiles[item.path]??item.path;
+  }
   if(source?.key==="foothold"){
     const translated={"support.csv":"Support counts, travel and force","estimates.csv":"Site predictions and errors",
       "registration.csv":"Scan offsets and largest errors","registration.bin":"Probabilities at 25 offsets",
@@ -125,6 +141,15 @@ export function parseSheet(content,item){
   return {header,records,fields};
 }
 export const metricLabels={
+  changed:"Disagreements",votesA:"A · checks passed",votesB:"B · checks passed",
+  onlyA:"A only",onlyB:"B only",both:"Both",neither:"Neither",
+  majority:"At least 11",always:"All 21",mixed:"Both results within 40 ms",
+  areaAMm2:"A · support triangle · mm²",areaBMm2:"B · support triangle · mm²",
+  peakAN:"A · peak normal force · N",peakBN:"B · peak normal force · N",
+  maxTravelAMm:"A · maximum travel · mm",maxTravelBMm:"B · maximum travel · mm",
+  triangleOnly:"Triangle alone",withoutTriangle:"Without the triangle test",
+  p95AreaDeltaMm2:"P95 area difference · mm²",p95TravelDeltaMm:"P95 travel difference · mm",
+  p95DeltaN:"P95 peak force difference · N",medianDeltaN:"Median peak force change · N",
   holdRate:"Support rate",probability:"Predicted support",observed:"Observed support",observed1ms:"Observed support · 1 ms",
   absoluteError:"Absolute error",absoluteError1ms:"Absolute error · 1 ms",holds:"Supported",slides:"Slid",tips:"Unstable",
   falls:"Missed or fell",p95SlideMm:"P95 travel · mm",p95PeakN:"P95 normal force · N",brier:"Brier score",
@@ -149,6 +174,20 @@ export const metricLabels={
 // Column names are shared across studies, but some sensors and clocks differ.
 export function metricNote(metric,source){
   const base=source.key==="insertion";
+  if(source.key==="clocks"){
+    if(["changed","onlyA","onlyB","both","neither"].includes(metric))
+      return "Paired counts for the selected support rule. Each pair has the same placement and load.";
+    if(["votesA","votesB"].includes(metric))return "How many of the 21 checks passed from 560 to 600 ms, every 2 ms.";
+    if(["majority","always","mixed"].includes(metric))return "Number of drops out of 48 at this placement. The checks span the last 40 ms.";
+    if(["areaAMm2","areaBMm2"].includes(metric))return "Area of the largest horizontal contact triangle at 600 ms.";
+    if(["peakAN","peakBN"].includes(metric))return "Highest sum of contact normal forces in the full 600 ms drop.";
+    if(["maxTravelAMm","maxTravelBMm"].includes(metric))return "Greatest horizontal displacement since first contact.";
+    if(metric==="triangleOnly")return "Pairs where the only difference in the support checks is the triangle and only one run passes.";
+    if(metric==="withoutTriangle")return "Disagreements remaining if the triangle test is removed from both runs.";
+    if(metric==="medianDeltaN")return "Median of peak normal force on B minus peak normal force on A.";
+    if(["p95AreaDeltaMm2","p95TravelDeltaMm","p95DeltaN"].includes(metric))
+      return "95th percentile of the absolute difference between A and B for the same drop.";
+  }
   if(source.key==="balance"&&metric==="impulseNs")
     return "Horizontal force times duration. Zero marks the reference walk in each native table.";
   switch(metric){
@@ -209,6 +248,8 @@ export function metricKeys(fields){
   return fields.includes("xErrorMm")?["brier",...keys.filter(k=>k!=="brier")]:keys;
 }
 export function verdict(r){
+  if(r.supportedBy)return r.supportedBy==="A"?"A only":"B only";
+  if(r.changed&&r.trials)return Number(r.changed)?"Some pairs disagree":"All pairs agree";
   if(Object.hasOwn(r,"xErrorMm"))return "Scan offset";
   if(Object.hasOwn(r,"holdRate")||Object.hasOwn(r,"observed")){
     const fraction=Number(r.holdRate??r.observed);
@@ -265,6 +306,7 @@ export function ordered(rows,metric,direction){
   });
 }
 export const settingUnits={durationMs:" ms",directionDeg:"°",impulseNs:" N·s",phaseMs:" ms",
+  a:"",b:"",rule:"",value:"",draw:"",
   site:"",terrain:"",yawDeg:"°",stepUs:" µs",xMm:" mm",yMm:" mm",xErrorMm:" mm",yErrorMm:" mm",
   clearanceMm:" mm",timeMs:" ms",dxMm:" mm",dyMm:" mm",offset:" mm",tiltDeg:"°",friction:"",seed:""};
 export function settingsFor(sheet,source){
@@ -272,7 +314,10 @@ export function settingsFor(sheet,source){
   for(const k of Object.keys(settingUnits)){
     if(!sheet.fields.includes(k)||k==="impulseNs"&&source.key!=="balance")continue;
     // In registration.csv the site is the largest residual, not a condition.
-    if(k==="site"&&(source.key!=="foothold"||!sheet.fields.includes("terrain")))continue;
+    if(["a","b","rule","value","draw"].includes(k)&&source.key!=="clocks")continue;
+    if(k==="site"&&!(source.key==="foothold"&&sheet.fields.includes("terrain")||
+      source.key==="clocks"&&!sheet.fields.includes("trials")))continue;
+    if(k==="draw"&&!sheet.fields.includes("supportedBy"))continue;
     const values=[...new Set(sheet.records.map(r=>r[k]).filter(Boolean))];
     // Some training coordinates vary continuously. Their exact-value lists are impractical.
     if(values.length>1&&(values.length<=128||k==="site"))
@@ -289,6 +334,11 @@ export function scenarioFor(file,row){
 // Never substitute an ensemble replay for a single model's score.
 export function trialLink(source,file,r){
   const url=(base,params)=>base+"?"+new URLSearchParams(params);
+  if(source.key==="clocks"){
+    if(!["pairs.csv","placements.csv","switches.csv","horizons.csv"].includes(file))return null;
+    return url(studyURL(source),{site:r.site,d:r.draw,a:r.a,b:r.b,terrain:r.terrain,
+      rule:r.rule??"time",value:r.value??600});
+  }
   if(source.key==="foothold"){
     const shared={a:r.site,b:r.site,mode:"step",ms:600};
     if(file==="support.csv")return url(studyURL(source),{...shared,k:ankleModes.indexOf(r.controller),d:r.example});

@@ -25,7 +25,7 @@ async function checkPages(browser) {
   for (const item of experiments) if (item.art) {
     pages.add(new URL(item.url, base+"explore/").href.slice(base.length));
   }
-  assert.equal(new Set([...pages].map(u=>u.split(/[?#]/)[0])).size,31);
+  assert.equal(new Set([...pages].map(u=>u.split(/[?#]/)[0])).size,32);
   const context = await browser.newContext({viewport:{width:390,height:844},...mobile(true)});
   for (const url of pages) {
     const p = await context.newPage();

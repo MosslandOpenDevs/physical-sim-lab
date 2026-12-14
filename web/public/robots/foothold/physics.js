@@ -55,9 +55,11 @@ export async function foot(bytes){
     }finally{list.delete();}
     return points;
   }
-  function run(initial,draw,us,upright,record=true){
+  function run(initial,draw,us,upright,record=true,feedbackUs=us,measurePeak=record,observe=false){
     if(initial.length!==10||draw.length!==4||!initial.every(Number.isFinite)||!draw.every(Number.isFinite)||
-      ![2000,1000].includes(us)||typeof upright!=="boolean")throw new Error("Invalid foot-drop parameters");
+      ![2000,1000,500,250].includes(us)||![us,2000].includes(feedbackUs)||typeof upright!=="boolean")
+      throw new Error("Invalid foot-drop parameters");
+    const stride=feedbackUs/us;
     const [mass,friction,ratio,direction]=draw;
     if(mass<=0||mass>53||friction<.3||friction>1||ratio<0||ratio>.3)throw new Error("Invalid draw");
     const dt=us*1e-6,last=600000/us;
@@ -71,7 +73,7 @@ export async function foot(bytes){
     const push=mass*9.81*ratio,fx=push*Math.cos(direction),fy=push*Math.sin(direction);
     let firstS=-1,x0=0,y0=0,slideM=0,endSlideM=0,peakN=0,peakS=0,limit=false;
     let heightM=0,roll=0,pitch=0,tilt=0,triangleM2=0;
-    const trace=[];
+    const trace=[],windows=observe?new Uint8Array(21):null,sample=2000/us;
     const B=d.xmat.subarray(9,18),R=d.geom_xmat.subarray(9*sole,9*sole+9);
     const point=d.geom_xpos.subarray(3*sole,3*sole+3);
     const range=m.jnt_range;
@@ -84,7 +86,8 @@ export async function foot(bytes){
       external[6]=firstS<0?0:fx;
       external[7]=firstS<0?0:fy;
       tilt=Math.acos(clip(B[8],1));
-      if(upright){
+      const update=i%stride===0;
+      if(upright&&update){
         const wx=B[0]*vel[3]+B[1]*vel[4]+B[2]*vel[5];
         const wy=B[3]*vel[3]+B[4]*vel[4]+B[5]*vel[5];
         const sin=Math.hypot(B[2],B[5]),gain=sin>1e-10?400*tilt/sin:400;
@@ -94,15 +97,19 @@ export async function foot(bytes){
       }
       for(let j=0;j<order;j++){
         const q=pos[7+j];
-        ctrl[j]=clip(-40*q-2*vel[6+j],50);
+        if(update)ctrl[j]=clip(-40*q-2*vel[6+j],50);
         if(q<=range[2+2*j]||q>=range[3+2*j])limit=true;
       }
-      if(record||i===last){
+      const sampleNow=observe&&last-i<=20*sample&&(last-i)%sample===0;
+      if(record||i===last||sampleNow){
         pitch=Math.asin(clip(-R[6],1));roll=Math.atan2(R[7],R[8]);
+      }
+      const points=record||sampleNow?contacts():null;
+      if(sampleNow){
+        windows[20-(last-i)/sample]=label({firstS,heightM,roll,pitch,tilt,limit,triangleM2:support(points),slideM}).flags;
       }
       let frame;
       if(record){
-        const points=contacts();
         frame={time:t,center:[x,y,heightM],load:Array.from(d.xipos.subarray(3,6)),
           body:Array.from(d.xpos.subarray(3,12)),quat:Array.from(d.xquat.subarray(4,16)),
           roll,pitch,tilt,anklePitch:pos[7]??0,ankleRoll:pos[8]??0,limit,
@@ -112,19 +119,22 @@ export async function foot(bytes){
         trace.push(frame);
       }
       if(i<last)mj.mj_step2(m,d);else mj.mj_forward(m,d);
-      if(record){
+      if(record||measurePeak){
+        let total=0;
         for(let j=0;j<d.ncon;j++){
-          mj.mj_contactForce(m,d,j,normal);frame.normalN+=normal.GetView()[0];
+          mj.mj_contactForce(m,d,j,normal);total+=normal.GetView()[0];
         }
-        if(frame.normalN>peakN){peakN=frame.normalN;peakS=t;}
+        if(frame)frame.normalN=total;
+        if(total>peakN){peakN=total;peakS=t;}
       }
     }
     if(Math.abs(d.time-.6)>1e-8)throw new Error("Divergent foot simulation");
     triangleM2=support(contacts());
     const summary={firstS,slideM,endSlideM,heightM,roll,pitch,tilt,
-      anklePitch:pos[7]??0,ankleRoll:pos[8]??0,triangleM2,peakN:record?peakN:null,peakS:record?peakS:null};
+      anklePitch:pos[7]??0,ankleRoll:pos[8]??0,triangleM2,peakN:measurePeak||record?peakN:null,peakS:measurePeak||record?peakS:null};
     const result=label({...summary,limit});
-    return {summary:{...result,...summary},trace};
+    if(windows&&windows[20]!==result.flags)throw new Error("Invalid prefix observation");
+    return {summary:{...result,...summary},trace,...(windows?{windows}:{})};
   }
   return {run,dispose(){normal.delete();d.delete();model.delete();}};
 }

@@ -10,6 +10,8 @@ on:
       - scripts/step_bundle.py
       - scripts/wrist_bundle.py
       - scripts/foothold_bundle.py
+      - scripts/clocks_bundle.py
+      - scripts/*_g1_clocks.py
       - scripts/g1_foothold.*
       - scripts/*_g1_foothold.py
       - scripts/train_g1_sampling.py

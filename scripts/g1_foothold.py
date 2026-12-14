@@ -250,13 +250,17 @@ def native_compiler(output):
     subprocess.run(cmd, check=True)
 
 
-def run(exe, binary, dt, upright, inputs):
+def run(exe, binary, dt, upright, inputs, *, hold_2ms=False, tail=False):
     args = [str(exe), str(binary), str(dt), "1" if upright else "0"]
+    if hold_2ms:
+        args.append("--hold-2ms")
+    if tail:
+        args.append("--tail")
     data = np.asarray(inputs, dtype="<f8")
     if data.shape != (len(data), 14) or not np.isfinite(data).all():
         raise ValueError("Bad input rows")
     p = subprocess.run(args, input=data.tobytes(), stdout=subprocess.PIPE, check=True)
-    out = np.frombuffer(p.stdout, dtype="<f8").reshape(len(data), len(FIELDS))
+    out = np.frombuffer(p.stdout, dtype="<f8").reshape(len(data), len(FIELDS)+(21 if tail else 0))
     if not np.isfinite(out).all():
         raise RuntimeError("Invalid simulation output")
     return out

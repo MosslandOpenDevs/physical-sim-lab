@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 657" width="1200" height="657" lang="ko" role="img" aria-labelledby="title description">
+<title id="title">2 ms 차이로 앞서는 쪽이 바뀝니다</title>
+<desc id="description">물리 계산 간격은 0.25 ms로 고정하고 토크를 갱신하는 주기만 바꿨습니다. 560~600 ms에 2 ms 간격으로 판정했습니다. 각 쌍의 위치와 하중은 같습니다.</desc>
+<g font-family="system-ui, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="1200" height="657" rx="18" fill="#091520" opacity="1"/>
+<text x="34" y="39" font-size="17" font-weight="740" fill="#68efcc" text-anchor="start">G1   /   2,588 × 48   /   124,224</text>
+<text x="34" y="91" font-size="39" font-weight="770" fill="#eff6f9" text-anchor="start">2 ms 차이로 앞서는 쪽이 바뀝니다</text>
+<text x="34" y="129" font-size="20" font-weight="520" fill="#b0c4d4" text-anchor="start">물리 계산 간격은 0.25 ms로 고정하고 토크를 갱신하는 주기만 바꿨습니다.</text>
+<rect x="851" y="47" width="145" height="50" rx="10" fill="#68efcc" opacity="0.13"/>
+<text x="923" y="80" font-size="22" font-weight="730" fill="#68efcc" text-anchor="middle">A  2 ms</text>
+<rect x="1010" y="47" width="145" height="50" rx="10" fill="#ffb16f" opacity="0.13"/>
+<text x="1082" y="80" font-size="22" font-weight="730" fill="#ffb16f" text-anchor="middle">B  0.25 ms</text>
+<rect x="26" y="156" width="1148" height="235" rx="15" fill="#122631" opacity="1"/>
+<text x="49" y="193" font-size="23" font-weight="700" fill="#eff6f9" text-anchor="start">지지 성공 횟수의 차이</text>
+<text x="49" y="240" font-size="18" font-weight="640" fill="#ffb16f" text-anchor="start">B 우세</text>
+<text x="49" y="333" font-size="18" font-weight="640" fill="#68efcc" text-anchor="start">A 우세</text>
+<rect x="180" y="257.9" width="28" height="26.1" rx="4" fill="#ffb16f" opacity="1"/>
+<text x="194" y="369" font-size="17" font-weight="650" fill="#b0c4d4" text-anchor="middle">560</text>
+<rect x="225.8" y="284" width="28" height="6.96" rx="3.48" fill="#68efcc" opacity="1"/>
+<rect x="271.6" y="256.16" width="28" height="27.84" rx="4" fill="#ffb16f" opacity="1"/>
+<rect x="317.4" y="284" width="28" height="16.53" rx="4" fill="#68efcc" opacity="1"/>
+<rect x="363.2" y="219.62" width="28" height="64.38" rx="4" fill="#ffb16f" opacity="1"/>
+<text x="377.2" y="211.62" font-size="16" font-weight="740" fill="#ffb16f" text-anchor="middle">B+74</text>
+<rect x="409" y="221.36" width="28" height="62.64" rx="4" fill="#ffb16f" opacity="1"/>
+<text x="423" y="369" font-size="17" font-weight="650" fill="#b0c4d4" text-anchor="middle">570</text>
+<rect x="454.8" y="244.85" width="28" height="39.15" rx="4" fill="#ffb16f" opacity="1"/>
+<rect x="500.6" y="284" width="28" height="13.05" rx="4" fill="#68efcc" opacity="1"/>
+<rect x="546.4" y="256.16" width="28" height="27.84" rx="4" fill="#ffb16f" opacity="1"/>
+<rect x="592.2" y="284" width="28" height="7.83" rx="3.915" fill="#68efcc" opacity="1"/>
+<rect x="638" y="284" width="28" height="15.66" rx="4" fill="#68efcc" opacity="1"/>
+<text x="652" y="369" font-size="17" font-weight="650" fill="#b0c4d4" text-anchor="middle">580</text>
+<rect x="683.8" y="284" width="28" height="1.74" rx="0.87" fill="#68efcc" opacity="1"/>
+<rect x="729.6" y="234.41" width="28" height="49.59" rx="4" fill="#ffb16f" opacity="1"/>
+<rect x="775.4" y="284" width="28" height="39.15" rx="4" fill="#68efcc" opacity="1"/>
+<text x="789.4" y="342.15" font-size="16" font-weight="740" fill="#68efcc" text-anchor="middle">A+45</text>
+<rect x="821.2" y="258.77" width="28" height="25.23" rx="4" fill="#ffb16f" opacity="1"/>
+<rect x="867" y="234.41" width="28" height="49.59" rx="4" fill="#ffb16f" opacity="1"/>
+<text x="881" y="369" font-size="17" font-weight="650" fill="#b0c4d4" text-anchor="middle">590</text>
+<rect x="912.8" y="259.64" width="28" height="24.36" rx="4" fill="#ffb16f" opacity="1"/>
+<rect x="958.6" y="284" width="28" height="15.66" rx="4" fill="#68efcc" opacity="1"/>
+<rect x="1004.4" y="253.55" width="28" height="30.45" rx="4" fill="#ffb16f" opacity="1"/>
+<rect x="1043.2" y="172" width="42" height="203" rx="7" fill="#68efcc" opacity="0.08"/>
+<rect x="1050.2" y="284" width="28" height="43.5" rx="4" fill="#68efcc" opacity="1"/>
+<text x="1064.2" y="369" font-size="17" font-weight="650" fill="#b0c4d4" text-anchor="middle">598</text>
+<text x="1064.2" y="346.5" font-size="16" font-weight="740" fill="#68efcc" text-anchor="middle">A+50</text>
+<rect x="1089" y="172" width="42" height="203" rx="7" fill="#ffb16f" opacity="0.08"/>
+<rect x="1096" y="210.92" width="28" height="73.08" rx="4" fill="#ffb16f" opacity="1"/>
+<text x="1110" y="369" font-size="17" font-weight="650" fill="#b0c4d4" text-anchor="middle">600</text>
+<text x="1110" y="202.92" font-size="16" font-weight="740" fill="#ffb16f" text-anchor="middle">B+84</text>
+<text x="1159" y="369" font-size="16" font-weight="550" fill="#b0c4d4" text-anchor="end">ms</text>
+<path d="M163,284 L1134,284" stroke="#2c4859" fill="none" stroke-width="1.6" stroke-dasharray="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="404" width="1148" height="202" rx="15" fill="#122631" opacity="1"/>
+<text x="49" y="444" font-size="23" font-weight="710" fill="#eff6f9" text-anchor="start">판정이 갈린 횟수</text>
+<text x="913" y="444" font-size="17" font-weight="710" fill="#68efcc" text-anchor="end">A만 성공</text>
+<text x="1027" y="444" font-size="17" font-weight="710" fill="#ffb16f" text-anchor="end">B만 성공</text>
+<text x="1141" y="444" font-size="17" font-weight="710" fill="#b0c4d4" text-anchor="end">합계</text>
+<text x="49" y="485" font-size="19" font-weight="620" fill="#eff6f9" text-anchor="start">600 ms 한 시점</text>
+<rect x="267" y="467" width="480" height="24" rx="3" fill="#091520" opacity="1"/>
+<rect x="267" y="467" width="87.27" height="24" rx="2" fill="#68efcc" opacity="1"/>
+<rect x="354.27" y="467" width="96.13" height="24" rx="2" fill="#ffb16f" opacity="1"/>
+<text x="913" y="486" font-size="22" font-weight="620" fill="#68efcc" text-anchor="end">828</text>
+<text x="1027" y="486" font-size="22" font-weight="620" fill="#ffb16f" text-anchor="end">912</text>
+<text x="1141" y="486" font-size="22" font-weight="760" fill="#eff6f9" text-anchor="end">1,740</text>
+<text x="49" y="529" font-size="19" font-weight="620" fill="#eff6f9" text-anchor="start">21회 중 11회 이상</text>
+<rect x="267" y="511" width="480" height="24" rx="3" fill="#091520" opacity="1"/>
+<rect x="267" y="511" width="15.28" height="24" rx="2" fill="#68efcc" opacity="1"/>
+<rect x="282.28" y="511" width="16.44" height="24" rx="2" fill="#ffb16f" opacity="1"/>
+<text x="913" y="530" font-size="22" font-weight="620" fill="#68efcc" text-anchor="end">145</text>
+<text x="1027" y="530" font-size="22" font-weight="620" fill="#ffb16f" text-anchor="end">156</text>
+<text x="1141" y="530" font-size="22" font-weight="760" fill="#eff6f9" text-anchor="end">301</text>
+<text x="49" y="573" font-size="19" font-weight="620" fill="#eff6f9" text-anchor="start">21회 모두</text>
+<rect x="267" y="555" width="480" height="24" rx="3" fill="#091520" opacity="1"/>
+<rect x="267" y="555" width="231.78" height="24" rx="2" fill="#68efcc" opacity="1"/>
+<rect x="498.78" y="555" width="248.22" height="24" rx="2" fill="#ffb16f" opacity="1"/>
+<text x="913" y="574" font-size="22" font-weight="620" fill="#68efcc" text-anchor="end">2,199</text>
+<text x="1027" y="574" font-size="22" font-weight="620" fill="#ffb16f" text-anchor="end">2,355</text>
+<text x="1141" y="574" font-size="22" font-weight="760" fill="#eff6f9" text-anchor="end">4,554</text>
+<text x="35" y="637" font-size="17" font-weight="560" fill="#b0c4d4" text-anchor="start">560~600 ms에 2 ms 간격으로 판정했습니다. 각 쌍의 위치와 하중은 같습니다.</text>
+<text x="1160" y="637" font-size="16" font-weight="675" fill="#b0c4d4" text-anchor="end">G1   /   560 – 600 ms</text>
+</g></svg>

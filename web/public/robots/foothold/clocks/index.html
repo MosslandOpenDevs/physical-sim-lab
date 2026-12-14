@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 timing lab · Mossland Lab</title>
+<meta name="description" content="Test how the physics step, control period and sampling time affect ankle support. Compare 869,568 simulated drops and replay a matched pair in 3D.">
+<script src="../../../ui/boot.js"></script>
+<link rel="preload" as="script" href="../../../ui/messages.js">
+<script defer src="../../../ui/messages.js"></script>
+<script defer src="../../../ui/locale.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../ui/theme.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="clocks.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../../vendor/mujoco.js","three":"../../../vendor/three.module.js"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<nav>
+<a href="../../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
+<div><a href="../">G1 ankle support</a><a href="#sample">Last 40 ms</a><a href="#grid">Timing matrix</a>
+<a href="#exception">Replay difference</a><a href="#check">Load map</a><a href="#reproduce">Data and method</a></div>
+</nav>
+<main>
+<section id="hero">
+<div class="line mast">
+<div><small>G1 / 869,568 ANKLE DROPS</small><h1>Does the last instant decide?</h1></div>
+<div class="buttons">
+<button id="intro">1 vs 5 contacts</button><button id="reverse">Opposite result</button>
+<button id="slip">Travel limit</button><button id="link">Copy view link</button>
+</div></div>
+<div class="line prelude">
+<p id="lead">Keep the drop fixed. Change when the ankle reacts, then check the last 40 ms.</p>
+<div><span id="state" role="status">Loading trial records…</span> <button id="reload" hidden>Reload</button></div>
+</div></section>
+<div id="work" hidden>
+<section id="stage" aria-label="Two G1 ankle simulations">
+<div class="line controls">
+<div class="buttons">
+<span id="which"></span><label>Site <input id="site" type="number" min="0" max="2587" step="1"></label>
+<label>Draw <select id="draw"></select></label>
+<span id="load"></span>
+</div>
+<div class="buttons">
+<select aria-label="View" id="view"><option value="motion">3D motion</option><option value="contact">Contact plane</option></select>
+<div class="buttons" id="orbit"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+<button id="home">Reset view</button></div></div></div>
+<div class="pair" id="twins">
+<button id="quick" disabled aria-label="Play">
+<svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true" fill="currentColor">
+<path class="play" d="M8 4 28 16 8 28Z"/><path class="pause" d="M7 5H13V27H7ZM19 5H25V27H19Z"/>
+</svg></button>
+</div>
+<template id="side">
+<article class="side">
+<header class="line"><div><strong class="tag"></strong>
+<label><span>Step / control</span><select class="period"></select></label></div>
+<strong class="outcome"></strong></header>
+<div class="picture">
+<canvas class="robot" tabindex="0" aria-label="Drag or use arrow keys to rotate both views"></canvas>
+<canvas class="diagram" role="img" aria-label="Contact geometry" hidden></canvas>
+<div class="over"><span class="stamp"></span><span class="clockTag"></span></div>
+<div class="inset"><canvas class="footprint" role="img" aria-label="Top view of the sole and its largest contact triangle"></canvas>
+<span class="pointsLabel"></span></div>
+<div class="annotation"></div>
+</div>
+<dl class="moment"><div><dt>Support triangle</dt><dd class="area">—</dd></div>
+<div><dt>Maximum travel</dt><dd class="travel">—</dd></div>
+<div><dt>Normal force</dt><dd class="normal">—</dd></div>
+<div><dt>Pitch command</dt><dd class="pitch">—</dd></div></dl>
+<div class="checkRow">
+<div class="line"><b class="momentLabel"></b><span class="supported"></span></div>
+<p class="reason"></p><p class="warning" hidden></p>
+</div></article>
+</template>
+<div class="instruments" id="sample">
+<div class="chart">
+<div class="line">
+<div class="buttons"><button id="play" disabled>Replay</button><select id="rate" aria-label="Playback speed"></select>
+<select id="span" aria-label="Time range"></select></div>
+<div class="buttons"><select id="metric" aria-label="Measurement"></select>
+<output id="clock" for="scrub">600 ms</output></div></div>
+<canvas id="history" role="img" aria-label="Paired measurements over time"></canvas>
+<input type="range" id="scrub" min="0" max="600" step="0.25" value="600" aria-label="Simulation time" disabled>
+<div class="line">
+<div class="buttons"><button id="back" aria-label="Previous common step">−</button><button id="next" aria-label="Next common step">+</button>
+<button id="commands">See control updates</button></div><div class="buttons">
+<button id="figure" disabled>PNG</button><button id="csv" disabled>CSV</button><button id="json" disabled>JSON</button></div>
+</div></div>
+<div class="samples">
+<div class="line"><h3>21 support checks</h3><span id="when"></span></div>
+<div id="tiles" aria-label="Sample times from 560 to 600 ms"></div>
+<div class="axis"><span>560</span><span>570</span><span>580</span><span>590</span><span>600 ms</span></div>
+<div class="line guide"><span>✓ Supported</span><span>× Outside limits</span><span>◇ Sampled now</span></div>
+<p>Pick a column to see both feet at that instant. The two colors identify the runs.</p>
+<div class="buttons" id="rules"><button id="end">600 ms</button><button id="penultimate">598 ms</button>
+<button id="majority">At least 11</button><button id="all">All 21</button></div>
+</div></div></section>
+<section id="grid">
+<div class="line heading"><div><small>01 / MATCHED PAIRS</small><h2>When do the results disagree?</h2></div>
+<div class="buttons">
+<label>Terrain <select id="terrain"></select></label>
+<label>Count support by <select id="rule"><option value="time">One instant</option><option value="votes">Minimum checks passed</option></select></label>
+<select id="value" aria-label="Support criterion"></select></div></div>
+<div class="panel gridPanel">
+<div class="matrixBox">
+<div class="line"><h3>Timing matrix</h3><span>Step / control · ms</span></div>
+<p>Pick a row for A and a column for B. Each cell counts the drops where only one met the support rule.</p>
+<div id="matrix"></div>
+<div class="line scale"><span>0</span><i></i><span id="highest"></span></div>
+</div>
+<div id="aggregate">
+<div class="line"><span id="group"></span><span id="comparison"></span></div>
+<div class="line delta"><strong id="changes"></strong><span id="fraction"></span></div>
+<p id="explainer">Changing the control period can help one landing and hurt another.</p>
+<div id="breakdown"></div>
+<div id="split">
+<div><span>A only</span><b id="na"></b><button id="onlyA">Replay A only</button></div>
+<div><span>B only</span><b id="nb"></b><button id="onlyB">Replay B only</button></div>
+<div><span>Both</span><b id="both"></b></div><div><span>Neither</span><b id="neither"></b></div>
+</div>
+<div class="line" id="inspect"><label>Disagreement <input type="number" id="change" min="1" step="1"><span id="outOf"></span></label>
+<button id="viewChange">Replay pair ↑</button></div>
+<p id="reason"></p>
+</div></div>
+</section>
+<section id="effect">
+<div class="line heading"><div><small>02 / SENSITIVITY</small><h2>Which setting leads?</h2></div>
+<div class="buttons"><button id="lastPair">598 → 600 ms</button><a href="#stage">Back to 3D ↑</a></div></div>
+<div class="panel">
+<div class="line context"><b id="titlePair"></b><span id="where"></span></div>
+<p>Each bar shows how many more drops passed on one side. Select a bar to apply that rule to the matrix and replay.</p>
+<div id="margins"></div>
+<template id="bars">
+<div class="profile">
+<div class="line"><h3></h3><span class="leadCounts"></span></div>
+<div class="horizon"></div><div class="axis"></div>
+<div class="line readout"><strong></strong><span></span></div>
+</div>
+</template>
+<div class="line"><p id="context"></p><button id="goPair">Replay a disagreement ↑</button></div>
+</div></section>
+<section id="exception">
+<div class="line heading">
+<div><small>03 / NATIVE AND WEB</small><h2>One verdict changed in replay</h2></div>
+<div class="buttons"><button id="loadCase">Open the 3D pair ↑</button><button id="copyAudit">Copy comparison link</button></div>
+</div>
+<div class="panel">
+<div class="line context"><b>G1 · #1947 · 0.5 / 2 ms</b><span id="exceptionStatus" role="status">Running the same drop…</span></div>
+<p>One of 869,568 final verdicts differed between native MuJoCo and Node. Both use draw 4 and the same timing. Switch from the recorded Node run to a fresh run in this browser. Some browsers agree with the native result.</p>
+<div class="line" id="engines"><div class="buttons">
+<button id="fixedEngine">Recorded Node</button><button id="myEngine" disabled>Your browser</button></div>
+<span id="liveStatus"></span></div>
+<div id="compare" class="pending">
+<div class="pair" id="planes"></div>
+<template id="plane">
+<article>
+<div class="line"><strong class="runtime"></strong><span class="instant"></span></div>
+<canvas class="plan" role="img" aria-label="Top view of the sole and its largest contact triangle"></canvas>
+<div class="line"><span class="count"></span><strong class="area"></strong><span class="force"></span></div>
+</article></template>
+<div class="line" id="distance">
+<span>Sole centre separation · µm</span><strong id="separation"></strong>
+<span class="keyMark">Different contact counts</span>
+</div>
+<canvas id="gapPlot" role="img" aria-label="Difference in the position of the sole centre over time"></canvas>
+<input id="moveAudit" type="range" min="0" max="1200" value="1200" aria-label="Time in the runtime comparison">
+<div class="line">
+<div class="buttons">
+<button id="firstDiff">First contact count difference</button>
+<button id="maxGap">Largest separation</button>
+<button id="lastDiff">600 ms</button>
+</div><div class="buttons"><select id="auditRange" aria-label="Runtime comparison range"><option value="tail">Last 100 ms</option><option value="whole">Full drop</option></select>
+<button id="leftAudit" aria-label="Back 0.5 ms">−</button>
+<output id="atAudit" for="moveAudit"></output><button id="rightAudit" aria-label="Forward 0.5 ms">+</button>
+<button id="auditCsv">CSV ↓</button></div>
+</div>
+<p id="difference"></p>
+</div>
+<p>Small differences in simulated position can coincide with a different set of contact points. The micrometre scale describes a numerical difference between runs. It gives no estimate of real sensor accuracy.</p>
+</div>
+</section>
+<section id="precision">
+<div class="line heading">
+<div><small>03B / ROUNDING</small><h2>Can one rounding step change a landing?</h2></div>
+<div class="buttons"><button id="copyUlp" disabled>Copy probe link</button><a href="#exception">Replay difference ↑</a></div></div>
+<div class="panel">
+<div class="line context"><b>G1 · #1947 · 0.5 / 2 ms</b><span>1,132 recorded reruns of one drop</span></div>
+<p>The controller uses the length of a two-component vector to compute torque. At just one update, replace that length with the next lower or higher number the computer can store. The gap is one unit in the last place (ULP).</p>
+<p id="ulpMessage" role="status">Loading the rounding records…</p>
+<div id="ulpReport" hidden>
+<div class="line" id="ulpKey"><div class="buttons">
+<span>Same torque</span><span>Torque changed</span><span>Verdict changed</span></div>
+<span>One column per update, 2 ms apart</span></div>
+<canvas id="ulpChart" role="img" aria-label="Outcome changes for each of 283 control updates, both rounding directions and two browser engines"></canvas>
+<input type="range" min="34" max="598" step="2" value="34" id="ulpTime" aria-label="Time of the single numerical change">
+<div class="line" id="ulpControls">
+<div class="buttons"><button id="minusUlp">−1 ULP</button><button id="plusUlp">+1 ULP</button>
+<button id="prevUlp" aria-label="Back 2 ms">−</button><output id="ulpNow" for="ulpTime"></output>
+<button id="nextUlp" aria-label="Forward 2 ms">+</button></div>
+<div class="buttons"><button id="firstUlp">34 ms</button><button id="flipUlp">Next verdict change</button>
+<button id="lastUlp">Last verdict change</button><button id="ulpCsv">CSV ↓</button></div>
+</div>
+<div class="pair" id="ulpPairs"></div>
+<template id="ulpCard">
+<article><div class="line"><strong class="engineName"></strong><strong class="newVerdict"></strong></div>
+<div class="numbers"><span>Vector length</span><code class="before"></code><i>→</i><code class="after"></code></div>
+<dl>
+<div><dt>Torque change · X / Y</dt><dd class="torque"></dd></div>
+<div><dt>Contacts at 600 ms</dt><dd class="resultCount"></dd></div>
+<div><dt>First contact count difference</dt><dd class="changedAt"></dd></div>
+<div><dt>Different contact counts</dt><dd class="changedFrames"></dd></div>
+<div><dt>Largest separation</dt><dd class="maxUm"></dd></div>
+</dl></article>
+</template>
+<p>Each arrow compares a recorded browser run with its own modified run. At 34 ms, moving down one step changes the WebKit result. Moving up one step in Chrome leaves its verdict unchanged. This test concerns one case chosen after the disagreement was found.</p>
+</div></div>
+</section>
+<section id="check">
+<div class="line heading">
+<div><small>04 / ONE PLACEMENT</small><h2>Which loads change the result?</h2></div>
+<div class="buttons"><button id="mostMixed">Find a sensitive site</button><button id="original">Site 1879</button></div>
+</div>
+<div class="panel">
+<div class="line"><h3 id="placement"></h3><div class="buttons"><label>Draw <select id="detailDraw"></select></label>
+<button id="pairReplay">Replay pair ↑</button></div></div>
+<p>Draws 0–47 repeat at seven timing settings. Each cell counts passes out of 21. Pick a cell to highlight that load across the map.</p>
+<div id="mapLegend"><span>0 / 21</span><i></i><span>21 / 21</span><span id="mixed"></span></div>
+<div id="loads"></div>
+<div class="line checkline">
+<button id="verify">Recompute 336 drops</button>
+<progress id="progress" max="336" value="0" hidden></progress>
+<span id="checked" role="status"></span>
+<button id="saveCheck" disabled>JSON ↓</button>
+</div>
+<p>Run all seven settings and 48 draws at this site in your browser. Compare all 7,056 sets of seven failure flags with the native records.</p>
+</div></section>
+<section id="reproduce">
+<div class="line heading"><div><small>05 / REPRODUCE</small><h2>Three choices of timing</h2></div>
+<a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/g1-clocks.md">Read the protocol ↗</a></div>
+<div class="method">
+<div><h3>Physics step</h3><p>Each run lasts 600 ms. The solver advances by 2, 1, 0.5 or 0.25 ms. Pair two settings with the same control period to isolate the step.</p></div>
+<div><h3>Control period</h3><p>Both the ankle and the virtual load get new torque commands every step or every 2 ms. Each command stays constant until the next update.</p></div>
+<div><h3>Observation time</h3><p>The original test scores support at 600 ms. The extra checks every 2 ms show how much that choice matters. They miss any changes between samples.</p></div>
+</div>
+<div class="panel fine">
+<p>All seven settings reuse 2,588 placements and 48 load draws. Two grids come from the ankle support study. The matrix and strips use native records. Replay measurements come from MuJoCo in this browser.</p>
+<p>The triangle joins three contact points in plan view. Its area is a geometric test, not pressure or proof of balance. This rig models one ankle under a virtual load. It cannot predict a walking robot’s safety.</p>
+<div class="buttons">
+<a href="../../../lab/data/?set=clocks&amp;file=switches.csv#viewer">Browse the data →</a>
+<a href="data/g1-clocks.zip" id="archive" download>Download study ZIP</a>
+<a href="data/pairs.csv" download>Paired results</a>
+<a href="data/horizons.csv" download>All timing rules</a>
+<a href="data/switches.csv" download>Changed trials</a>
+<a href="data/placements.csv" download>Placements</a>
+<a href="../">Explore terrain scans →</a>
+</div></div></section>
+</div></main></body>
+</html>

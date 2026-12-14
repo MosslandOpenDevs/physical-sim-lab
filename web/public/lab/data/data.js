@@ -67,7 +67,11 @@ function questions(source){
   id("questions").hidden=first;
   id("questions").replaceChildren();
   if(first)return;
-  const choices=source.key==="foothold"?[
+  const choices=source.key==="clocks"?[
+    ["598 → 600 ms","1 vs 5 contacts","Step forward 2 ms from a shared pass.","?value=598"],
+    ["40 mm","Travel limit","Compare travel while both feet touch the step.","?site=13&d=23&span=whole&metric=maximum&rate=0.125"],
+    ["7 × 7","Timing matrix","Try a majority of the 21 checks instead of the final sample.","?rule=votes&value=11#grid"],
+  ]:source.key==="foothold"?[
     ["3 ↔ 48","Same readings","See how two sites share a height scan and yield different support counts.","?a=489&b=505&d=29"],
     ["40 → 10 mm","What does the sensor miss?","Resample the stone at three different spacings.","?pitch=10#scan"],
     ["25 × 9","Scan offset","Move the sensor without moving the foot.","?pitch=20&dx=10&dy=-10#alignment"],
@@ -167,15 +171,16 @@ async function choose(source,initial=false){
     const base=source.key==="insertion",balance=source.key==="balance";
     id("label-total").textContent=m.rows?"Trial rows":"Evaluation runs";
     id("label-steps").textContent=base?"Simulation step":"Physics steps";
-    id("label-models").textContent=balance?"Distinct pushes":"Weight files";
-    id("status").textContent=source.key==="foothold"?"MuJoCo 4.1.0 · 2,588 sites × 48 loads × 4 configurations × 2 physics steps":
+    id("label-models").textContent=balance?"Distinct pushes":source.key==="clocks"?"Timing settings":"Weight files";
+    id("status").textContent=source.key==="clocks"?"MuJoCo 4.1.0 · 2,588 sites × 48 loads × 7 timing settings":
+      source.key==="foothold"?"MuJoCo 4.1.0 · 2,588 sites × 48 loads × 4 configurations × 2 physics steps":
       source.key==="wrist"?"MuJoCo 4.1.0 · 0.25 ms · 141,312 neural predictions and 4,096 linear predictions":
       source.key==="step"?"MuJoCo 4.1.0 · 50,176 browser trials and 50,176 independent Python trials":
       balance?"MuJoCo 4.1.0 · 8 s per walk · Browser and native trials, including four native reference rows":
       m.engine+" · 4 s per trial · Simulated contact and control data";
     id("total").textContent=format(m.rows??m.runs);
     id("tables").textContent=m.files.filter(r=>r.rows).length;
-    id("models").textContent=balance?format(m.fixtures):m.files.filter(isWeight).length;
+    id("models").textContent=balance?format(m.fixtures):source.key==="clocks"?m.periods.length:m.files.filter(isWeight).length;
     id("steps").textContent=base?m.stepSeconds*1000+" ms":m.stepMicroseconds.length;
     id("hash").textContent=m.modelSha256;
     manifest=m;

@@ -8,3 +8,6 @@ web/public/robots/foothold/data/**/*.xml text eol=lf
 web/public/robots/foothold/data/**/*.json text eol=lf
 web/public/robots/foothold/data/**/*.csv text eol=lf
 web/public/robots/foothold/data/**/*.txt text eol=lf
+web/public/robots/foothold/clocks/data/*.json text eol=lf
+web/public/robots/foothold/clocks/data/*.csv text eol=lf
+web/public/robots/foothold/clocks/data/*.gz binary

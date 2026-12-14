@@ -1,7 +1,7 @@
 import {binary} from "./resources.js";
 import {request,run} from "./simulate.js";
 
-export function replay(data){
+export function replay(data,makeSpec=request){
   let worker,serial=0,local=false;
   const pending=new Map(),cache=new Map();
   function stop(){
@@ -36,8 +36,8 @@ export function replay(data){
     return run(spec,rigs);
   }
   return v=>{
-    const spec=request(data,v);
-    const key=JSON.stringify(spec.map(({site,us,k})=>[site,us,k,v.d]));
+    const spec=makeSpec(data,v);
+    const key=JSON.stringify(spec.map(({site,us,k,feedbackUs,observe})=>[site,us,k,feedbackUs,observe,v.d]));
     if(!cache.has(key)){
       while(cache.size>=6)cache.delete(cache.keys().next().value);
       cache.set(key,evaluate(spec).catch(e=>{cache.delete(key);throw e;}));

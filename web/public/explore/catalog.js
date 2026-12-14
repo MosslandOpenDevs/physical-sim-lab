@@ -22,6 +22,7 @@ const aliases={
   "rack-cable-cutaway":"AIDC server 데이터센터 データセンター",
   "g1-balance":"walking gait 보행 歩行 humanoid 휴머노이드 ヒューマノイド",
   "g1-foothold":"ankle foot terrain landing 발목 지형 足首 地形",
+  "g1-clocks":"ankle timing feedback support solver time step 발목 제어 주기 적분 지지 足首 制御 周期 刻み幅 支持",
   "fr3-wrist":"attention transformer 트랜스포머 トランスフォーマー",
   "fr3-step":"flow matching 플로 매칭 フローマッチング",
   "hvac-smoke-control":"fire smoke HVAC 공조 제연 화재 空調 排煙 火災",

@@ -5,6 +5,7 @@ import {grid,cases,signals,added,delayFile,restored,restoreFile} from "./public/
 import {parse as parseWrist} from "./public/lab/wrist/view.js";
 import {modes} from "./public/robots/foothold/protocol.js";
 import {parsed as parseFoot} from "./public/robots/foothold/state.js";
+import {parsed as parseTiming} from "./public/robots/foothold/clocks/study.js";
 import {studyData} from "./foothold-files.js";
 import {collection,collections,describe,distribution,group,isWeight,metricKeys,metricNote,parseSheet,stepUs,subsetCsv,
   ordered,settingsFor,trialLink,validPath,verdict} from "./public/lab/data/library.js";
@@ -15,7 +16,8 @@ const balance=["sweep.csv",...[2000,1000,500,250].map(us=>"native/dt-"+us+"us.cs
 const step=["grid.csv",...["clean","coarse","frozen"].flatMap(s=>[s+".csv","native/"+s+".csv"])];
 const wrist=["ridge.csv",...Object.keys(cases).map(s=>s+".csv"),...added.map(delayFile),...restored.map(restoreFile)];
 const foothold=["support.csv","estimates.csv","registration.csv"];
-const files={insertion,probe:instrumented,transfer:instrumented,balance,step,wrist,foothold};
+const clocks=["pairs.csv","switches.csv","horizons.csv","placements.csv"];
+const files={insertion,probe:instrumented,transfer:instrumented,balance,step,wrist,foothold,clocks};
 const page=new URL("https://example.org/lab/data/");
 
 test("the table sorts numbers, preserves ties and leaves blanks at the end",()=>{
@@ -97,7 +99,13 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
       const target=new URL(href,page);
       assert.equal(target.origin,page.origin);
       const query=target.searchParams;
-      if(source.key==="foothold"){
+      if(source.key==="clocks"){
+        const v=parseTiming(query);
+        assert.equal(target.pathname,"/robots/foothold/clocks/");
+        assert.deepEqual([v.site,v.d,v.a,v.b,v.terrain,v.rule,v.value],
+          [+r.site,+r.draw,+r.a,+r.b,r.terrain,r.rule??"time",Number(r.value??600)]);
+        assert.ok(v.terrain==="all"||v.terrain===studyData.positions[v.site].terrain);
+      }else if(source.key==="foothold"){
         assert.equal(target.pathname,"/robots/foothold/");
         const v=parseFoot(query,studyData);
         assert.equal(v.a,Number(r.site));assert.equal(v.b,v.a);
@@ -161,6 +169,6 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
       }
     }
   }
-  assert.equal(n,{insertion:16605,probe:74544,transfer:56384,balance:20484,step:101376,wrist:145408,foothold:67513}[source.key]);
-  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768,balance:4096,step:50176,wrist:145408,foothold:67513}[source.key]);
+  assert.equal(n,{insertion:16605,probe:74544,transfer:56384,balance:20484,step:101376,wrist:145408,foothold:67513,clocks:31881}[source.key]);
+  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768,balance:4096,step:50176,wrist:145408,foothold:67513,clocks:31881}[source.key]);
 });
