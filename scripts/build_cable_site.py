@@ -6,6 +6,11 @@ import shutil
 import zipfile
 from pathlib import Path
 
+if __package__:
+    from .probe_bundle import build_probe_bundle
+else:
+    from probe_bundle import build_probe_bundle
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -81,6 +86,7 @@ def main():
     shutil.copytree(web / "public", output, dirs_exist_ok=True)
 
     build_research_bundle(output)
+    build_probe_bundle(output)
 
     vendor = output / "vendor"
     vendor.mkdir(exist_ok=True)

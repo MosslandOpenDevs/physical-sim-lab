@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FR3 contact probe · Mossland Lab</title>
+<script src="../../ui/boot.js"></script>
+<link rel="preload" as="script" href="../../ui/messages.js">
+<script defer src="../../ui/messages.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="probe.css">
+<link rel="stylesheet" href="../../ui/theme.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<nav><a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
+  <div><a href="../">Microscope</a><a href="#atlas">Offset map</a><a href="#table">Results</a><a href="#protocol">Method</a><a href="data/fr3-probe.zip" download>Data ZIP ↓</a></div>
+</nav>
+<main>
+<div class="heading">
+  <div><small>FR3 / SIX-AXIS FORCE &amp; TORQUE</small><h1>Can the arm feel the offset?</h1></div>
+  <div class="buttons"><button id="flip">Switch 15 ↔ 25 ms</button><button id="tight">Narrow clearance</button><button id="axial">Force vs. full signal</button><button id="share">Copy view link</button></div>
+</div>
+<p id="intro">The arm starts in the same pose every time. The socket moves between trials. Compare sensing in place with a 240 ms lateral probe.</p>
+<button id="edit" aria-expanded="false" aria-controls="inputs"><span id="fixtureLabel"></span><b>Settings</b></button>
+<section id="inputs" class="pane" aria-label="Shared fixture">
+  <label>Clearance per side <select id="clearance"></select></label>
+  <label>Time constant <select id="tau"></select></label>
+  <label>Physics step <select id="step"></select></label>
+  <span class="xy"><label>X <select id="dx" aria-label="Offset X"></select></label><label>Y <select id="dy" aria-label="Offset Y"></select></label></span>
+  <a href="#atlas">Pick on map ↓</a>
+</section>
+<div class="status"><p id="note" role="status">Loading trial records…</p>
+  <div class="buttons modes" id="modes">
+    <button data-mode="cut" aria-pressed="true">Cutaway</button>
+    <button data-mode="top" aria-pressed="false">Top view</button>
+    <button data-mode="gap" aria-pressed="false">Closest wall</button>
+    <button data-mode="arm" aria-pressed="false">Full arm</button>
+    <button id="home" aria-label="Fit view" title="Fit view"><span>Fit view</span></button>
+  </div>
+</div>
+<div class="workspace">
+  <section id="comparison" aria-label="Paired trials" class="pending"></section>
+  <template id="card">
+    <article class="pane">
+      <header><b class="tag"></b><select class="policy"></select><span class="badge"></span></header>
+      <div class="scene">
+        <div class="viewport"></div>
+        <canvas class="aperture" aria-label="Inserted plug silhouette and nearest wall"></canvas>
+        <button class="insert" aria-label="Enlarge both projections"><canvas></canvas></button>
+        <span class="phase"></span><span class="flag"></span>
+      </div>
+      <dl>
+        <div><dt>Tip depth</dt><dd></dd></div><div><dt>Fit margin</dt><dd></dd></div><div><dt>Force norm</dt><dd></dd></div>
+      </dl>
+      <div class="action"><span>Final shift X / Y</span> <b></b></div>
+    </article>
+  </template>
+  <aside id="atlas" class="pane">
+    <div class="map-title"><h2>Offset map</h2><button id="next">Next split</button></div>
+    <div class="counts"><b class="a" id="countA"></b><b class="b" id="countB"></b></div>
+    <div class="square">
+      <div class="yaxis"><span>−4</span><span>Y</span><span>+4</span></div>
+      <div id="cells" role="group" aria-label="Matched X and Y offsets"></div>
+      <div class="xaxis"><span>−4</span><span>X</span><span>+4 mm</span></div>
+    </div>
+    <div class="key" id="key"></div>
+    <p id="readout" aria-live="polite"></p>
+    <div class="mini-study">
+      <b>Hold by physics step</b>
+      <div id="resolutions"></div>
+      <a href="#table">Compare all policies ↓</a>
+    </div>
+  </aside>
+  <section id="signals" class="pane">
+    <div class="transport"><button id="play" disabled>Replay</button><output id="clock">4.000 s</output>
+      <input type="range" id="scrub" aria-label="Simulation time" min="0" max="2000" step="1" value="2000" disabled>
+      <select id="speed" aria-label="Playback speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select>
+    </div>
+    <div class="event-row">
+      <button id="trigger" disabled>5 N trigger</button><button id="inspect" aria-pressed="false" disabled>Inspect 240 ms</button>
+      <button class="peak a" disabled></button><button class="peak b" disabled></button><button id="end" disabled>4 s</button>
+    </div>
+    <div class="signal-title">
+      <label>Sensor <select id="channel" aria-label="Sensor channel"></select></label>
+      <span id="valueA" class="a"></span><span id="valueB" class="b"></span>
+      <span id="samples"></span>
+    </div>
+    <canvas id="signal" aria-label="Sensor history. Use the replay slider to navigate."></canvas>
+  </section>
+</div>
+<p class="hint">The badge shows the final result. A red patch in the top view means that the plug overlaps a wall. A positive margin means the inserted part fits.</p>
+<section class="pane" id="table">
+  <div class="map-title"><div><small>289 OFFSETS / SELECTED SETTINGS</small><h2>Which corrections hold?</h2></div>
+    <div class="buttons"><button id="csv" disabled>Trace CSV ↓</button><button id="json" disabled>Run JSON ↓</button><button id="figure" disabled>Save figure ↓</button></div>
+  </div>
+  <p>Choose A or B on a row to load that controller. Each rate uses all 289 offsets. The last column counts offsets where the final hold changes across four physics steps.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Controller results"><table>
+    <thead><tr><th>Compare</th><th>Controller</th><th>Held for 0.20 s</th><th>Final fit</th><th>P95 peak</th><th>Mean ∫|F| dt</th><th>Step-sensitive</th></tr></thead>
+    <tbody id="board"></tbody>
+  </table></div>
+  <div class="specific">
+    <h3>Does the result survive a shorter step?</h3>
+    <p>Select a step under the map to rerun this pair. Commands and sensor readings stay on a 2 ms clock. The models trained at 2 ms only.</p>
+    <p>Across all 1,734 test settings, Dwell held 1,032 times at 2 ms and 193 times at 1 ms. The controller sees a different contact signal when the physics step changes.</p>
+    <p id="seedNote"></p>
+  </div>
+</section>
+<section id="protocol" class="pane">
+  <h2>How the experiment works</h2>
+  <div class="notes">
+    <div><h3>Hidden position</h3>
+      <p>The square plug is 10 mm wide. The opening is 10 mm plus twice the clearance. X and Y are the nominal plug position minus the socket center, in millimeters. The socket stays fixed during a run.</p>
+      <p>The close-up hides the front wall. The red dot marks the strongest plug contact. The stripe is 24 mm from the tip. Select the inset for a top view. The closest-wall views share a scale and center on the tightest point on each side.</p>
+    </div>
+    <div><h3>Sensor and correction</h3>
+      <p>The simulated mount reports three forces and three torques after stationary bias removal. At a force norm above 5 N, a correction policy waits 240 ms, withdraws, shifts and tries once more. The shaded window contains 25 samples at 10 ms intervals.</p>
+      <p>Snapshot uses the first sample. Dwell uses the full window without lateral motion. Axial uses only Fz during the probe. Lateral probe and Ridge use all six channels during the same motion.</p>
+    </div>
+    <div><h3>What counts as a hold?</h3>
+      <p>The tip must reach 24 mm and the inserted segment must fit between all four walls at every 2 ms sample from 3.80 to 4.00 s. A late fit passes at 4 s but misses part of that interval. A negative margin indicates geometric overlap in this soft-contact model.</p>
+      <p>The forces are simulated. No physical calibration or hardware trials have been performed. A result that changes with the integration step needs particular care.</p>
+    </div>
+  </div>
+  <p>Four conditional flow models average the corrections from three training seeds each. Ridge is a linear baseline. Straight never corrects. Only Known offset receives the hidden shift.</p>
+  <div class="buttons"><a href="data/fr3-probe.zip" download>Data ZIP ↓</a><a href="data/scores.csv" download>Reference CSV ↓</a>
+    <a href="data/manifest.json">Manifest</a><a href="data/SHA256SUMS">SHA-256</a>
+    <a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-probe.md">Source &amp; protocol ↗</a>
+  </div>
+</section>
+</main>
+</body></html>

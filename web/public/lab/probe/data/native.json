@@ -1,0 +1,327 @@
+{
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "native": "4.1.0",
+  "stepsPerReplay": 2000,
+  "maxAbs": {
+    "jointRad": 1.3322676295501878e-15,
+    "tipMm": 1.8169465931805462e-11,
+    "forceN": 2.4215296434704214e-11,
+    "torqueNmm": 1.6250396583927795e-09
+  },
+  "limits": {
+    "jointRad": 1e-06,
+    "tipMm": 0.001,
+    "forceN": 0.01,
+    "torqueNmm": 0.5
+  },
+  "rows": [
+    {
+      "dxMm": 0,
+      "dyMm": 0,
+      "clearanceMm": 0.25,
+      "timeMs": 15,
+      "controller": "Straight",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8077674340116756e-11,
+      "forceN": 1.0630385460785874e-14,
+      "torqueNmm": 2.4421653935235987e-13
+    },
+    {
+      "dxMm": 0,
+      "dyMm": 0,
+      "clearanceMm": 0.25,
+      "timeMs": 15,
+      "controller": "Snapshot",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8077674340116756e-11,
+      "forceN": 1.0630385460785874e-14,
+      "torqueNmm": 2.4421653935235987e-13
+    },
+    {
+      "dxMm": 0,
+      "dyMm": 0,
+      "clearanceMm": 0.25,
+      "timeMs": 15,
+      "controller": "Dwell",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8077674340116756e-11,
+      "forceN": 1.0630385460785874e-14,
+      "torqueNmm": 2.4421653935235987e-13
+    },
+    {
+      "dxMm": 0,
+      "dyMm": 0,
+      "clearanceMm": 0.25,
+      "timeMs": 15,
+      "controller": "Axial",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8077674340116756e-11,
+      "forceN": 1.0630385460785874e-14,
+      "torqueNmm": 2.4421653935235987e-13
+    },
+    {
+      "dxMm": 0,
+      "dyMm": 0,
+      "clearanceMm": 0.25,
+      "timeMs": 15,
+      "controller": "Sweep",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8077674340116756e-11,
+      "forceN": 1.0630385460785874e-14,
+      "torqueNmm": 2.4421653935235987e-13
+    },
+    {
+      "dxMm": 0,
+      "dyMm": 0,
+      "clearanceMm": 0.25,
+      "timeMs": 15,
+      "controller": "Ridge",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8077674340116756e-11,
+      "forceN": 1.0630385460785874e-14,
+      "torqueNmm": 2.4421653935235987e-13
+    },
+    {
+      "dxMm": 0,
+      "dyMm": 0,
+      "clearanceMm": 0.25,
+      "timeMs": 15,
+      "controller": "Oracle",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8077674340116756e-11,
+      "forceN": 1.0630385460785874e-14,
+      "torqueNmm": 2.4421653935235987e-13
+    },
+    {
+      "dxMm": -3,
+      "dyMm": 1.5,
+      "clearanceMm": 0.25,
+      "timeMs": 25,
+      "controller": "Straight",
+      "jointRad": 1.3322676295501878e-15,
+      "tipMm": 1.8169465931805462e-11,
+      "forceN": 1.730882104311604e-11,
+      "torqueNmm": 5.692299964721315e-10
+    },
+    {
+      "dxMm": -3,
+      "dyMm": 1.5,
+      "clearanceMm": 0.25,
+      "timeMs": 25,
+      "controller": "Snapshot",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8169465931805462e-11,
+      "forceN": 7.132960888611706e-12,
+      "torqueNmm": 1.4503953593703045e-10
+    },
+    {
+      "dxMm": -3,
+      "dyMm": 1.5,
+      "clearanceMm": 0.25,
+      "timeMs": 25,
+      "controller": "Dwell",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8169465931805462e-11,
+      "forceN": 3.3445191061076684e-12,
+      "torqueNmm": 1.340652033832157e-10
+    },
+    {
+      "dxMm": -3,
+      "dyMm": 1.5,
+      "clearanceMm": 0.25,
+      "timeMs": 25,
+      "controller": "Axial",
+      "jointRad": 4.440892098500626e-16,
+      "tipMm": 1.8169465931805462e-11,
+      "forceN": 1.4836132322670892e-11,
+      "torqueNmm": 5.553602022700943e-10
+    },
+    {
+      "dxMm": -3,
+      "dyMm": 1.5,
+      "clearanceMm": 0.25,
+      "timeMs": 25,
+      "controller": "Sweep",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8169465931805462e-11,
+      "forceN": 5.610623077245691e-12,
+      "torqueNmm": 2.085585038003046e-10
+    },
+    {
+      "dxMm": -3,
+      "dyMm": 1.5,
+      "clearanceMm": 0.25,
+      "timeMs": 25,
+      "controller": "Ridge",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8169465931805462e-11,
+      "forceN": 5.3859139370615594e-12,
+      "torqueNmm": 2.2180302039487287e-10
+    },
+    {
+      "dxMm": -3,
+      "dyMm": 1.5,
+      "clearanceMm": 0.25,
+      "timeMs": 25,
+      "controller": "Oracle",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.8169465931805462e-11,
+      "forceN": 4.497735517361434e-12,
+      "torqueNmm": 1.1644374353636522e-10
+    },
+    {
+      "dxMm": 2,
+      "dyMm": 0,
+      "clearanceMm": 0.5,
+      "timeMs": 15,
+      "controller": "Straight",
+      "jointRad": 8.881784197001252e-16,
+      "tipMm": 1.80793158222059e-11,
+      "forceN": 1.944044925039634e-11,
+      "torqueNmm": 1.6250396583927795e-09
+    },
+    {
+      "dxMm": 2,
+      "dyMm": 0,
+      "clearanceMm": 0.5,
+      "timeMs": 15,
+      "controller": "Snapshot",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.80793158222059e-11,
+      "forceN": 9.599432360118954e-12,
+      "torqueNmm": 1.7530510376673192e-10
+    },
+    {
+      "dxMm": 2,
+      "dyMm": 0,
+      "clearanceMm": 0.5,
+      "timeMs": 15,
+      "controller": "Dwell",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.80793158222059e-11,
+      "forceN": 9.599432360118954e-12,
+      "torqueNmm": 1.7530510376673192e-10
+    },
+    {
+      "dxMm": 2,
+      "dyMm": 0,
+      "clearanceMm": 0.5,
+      "timeMs": 15,
+      "controller": "Axial",
+      "jointRad": 1.1102230246251565e-15,
+      "tipMm": 1.80793158222059e-11,
+      "forceN": 1.9895196601282805e-11,
+      "torqueNmm": 4.0972736314870417e-10
+    },
+    {
+      "dxMm": 2,
+      "dyMm": 0,
+      "clearanceMm": 0.5,
+      "timeMs": 15,
+      "controller": "Sweep",
+      "jointRad": 4.440892098500626e-16,
+      "tipMm": 1.80793158222059e-11,
+      "forceN": 1.4196643860486802e-11,
+      "torqueNmm": 3.5979041967948433e-10
+    },
+    {
+      "dxMm": 2,
+      "dyMm": 0,
+      "clearanceMm": 0.5,
+      "timeMs": 15,
+      "controller": "Ridge",
+      "jointRad": 8.881784197001252e-16,
+      "tipMm": 1.80793158222059e-11,
+      "forceN": 2.4215296434704214e-11,
+      "torqueNmm": 4.574758349917829e-10
+    },
+    {
+      "dxMm": 2,
+      "dyMm": 0,
+      "clearanceMm": 0.5,
+      "timeMs": 15,
+      "controller": "Oracle",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.80793158222059e-11,
+      "forceN": 1.4196643860486802e-11,
+      "torqueNmm": 3.5979041967948433e-10
+    },
+    {
+      "dxMm": -2.5,
+      "dyMm": -3,
+      "clearanceMm": 1,
+      "timeMs": 25,
+      "controller": "Straight",
+      "jointRad": 1.1102230246251565e-15,
+      "tipMm": 1.788080794540292e-11,
+      "forceN": 1.6825651982799172e-11,
+      "torqueNmm": 3.299192030681297e-10
+    },
+    {
+      "dxMm": -2.5,
+      "dyMm": -3,
+      "clearanceMm": 1,
+      "timeMs": 25,
+      "controller": "Snapshot",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.788080794540292e-11,
+      "forceN": 3.8902214782865485e-12,
+      "torqueNmm": 1.382431946694851e-10
+    },
+    {
+      "dxMm": -2.5,
+      "dyMm": -3,
+      "clearanceMm": 1,
+      "timeMs": 25,
+      "controller": "Dwell",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.788080794540292e-11,
+      "forceN": 3.8902214782865485e-12,
+      "torqueNmm": 1.382431946694851e-10
+    },
+    {
+      "dxMm": -2.5,
+      "dyMm": -3,
+      "clearanceMm": 1,
+      "timeMs": 25,
+      "controller": "Axial",
+      "jointRad": 4.440892098500626e-16,
+      "tipMm": 1.788080794540292e-11,
+      "forceN": 2.2927437726139033e-11,
+      "torqueNmm": 1.1127667676191777e-09
+    },
+    {
+      "dxMm": -2.5,
+      "dyMm": -3,
+      "clearanceMm": 1,
+      "timeMs": 25,
+      "controller": "Sweep",
+      "jointRad": 6.661338147750939e-16,
+      "tipMm": 1.788080794540292e-11,
+      "forceN": 4.291678123991005e-12,
+      "torqueNmm": 6.480149750132114e-10
+    },
+    {
+      "dxMm": -2.5,
+      "dyMm": -3,
+      "clearanceMm": 1,
+      "timeMs": 25,
+      "controller": "Ridge",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.788080794540292e-11,
+      "forceN": 6.614264691506833e-12,
+      "torqueNmm": 1.9309709387016483e-10
+    },
+    {
+      "dxMm": -2.5,
+      "dyMm": -3,
+      "clearanceMm": 1,
+      "timeMs": 25,
+      "controller": "Oracle",
+      "jointRad": 2.220446049250313e-16,
+      "tipMm": 1.788080794540292e-11,
+      "forceN": 4.065192626967473e-12,
+      "torqueNmm": 1.9309709387016483e-10
+    }
+  ]
+}

@@ -17,3 +17,7 @@ summary span{padding-left:17px;font:13px ui-monospace,monospace;overflow-wrap:an
 code{display:block;color:var(--b);overflow-wrap:anywhere;font-size:13px;margin-top:12px}
 button[aria-pressed=true]{color:var(--a)}
 @media(max-width:740px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.questions{grid-template-columns:1fr}.overview div,.questions a{padding:14px}article{grid-template-columns:minmax(0,1fr) auto;padding:12px;gap:6px}article div{font-size:13px}article a{grid-column:1/-1;font-size:14px}summary{font-size:15px}summary span{padding:0}}
+.extra{display:flex;flex-wrap:wrap;padding:20px;border-radius:12px;gap:14px;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line)}
+.extra>div:first-child{max-width:64ch}
+.extra p{margin:8px 0 0}
+.extra a{font-weight:600;white-space:nowrap}

@@ -1,5 +1,6 @@
 """Build browser MJ binaries from pinned Menagerie models and lab fixtures."""
 
+from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import urlopen
@@ -63,7 +64,7 @@ def collision_model(directory, filename, fixture):
                       pos="0 0 0.107", mass="0.025", rgba="0.34 0.86 0.7 1")
         model.find(".//key[@name='home']").set("qpos",
             model.find(".//key[@name='home']").get("qpos") + " 0.54 0.215 0.605 1 0 0 0")
-    if fixture == "fr3-socket":
+    if fixture in ("fr3-socket", "fr3-probe"):
         bare = mujoco.MjModel.from_xml_string(ET.tostring(model, encoding="unicode"), assets)
         data = mujoco.MjData(bare)
         data.qpos[:] = [0, 0.38, 0.12, -1.65, 0.22, 1.7, -0.68]
@@ -71,11 +72,16 @@ def collision_model(directory, filename, fixture):
         site = data.site("attachment_site")
         axes = site.xmat.reshape(3, 3)
         vector = lambda values: " ".join(f"{value:.12g}" for value in values)
-        socket = ET.SubElement(world, "body", name="socket",
-                               pos=vector(site.xpos + axes[:, 2] * 0.020),
-                               xyaxes=vector([*axes[:, 0], *axes[:, 1]]))
+        frame = dict(pos=vector(site.xpos + axes[:, 2] * 0.020),
+                     xyaxes=vector([*axes[:, 0], *axes[:, 1]]))
+        if fixture == "fr3-socket":
+            socket = ET.SubElement(world, "body", name="socket", **frame)
         for axis in range(2):
             for sign in (-1, 1):
+                if fixture == "fr3-probe":
+                    # Set all four poses before the first step, then leave them fixed.
+                    socket = ET.SubElement(world, "body", name=f"wall-{axis}-{sign}",
+                                           mocap="true", **frame)
                 pos = [0, 0, 0.015]
                 pos[axis] = sign * 0.010
                 size = [0.013, 0.013, 0.015]
@@ -91,16 +97,27 @@ def collision_model(directory, filename, fixture):
         ET.SubElement(peg_mount, "geom", name="plug", type="box", pos="0 0 0.026",
                       size="0.005 0.005 0.020", mass="0.012", contype="16", conaffinity="32",
                       friction="0.35 0.005 0.0001")
+        if fixture == "fr3-probe":
+            ET.SubElement(peg_mount, "site", name="mount-sensor", pos="0 0 0", size="0.001")
+            sensors = ET.SubElement(model, "sensor")
+            for channel in ("force", "torque"):
+                ET.SubElement(sensors, channel, name="mount-" + channel, site="mount-sensor")
     return mujoco.MjModel.from_xml_string(ET.tostring(model, encoding="unicode"), assets)
 
 
 def main():
+    parser = ArgumentParser()
+    parser.add_argument("--probe-only", action="store_true", help="Only rebuild the instrumented FR3 fixture")
+    args = parser.parse_args()
     DESTINATION.mkdir(parents=True, exist_ok=True)
     for directory, filename, label in (
         ("unitree_go2", "go2.xml", "go2"), ("franka_fr3", "fr3.xml", "fr3"),
         ("franka_fr3", "fr3.xml", "fr3-post"), ("franka_fr3", "fr3.xml", "fr3-socket"), ("unitree_go2", "go2.xml", "go2-stairs"),
         ("unitree_go2", "go2.xml", "go2-stairs-low"), ("unitree_go2", "go2.xml", "go2-stairs-high"),
+        ("franka_fr3", "fr3.xml", "fr3-probe"),
     ):
+        if args.probe_only and label != "fr3-probe":
+            continue
         model = collision_model(directory, filename, label)
         mujoco.mj_saveModel(model, str(DESTINATION / f"{label}.mjb"), None)
         if label in ("fr3", "go2"):

@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[33件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[34件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -26,6 +26,16 @@
 [−3.2 mm と +3.2 mm の試行を並べて再生します。](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&pair=3.2)接触の時定数が20 msの場合、挿入深さはそれぞれ **15.33 mm と 24.80 mm** です。片方は途中で止まり、もう片方は深く入っても中心からずれたままです。どちらも完了条件を満たしません。
 
 グラフをドラッグすると、左右のずれ幅が一緒に変わります。[±2.0 mm で再試行回数を比べる](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&pair=2&bc=Continuous&measure=attempt)と、マイナス側だけが2回やり直しています。**50組のCSV** には両方の測定値とその差が入っています。[タブレット幅での表示例](docs/display/fr3-pairs-ja.webp)
+
+## 力の変化から位置ずれを推定できるか
+
+[6軸センサーを使った接触探索](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?lang=ja)では、アームの初期姿勢を固定し、ソケットの位置を2方向にずらします。240 msの間、定位置で力とトルクを測る場合と、横に動かしながら測る場合を比べてみましょう。
+
+[![接触の時定数が25 msの場合、左のプラグは壁と約9 µm重なり、右には約69 µmのすきまが残ります。](docs/display/probe-gap-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?lang=ja&t=25&view=gap)
+
+[接触の時定数を15 msから25 msに変える](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?lang=ja&t=25&view=gap)と、挿入を維持できる方式が入れ替わります。**積分刻みを変えても結果は大きく変わります。** 定位置での計測で挿入を維持できたのは、1,734条件のうち、学習時と同じ2 msでは1,032条件、1 msでは193条件でした。指令と計測の周期は2 msに固定しています。これらの値から実機の精度を判断することはできません。
+
+[タブレット幅の表示例](docs/display/probe-ja.webp) · [4種類の積分刻みで比較](docs/fr3-probe-stability.svg) · [69,360試行の結果とセンサー波形をダウンロード](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/fr3-probe.zip) · [再現手順](docs/fr3-probe.md)
 
 ## 着地条件が変わると、順位も変わるか
 

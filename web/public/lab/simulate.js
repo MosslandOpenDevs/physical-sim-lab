@@ -1,5 +1,6 @@
 import {createSocket,duration} from "../robots/socket/model.js";
 import {predict} from "./feedback/policy.js";
+import {copyGeometry} from "./pose.js";
 
 // A worker owns the MuJoCo objects. Return only plain samples and pose buffers.
 export async function simulate(bytes,selection,weights){
@@ -12,10 +13,7 @@ export async function simulate(bytes,selection,weights){
   try{
     run.advanceTo(duration);
     const {mujoco,model}=run;
-    const geometry={ngeom:model.ngeom,meshType:mujoco.mjtGeom.mjGEOM_MESH.value,
-      names:Array.from({length:model.ngeom},(_,i)=>mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM.value,i)??"")};
-    for(const field of ["geom_type","geom_dataid","geom_size","mesh_vertadr","mesh_vertnum",
-      "mesh_faceadr","mesh_facenum","mesh_vert","mesh_face"])geometry[field]=model[field].slice();
+    const geometry=copyGeometry(mujoco,model);
 
     const stride=model.ngeom*12;
     const poses=new Float64Array(run.trace.length*stride);

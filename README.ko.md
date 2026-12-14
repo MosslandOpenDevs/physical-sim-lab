@@ -2,7 +2,7 @@
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
-[실험 33개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 34개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -26,6 +26,16 @@
 [−3.2 mm와 +3.2 mm를 나란히 재생해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ko&pair=3.2) 접촉 시정수가 20 ms일 때 삽입 깊이는 각각 **15.33 mm와 24.80 mm**입니다. 둘 다 안착에 실패했지만 한쪽은 중간에서 멈추고 다른 쪽은 중심을 벗어난 채 깊숙이 들어갔습니다.
 
 그래프를 드래그하면 두 오차의 크기가 함께 바뀝니다. [±2.0 mm에서 재시도 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ko&pair=2&bc=Continuous&measure=attempt)에서는 −방향만 두 번 다시 시도합니다. **50쌍 · CSV**를 누르면 양쪽 수치와 차이를 내려받을 수 있습니다. [휴대폰 비교 화면](docs/display/fr3-pairs-ko.webp)
+
+## 힘으로 위치 오차를 알 수 있을까요?
+
+[6축 접촉 탐색 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?lang=ko)에서는 로봇 팔이 같은 자세에서 시작합니다. 소켓만 두 방향으로 옮긴 뒤, 제자리에서 힘과 토크를 측정하는 방식과 240 ms 동안 옆으로 움직이며 탐색하는 방식을 비교합니다.
+
+[![접촉 시정수가 25 ms일 때 왼쪽은 벽과 약 9 µm 겹치고 오른쪽은 약 69 µm의 틈이 남습니다.](docs/display/probe-figure-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?lang=ko&theme=light&t=25&view=gap)
+
+[접촉 시정수를 15 ms에서 25 ms로 바꾸면](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?lang=ko&t=25&view=gap) 두 방식의 안착 판정이 뒤바뀝니다. **적분 간격에 따라서도 결과가 크게 달라집니다.** 고정 측정으로 안착을 유지한 조건은 1,734개 중 학습 때와 같은 2 ms에서 1,032개, 1 ms에서 193개였습니다. 제어와 센서 측정 주기는 2 ms로 고정했습니다. 실제 장비의 정밀도를 뜻하는 수치는 아닙니다.
+
+[모바일 실험 화면](docs/display/probe-ko.webp) · [벽과의 간격 확대](docs/display/probe-gap-ko.webp) · [네 가지 적분 간격 비교](docs/fr3-probe-stability.svg) · [모의 실험 69,360건과 센서 기록 내려받기](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/fr3-probe.zip) · [재현 방법](docs/fr3-probe.md)
 
 ## 착지 조건을 바꿔도 같은 제어기가 더 빠를까요?
 

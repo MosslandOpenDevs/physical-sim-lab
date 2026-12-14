@@ -1,0 +1,49 @@
+{
+  "engine": "MuJoCo WASM 4.1.0",
+  "model": "fr3-probe.mjb",
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "stepSeconds": 0.002,
+  "triggerN": 5,
+  "windowSeconds": 0.24,
+  "sampleSeconds": 0.01,
+  "layout": [
+    "windowIndex",
+    "motion",
+    "sample",
+    "channel"
+  ],
+  "shape": [
+    5076,
+    2,
+    25,
+    6
+  ],
+  "encoding": "float32 little-endian",
+  "motion": [
+    "dwell",
+    "sweep"
+  ],
+  "channels": [
+    "Fx_N",
+    "Fy_N",
+    "Fz_N",
+    "Tx_Nmm",
+    "Ty_Nmm",
+    "Tz_Nmm"
+  ],
+  "rows": 5184,
+  "selection": {
+    "train": {
+      "fixtures": 4608,
+      "triggered": 4511
+    },
+    "validation": {
+      "fixtures": 576,
+      "triggered": 565
+    }
+  },
+  "files": {
+    "fixtures.csv": "74b473a75f3e5cf7fc2c3b759014fda7a7fbcc36bf17df526a1af94ee71321af",
+    "windows.bin": "265dbc4ba7b3b2f36ed26b24326aadb7b71d1acca4408476bf35b33ec8efc9dc"
+  }
+}

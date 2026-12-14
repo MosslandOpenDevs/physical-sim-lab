@@ -31,7 +31,8 @@ const live=[
   [industry,"Wafer transfer","wafer-transfer"],[industry,"Automotive fixture fit","fixture-fit"],
 ];
 export const experiments=[
-  [robot,dynamics,"FR3 insertion microscope","Compare 606 trials, scrub contact loads and export joint trajectories.","lab/","microscope"],
+  [robot,dynamics,"FR3 contact probe","Change the socket position and compare seven controllers using six-axis sensor traces.","lab/probe/","probe"],
+  [robot,dynamics,"FR3 insertion microscope","Compare 909 trials, scrub contact loads and export joint trajectories.","lab/","microscope"],
   [robot,dynamics,"FR3 contact policy test","Test fixed, affine and flow matching corrections on unseen offsets and biased observations.","lab/?study=policy","policy"],
   [robot,dynamics,"FR3 tilt and friction atlas","Find where policies change rank under wrist tilt and sliding friction across 6,390 rollouts.","lab/?study=stress","atlas"],
   [robot,dynamics,"Go2 landing map","Compare two PD controllers at 780 release poses and inspect each foot at 2 ms intervals.","robots/recovery/","go2-recovery"],

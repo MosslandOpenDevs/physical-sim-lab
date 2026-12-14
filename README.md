@@ -4,7 +4,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 33 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Reproduce locally](#reproduce)
+**[Explore 34 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Six-axis probe](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -49,6 +49,20 @@ Across 150 nonzero pairs, the Direct controller changed failure category in **13
 ### What caused the load spike?
 
 [Compare the two withdrawal commands](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.3&b=3.3&ac=Search&bc=Continuous&frame=933). Search starts withdrawal at a fixed waypoint. Continuous starts at the previous commanded waypoint. Both seated in all 303 trials. The median peak fell from 63.4 to 22.6 N. The largest increase was 0.0144 N or less. [Download the additional 303 trials](web/public/lab/feedback/continuous.csv).
+
+## Six-axis contact probe
+
+**[Can the arm feel a hidden offset?](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/)** The FR3 starts from the same pose. Move the socket in two dimensions, inspect 240 ms of forces and torques, and watch the arm withdraw and correct its aim. Each map cell runs two selected controllers on the same fixture.
+
+[![Dwell holds the plug while a lateral probe stops at the opening. The 17 by 17 map shows where each controller holds.](docs/display/probe-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/)
+
+[Switch the contact time constant from 15 to 25 ms](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?t=25&view=gap). The outcome reverses. Dwell now overlaps a wall by about 9 µm. The lateral probe clears the closest wall by about 69 µm. Both magnifiers use the same scale.
+
+[![Magnified wall overlap on the left and a positive clearance on the right, with the four integration-step outcomes below the map.](docs/display/probe-gap-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?t=25&view=gap)
+
+**The learned correction is sensitive to the simulation step.** Dwell held for the last 200 ms in 1,032 of 1,734 settings at the 2 ms training step. At a [1 ms integration step](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?us=1000&t=25), it held in 193. Commands and sensor readings stayed on a 2 ms clock. This numerical sensitivity limits what the apparent precision can tell us about hardware.
+
+[See the four-step comparison](docs/fr3-probe-stability.svg) · [Inspect the sensing window](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?t=25&zoom=1&ch=5&frame=981&speed=0.1) · [Full arm](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/?view=arm&frame=932) · [Protocol and checks](docs/fr3-probe.md) · [Download paired sensor windows, 13 fits and 69,360 simulation runs](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/fr3-probe.zip)
 
 ## Contact policy test
 
@@ -112,7 +126,7 @@ The archive contains 16,605 simulation rows. Several tables share physical condi
 
 [English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Display settings and link options](docs/display.md)
 
-The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 24 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 25 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
 
 | [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 | --- | --- |
@@ -124,6 +138,7 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 
 | Browser demo | What to watch | Source | Browser model or results |
 | --- | --- | --- | --- |
+| [FR3 contact probe](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/) | Compare seven controllers with two-axis offsets, six sensor channels and submillimetre clearances. | [Contact model](web/public/lab/probe/physics.js) | [Data and protocol](docs/fr3-probe.md) |
 | [FR3 insertion microscope](https://mosslandopendevs.github.io/physical-sim-lab/lab/) · [Opposite offsets](https://mosslandopendevs.github.io/physical-sim-lab/lab/?pair=3.2) | Compare 303 conditions per controller. Match the offset magnitude and vary its sign. | [Model](web/public/robots/socket/model.js) | [Protocol and data](docs/insertion.md) |
 | [FR3 contact policy test](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy) | Evaluate a fixed shift, affine regression and conditional flow matching on unseen offsets. | [Policy](web/public/lab/feedback/policy.js) | [Training and results](docs/feedback.md) |
 | [FR3 tilt and friction atlas](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress) | Change wrist tilt and friction. Inspect final hold, peak load and normal impulse. | [Sweep](web/run-fr3-stress.js) | [Protocol](docs/stress.md) |

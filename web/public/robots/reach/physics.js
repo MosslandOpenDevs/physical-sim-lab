@@ -143,10 +143,11 @@ export async function createReach(bytes) {
     const detour=route(tuned);
     return {direct,detour,socket:socket.position,axis};
   }
-  function planSocket(lateral,tiltDeg=0) {
+  function planSocket(lateral,tiltDeg=0,offsetY=0) {
     const goal=pose(lockedData,nominal);
     const axis=[goal.rotation[2],goal.rotation[5],goal.rotation[8]];
     const side=[goal.rotation[0],goal.rotation[3],goal.rotation[6]];
+    const across=[goal.rotation[1],goal.rotation[4],goal.rotation[7]];
     // Rotate the commanded wrist about its nominal local Y axis. Keep the
     // socket frame and wrist translation fixed so tilt also moves the tip.
     const rotation=goal.rotation.slice();
@@ -161,10 +162,11 @@ export async function createReach(bytes) {
     const positions=Array.from({length:81},(_,index)=>{
       const progress=index/80, ramp=progress*progress*(3-2*progress);
       const position=goal.position.map((value,i)=>value-axis[i]*.075*(1-ramp)+side[i]*lateral);
+      if(offsetY)for(let i=0;i<3;i++)position[i]+=across[i]*offsetY;
       q=match(q,nominal[2],{position,rotation});
       return q;
     });
-    return {positions,origin:Array.from(goal.position,(value,i)=>value+.020*axis[i]),axis,side};
+    return {positions,origin:Array.from(goal.position,(value,i)=>value+.020*axis[i]),axis,side,across};
   }
   function displayInsertion(direct,detour) {
     pose(lockedData,direct.q);
