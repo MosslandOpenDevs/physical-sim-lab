@@ -25,7 +25,7 @@ async function checkPages(browser) {
   for (const item of experiments) if (item.art) {
     pages.add(new URL(item.url, base+"explore/").href.slice(base.length));
   }
-  assert.equal(new Set([...pages].map(u=>u.split(/[?#]/)[0])).size,30);
+  assert.equal(new Set([...pages].map(u=>u.split(/[?#]/)[0])).size,31);
   const context = await browser.newContext({viewport:{width:390,height:844},...mobile(true)});
   for (const url of pages) {
     const p = await context.newPage();
@@ -34,7 +34,7 @@ async function checkPages(browser) {
     await p.waitForSelector("#lab-language:enabled");
     if (url.startsWith("lab/data")) await p.waitForSelector("#files article");
     else if (url.startsWith("lab/")) await p.waitForSelector("#play:enabled");
-    else if (url.startsWith("robots/balance/")) await p.waitForSelector("#play:enabled");
+    else if (url.startsWith("robots/balance/")||url.startsWith("robots/foothold/")) await p.waitForSelector("#play:enabled");
     else if (url.startsWith("robots/")) await p.waitForSelector(".viewport canvas");
     const [lang,theme,heading] = await display(p);
     assert.deepEqual([lang,theme],["en","dark"],url);

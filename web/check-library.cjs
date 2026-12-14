@@ -30,7 +30,7 @@ async function exercise(browser,width,lang,theme){
   await ready();await checkWidth();
   assert.equal(await text("#total"),"16,605");
   assert.equal(await find("#files article").count(),17);
-  assert.equal(await find("#studies button").count(),6);
+  assert.equal(await find("#studies button").count(),7);
   await find("#inspect").click();await shown();
   assert.equal(await text("#count"),"606");
   assert.equal(await find("#rows a").count(),8);
@@ -141,6 +141,54 @@ async function exercise(browser,width,lang,theme){
   assert.equal(await text("#count"),"4,096");
   assert.equal(new URL(await find("#rows a").first().getAttribute("href"),root).searchParams.get("s"),"full");
   await checkWidth();
+  await find('[data-set="foothold"]').click();await ready();await checkWidth();
+  assert.equal(await text("#total"),"993,792");
+  assert.equal(await text("#tables"),"3");
+  assert.equal(await text("#models"),"16");
+  assert.equal(await text("#steps"),"2");
+  assert.equal(await find("#files article").count(),78);
+  await find("#inspect").click();await shown();
+  assert.equal(await text("#count"),"20,704");
+  await page.goto(root+"?set=foothold&file=support.csv&site=489&lang="+lang+"&theme="+theme+"#viewer");
+  await shown();
+  assert.equal(await find("#site").inputValue(),"489");
+  assert.equal(await text("#count"),"8");
+  for(const href of await find("#rows a").evaluateAll(nodes=>nodes.map(n=>n.href)))
+    assert.equal(new URL(href).searchParams.get("a"),"489");
+  await find("#site").fill("505");
+  await page.waitForURL(url=>url.searchParams.get("site")==="505",{timeout:5000});
+  assert.equal(new URL(page.url()).searchParams.get("site"),"505");
+  assert.equal(new URL(await find("#rows a").first().getAttribute("href"),root).searchParams.get("a"),"505");
+  await find("#site").fill("");
+  assert.equal(await text("#count"),"20,704");
+  for(const [field,value] of Object.entries({terrain:"island",yawDeg:"0",xMm:"120",yMm:"-80",stepUs:"2000",controller:"AnkleUpright"}))
+    await find("#"+field).selectOption(value);
+  assert.equal(await text("#count"),"1");
+  const foot=new URL(await find("#rows a").first().getAttribute("href"),root);
+  assert.equal(foot.pathname,new URL(base+"robots/foothold/").pathname);
+  assert.deepEqual(["a","k","d","mode"].map(k=>foot.searchParams.get(k)),["489","3","2","step"]);
+  await find("#rows .match").first().click();
+  assert.equal(await text("#count"),"4");
+  await checkWidth();
+  await shot("foot","#viewer");
+  await find("#files article").filter({hasText:"estimates.csv"}).locator("button").click();await shown();
+  assert.equal(await text("#count"),"46,584");
+  await find("#controller").selectOption("Pitch10");
+  await find("#seed").selectOption("17");
+  assert.equal(await text("#count"),"2,588");
+  const density=new URL(await find("#rows a").first().getAttribute("href"),root);
+  assert.equal(density.hash,"#scan");
+  assert.equal(density.searchParams.get("pitch"),"10");
+  await find("#files article").filter({hasText:"registration.csv"}).locator("button").click();await shown();
+  assert.equal(await text("#count"),"225");
+  assert.equal(await find("#metric").inputValue(),"brier");
+  await find("#xErrorMm").selectOption("-20");
+  await find("#yErrorMm").selectOption("20");
+  assert.equal(await text("#count"),"9");
+  const shift=new URL(await find("#rows a").first().getAttribute("href"),root);
+  assert.equal(shift.hash,"#alignment");
+  assert.deepEqual(["a","dx","dy","pitch"].map(k=>shift.searchParams.get(k)),["1778","-20","20","40"]);
+  await checkWidth();
   await find('[data-set="transfer"]').click();await ready();await checkWidth();
   assert.equal(await text("#total"),"51,200");
   assert.equal(await text("#tables"),"6");
@@ -223,7 +271,7 @@ async function exercise(browser,width,lang,theme){
   assert.equal(await find(".badge").first().getAttribute("data-held"),"true");
   assert.deepEqual(failures,[]);
   await page.close();
-  console.log("OK",width,lang,theme,"6 archives, 250 native falls, 638 regression holds, 524 wrist holds, 512 holds, subset, share, local hash check, 3D replay");
+  console.log("OK",width,lang,theme,"7 archives, 250 native falls, 638 regression holds, 524 wrist holds, 67,513 foot rows, 512 holds, subset, share, local hash check, 3D replay");
 }
 async function faults(browser){
   const p=await browser.newPage();

@@ -5,12 +5,14 @@ import shutil
 from pathlib import Path
 
 if __package__:
+    from .foothold_bundle import build_foothold_bundle
     from .g1_bundle import build_g1_bundle
     from .lab_archive import file_entry, package_files, sha
     from .probe_bundle import build_probe_bundle
     from .step_bundle import build_step_bundle
     from .wrist_bundle import build_wrist_bundle
 else:
+    from foothold_bundle import build_foothold_bundle
     from g1_bundle import build_g1_bundle
     from lab_archive import file_entry, package_files, sha
     from probe_bundle import build_probe_bundle
@@ -81,6 +83,7 @@ def main():
     build_g1_bundle(output)
     build_step_bundle(output)
     build_wrist_bundle(output)
+    build_foothold_bundle(output)
 
     vendor = output / "vendor"
     vendor.mkdir(exist_ok=True)

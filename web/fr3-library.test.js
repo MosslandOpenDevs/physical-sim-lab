@@ -3,6 +3,9 @@ import {test} from "node:test";
 import {readFileSync} from "node:fs";
 import {grid,cases,signals,added,delayFile,restored,restoreFile} from "./public/lab/wrist/protocol.js";
 import {parse as parseWrist} from "./public/lab/wrist/view.js";
+import {modes} from "./public/robots/foothold/protocol.js";
+import {parsed as parseFoot} from "./public/robots/foothold/state.js";
+import {studyData} from "./foothold-files.js";
 import {collection,collections,describe,distribution,group,isWeight,metricKeys,metricNote,parseSheet,stepUs,subsetCsv,
   ordered,settingsFor,trialLink,validPath,verdict} from "./public/lab/data/library.js";
 const insertion=["study.csv",...["continuous","train","test","bias"].map(n=>"feedback/"+n+".csv"),
@@ -11,7 +14,8 @@ const instrumented=["scores.csv","dt-1000us.csv","dt-500us.csv","dt-250us.csv","
 const balance=["sweep.csv",...[2000,1000,500,250].map(us=>"native/dt-"+us+"us.csv")];
 const step=["grid.csv",...["clean","coarse","frozen"].flatMap(s=>[s+".csv","native/"+s+".csv"])];
 const wrist=["ridge.csv",...Object.keys(cases).map(s=>s+".csv"),...added.map(delayFile),...restored.map(restoreFile)];
-const files={insertion,probe:instrumented,transfer:instrumented,balance,step,wrist};
+const foothold=["support.csv","estimates.csv","registration.csv"];
+const files={insertion,probe:instrumented,transfer:instrumented,balance,step,wrist,foothold};
 const page=new URL("https://example.org/lab/data/");
 
 test("the table sorts numbers, preserves ties and leaves blanks at the end",()=>{
@@ -66,6 +70,11 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
     const csv=readFileSync(url,"utf8");
     const lines=csv.trimEnd().split(/\r?\n/);
     const sheet=parseSheet(csv,{path,rows:lines.length-1,columns:lines[0].split(",")});
+    if(source.key==="foothold"){
+      const sites=settingsFor(sheet,source).site;
+      if(path==="registration.csv")assert.equal(sites,undefined);
+      else assert.deepEqual(sites,Array.from({length:2588},(_,i)=>String(i)));
+    }
     const keys=metricKeys(sheet.fields);
     assert.ok(keys.length);
     for(const key of keys)assert.ok(metricNote(key,source));
@@ -88,7 +97,23 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
       const target=new URL(href,page);
       assert.equal(target.origin,page.origin);
       const query=target.searchParams;
-      if(source.key==="balance"){
+      if(source.key==="foothold"){
+        assert.equal(target.pathname,"/robots/foothold/");
+        const v=parseFoot(query,studyData);
+        assert.equal(v.a,Number(r.site));assert.equal(v.b,v.a);
+        assert.equal(v.mode,"step");
+        if(path==="support.csv"){
+          assert.equal(modes[v.k],r.controller);
+          assert.equal(v.d,Number(r.example));
+        }else{
+          assert.equal(v.method,r.controller);
+          assert.equal(v.seed,Number(r.seed||1731));
+          if(path==="registration.csv"){
+            assert.deepEqual([v.dx,v.dy],[Number(r.xErrorMm),Number(r.yErrorMm)]);
+            assert.equal(target.hash,"#alignment");
+          }else assert.equal(target.hash,"#scan");
+        }
+      }else if(source.key==="balance"){
         assert.equal(target.pathname,"/robots/balance/");
         for(const [param,key] of [["a","phaseMs"],["angle","directionDeg"],["j","impulseNs"],["width","durationMs"]])
           assert.equal(query.get(param),r[key]);
@@ -136,6 +161,6 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
       }
     }
   }
-  assert.equal(n,{insertion:16605,probe:74544,transfer:56384,balance:20484,step:101376,wrist:145408}[source.key]);
-  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768,balance:4096,step:50176,wrist:145408}[source.key]);
+  assert.equal(n,{insertion:16605,probe:74544,transfer:56384,balance:20484,step:101376,wrist:145408,foothold:67513}[source.key]);
+  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768,balance:4096,step:50176,wrist:145408,foothold:67513}[source.key]);
 });

@@ -1,0 +1,10 @@
+# Preserve the byte representation of published binary data and models.
+*.bin binary
+*.mjb binary
+*.f32 binary
+*.webp binary
+# The data manifests cover text files too. Keep the hashed bytes on checkout.
+web/public/robots/foothold/data/**/*.xml text eol=lf
+web/public/robots/foothold/data/**/*.json text eol=lf
+web/public/robots/foothold/data/**/*.csv text eol=lf
+web/public/robots/foothold/data/**/*.txt text eol=lf

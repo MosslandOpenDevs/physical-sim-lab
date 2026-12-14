@@ -67,7 +67,11 @@ function questions(source){
   id("questions").hidden=first;
   id("questions").replaceChildren();
   if(first)return;
-  const choices=source.key==="wrist"?[
+  const choices=source.key==="foothold"?[
+    ["3 ↔ 48","Same readings","See how two sites share a height scan and yield different support counts.","?a=489&b=505&d=29"],
+    ["40 → 10 mm","What does the sensor miss?","Resample the stone at three different spacings.","?pitch=10#scan"],
+    ["25 × 9","Scan offset","Move the sensor without moving the foot.","?pitch=20&dx=10&dy=-10#alignment"],
+  ]:source.key==="wrist"?[
     ["1 / 25","Restore one reading","Try restoring a single sample at 2.110 s.","?i=206&at=23#scope"],
     ["0–120 ms","How long can the sensor go quiet?","Follow the same plug through thirteen outage lengths.","#duration"],
     ["64 → 1,024","Can your model do better?","Score your predictions locally in MuJoCo.","#practice"],
@@ -164,7 +168,8 @@ async function choose(source,initial=false){
     id("label-total").textContent=m.rows?"Trial rows":"Evaluation runs";
     id("label-steps").textContent=base?"Simulation step":"Physics steps";
     id("label-models").textContent=balance?"Distinct pushes":"Weight files";
-    id("status").textContent=source.key==="wrist"?"MuJoCo 4.1.0 · 0.25 ms · 141,312 neural predictions and 4,096 linear predictions":
+    id("status").textContent=source.key==="foothold"?"MuJoCo 4.1.0 · 2,588 sites × 48 loads × 4 configurations × 2 physics steps":
+      source.key==="wrist"?"MuJoCo 4.1.0 · 0.25 ms · 141,312 neural predictions and 4,096 linear predictions":
       source.key==="step"?"MuJoCo 4.1.0 · 50,176 browser trials and 50,176 independent Python trials":
       balance?"MuJoCo 4.1.0 · 8 s per walk · Browser and native trials, including four native reference rows":
       m.engine+" · 4 s per trial · Simulated contact and control data";

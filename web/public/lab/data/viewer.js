@@ -1,4 +1,4 @@
-import {digest,distribution,metricKeys,metricLabels,metricNote,ordered,parseSheet,policy,settingUnits,
+import {digest,distribution,metricKeys,metricLabels,metricNote,ordered,parseSheet,policy,settingUnits,terrain,
   settingsFor,subsetCsv,trialLink,verdict,scenarioFor} from "./library.js";
 import {cases} from "../wrist/protocol.js";
 
@@ -37,7 +37,7 @@ export function viewer(url){
   const columns=["file","metric","controller","result","bin","page","sort",...Object.keys(settingUnits)];
   const active=()=>el("metric").value;
   const key=(name,value)=>value===null||value===""?url.searchParams.delete(name):url.searchParams.set(name,value);
-  const metricName=metric=>metric==="peakN"&&source.key==="insertion"?"Peak normal load · N":
+  const metricName=metric=>metric==="site"?"Site":metric==="terrain"?"Terrain":metric==="peakN"&&source.key==="insertion"?"Peak normal load · N":
     metric==="impulseNs"&&source.key==="balance"?"Push impulse · N·s":metricLabels[metric];
   function close(){
     token++;
@@ -75,7 +75,9 @@ export function viewer(url){
     body.replaceChildren();
     const fields=[["row","#"],["controller","Controller"],["seed","Seed"],["clearanceMm","c · mm"],
       ["timeMs","τ · ms"],["friction","μ"],["tiltDeg","θ · °"],["offset","Offset · mm"],
-      ["dxMm","X · mm"],["dyMm","Y · mm"],...(source.key==="balance"?
+      ["dxMm","X · mm"],["dyMm","Y · mm"],...(source.key==="foothold"?
+        [["site","Site"],...["terrain","stepUs","yawDeg","xMm","yMm","xErrorMm","yErrorMm","observed","absoluteError"]
+          .map(k=>[k,metricName(k)])]:[]),...(source.key==="balance"?
         ["phaseMs","durationMs","directionDeg","impulseNs"].map(k=>[k,metricName(k)]):[])]
       .filter(([k])=>k==="row"||(k!==active()&&sheet.fields.includes(k)&&(!conditions[k]||!el(k).value)));
     fields.splice(1,0,[active(),metricName(active())],["verdict","Result"]);
@@ -96,6 +98,7 @@ export function viewer(url){
           button.onclick=()=>match(record);
         }
         else if(name==="controller")cell.textContent=policy(record.controller,source);
+        else if(name==="terrain")cell.textContent=terrain(record.terrain);
         else if(name==="signal")cell.textContent=cases[scenarioFor(item.path,record)].label;
         else if(name==="verdict")cell.textContent=verdict(record);
         else if(name==="replay"){
@@ -113,6 +116,10 @@ export function viewer(url){
     el("next").disabled=page+1>=pages;
     el("cursor").textContent=(n?format(page*perPage+1)+"–"+format(page*perPage+selection.length):"0")+" / "+format(n);
     if(!n)el("replay-note").textContent="No rows match. Clear a filter to see more trials.";
+    else if(source.key==="foothold")el("replay-note").textContent=item.path==="support.csv"?
+      "Each row covers 48 drops. Open 3D for one load with a 2 ms step on A and 1 ms on B.":
+      item.path==="registration.csv"?"Each row scores an offset across 2,588 sites. Open its largest error in the scan comparison.":
+      "Open a placement to compare the estimate with the observed support rate. The predictor uses the 2 ms reference.";
     else if(source.key==="balance")el("replay-note").textContent=example?
       "Open 3D to compare A with the next 50 ms phase of the same push. The phase wraps from 750 to 0 ms.":
       "These trials use native MuJoCo. The browser shows their fall times in the step comparison. The live 3D replay uses a 2 ms browser step.";
@@ -202,13 +209,26 @@ export function viewer(url){
     for(const k of Object.keys(settingUnits)){
       if(!conditions[k]){key(k,null);continue;}
       const label=add(settings,"label",k==="seed"?"Seed":metricName(k));
+      if(k==="site"){
+        const ids=conditions[k],value=field(k);
+        const input=add(label,"input","");
+        Object.assign(input,{type:"number",id:k,inputMode:"numeric",min:ids[0],max:ids.at(-1),
+          placeholder:"All",value:ids.includes(value)?value:""});
+        input.oninput=()=>filter();
+        input.onchange=()=>{
+          if(!input.value)return;
+          const canonical=String(input.valueAsNumber);
+          input.value=ids.includes(canonical)?canonical:"";filter();
+        };
+        continue;
+      }
       const select=add(label,"select","");
       select.id=k;
-      options(k,["",...conditions[k]],n=>n?n+settingUnits[k]:"All",field(k));
+      options(k,["",...conditions[k]],n=>n?k==="terrain"?terrain(n):n+settingUnits[k]:"All",field(k));
       select.onchange=()=>filter();
     }
     el("condition-filters").hidden=!settings.childElementCount;
-    el("condition-filters").open=source.key==="balance"||Object.keys(conditions).some(k=>el(k).value);
+    el("condition-filters").open=["balance","foothold"].includes(source.key)||Object.keys(conditions).some(k=>el(k).value);
     canMatch=source.key==="balance"||controllers.length>1;
     el("match-tools").hidden=!canMatch;
     el("match-note").textContent=source.key==="balance"?

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G1 foothold lab · Mossland Lab</title>
+<meta name="description" content="Explore 993,792 simulated ankle drops. Compare two placements, replay contact, and change the spacing of a terrain scan.">
+<script src="../../ui/boot.js"></script>
+<link rel="preload" as="script" href="../../ui/messages.js">
+<script defer src="../../ui/messages.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../ui/theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<nav>
+<a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
+<div><a href="#scan">Height samples</a><a href="#alignment">Scan offset</a><a href="#placements">Placement map</a><a href="#models">Prediction errors</a>
+<a href="#audit">Contact check</a><a href="#repeat">Method</a></div>
+</nav>
+<main>
+<section id="hero">
+<div class="line mast">
+<div><small>G1 / 993,792 ANKLE DROPS</small>
+<h1>Can the foot find support?</h1></div>
+<div class="buttons">
+<button id="reset">Same readings</button><button id="torque">Test the ankle</button>
+<button id="different">Change the step</button><button id="link">Copy view link</button>
+</div></div>
+<div class="line prelude">
+<p id="lead">Two landings look the same to the sensor. On one, the foot slips off the stone.</p>
+<div><span id="state" role="status">Loading trial records…</span> <button id="reload" hidden>Reload</button></div>
+</div>
+</section>
+<div id="work" hidden>
+<section id="stage" aria-label="Two G1 ankle simulations">
+<div class="line controls">
+<div class="buttons">
+<label>Compare <select id="mode"></select></label>
+<label>Terrain <select id="terrain"></select></label>
+<label>Yaw <select id="yaw"></select></label>
+<label id="controllerLabel">Ankle <select id="controller"></select></label>
+<label id="dtLabel">Step <select id="dt"></select></label>
+</div>
+<div class="buttons"><select aria-label="View" id="view"><option value="motion">3D motion</option>
+<option value="contact">Contact plane</option><option value="sensor">Height samples</option></select>
+<div class="buttons" id="orbit"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home">Reset view</button></div></div>
+</div>
+<div class="pair" id="twins">
+<button id="quick" disabled aria-label="Play">
+<svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true" fill="currentColor">
+<path class="play" d="M8 4 28 16 8 28Z"/><path class="pause" d="M7 5H13V27H7ZM19 5H25V27H19Z"/>
+</svg></button></div>
+<template id="side">
+<article class="side">
+<header class="line"><div><strong class="tag"></strong><b class="name"></b></div>
+<strong class="outcome"></strong></header>
+<div class="picture">
+<canvas class="robot" tabindex="0" aria-label="Drag or use arrow keys to rotate both views"></canvas>
+<canvas class="diagram" role="img" aria-label="Contact geometry" hidden></canvas>
+<div class="over"><span class="where"></span><span class="time"></span></div>
+<div class="over bottom"><span class="context"></span><span class="tip"></span></div>
+</div>
+<dl class="moment"><div><dt>Travel</dt><dd class="slide">—</dd></div>
+<div><dt>Load tilt</dt><dd class="tilt">—</dd></div><div><dt>Normal force</dt><dd class="force">—</dd></div>
+<div><dt>Support triangle</dt><dd class="area">—</dd></div></dl>
+<div class="probability">
+<div class="line"><span>Supported</span><b class="supported"></b></div>
+<div class="bar"><i></i></div>
+<p class="reason"></p></div>
+</article>
+</template>
+<div class="instruments">
+<div class="chart">
+<div class="line">
+<div class="buttons">
+<button id="play" class="primary" disabled>Replay drop</button><select id="rate" aria-label="Playback speed"></select>
+<button id="contact" disabled>First contact</button><button id="maximum" disabled>Peak force</button>
+<output id="clock" for="scrub">600 ms</output></div>
+<select aria-label="Plot" id="metric"></select></div>
+<canvas id="history" role="img" aria-label="Two measured time series"></canvas>
+<input type="range" id="scrub" aria-label="Time in milliseconds" min="0" max="600" value="600" step="2" disabled>
+<div class="line">
+<p id="legend">The mass marker follows the load. Yellow shows the horizontal force. Red dots mark contacts.</p>
+<div class="buttons"><button id="figure" disabled>Save figure</button><button id="json" disabled>JSON</button><button id="csv" disabled>CSV</button></div>
+</div>
+</div>
+<div class="draws">
+<div class="line">
+<h3>48 matched loads</h3><button id="split">Next split</button></div>
+<div id="dots" role="group" aria-label="Select a matched load"></div>
+<div id="key" class="line"></div>
+<div class="line conditions"><b id="draw"></b><span id="conditions"></span></div>
+</div>
+</div>
+</section>
+
+<section id="scan">
+<div class="line heading">
+<div><small>01 / TERRAIN SENSING</small><h2>What does the sensor miss?</h2></div>
+<div class="buttons" id="pitches" role="group" aria-label="Sample spacing">
+<button data-pitch="40">40 mm</button><button data-pitch="20">20 mm</button><button data-pitch="10">10 mm</button>
+</div></div>
+<div class="panel">
+<div class="line"><h3 id="evidence"></h3><span id="patch"></span></div>
+<div class="pair scans"></div>
+<template id="window">
+<div class="scanBox">
+<div class="line"><b class="location"></b><span class="network"></span></div>
+<canvas role="img" aria-label="True terrain under the sole and measured heights"></canvas>
+<div class="estimates">
+<div><span>Predicted</span><b class="guess"></b></div><div><span>Observed</span><b class="observed"></b></div>
+<div><span>Absolute error</span><b class="error"></b></div>
+</div></div>
+</template>
+<div class="line sensors">
+<div><p>Circles show the heights available to the predictor. The outline marks the sole before release. Squares mark readings that differ between A and B.</p>
+<p>These estimates always refer to ankle PD with upright torque at 2 ms. Changing the spacing selects a separately trained predictor and leaves both drops unchanged.</p></div>
+<div class="buttons"><label>Seed <select id="seed"></select></label><button id="example">Next matching scan</button></div>
+</div>
+</div>
+</section>
+
+<section id="alignment">
+<div class="line heading">
+<div><small>FOLLOW-UP / 582,300 ESTIMATES</small><h2>What if the scan is off by a centimetre?</h2></div>
+<div class="buttons"><a href="#mix">Test different weights ↓</a><button id="aligned">Align the scan</button><button id="maxShift">Worst Brier score</button>
+<a href="data/registration.csv" download>CSV ↓</a></div></div>
+<div class="panel">
+<p>Shift the sensor without moving either foot. Each square shows the Brier score across all 2,588 placements. A lower score means better predictions. The centre square uses the original alignment.</p>
+<div id="matrices" aria-label="Compare three sampling grids"></div>
+<div class="line feedback">
+<p>With the scan centred, 10 mm spacing scored best for all three seeds. When the larger of the two offsets was 20 mm, the average score favoured 40 mm spacing for all three.</p>
+<button id="shiftError">Inspect this cell’s largest error</button>
+</div>
+<div class="line shiftHeading"><h3 id="shiftTitle"></h3><span id="shiftStatus" role="status"></span></div>
+<div class="pair shiftPair"></div>
+<template id="shiftSide">
+<div class="scanBox">
+<div class="line"><b class="location"></b><span class="network"></span></div>
+<canvas role="img" aria-label="Shifted sensor patch over the original foot"></canvas>
+<div class="estimates"><div><span>Aligned</span><b class="original"></b></div><div><span>Shifted</span><b class="shifted"></b></div>
+<div><span>Observed</span><b class="observed"></b></div></div></div>
+</template>
+<div class="line sensors">
+<div><p>Positive X points towards the toes. Positive Y points to the left. The dots mark the shifted samples. The dashed rectangle is the original scan area.</p>
+<p>For each square we run the selected network in this tab. The error grid assumes one common offset across all placements. These offsets are test cases with equal weight.</p></div>
+<div class="buttons"><label>Seed <select id="shiftSeed"></select></label>
+<button id="shiftJSON" disabled>Save both scans</button><a href="#stage">Back to 3D ↑</a></div></div>
+</div>
+</section>
+<section id="mix">
+<div class="line heading">
+<div><small>SENSITIVITY / 48 MATCHED LOADS</small><h2>Which spacing scores best?</h2></div>
+<div class="buttons"><select id="weighting" aria-label="Weighting"></select>
+<label>Reference step <select id="basis"><option value="2000">2 ms</option><option value="1000">1 ms</option></select></label>
+<label>Seed <select id="mixSeed"></select></label><button id="mixCSV" disabled>CSV</button></div></div>
+<div class="panel">
+<div class="line">
+<p>Choose how often the scan is centred, 10 mm off or 20 mm off. We group offsets by the larger absolute X or Y error and give every offset in a group the same weight.</p>
+</div>
+<div class="mixture">
+<div class="triangleBox">
+<div class="buttons" id="mixtures">
+<button data-mix="uniform">All 25 offsets</button><button data-mix="exact">Centred</button>
+<button data-mix="near">10 mm</button><button data-mix="far">20 mm</button></div>
+<canvas id="triangle" tabindex="0" aria-label="Choose a mixture of sensor offsets"></canvas>
+<p>Click the triangle or use the arrow keys. Each colour marks the spacing with the lowest Brier score. A corner gives one group all the weight.</p>
+</div>
+<div class="mixRight">
+<div id="mixInfo" role="status"></div>
+<div id="mixResults" hidden>
+<div id="mixScores"></div>
+<div id="weightSliders">
+<label><span>Centred</span><input id="center" type="range" min="0" max="100" step="1"><b id="centerPct"></b></label>
+<label><span>20 mm</span><input id="outer" type="range" min="0" max="100" step="1"><b id="outerPct"></b></label>
+<span id="weightRemainder"></span>
+</div>
+<h3>Does one load change the ranking?</h3>
+<div class="line rangeCaption"><b id="advantage"></b><span id="consistent"></span></div>
+<canvas id="jackknife" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="47" aria-orientation="horizontal"
+ aria-label="Score differences after omitting one load at a time"></canvas>
+<div class="line loadReview"><b id="omitted"></b>
+<div class="buttons"><button id="decisive">Smallest gap</button>
+<a href="#stage">See this load at A and B ↑</a></div></div>
+<p>Each dot leaves out one of the 48 loads for every prediction. Below zero, the runner-up moves ahead. The span shows sensitivity to those loads.</p>
+</div>
+</div></div>
+<div class="line feedback">
+<p>At 2 ms with only 20 mm offsets, weighting each placement equally favours 40 mm spacing. Giving the seven terrains equal weight favours 20 mm for all three seeds. The stone and offset slabs account for 2,160 of the 2,588 placements.</p>
+<button id="flip">Compare weights at 20 mm</button></div>
+</div>
+</section>
+<section id="placements">
+<div class="line heading">
+<div><small>02 / 2,588 PLACEMENTS</small><h2>Where would you step?</h2></div>
+<div class="buttons"><label>Terrain <select id="mapTerrain"></select></label>
+<label>Yaw <select id="mapYaw"></select></label><button id="mapA">Set A</button><button id="mapB">Set B</button></div>
+</div>
+<div class="panel">
+<div class="line"><p id="mapGuide">Choose a tile or use the arrow keys. Every tile is a starting point for the centre of the sole.</p>
+<a href="#stage">Back to 3D ↑</a></div>
+<div class="mapPair">
+<div><div class="line"><h3 id="firstMap"></h3><span id="firstCount"></span></div>
+<canvas class="map" id="leftMap" tabindex="0" aria-label="Support across placements"></canvas></div>
+<div><div class="line"><h3 id="secondMap"></h3><span id="secondCount"></span></div>
+<canvas class="map" id="rightMap" tabindex="0" aria-label="Second placement map"></canvas></div>
+</div>
+<div class="line">
+<div class="legend"><span>0 / 48</span><i></i><span>48 / 48</span></div>
+<div class="buttons"><label>Site <select id="site"></select></label><button id="best">Most support</button>
+<button id="worst">Largest error</button></div></div>
+<p id="cell" aria-live="polite"></p>
+</div></section>
+
+<section id="models">
+<div class="line heading">
+<div><small>03 / 46,584 ESTIMATES</small><h2>How well do the predictions hold up?</h2></div>
+<div class="buttons"><select aria-label="Evaluation region" id="scale"><option value="terrain">Current terrain</option>
+<option value="all">All terrains</option></select><label>Seed <select id="modelSeed"></select></label><button id="metricsCSV">CSV</button></div>
+</div>
+<div class="panel">
+<div class="line"><p id="scope"></p><span id="baseRate"></span></div>
+<div class="benchmark">
+<div>
+<div class="tableScroll"><table><thead><tr><th>Predictor</th><th>Brier</th><th>MAE</th><th>AUC</th><th>ECE</th></tr></thead>
+<tbody id="performance"></tbody></table></div>
+<p>Lower is better for Brier score, mean absolute error and calibration error. Higher is better for AUC. A dash means only one outcome occurred.</p></div>
+<div class="calibration">
+<h3>Predicted and observed support</h3>
+<canvas id="calibration" role="img" aria-label="Reliability diagram for ten groups"></canvas>
+<p id="bins">Each circle groups predictions in a 10 percentage point interval. Its size reflects the number of placements. The diagonal marks perfect agreement.</p>
+</div></div>
+<div class="line feedback"><p id="finding"></p><button id="showError">Replay the largest error</button></div>
+</div>
+</section>
+
+<section id="audit">
+<div class="line heading">
+<div><small>04 / NATIVE AND WEB</small><h2>Same verdict, different contacts</h2></div>
+<button id="inspect">Open site 1585</button></div>
+<div class="panel audit">
+<div>
+<h3>993,792 / 993,792</h3>
+<p>The native and Node.js WebAssembly runs agreed on every support verdict and failure flag. The largest contact triangle differed by more than 1 mm² in one trial.</p>
+<p>At site 1585, load 1, the native run ended with eight contacts and Node.js with five. Both passed. Your browser may produce a different set of points.</p>
+<p>Open the site to compare two time steps in the web engine. The diagrams here compare two engines at the same 2 ms step.</p></div>
+<div class="points">
+<div><b>Native</b><canvas id="native" role="img" aria-label="Eight native contacts"></canvas><strong id="nativeValue"></strong></div>
+<div><b>Node.js · WASM</b><canvas id="wasm" role="img" aria-label="Five web contacts"></canvas><strong id="webValue"></strong></div>
+</div>
+</div>
+<div class="panel engines">
+<div class="line"><h3>Two browser checks</h3>
+<div class="buttons"><a href="replay-chromium.json" download>Chrome · JSON</a>
+<a href="replay-webkit.json" download>WebKit · JSON</a></div></div>
+<p>Chrome and WebKit each replayed 993,792 drops. Both matched every failure flag. The largest difference from the native contact area was 1,154.407 mm² in Chrome and 0.0013 mm² in WebKit.</p>
+<div class="line feedback"><p>Changing the time step changed 11,945 of 496,896 support verdicts. At site 1740 the foot fell in both runs, but the peak normal force was 194 kN and 40 kN. These simulated impact peaks depend on the numerical settings.</p>
+<button id="impact">Inspect the force spike</button></div></div>
+<div class="panel check">
+<div class="line">
+<h3>Check 384 drops in your browser</h3>
+<div class="buttons">
+<button id="auditRun" class="primary">Check site A</button>
+<button id="auditStop" hidden>Cancel</button>
+<button id="auditJSON" disabled>JSON</button>
+</div>
+</div>
+<p>Replay 48 loads with four ankle settings at two time steps. Compare each result with the native record. The reference tables for the selected terrain download when you start.</p>
+<div class="line checkline">
+<b id="auditSite"></b>
+<progress id="auditProgress" value="0" max="384" aria-label="Drops checked"></progress>
+<span id="auditCount"></span>
+<span id="auditState" role="status"></span>
+</div>
+<div id="auditResult" hidden>
+<dl class="checks">
+<div><dt>Matching failure flags</dt><dd id="auditAgree"></dd></div>
+<div><dt>Supported in this browser</dt><dd id="auditHeld"></dd></div>
+<div><dt>Largest area difference</dt><dd id="auditArea"></dd></div>
+<div><dt>Largest peak force difference</dt><dd id="auditForce"></dd></div>
+</dl>
+<div class="line feedback"><p id="auditCase"></p><button id="auditShow">Review the largest area difference</button></div>
+</div>
+</div>
+</section>
+
+<section id="repeat">
+<div class="line heading">
+<div><small>05 / REPRODUCE</small><h2>What counts as support?</h2></div>
+<div class="buttons"><a href="../../lab/data/?set=foothold&amp;file=support.csv#viewer">Browse results →</a>
+<a href="data/g1-foothold.zip" download>Study ZIP ↓</a></div></div>
+<div class="method">
+<div><h3>Left ankle and virtual load</h3>
+<p>The model uses a G1 ankle and a rectangular sole. A virtual load replaces the rest of the robot. The ankle can be locked or driven by proportional and derivative control. An optional torque keeps the load upright.</p>
+<p>The same 48 combinations of mass, friction and horizontal force are used at every site. The force starts at first contact and continues to 600 ms. Travel is the horizontal distance of the sole centre from that first contact.</p></div>
+<div><h3>Seven checks per drop</h3>
+<p>At 600 ms the sole needs a contact triangle of at least 1 mm². Roll must stay within 15°, pitch within 25° and load tilt within 10° at that instant. The sole centre must be at or above −250 mm.</p>
+<p>A missed landing, reaching an ankle limit at any time or travelling more than 40 mm after contact also fails the test. Results describe this simulated rig. They do not predict whether a walking robot will fall.</p></div>
+<div><h3>Predicting a local probability</h3>
+<p>We train for 30 epochs on 122,880 drops and track error on 6,144 validation drops. We keep the final weights. All three sensor grids cover 240 × 120 mm and yield the same number of inputs after interpolation.</p>
+<p>These predictors estimate the support rate across the 48 loads. They do not command the ankle or see which load was drawn.</p>
+</div></div>
+<div class="line reference"><a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/g1-foothold.md">Protocol and reproduction ↗</a>
+<a href="https://arxiv.org/abs/2612.01397">SOLE · Sood et al. ↗</a>
+<a href="data/models/UNITREE-LICENSE.txt">G1 model license</a>
+<a href="../balance/">G1 balance →</a></div>
+</section>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 836" width="1200" height="836" lang="ko" role="img" aria-labelledby="title description">
+<title id="title">센서가 읽은 높이는 같아도 착지 결과는 달라집니다</title>
+<desc id="description">테두리는 발바닥입니다. 밝은 점은 돌 위를, 흐린 점은 돌 아래를 측정한 곳입니다.</desc>
+<g font-family="system-ui, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="1200" height="836" rx="18" fill="#edf4f7" opacity="1"/>
+<text x="34" y="40" font-size="17" font-weight="720" fill="#006c57" text-anchor="start">G1   /   2,588 × 48 × 4 × 2   /   993,792</text>
+<text x="34" y="91" font-size="37" font-weight="750" fill="#142d3c" text-anchor="start">센서가 읽은 높이는 같아도 착지 결과는 달라집니다</text>
+<text x="34" y="128" font-size="20" font-weight="520" fill="#466071" text-anchor="start">테두리는 발바닥입니다. 밝은 점은 돌 위를, 흐린 점은 돌 아래를 측정한 곳입니다.</text>
+<rect x="28" y="153" width="563" height="274" rx="15" fill="#ffffff" opacity="1"/>
+<text x="53" y="195" font-size="26" font-weight="760" fill="#006c57" text-anchor="start">A    #489</text>
+<text x="562" y="195" font-size="23" font-weight="710" fill="#142d3c" text-anchor="end">지지 성공   3 / 48</text>
+<rect x="63" y="238" width="256" height="136" rx="4" fill="#edf4f7" opacity="1"/>
+<rect x="63" y="238" width="98" height="63" rx="0" fill="#006c57" opacity="0.22"/>
+<path d="M63,301 L161,301 L161,238" stroke="#006c57" fill="none" stroke-width="2" stroke-dasharray="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101,341 L281,341 L281,271 L101,271 L101,341" stroke="#142d3c" fill="none" stroke-width="1.8" stroke-dasharray="5 5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="71" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="71" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="71" cy="286" r="5.8" fill="#006c57"/>
+<circle cx="71" cy="246" r="5.8" fill="#006c57"/>
+<circle cx="111" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="111" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="111" cy="286" r="5.8" fill="#006c57"/>
+<circle cx="111" cy="246" r="5.8" fill="#006c57"/>
+<circle cx="151" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="151" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="151" cy="286" r="5.8" fill="#006c57"/>
+<circle cx="151" cy="246" r="5.8" fill="#006c57"/>
+<circle cx="191" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="191" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="191" cy="286" r="4.4" fill="#d3e2e9"/>
+<circle cx="191" cy="246" r="4.4" fill="#d3e2e9"/>
+<circle cx="231" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="231" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="231" cy="286" r="4.4" fill="#d3e2e9"/>
+<circle cx="231" cy="246" r="4.4" fill="#d3e2e9"/>
+<circle cx="271" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="271" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="271" cy="286" r="4.4" fill="#d3e2e9"/>
+<circle cx="271" cy="246" r="4.4" fill="#d3e2e9"/>
+<circle cx="311" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="311" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="311" cy="286" r="4.4" fill="#d3e2e9"/>
+<circle cx="311" cy="246" r="4.4" fill="#d3e2e9"/>
+<text x="191" y="409" font-size="15" font-weight="575" fill="#466071" text-anchor="middle">40 mm 간격에서 높이 28개 일치</text>
+<text x="350" y="238" font-size="15" font-weight="570" fill="#466071" text-anchor="start">측정 간격</text>
+<text x="561" y="238" font-size="15" font-weight="570" fill="#466071" text-anchor="end">예측값</text>
+<text x="350" y="275" font-size="20" font-weight="600" fill="#142d3c" text-anchor="start">40 mm</text>
+<text x="561" y="275" font-size="23" font-weight="700" fill="#142d3c" text-anchor="end">24.7%</text>
+<text x="350" y="318" font-size="20" font-weight="600" fill="#142d3c" text-anchor="start">20 mm</text>
+<text x="561" y="318" font-size="23" font-weight="700" fill="#142d3c" text-anchor="end">0.3%</text>
+<text x="350" y="361" font-size="20" font-weight="600" fill="#142d3c" text-anchor="start">10 mm</text>
+<text x="561" y="361" font-size="23" font-weight="700" fill="#006c57" text-anchor="end">6.0%</text>
+<rect x="350" y="380" width="7.1" height="7.1" rx="1.8" fill="#006c57" opacity="1"/>
+<rect x="359" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="368" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="377" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="386" y="380" width="7.1" height="7.1" rx="1.8" fill="#006c57" opacity="1"/>
+<rect x="395" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="404" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="413" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="422" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="431" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="440" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="449" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="458" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="467" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="476" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="485" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="494" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="503" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="512" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="521" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="530" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="539" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="548" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="557" y="380" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="350" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="359" y="390" width="7.1" height="7.1" rx="1.8" fill="#006c57" opacity="1"/>
+<rect x="368" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="377" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="386" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="395" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="404" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="413" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="422" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="431" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="440" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="449" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="458" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="467" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="476" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="485" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="494" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="503" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="512" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="521" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="530" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="539" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="548" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="557" y="390" width="7.1" height="7.1" rx="1.8" fill="#d3e2e9" opacity="1"/>
+<rect x="609" y="153" width="563" height="274" rx="15" fill="#ffffff" opacity="1"/>
+<text x="634" y="195" font-size="26" font-weight="760" fill="#a14303" text-anchor="start">B    #505</text>
+<text x="1143" y="195" font-size="23" font-weight="710" fill="#142d3c" text-anchor="end">지지 성공   48 / 48</text>
+<rect x="644" y="238" width="256" height="136" rx="4" fill="#edf4f7" opacity="1"/>
+<rect x="644" y="238" width="118" height="83" rx="0" fill="#a14303" opacity="0.22"/>
+<path d="M644,321 L762,321 L762,238" stroke="#a14303" fill="none" stroke-width="2" stroke-dasharray="none" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M682,341 L862,341 L862,271 L682,271 L682,341" stroke="#142d3c" fill="none" stroke-width="1.8" stroke-dasharray="5 5" opacity="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="652" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="652" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="652" cy="286" r="5.8" fill="#a14303"/>
+<circle cx="652" cy="246" r="5.8" fill="#a14303"/>
+<circle cx="692" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="692" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="692" cy="286" r="5.8" fill="#a14303"/>
+<circle cx="692" cy="246" r="5.8" fill="#a14303"/>
+<circle cx="732" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="732" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="732" cy="286" r="5.8" fill="#a14303"/>
+<circle cx="732" cy="246" r="5.8" fill="#a14303"/>
+<circle cx="772" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="772" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="772" cy="286" r="4.4" fill="#d3e2e9"/>
+<circle cx="772" cy="246" r="4.4" fill="#d3e2e9"/>
+<circle cx="812" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="812" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="812" cy="286" r="4.4" fill="#d3e2e9"/>
+<circle cx="812" cy="246" r="4.4" fill="#d3e2e9"/>
+<circle cx="852" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="852" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="852" cy="286" r="4.4" fill="#d3e2e9"/>
+<circle cx="852" cy="246" r="4.4" fill="#d3e2e9"/>
+<circle cx="892" cy="366" r="4.4" fill="#d3e2e9"/>
+<circle cx="892" cy="326" r="4.4" fill="#d3e2e9"/>
+<circle cx="892" cy="286" r="4.4" fill="#d3e2e9"/>
+<circle cx="892" cy="246" r="4.4" fill="#d3e2e9"/>
+<text x="772" y="409" font-size="15" font-weight="575" fill="#466071" text-anchor="middle">40 mm 간격에서 높이 28개 일치</text>
+<text x="931" y="238" font-size="15" font-weight="570" fill="#466071" text-anchor="start">측정 간격</text>
+<text x="1142" y="238" font-size="15" font-weight="570" fill="#466071" text-anchor="end">예측값</text>
+<text x="931" y="275" font-size="20" font-weight="600" fill="#142d3c" text-anchor="start">40 mm</text>
+<text x="1142" y="275" font-size="23" font-weight="700" fill="#142d3c" text-anchor="end">24.7%</text>
+<text x="931" y="318" font-size="20" font-weight="600" fill="#142d3c" text-anchor="start">20 mm</text>
+<text x="1142" y="318" font-size="23" font-weight="700" fill="#142d3c" text-anchor="end">83.0%</text>
+<text x="931" y="361" font-size="20" font-weight="600" fill="#142d3c" text-anchor="start">10 mm</text>
+<text x="1142" y="361" font-size="23" font-weight="700" fill="#a14303" text-anchor="end">95.4%</text>
+<rect x="931" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="940" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="949" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="958" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="967" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="976" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="985" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="994" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1003" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1012" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1021" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1030" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1039" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1048" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1057" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1066" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1075" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1084" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1093" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1102" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1111" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1120" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1129" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1138" y="380" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="931" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="940" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="949" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="958" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="967" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="976" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="985" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="994" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1003" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1012" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1021" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1030" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1039" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1048" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1057" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1066" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1075" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1084" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1093" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1102" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1111" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1120" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1129" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<rect x="1138" y="390" width="7.1" height="7.1" rx="1.8" fill="#a14303" opacity="1"/>
+<text x="34" y="485" font-size="31" font-weight="730" fill="#142d3c" text-anchor="start">어떤 조건에서 측정 간격의 순위가 바뀔까요?</text>
+<text x="34" y="520" font-size="19" font-weight="550" fill="#466071" text-anchor="start">가장 낮은 브라이어 점수를 색으로 표시 · 2 ms · 시드 3개 평균</text>
+<rect x="28" y="544" width="1144" height="238" rx="15" fill="#ffffff" opacity="1"/>
+<text x="54" y="591" font-size="18" font-weight="570" fill="#466071" text-anchor="start">측정 간격</text>
+<circle cx="64" cy="636" r="7" fill="#5051b3"/>
+<text x="84" y="644" font-size="21" font-weight="700" fill="#5051b3" text-anchor="start">40 mm</text>
+<circle cx="64" cy="688" r="7" fill="#a14303"/>
+<text x="84" y="696" font-size="21" font-weight="700" fill="#a14303" text-anchor="start">20 mm</text>
+<circle cx="64" cy="740" r="7" fill="#006c57"/>
+<text x="84" y="748" font-size="21" font-weight="700" fill="#006c57" text-anchor="start">10 mm</text>
+<text x="333" y="575" font-size="19" font-weight="700" fill="#142d3c" text-anchor="middle">정렬</text>
+<text x="333" y="600" font-size="16" font-weight="570" fill="#466071" text-anchor="middle">위치별 균등</text>
+<text x="333" y="643" font-size="23" font-weight="535" fill="#142d3c" text-anchor="middle">0.06167</text>
+<text x="333" y="695" font-size="23" font-weight="535" fill="#142d3c" text-anchor="middle">0.04982</text>
+<rect x="237" y="717" width="192" height="44" rx="7" fill="#006c57" opacity="0.13"/>
+<text x="333" y="747" font-size="23" font-weight="770" fill="#006c57" text-anchor="middle">0.04856</text>
+<text x="568" y="575" font-size="19" font-weight="700" fill="#142d3c" text-anchor="middle">25가지 균등</text>
+<text x="568" y="600" font-size="16" font-weight="570" fill="#466071" text-anchor="middle">위치별 균등</text>
+<text x="568" y="643" font-size="23" font-weight="535" fill="#142d3c" text-anchor="middle">0.07889</text>
+<rect x="472" y="665" width="192" height="44" rx="7" fill="#a14303" opacity="0.13"/>
+<text x="568" y="695" font-size="23" font-weight="770" fill="#a14303" text-anchor="middle">0.07598</text>
+<text x="568" y="747" font-size="23" font-weight="535" fill="#142d3c" text-anchor="middle">0.07734</text>
+<text x="803" y="575" font-size="19" font-weight="700" fill="#142d3c" text-anchor="middle">오차 20 mm</text>
+<text x="803" y="600" font-size="16" font-weight="570" fill="#466071" text-anchor="middle">위치별 균등</text>
+<rect x="707" y="613" width="192" height="44" rx="7" fill="#5051b3" opacity="0.13"/>
+<text x="803" y="643" font-size="23" font-weight="770" fill="#5051b3" text-anchor="middle">0.08530</text>
+<text x="803" y="695" font-size="23" font-weight="535" fill="#142d3c" text-anchor="middle">0.08551</text>
+<text x="803" y="747" font-size="23" font-weight="535" fill="#142d3c" text-anchor="middle">0.08768</text>
+<text x="1038" y="575" font-size="19" font-weight="700" fill="#142d3c" text-anchor="middle">오차 20 mm</text>
+<text x="1038" y="600" font-size="16" font-weight="570" fill="#466071" text-anchor="middle">지형별 균등</text>
+<text x="1038" y="643" font-size="23" font-weight="535" fill="#142d3c" text-anchor="middle">0.07164</text>
+<rect x="942" y="665" width="192" height="44" rx="7" fill="#a14303" opacity="0.13"/>
+<text x="1038" y="695" font-size="23" font-weight="770" fill="#a14303" text-anchor="middle">0.07043</text>
+<text x="1038" y="747" font-size="23" font-weight="535" fill="#142d3c" text-anchor="middle">0.07124</text>
+<text x="34" y="815" font-size="16" font-weight="570" fill="#466071" text-anchor="start">A / B   ·   시드 1731   ·   발목 PD + 직립 토크   ·   2 ms</text>
+<text x="1164" y="815" font-size="17" font-weight="570" fill="#466071" text-anchor="end">마지막 두 열은 가중치만 다릅니다.</text>
+</g></svg>

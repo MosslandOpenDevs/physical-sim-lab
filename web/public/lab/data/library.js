@@ -2,6 +2,7 @@
 import {names} from "../probe/profile.js";
 import {titleOf,scenarioName,indexOf} from "../step/analysis.js";
 import {cases,delayKey,label,signals} from "../wrist/protocol.js";
+import {modes as ankleModes,terrainName,policyName,predictorName} from "../../robots/foothold/protocol.js";
 
 export const collections=[
   {key:"insertion",directory:"",base:"../",archive:"fr3-research",card:"fr3-data",trial:"study.csv",
@@ -16,11 +17,17 @@ export const collections=[
     trial:"clean.csv",image:"fr3-step",title:"FR3 inference budget",description:"One or sixteen predictions and a 50 ms sensor freeze."},
   {key:"wrist",directory:"../wrist/data/",base:"../wrist/data/",archive:"fr3-wrist",card:"fr3-wrist",
     trial:"tail.csv",image:"fr3-wrist",title:"FR3 wrist signal",description:"Simulated sensor outages, learned corrections and a local exercise."},
+  {key:"foothold",directory:"../../robots/foothold/data/",base:"../../robots/foothold/data/",archive:"g1-foothold",card:"g1-foothold",
+    trial:"support.csv",image:"g1-foothold",title:"G1 ankle support",description:"Uneven terrain, contact points and sensor alignment."},
 ];
 export const collection=key=>collections.find(c=>c.key===key)??collections[0];
-export const studyURL=source=>source.key==="balance"?source.base:source.key==="insertion"?"../":"../"+source.key+"/";
+export const studyURL=source=>source.key==="foothold"?"../../robots/foothold/":
+  source.key==="balance"?source.base:source.key==="insertion"?"../":"../"+source.key+"/";
 const wristNames={...label,Ridge:"Ridge regression"};
-export const policy=(name,source)=>(source?.key==="step"?titleOf[name]:source?.key==="wrist"?wristNames[name]:names[name])??name;
+const footNames={...predictorName,...policyName};
+export const policy=(name,source)=>(source?.key==="step"?titleOf[name]:source?.key==="wrist"?wristNames[name]:
+  source?.key==="foothold"?footNames[name]:names[name])??name;
+export const terrain=name=>terrainName[name]??name;
 const modes=["Snapshot","Dwell","Axial","Sweep","Joints","JointsMix","Wrench","WrenchMix","Fusion","FusionMix"];
 const fixedTitles={
   "study.csv":"Direct and search","feedback/continuous.csv":"Continuous withdrawal",
@@ -43,7 +50,7 @@ const fixedTitles={
 };
 
 export function validPath(path){
-  return typeof path==="string"&&/^(?:[\w-]+\/)*[\w-]+\.(csv|json|bin(?:\.gz)?)$/.test(path);
+  return typeof path==="string"&&/^(?:[\w-]+\/)*[\w-]+\.(csv|json|bin(?:\.gz)?|mjb|xml|txt)$/.test(path);
 }
 export const isWeight=item=>item.group?item.group==="Weights":item.path.endsWith(".bin")&&!["windows.bin","evaluation.bin","hold.bin","pooling.bin"].includes(item.path);
 export function group(item){
@@ -61,6 +68,20 @@ export function stepUs(file,source){
   return Number(file.match(/^(?:native\/)?dt-(\d+)us\.csv$/)?.[1]??2000);
 }
 export function describe(item,source){
+  if(source?.key==="foothold"){
+    const translated={"support.csv":"Support counts, travel and force","estimates.csv":"Site predictions and errors",
+      "registration.csv":"Scan offsets and largest errors","registration.bin":"Probabilities at 25 offsets",
+      "report.json":"Measured outcomes and prediction scores","models.json":"Predictors and training curves",
+      "sampling.json":"Three scans with the same network size","runtime.json":"Native and web results",
+      "contacts.json":"Contact coordinates at site 1585","inference.json":"Prediction checks by model",
+      "rigs.json":"Terrain, initial states and loads","layout.json":"Binary layout",
+      "initial.bin":"Launch states","flags.bin":"All seven checks per drop","predictions.bin":"Site probabilities",
+      "fitting.json":"Training and validation layout","fitting.bin":"Training and validation drops",
+      "registration.json":"Scores for each sensor offset","registration-checks.json":"Checks on 582,300 shifted predictions",
+      "models/UNITREE-LICENSE.txt":"G1 model license"};
+    if(item.group==="Weights")return policy(item.controller,source)+(item.seed?" · seed "+item.seed:"");
+    return translated[item.path]??item.path;
+  }
   if(fixedTitles[item.path])return fixedTitles[item.path];
   if(source?.key==="wrist"){
     if(item.group==="Weights")return policy(item.controller,source)+" · seed "+item.seed;
@@ -104,6 +125,11 @@ export function parseSheet(content,item){
   return {header,records,fields};
 }
 export const metricLabels={
+  holdRate:"Support rate",probability:"Predicted support",observed:"Observed support",observed1ms:"Observed support · 1 ms",
+  absoluteError:"Absolute error",absoluteError1ms:"Absolute error · 1 ms",holds:"Supported",slides:"Slid",tips:"Unstable",
+  falls:"Missed or fell",p95SlideMm:"P95 travel · mm",p95PeakN:"P95 normal force · N",brier:"Brier score",
+  mae:"Mean absolute error",ece:"Calibration error",auc:"AUC",stepUs:"Time step · µs",yawDeg:"Yaw · °",
+  xMm:"Sole X · mm",yMm:"Sole Y · mm",xErrorMm:"Scan X offset · mm",yErrorMm:"Scan Y offset · mm",
   drift:"Final sideways drift · m",rmse:"Speed RMSE · m/s",fallTime:"First fall · s",speedReturn:"Speed return · s",
   minHeight:"Lowest pelvis height · m",distance:"Forward displacement · m",maxDrift:"Largest sideways drift · m",
   leftN:"Left foot · N",rightN:"Right foot · N",phaseMs:"Gait phase · ms",
@@ -126,6 +152,17 @@ export function metricNote(metric,source){
   if(source.key==="balance"&&metric==="impulseNs")
     return "Horizontal force times duration. Zero marks the reference walk in each native table.";
   switch(metric){
+    case "holdRate":case "holds":case "slides":case "tips":case "falls":
+      return "Outcomes across the same 48 load, friction and force combinations at one placement.";
+    case "p95SlideMm":return "95th percentile of maximum horizontal travel from first contact over the 48 drops.";
+    case "p95PeakN":return "95th percentile of peak normal force across 48 drops. The peaks depend on the physics step.";
+    case "probability":case "observed":case "observed1ms":case "absoluteError":case "absoluteError1ms":
+      return "Predictions use ankle PD and upright torque. Observations use 48 loads at 2 ms unless marked 1 ms. For a shifted scan the site has the largest absolute error.";
+    case "brier":case "mae":case "ece":case "auc":
+      return "Scores cover all placements for each scan offset. A site table reports a separate Brier score over 48 drops.";
+    case "stepUs":return "Physics step for this group of drops, in microseconds.";
+    case "yawDeg":case "xMm":case "yMm":return "Location of the sole centre and heading of the toes before release.";
+    case "xErrorMm":case "yErrorMm":return "Offset of the sensor. Positive X is forward and positive Y is left in the foot frame.";
     case "drift":return "Sideways displacement from the starting point at 8 s. Positive values are to the robot’s initial left.";
     case "maxDrift":return "Largest absolute sideways displacement from the starting point over 8 s.";
     case "distance":return "Displacement along the original forward axis at 8 s.";
@@ -168,9 +205,15 @@ export function metricNote(metric,source){
   }
 }
 export function metricKeys(fields){
-  return Object.keys(metricLabels).filter(name=>fields.includes(name));
+  const keys=Object.keys(metricLabels).filter(name=>fields.includes(name));
+  return fields.includes("xErrorMm")?["brier",...keys.filter(k=>k!=="brier")]:keys;
 }
 export function verdict(r){
+  if(Object.hasOwn(r,"xErrorMm"))return "Scan offset";
+  if(Object.hasOwn(r,"holdRate")||Object.hasOwn(r,"observed")){
+    const fraction=Number(r.holdRate??r.observed);
+    return fraction===1?"All 48 supported":fraction===0?"No support":"Mixed outcomes";
+  }
   if(Object.hasOwn(r,"index")&&!r.controller)return "Test grid";
   if(Object.hasOwn(r,"fallTime"))return r.impulseNs==="0"?"No push":r.fallTime===""?"No fall":"Fall";
   if(r.state)return r.state;
@@ -222,14 +265,18 @@ export function ordered(rows,metric,direction){
   });
 }
 export const settingUnits={durationMs:" ms",directionDeg:"°",impulseNs:" N·s",phaseMs:" ms",
+  site:"",terrain:"",yawDeg:"°",stepUs:" µs",xMm:" mm",yMm:" mm",xErrorMm:" mm",yErrorMm:" mm",
   clearanceMm:" mm",timeMs:" ms",dxMm:" mm",dyMm:" mm",offset:" mm",tiltDeg:"°",friction:"",seed:""};
 export function settingsFor(sheet,source){
   const map={};
   for(const k of Object.keys(settingUnits)){
     if(!sheet.fields.includes(k)||k==="impulseNs"&&source.key!=="balance")continue;
+    // In registration.csv the site is the largest residual, not a condition.
+    if(k==="site"&&(source.key!=="foothold"||!sheet.fields.includes("terrain")))continue;
     const values=[...new Set(sheet.records.map(r=>r[k]).filter(Boolean))];
     // Some training coordinates vary continuously. Their exact-value lists are impractical.
-    if(values.length>1&&values.length<=128)map[k]=values.sort((a,b)=>Number(a)-Number(b));
+    if(values.length>1&&(values.length<=128||k==="site"))
+      map[k]=k==="terrain"?values:values.sort((a,b)=>Number(a)-Number(b));
   }
   return map;
 }
@@ -242,6 +289,14 @@ export function scenarioFor(file,row){
 // Never substitute an ensemble replay for a single model's score.
 export function trialLink(source,file,r){
   const url=(base,params)=>base+"?"+new URLSearchParams(params);
+  if(source.key==="foothold"){
+    const shared={a:r.site,b:r.site,mode:"step",ms:600};
+    if(file==="support.csv")return url(studyURL(source),{...shared,k:ankleModes.indexOf(r.controller),d:r.example});
+    const model={method:r.controller,seed:r.seed||1731,pitch:r.controller.startsWith("Pitch")?r.controller.slice(5):40,k:3,d:0};
+    if(file==="registration.csv")return url(studyURL(source),{...shared,...model,dx:r.xErrorMm,dy:r.yErrorMm})+"#alignment";
+    if(file==="estimates.csv")return url(studyURL(source),{...shared,...model})+"#scan";
+    return null;
+  }
   if(source.key==="balance"){
     if(file!=="sweep.csv")return null;
     return url(studyURL(source),{a:r.phaseMs,b:(Number(r.phaseMs)+50)%800,angle:r.directionDeg,j:r.impulseNs,

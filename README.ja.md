@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[39件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[40件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -91,6 +91,25 @@
 
 [2つのセンサー実験を全120,560試行分、再計算しました。](docs/fr3-replay.json)各試行で2,001時点の値を記録し、挿入深さ、先端の2つの座標、壁との最小すき間、最大荷重、力積を照合しました。6つの値に加え、終了時に挿入が完了していたか、最後の200 msにわたってその状態を保てたかという判定も、すべて保存済みの結果と一致しました。
 
+## 同じ高さを測ったのに、なぜ片方だけ落ちるのか
+
+[G1の足を石の上の2か所に下ろしてみます。](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) 40 mm間隔で測った28点の高さはすべて同じです。ところが、共通の荷重条件48通りのうち、足場が荷重を支えられたのは左が**3回**、右が**48回**でした。ここではG1の左足首に仮想の荷重をかけ、足元の安定性を調べます。全身の動きは別の歩行実験で確認できます。
+
+[![同じ力を加えるとAは石から滑り落ち、Bは踏みとどまります。ブラウザーでの再生を10分の1の速度で収録しました。](docs/display/g1-fall-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja&theme=dark&ms=510&d=29)
+
+- [測定間隔を10 mmに狭めます。](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja&pitch=10#scan) 325点のうち36点で高さが異なります。40 mm間隔のモデルでは両地点とも24.7%だった支持確率が、10 mm間隔で学習したモデルでは6.0%と95.4%に分かれます。落下の条件は同じです。
+- [センサーだけをX、Yの両方向に20 mmずらします。](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja&pitch=10&dx=20&dy=20#alignment) ブラウザーで再び推論すると、右側の予測値は95.4%から49.0%に下がります。
+- [集計の重み付けを変えてみます。](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja&center=0&outer=100&seed=37&region=terrains#mix) 時間刻みが2 msで、両軸のうち大きい方の位置ずれが20 mmの場合、2,588地点を均等に扱うと40 mm間隔の予測誤差が最小です。7種類の地形を均等に扱うと、3つのシードすべてで20 mm間隔が首位になります。グラフの点を選ぶと、その荷重条件を外した場合の順位も確認できます。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/g1-foothold-ja-dark.svg">
+  <img alt="40 mm間隔の測定値は一致しても、荷重を支えられた回数は3回と48回。センサーの位置ずれと地形の重み付けによって、ブライアスコアの順位が変わります。" src="docs/g1-foothold-ja-light.svg">
+</picture>
+
+[地点1585で384回の落下を検証できます。](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja&a=1585&b=1585&mode=step&d=1&ms=600&metric=support&view=contact#audit) ChromeとWebKitでそれぞれ993,792回の落下を再現したところ、支持の判定と失敗の要因はすべてネイティブ版と一致しました。最終接触点には差が出ることがあります。積分と制御の更新間隔を2 msから1 msに変えると、**496,896組のうち11,945組**で支持の判定が変わりました。
+
+[タブレット画面](docs/display/g1-drops-ja.webp) · [位置ずれのヒートマップ](docs/display/g1-offset-ja.webp) · [重み付けと順位](docs/display/g1-mixture-ja.webp) · [接触の検証](docs/display/g1-audit-ja.webp) · [保存した図](docs/display/g1-scan-figure-ja.webp) · [実験データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=foothold) · [再現手順](docs/g1-foothold.md)
+
 ## G1 を押すタイミングを 50 ms ずらすと？
 
 [2 つの歩行を並べて再生します。](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ja&theme=dark) 左向きに 240 N の力を 100 ms 加えます。右足で体重を支えているときに押すと、862 ms 後に転倒します。50 ms 遅らせると、すでに左足に体重が移っています。この場合は転倒を免れますが、8 秒後には出発時の進路から左に 2.29 m 外れます。
@@ -114,6 +133,8 @@
 [Go2の着地回復マップ](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ja)で780通りの初期姿勢から1つを選びます。高さ40 cm、傾き8°では減衰重視のPDが20 ms先に安定しましたが、28°では基準PDが38 ms先に安定しました。2つの制御器は剛性と減衰のゲインが両方とも異なります。[1,560件の試行記録](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [タブレット表示](docs/display/go2-ja.webp)
 
 ## 集計結果から3Dでの再生へ
+
+[G1の足首の実験結果](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=foothold&file=support.csv&site=489#viewer)は、1行につき同じ地点で荷重条件を48通り試した集計です。[表示例](docs/display/library-foot-ja.webp)の3Dボタンから、2 ms刻みと1 ms刻みを並べて比較できます。
 
 [手首センサーの実験145,408件](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=wrist&file=tail.csv&metric=errorMm#viewer)から条件を選べます。1回分の測定値を復元した記録を開くと、Aに復元前、Bに復元後を表示します。
 

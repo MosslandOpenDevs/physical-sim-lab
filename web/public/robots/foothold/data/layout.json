@@ -1,0 +1,29 @@
+{
+  "study": "g1-foothold-v1",
+  "offsets": {
+    "flat": 0,
+    "edge": 4,
+    "gap": 136,
+    "rail": 300,
+    "island": 424,
+    "tiles": 1444,
+    "ramp": 2584
+  },
+  "rigsSha256": "f7faf8a89906564dcd1ef2968770ad60a3c2ed7917a03c2fd0a3d7a5a9d08abb",
+  "flags.bin": {
+    "shape": [
+      2,
+      4,
+      2588,
+      48
+    ],
+    "sha256": "fd505956d338b67027aa01cebe351d33f33056638c10889f9fb21ad5db971876"
+  },
+  "initial.bin": {
+    "shape": [
+      2588,
+      10
+    ],
+    "sha256": "323506ee61be00b3f9f7f99a3457aceebcce35daf4bcd06289bee414e855dd28"
+  }
+}

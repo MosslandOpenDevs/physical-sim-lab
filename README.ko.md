@@ -2,7 +2,7 @@
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
-[실험 39개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 40개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -91,6 +91,25 @@
 
 [두 센서 실험에서 얻은 기록 120,560건을 모두 다시 계산했습니다.](docs/fr3-replay.json) 각 실험에서 2,001개 시점의 값을 기록한 뒤 깊이, 끝단의 두 좌표, 벽과의 최소 간격, 최대 힘, 충격량을 대조했습니다. 여섯 값과 최종 안착 여부, 마지막 200 ms 동안의 안착 유지 여부가 모두 저장된 결과와 일치했습니다.
 
+## 센서가 읽은 높이가 같은데 왜 한쪽만 떨어질까요?
+
+[G1 발목을 두 위치에 내려놓아 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) 40 mm 간격으로 잰 높이 28개는 모두 같습니다. 같은 하중 조건 48개를 적용해 보니 왼쪽은 **3번**, 오른쪽은 **48번** 하중을 지탱했습니다. G1의 왼쪽 발목에 가상 하중을 얹어 발판이 얼마나 잘 받쳐 주는지 살피는 실험입니다. 로봇 전체가 걷는 상황은 별도의 보행 실험에서 다룹니다.
+
+[![같은 힘을 가했을 때 A는 돌에서 미끄러져 떨어지고 B는 버팁니다. 브라우저 재생 화면을 실제 속도의 10분의 1로 기록했습니다.](docs/display/g1-fall-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko&theme=light&ms=510&d=29)
+
+- [측정 간격을 10 mm로 좁혀 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko&pitch=10#scan) 325개 지점 중 36곳에서 높이 차이가 드러납니다. 두 위치 모두 24.7%였던 지지 확률 예측이 새 간격으로 학습한 모델에서는 6.0%와 95.4%로 갈립니다. 실제 낙하 조건은 그대로입니다.
+- [센서만 두 축으로 20 mm씩 옮겨 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko&pitch=10&dx=20&dy=20#alignment) 브라우저에서 신경망을 다시 실행하면 오른쪽의 예측값이 95.4%에서 49.0%로 떨어집니다.
+- [지형에 따라 가중치를 바꿔 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko&center=0&outer=100&seed=37&region=terrains#mix) 계산 간격이 2 ms이고 두 축 중 큰 쪽의 위치 오차가 20 mm일 때, 2,588개 위치를 똑같이 세면 40 mm 간격이 가장 정확했습니다. 일곱 지형에 똑같은 비중을 두면 세 시드 모두 20 mm 간격이 앞섰습니다. 그래프의 점을 누르면 해당 하중 조건을 뺐을 때 순위가 바뀌는지도 알 수 있습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/g1-foothold-ko-dark.svg">
+  <img alt="40 mm 간격으로 측정한 높이는 같았지만 하중을 지탱한 횟수는 3회와 48회였습니다. 센서 위치 오차와 지형별 가중치에 따라 브라이어 점수 순위가 달라집니다." src="docs/g1-foothold-ko-light.svg">
+</picture>
+
+[1585번 위치에서 384건을 직접 검증할 수 있습니다.](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko&a=1585&b=1585&mode=step&d=1&ms=600&metric=support&view=contact#audit) Chrome과 WebKit에서 각각 993,792건을 다시 계산한 결과 지지 여부와 실패 원인은 네이티브 실행과 모두 일치했습니다. 마지막 접촉점은 달라질 수 있습니다. 계산과 제어 갱신 간격을 2 ms에서 1 ms로 줄이자 **496,896쌍 중 11,945쌍**에서 지지 판정이 달라졌습니다.
+
+[휴대폰 화면](docs/display/g1-drops-ko.webp) · [위치 오차 히트맵](docs/display/g1-offset-ko.webp) · [가중치와 순위](docs/display/g1-mixture-ko.webp) · [접촉 검증](docs/display/g1-audit-ko.webp) · [저장한 그림](docs/display/g1-scan-figure-ko.webp) · [실험 자료](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=foothold) · [재현 방법](docs/g1-foothold.md)
+
 ## G1을 50 ms 늦게 밀면 어떻게 될까요?
 
 [두 보행을 나란히 재생해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/?lang=ko&theme=light) 왼쪽으로 240 N의 힘을 100 ms 동안 가합니다. 오른발로 체중을 지탱할 때 밀면 862 ms 뒤에 넘어집니다. 50 ms 늦게 밀면 왼발에 체중이 실려 있습니다. 이때는 넘어지지 않지만 8초 뒤 출발선에서 왼쪽으로 2.29 m 벗어납니다.
@@ -114,6 +133,8 @@
 [Go2 착지 회복 지도](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ko)에서 낙하 자세 780개 중 하나를 고르세요. 높이 40 cm, 기울기 8°에서는 감쇠형 PD가 20 ms 빨랐지만 28°에서는 기준 PD가 38 ms 빨랐습니다. 두 제어기는 강성과 감쇠 이득이 모두 다릅니다. [시행 1,560건 내려받기](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [휴대폰 화면](docs/display/go2-ko.webp)
 
 ## 실험 결과에서 3D 화면으로
+
+[G1 발목 실험 결과표](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=foothold&file=support.csv&site=489#viewer)의 각 행에는 같은 위치에서 시험한 하중 조건 48개의 결과가 담겨 있습니다. [화면 예시](docs/display/library-foot-ko.webp)에서 3D를 누르면 계산 간격 2 ms와 1 ms를 나란히 비교할 수 있습니다.
 
 [손목 센서 실험 145,408건](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=wrist&file=tail.csv&metric=errorMm#viewer) 중에서 조건을 고르세요. 측정값을 한 번 복원한 기록을 열면 A에 복원 전, B에 복원 후가 표시됩니다.
 

@@ -1,0 +1,7169 @@
+{
+  "study": "g1-foothold-v1",
+  "hashes": {
+    "flags.bin": "fd505956d338b67027aa01cebe351d33f33056638c10889f9fb21ad5db971876",
+    "initial.bin": "323506ee61be00b3f9f7f99a3457aceebcce35daf4bcd06289bee414e855dd28",
+    "rigs.json": "f7faf8a89906564dcd1ef2968770ad60a3c2ed7917a03c2fd0a3d7a5a9d08abb",
+    "records/flat-2000.bin": "a71432de3f7a9cdc92d89b5861826efad9441ed05e2e1c5377f53cbb145ef4bb",
+    "models/flat-fixed.mjb": "8ccc41818c51a51cc5965fee464339c91712f202cd9a9f23cb9beaf11a2136bd",
+    "models/flat-ankle.mjb": "39279d9089c240efc1b067d2e5a7f3e80c5dc598ded196acb103932cca30da76",
+    "records/flat-1000.bin": "2ec6ee08b50d4f8215b36a4b1a61d6f76f1e8a060dd3f572f0e8fc3fa49b3400",
+    "records/edge-2000.bin": "dec62baf7cb31b5869b3038bcd3acacecb799f73c905e7be9cca41646b9d1432",
+    "models/edge-fixed.mjb": "55adfeab9d3bfb8a3a2b89ffef967ae8fbcf71b4bf8d75b93ea49e259cb56635",
+    "models/edge-ankle.mjb": "c587ddee23e59f331423c2097ebd29f3adf3c0192152bda3b88a070d4876f88e",
+    "records/edge-1000.bin": "8252f014c586fb1890568bcd590dba240c4fc139c363285adf2ce43928c66bbf",
+    "records/gap-2000.bin": "3a827176595aeb6219f74f4f6b6891c4887e598ebf04d607d8122b57d50d6071",
+    "models/gap-fixed.mjb": "9480da1e9468dd63d9d502e673d457d75bbeca4d5f1165fde40c3dee083d37ff",
+    "models/gap-ankle.mjb": "1f4e3f3651a66b5f9ce80256c4de63ef9a2291698c216165e4000e9ea0bcbc21",
+    "records/gap-1000.bin": "1cbf6fdc7ae830f39c5ca6fe99f0cfccf10eb240317015908a7296a8b51dc777",
+    "records/rail-2000.bin": "37b1001386a98f0c9c394668e975bf6fee4d9e8fa66e04af7126635cd368dc14",
+    "models/rail-fixed.mjb": "73955b66454d949de625b6cb51565d42ee3dc9c6a98968c9ef8c2bf76929a90b",
+    "models/rail-ankle.mjb": "103726c99e939c5e0c2caf1f8b5c08bf1a35e244ed48cee1ffb02460d0cb1ab2",
+    "records/rail-1000.bin": "0a22be4ea69b8652d00f5301514fecc65d4dbe9330bf1fd0680d96d9f5ab89a3",
+    "records/island-2000.bin": "56dee00ab2bc52ba00e4317f76354ae64408b3e3a12f81effd43f082e6fb9511",
+    "models/island-fixed.mjb": "79c08ed5925ce91b643b0894dc441ccc55625714b929d1c2442675e3a6531083",
+    "models/island-ankle.mjb": "18af9cb9e572e0b0088a9e3f39ba174cf6003083cfa88ff99f60cb24299a9762",
+    "records/island-1000.bin": "472e88c3b1b37cc065559da61850c516bfec484cd497b2b2909b2e6f81302d85",
+    "records/tiles-2000.bin": "a728b7161b855f361c00630d73cb963bdbc351bb998ecc8ab856a0df9735d777",
+    "models/tiles-fixed.mjb": "8dff1dbe70da381ccbe2893a350eb8591db311b3642f62cdfaf4dbd28606fba4",
+    "models/tiles-ankle.mjb": "1d62207132ca92105e5423ff3403486b1a991c1f9bf18db120c80c27422eaa38",
+    "records/tiles-1000.bin": "8186b90dc1e1fa958d90c815a066e98d56340cc62668168642d811f2521edf9f",
+    "records/ramp-2000.bin": "1b943fd7fdc732fbdb1d12d88e28ac201f3b88b6268e793b3b2b04a6befcd8fb",
+    "models/ramp-fixed.mjb": "4f10cf376b2a186b7c1f177ff1ba9f78ad7844bd0cda038e3822519a65ffcf57",
+    "models/ramp-ankle.mjb": "f439912c4a96a50672ccb772cce50b16bf6f66e0960683c21d4ed0d29cb3da68",
+    "records/ramp-1000.bin": "9892c0c6d9b9b24f2f8fb3e83e0fb708089c8fdc35b090c042d16f0723bc3bc6"
+  },
+  "results": {
+    "flat/2000/Fixed": {
+      "trials": 192,
+      "frames": 57792,
+      "nativeHeld": 143,
+      "webHeld": 143,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.8477439855946187e-9,
+        "slideM": 7.358240877719524e-9,
+        "endSlideM": 7.358240877719524e-9,
+        "heightM": 1.5370247574697515e-9,
+        "roll": 5.790321666587772e-8,
+        "pitch": 2.8708829091783628e-8,
+        "tilt": 5.63263122810298e-8,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3111808473974538e-10,
+        "peakN": 0.000480901797345723,
+        "peakS": 1.8477439855946187e-9
+      },
+      "worst": {
+        "firstS": {
+          "site": 0,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        },
+        "slideM": {
+          "site": 0,
+          "draw": 42,
+          "k": 0,
+          "us": 2000,
+          "native": 0.1397813856601715,
+          "web": 0.13978137830193063
+        },
+        "endSlideM": {
+          "site": 0,
+          "draw": 42,
+          "k": 0,
+          "us": 2000,
+          "native": 0.1397813856601715,
+          "web": 0.13978137830193063
+        },
+        "heightM": {
+          "site": 1,
+          "draw": 19,
+          "k": 0,
+          "us": 2000,
+          "native": 0.03205031901597977,
+          "web": 0.032050320553004524
+        },
+        "roll": {
+          "site": 3,
+          "draw": 34,
+          "k": 0,
+          "us": 2000,
+          "native": 1.0010963678359985,
+          "web": 1.0010963099327819
+        },
+        "pitch": {
+          "site": 1,
+          "draw": 46,
+          "k": 0,
+          "us": 2000,
+          "native": -0.9464411735534668,
+          "web": -0.9464412022622959
+        },
+        "tilt": {
+          "site": 2,
+          "draw": 44,
+          "k": 0,
+          "us": 2000,
+          "native": 1.3672770261764526,
+          "web": 1.367277082502765
+        },
+        "anklePitch": {
+          "site": 0,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 0,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 1,
+          "draw": 1,
+          "k": 0,
+          "us": 2000,
+          "native": 0.006299999076873064,
+          "web": 0.006299999307991149
+        },
+        "peakN": {
+          "site": 0,
+          "draw": 16,
+          "k": 0,
+          "us": 2000,
+          "native": 11949.6884765625,
+          "web": 11949.687995660703
+        },
+        "peakS": {
+          "site": 0,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        }
+      },
+      "changes": []
+    },
+    "flat/2000/FixedUpright": {
+      "trials": 192,
+      "frames": 57792,
+      "nativeHeld": 150,
+      "webHeld": 150,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.8477439855946187e-9,
+        "slideM": 6.615794370667949e-10,
+        "endSlideM": 6.615794370667949e-10,
+        "heightM": 4.4134149460028915e-11,
+        "roll": 8.631535798608869e-10,
+        "pitch": 4.334771552122474e-10,
+        "tilt": 8.400726191071239e-10,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3071921283202013e-10,
+        "peakN": 0.00048090180098370183,
+        "peakS": 1.8477439855946187e-9
+      },
+      "worst": {
+        "firstS": {
+          "site": 0,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        },
+        "slideM": {
+          "site": 0,
+          "draw": 46,
+          "k": 1,
+          "us": 2000,
+          "native": 0.01589750312268734,
+          "web": 0.015897503784266777
+        },
+        "endSlideM": {
+          "site": 0,
+          "draw": 46,
+          "k": 1,
+          "us": 2000,
+          "native": 0.01589750312268734,
+          "web": 0.015897503784266777
+        },
+        "heightM": {
+          "site": 0,
+          "draw": 19,
+          "k": 1,
+          "us": 2000,
+          "native": 0.001096267718821764,
+          "web": 0.0010962676746876145
+        },
+        "roll": {
+          "site": 2,
+          "draw": 44,
+          "k": 1,
+          "us": 2000,
+          "native": 0.01581469550728798,
+          "web": 0.0158146946441344
+        },
+        "pitch": {
+          "site": 1,
+          "draw": 46,
+          "k": 1,
+          "us": 2000,
+          "native": -0.014978306367993355,
+          "web": -0.0149783059345162
+        },
+        "tilt": {
+          "site": 3,
+          "draw": 10,
+          "k": 1,
+          "us": 2000,
+          "native": 0.02590595744550228,
+          "web": 0.0259059582855749
+        },
+        "anklePitch": {
+          "site": 0,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 0,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 3,
+          "draw": 7,
+          "k": 1,
+          "us": 2000,
+          "native": 0.006299999076873064,
+          "web": 0.006299999307592277
+        },
+        "peakN": {
+          "site": 0,
+          "draw": 16,
+          "k": 1,
+          "us": 2000,
+          "native": 11949.6884765625,
+          "web": 11949.687995660699
+        },
+        "peakS": {
+          "site": 0,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        }
+      },
+      "changes": []
+    },
+    "flat/2000/Ankle": {
+      "trials": 192,
+      "frames": 57792,
+      "nativeHeld": 5,
+      "webHeld": 5,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.8477439855946187e-9,
+        "slideM": 1.1200772864761177e-8,
+        "endSlideM": 1.1200772864761177e-8,
+        "heightM": 7.1484191899173766e-9,
+        "roll": 1.1894478113561036e-7,
+        "pitch": 5.047703233174161e-8,
+        "tilt": 1.102442830358541e-7,
+        "anklePitch": 2.964223611012784e-8,
+        "ankleRoll": 1.3493618722382195e-8,
+        "triangleM2": 2.0563276602325598e-10,
+        "peakN": 0.00048369728938268963,
+        "peakS": 1.8477439855946187e-9
+      },
+      "worst": {
+        "firstS": {
+          "site": 0,
+          "draw": 0,
+          "k": 2,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        },
+        "slideM": {
+          "site": 3,
+          "draw": 10,
+          "k": 2,
+          "us": 2000,
+          "native": 0.3126591444015503,
+          "web": 0.31265913320077743
+        },
+        "endSlideM": {
+          "site": 3,
+          "draw": 10,
+          "k": 2,
+          "us": 2000,
+          "native": 0.3126591444015503,
+          "web": 0.31265913320077743
+        },
+        "heightM": {
+          "site": 0,
+          "draw": 47,
+          "k": 2,
+          "us": 2000,
+          "native": 0.15618139505386353,
+          "web": 0.15618138790544434
+        },
+        "roll": {
+          "site": 0,
+          "draw": 46,
+          "k": 2,
+          "us": 2000,
+          "native": 2.0496530532836914,
+          "web": 2.0496531722284725
+        },
+        "pitch": {
+          "site": 2,
+          "draw": 6,
+          "k": 2,
+          "us": 2000,
+          "native": -1.3592503070831299,
+          "web": -1.3592502566060976
+        },
+        "tilt": {
+          "site": 3,
+          "draw": 46,
+          "k": 2,
+          "us": 2000,
+          "native": 2.1891634464263916,
+          "web": 2.1891635566706746
+        },
+        "anklePitch": {
+          "site": 2,
+          "draw": 28,
+          "k": 2,
+          "us": 2000,
+          "native": -0.6022765040397644,
+          "web": -0.6022765336820005
+        },
+        "ankleRoll": {
+          "site": 0,
+          "draw": 7,
+          "k": 2,
+          "us": 2000,
+          "native": -0.28208571672439575,
+          "web": -0.2820857302180145
+        },
+        "triangleM2": {
+          "site": 0,
+          "draw": 2,
+          "k": 2,
+          "us": 2000,
+          "native": 0.006299998145550489,
+          "web": 0.006299997939917723
+        },
+        "peakN": {
+          "site": 1,
+          "draw": 34,
+          "k": 2,
+          "us": 2000,
+          "native": 9894.7578125,
+          "web": 9894.75829619729
+        },
+        "peakS": {
+          "site": 0,
+          "draw": 0,
+          "k": 2,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        }
+      },
+      "changes": []
+    },
+    "flat/2000/AnkleUpright": {
+      "trials": 192,
+      "frames": 57792,
+      "nativeHeld": 192,
+      "webHeld": 192,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.8477439855946187e-9,
+        "slideM": 6.202931397691902e-11,
+        "endSlideM": 6.202931397691902e-11,
+        "heightM": 1.8111588617752972e-12,
+        "roll": 1.4398493411015706e-11,
+        "pitch": 1.42411740494848e-11,
+        "tilt": 3.1807304567976757e-9,
+        "anklePitch": 1.7815707034629646e-9,
+        "ankleRoll": 1.8376686353183125e-9,
+        "triangleM2": 2.3179812323054216e-10,
+        "peakN": 0.00048369728938268963,
+        "peakS": 1.8477439855946187e-9
+      },
+      "worst": {
+        "firstS": {
+          "site": 0,
+          "draw": 0,
+          "k": 3,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        },
+        "slideM": {
+          "site": 0,
+          "draw": 31,
+          "k": 3,
+          "us": 2000,
+          "native": 0.002489218022674322,
+          "web": 0.002489217960645008
+        },
+        "endSlideM": {
+          "site": 0,
+          "draw": 31,
+          "k": 3,
+          "us": 2000,
+          "native": 0.002489218022674322,
+          "web": 0.002489217960645008
+        },
+        "heightM": {
+          "site": 0,
+          "draw": 6,
+          "k": 3,
+          "us": 2000,
+          "native": -0.00004235090091242455,
+          "web": -0.00004235090272358341
+        },
+        "roll": {
+          "site": 0,
+          "draw": 45,
+          "k": 3,
+          "us": 2000,
+          "native": 0.00029041810194030404,
+          "web": 0.00029041811633879745
+        },
+        "pitch": {
+          "site": 1,
+          "draw": 19,
+          "k": 3,
+          "us": 2000,
+          "native": -0.00025131949223577976,
+          "web": -0.0002513195064769538
+        },
+        "tilt": {
+          "site": 0,
+          "draw": 19,
+          "k": 3,
+          "us": 2000,
+          "native": 0.06597954034805298,
+          "web": 0.06597954352878344
+        },
+        "anklePitch": {
+          "site": 3,
+          "draw": 38,
+          "k": 3,
+          "us": 2000,
+          "native": 0.039423007518053055,
+          "web": 0.03942300929962376
+        },
+        "ankleRoll": {
+          "site": 2,
+          "draw": 38,
+          "k": 3,
+          "us": 2000,
+          "native": -0.04684479907155037,
+          "web": -0.046844797233881734
+        },
+        "triangleM2": {
+          "site": 3,
+          "draw": 14,
+          "k": 3,
+          "us": 2000,
+          "native": 0.006300000008195639,
+          "web": 0.006299999776397515
+        },
+        "peakN": {
+          "site": 1,
+          "draw": 34,
+          "k": 3,
+          "us": 2000,
+          "native": 9894.7578125,
+          "web": 9894.75829619729
+        },
+        "peakS": {
+          "site": 0,
+          "draw": 0,
+          "k": 3,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        }
+      },
+      "changes": []
+    },
+    "flat/1000/Fixed": {
+      "trials": 192,
+      "frames": 115392,
+      "nativeHeld": 144,
+      "webHeld": 144,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.788139358804841e-10,
+        "slideM": 3.201840931277289e-9,
+        "endSlideM": 3.201840931277289e-9,
+        "heightM": 3.23588718320611e-9,
+        "roll": 5.0617578795097984e-8,
+        "pitch": 2.6238416106494356e-8,
+        "tilt": 5.8140627645641985e-8,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.311187335263254e-10,
+        "peakN": 0.0004832204085687408,
+        "peakS": 1.788139358804841e-10
+      },
+      "worst": {
+        "firstS": {
+          "site": 0,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0.032999999821186066,
+          "web": 0.033
+        },
+        "slideM": {
+          "site": 2,
+          "draw": 25,
+          "k": 0,
+          "us": 1000,
+          "native": 0.07269886136054993,
+          "web": 0.072698858158709
+        },
+        "endSlideM": {
+          "site": 2,
+          "draw": 25,
+          "k": 0,
+          "us": 1000,
+          "native": 0.07269886136054993,
+          "web": 0.072698858158709
+        },
+        "heightM": {
+          "site": 1,
+          "draw": 46,
+          "k": 0,
+          "us": 1000,
+          "native": 0.07049573212862015,
+          "web": 0.07049573536450733
+        },
+        "roll": {
+          "site": 2,
+          "draw": 31,
+          "k": 0,
+          "us": 1000,
+          "native": 1.0571284294128418,
+          "web": 1.057128378795263
+        },
+        "pitch": {
+          "site": 1,
+          "draw": 46,
+          "k": 0,
+          "us": 1000,
+          "native": -0.9000040888786316,
+          "web": -0.9000041151170477
+        },
+        "tilt": {
+          "site": 1,
+          "draw": 19,
+          "k": 0,
+          "us": 1000,
+          "native": 1.101286768913269,
+          "web": 1.1012867107726414
+        },
+        "anklePitch": {
+          "site": 0,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 0,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 1,
+          "draw": 1,
+          "k": 0,
+          "us": 1000,
+          "native": 0.006299999076873064,
+          "web": 0.006299999307991798
+        },
+        "peakN": {
+          "site": 3,
+          "draw": 8,
+          "k": 0,
+          "us": 1000,
+          "native": 10431.3095703125,
+          "web": 10431.310053532909
+        },
+        "peakS": {
+          "site": 0,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0.032999999821186066,
+          "web": 0.033
+        }
+      },
+      "changes": []
+    },
+    "flat/1000/FixedUpright": {
+      "trials": 192,
+      "frames": 115392,
+      "nativeHeld": 150,
+      "webHeld": 150,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.788139358804841e-10,
+        "slideM": 2.339500641823644e-11,
+        "endSlideM": 2.339500641823644e-11,
+        "heightM": 5.014306851680583e-11,
+        "roll": 1.309170848118324e-9,
+        "pitch": 4.1688122918992487e-10,
+        "tilt": 1.776195190927865e-9,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3071903675758731e-10,
+        "peakN": 0.0004832204085687408,
+        "peakS": 1.788139358804841e-10
+      },
+      "worst": {
+        "firstS": {
+          "site": 0,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0.032999999821186066,
+          "web": 0.033
+        },
+        "slideM": {
+          "site": 0,
+          "draw": 46,
+          "k": 1,
+          "us": 1000,
+          "native": 0.015137990936636925,
+          "web": 0.015137990913241918
+        },
+        "endSlideM": {
+          "site": 0,
+          "draw": 46,
+          "k": 1,
+          "us": 1000,
+          "native": 0.015137990936636925,
+          "web": 0.015137990913241918
+        },
+        "heightM": {
+          "site": 0,
+          "draw": 19,
+          "k": 1,
+          "us": 1000,
+          "native": 0.0010999045334756374,
+          "web": 0.001099904483332569
+        },
+        "roll": {
+          "site": 0,
+          "draw": 19,
+          "k": 1,
+          "us": 1000,
+          "native": 0.03365607559680939,
+          "web": 0.033656076905980235
+        },
+        "pitch": {
+          "site": 2,
+          "draw": 46,
+          "k": 1,
+          "us": 1000,
+          "native": -0.009641887620091438,
+          "web": -0.009641888036972667
+        },
+        "tilt": {
+          "site": 0,
+          "draw": 19,
+          "k": 1,
+          "us": 1000,
+          "native": 0.03365716338157654,
+          "web": 0.03365716160538135
+        },
+        "anklePitch": {
+          "site": 0,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 0,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 3,
+          "draw": 7,
+          "k": 1,
+          "us": 1000,
+          "native": 0.006299999076873064,
+          "web": 0.006299999307592101
+        },
+        "peakN": {
+          "site": 3,
+          "draw": 8,
+          "k": 1,
+          "us": 1000,
+          "native": 10431.3095703125,
+          "web": 10431.310053532909
+        },
+        "peakS": {
+          "site": 0,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0.032999999821186066,
+          "web": 0.033
+        }
+      },
+      "changes": []
+    },
+    "flat/1000/Ankle": {
+      "trials": 192,
+      "frames": 115392,
+      "nativeHeld": 5,
+      "webHeld": 5,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.788139358804841e-10,
+        "slideM": 1.3067353199502918e-8,
+        "endSlideM": 1.3067353199502918e-8,
+        "heightM": 5.524804169709796e-9,
+        "roll": 1.162542462296301e-7,
+        "pitch": 5.3086849804984126e-8,
+        "tilt": 1.1552493806021857e-7,
+        "anklePitch": 2.975880308841994e-8,
+        "ankleRoll": 1.4836293416031765e-8,
+        "triangleM2": 2.0979214112454292e-10,
+        "peakN": 0.00046271990868262947,
+        "peakS": 1.788139358804841e-10
+      },
+      "worst": {
+        "firstS": {
+          "site": 0,
+          "draw": 0,
+          "k": 2,
+          "us": 1000,
+          "native": 0.032999999821186066,
+          "web": 0.033
+        },
+        "slideM": {
+          "site": 0,
+          "draw": 15,
+          "k": 2,
+          "us": 1000,
+          "native": 0.32694461941719055,
+          "web": 0.32694463248454375
+        },
+        "endSlideM": {
+          "site": 0,
+          "draw": 15,
+          "k": 2,
+          "us": 1000,
+          "native": 0.32694461941719055,
+          "web": 0.32694463248454375
+        },
+        "heightM": {
+          "site": 2,
+          "draw": 47,
+          "k": 2,
+          "us": 1000,
+          "native": 0.14982661604881287,
+          "web": 0.1498266105240087
+        },
+        "roll": {
+          "site": 1,
+          "draw": 47,
+          "k": 2,
+          "us": 1000,
+          "native": 3.131894111633301,
+          "web": 3.131894227887547
+        },
+        "pitch": {
+          "site": 0,
+          "draw": 44,
+          "k": 2,
+          "us": 1000,
+          "native": 1.0215672254562378,
+          "web": 1.021567172369388
+        },
+        "tilt": {
+          "site": 1,
+          "draw": 10,
+          "k": 2,
+          "us": 1000,
+          "native": 2.496981143951416,
+          "web": 2.496981028426478
+        },
+        "anklePitch": {
+          "site": 1,
+          "draw": 24,
+          "k": 2,
+          "us": 1000,
+          "native": -0.7342520356178284,
+          "web": -0.7342520058590253
+        },
+        "ankleRoll": {
+          "site": 2,
+          "draw": 5,
+          "k": 2,
+          "us": 1000,
+          "native": 0.25557073950767517,
+          "web": 0.25557072467138175
+        },
+        "triangleM2": {
+          "site": 0,
+          "draw": 2,
+          "k": 2,
+          "us": 1000,
+          "native": 0.006299998145550489,
+          "web": 0.006299997935758348
+        },
+        "peakN": {
+          "site": 1,
+          "draw": 45,
+          "k": 2,
+          "us": 1000,
+          "native": 9293.7138671875,
+          "web": 9293.713404467591
+        },
+        "peakS": {
+          "site": 0,
+          "draw": 0,
+          "k": 2,
+          "us": 1000,
+          "native": 0.032999999821186066,
+          "web": 0.033
+        }
+      },
+      "changes": []
+    },
+    "flat/1000/AnkleUpright": {
+      "trials": 192,
+      "frames": 115392,
+      "nativeHeld": 192,
+      "webHeld": 192,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.788139358804841e-10,
+        "slideM": 5.7761214864934796e-11,
+        "endSlideM": 5.7761214864934796e-11,
+        "heightM": 1.8066199578004039e-12,
+        "roll": 2.7505831705181005e-11,
+        "pitch": 1.3546701520955606e-11,
+        "tilt": 2.201210574925838e-9,
+        "anklePitch": 1.8165322301921805e-9,
+        "ankleRoll": 2.191147208119304e-9,
+        "triangleM2": 2.3183595668219148e-10,
+        "peakN": 0.00046271990868262947,
+        "peakS": 1.788139358804841e-10
+      },
+      "worst": {
+        "firstS": {
+          "site": 0,
+          "draw": 0,
+          "k": 3,
+          "us": 1000,
+          "native": 0.032999999821186066,
+          "web": 0.033
+        },
+        "slideM": {
+          "site": 3,
+          "draw": 42,
+          "k": 3,
+          "us": 1000,
+          "native": 0.0015386783052235842,
+          "web": 0.001538678362984799
+        },
+        "endSlideM": {
+          "site": 3,
+          "draw": 42,
+          "k": 3,
+          "us": 1000,
+          "native": 0.0015386783052235842,
+          "web": 0.001538678362984799
+        },
+        "heightM": {
+          "site": 0,
+          "draw": 31,
+          "k": 3,
+          "us": 1000,
+          "native": -0.00003906352867488749,
+          "web": -0.00003906353048150745
+        },
+        "roll": {
+          "site": 3,
+          "draw": 10,
+          "k": 3,
+          "us": 1000,
+          "native": 0.0005047633312642574,
+          "web": 0.0005047633037584257
+        },
+        "pitch": {
+          "site": 3,
+          "draw": 6,
+          "k": 3,
+          "us": 1000,
+          "native": -0.00025791008374653757,
+          "web": -0.0002579100972932391
+        },
+        "tilt": {
+          "site": 0,
+          "draw": 19,
+          "k": 3,
+          "us": 1000,
+          "native": 0.06597361713647842,
+          "web": 0.065973619337689
+        },
+        "anklePitch": {
+          "site": 2,
+          "draw": 15,
+          "k": 3,
+          "us": 1000,
+          "native": -0.04490318521857262,
+          "web": -0.04490318703510485
+        },
+        "ankleRoll": {
+          "site": 0,
+          "draw": 19,
+          "k": 3,
+          "us": 1000,
+          "native": -0.06516959518194199,
+          "web": -0.06516959299079478
+        },
+        "triangleM2": {
+          "site": 0,
+          "draw": 5,
+          "k": 3,
+          "us": 1000,
+          "native": 0.006299999542534351,
+          "web": 0.006299999774370308
+        },
+        "peakN": {
+          "site": 1,
+          "draw": 45,
+          "k": 3,
+          "us": 1000,
+          "native": 9293.7138671875,
+          "web": 9293.713404467591
+        },
+        "peakS": {
+          "site": 0,
+          "draw": 0,
+          "k": 3,
+          "us": 1000,
+          "native": 0.032999999821186066,
+          "web": 0.033
+        }
+      },
+      "changes": []
+    },
+    "edge/2000/Fixed": {
+      "trials": 6336,
+      "frames": 1907136,
+      "nativeHeld": 2939,
+      "webHeld": 2939,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 3.6954879711892374e-9,
+        "slideM": 2.9239220045162995e-8,
+        "endSlideM": 2.9799094747318122e-8,
+        "heightM": 7.437935295451226e-9,
+        "roll": 1.1915818287633329e-7,
+        "pitch": 5.950322612413572e-8,
+        "tilt": 1.1916258513267053e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.323875597162739e-10,
+        "peakN": 0.001936888431373518,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 10,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0.06800000369548798,
+          "web": 0.068
+        },
+        "slideM": {
+          "site": 49,
+          "draw": 25,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5176794528961182,
+          "web": 0.5176794821353382
+        },
+        "endSlideM": {
+          "site": 16,
+          "draw": 25,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5147994160652161,
+          "web": 0.5147993862661213
+        },
+        "heightM": {
+          "site": 13,
+          "draw": 24,
+          "k": 0,
+          "us": 2000,
+          "native": -0.14721283316612244,
+          "web": -0.14721284060405773
+        },
+        "roll": {
+          "site": 16,
+          "draw": 22,
+          "k": 0,
+          "us": 2000,
+          "native": -3.0449459552764893,
+          "web": -3.044946074434672
+        },
+        "pitch": {
+          "site": 10,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": -1.358128309249878,
+          "web": -1.358128368753104
+        },
+        "tilt": {
+          "site": 51,
+          "draw": 19,
+          "k": 0,
+          "us": 2000,
+          "native": 2.860171318054199,
+          "web": 2.8601714372167844
+        },
+        "anklePitch": {
+          "site": 4,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 4,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 90,
+          "draw": 35,
+          "k": 0,
+          "us": 2000,
+          "native": 0.006300000008195639,
+          "web": 0.006299999775808079
+        },
+        "peakN": {
+          "site": 15,
+          "draw": 8,
+          "k": 0,
+          "us": 2000,
+          "native": 33959.71875,
+          "web": 33959.72068688843
+        },
+        "peakS": {
+          "site": 14,
+          "draw": 33,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "edge/2000/FixedUpright": {
+      "trials": 6336,
+      "frames": 1907136,
+      "nativeHeld": 3377,
+      "webHeld": 3377,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 3.6954879711892374e-9,
+        "slideM": 7.4242774428245895e-9,
+        "endSlideM": 7.4242774428245895e-9,
+        "heightM": 7.4456179832704805e-9,
+        "roll": 3.7124824742162943e-9,
+        "pitch": 7.424923786913951e-9,
+        "tilt": 7.4356705792588684e-9,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.317748692623467e-10,
+        "peakN": 0.0018897575137089007,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 10,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0.06800000369548798,
+          "web": 0.068
+        },
+        "slideM": {
+          "site": 51,
+          "draw": 29,
+          "k": 1,
+          "us": 2000,
+          "native": 0.1757260113954544,
+          "web": 0.17572601881973185
+        },
+        "endSlideM": {
+          "site": 51,
+          "draw": 29,
+          "k": 1,
+          "us": 2000,
+          "native": 0.1757260113954544,
+          "web": 0.17572601881973185
+        },
+        "heightM": {
+          "site": 4,
+          "draw": 10,
+          "k": 1,
+          "us": 2000,
+          "native": -0.1600363701581955,
+          "web": -0.1600363627125775
+        },
+        "roll": {
+          "site": 11,
+          "draw": 38,
+          "k": 1,
+          "us": 2000,
+          "native": -0.06663435697555542,
+          "web": -0.06663435326307295
+        },
+        "pitch": {
+          "site": 79,
+          "draw": 8,
+          "k": 1,
+          "us": 2000,
+          "native": -0.17725402116775513,
+          "web": -0.1772540285926789
+        },
+        "tilt": {
+          "site": 47,
+          "draw": 13,
+          "k": 1,
+          "us": 2000,
+          "native": 0.13733810186386108,
+          "web": 0.1373380944281905
+        },
+        "anklePitch": {
+          "site": 4,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 4,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 9,
+          "draw": 4,
+          "k": 1,
+          "us": 2000,
+          "native": 0.0062999967485666275,
+          "web": 0.006299996980341497
+        },
+        "peakN": {
+          "site": 78,
+          "draw": 13,
+          "k": 1,
+          "us": 2000,
+          "native": 32961.6328125,
+          "web": 32961.630922742486
+        },
+        "peakS": {
+          "site": 45,
+          "draw": 25,
+          "k": 1,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "edge/2000/Ankle": {
+      "trials": 6336,
+      "frames": 1907136,
+      "nativeHeld": 124,
+      "webHeld": 124,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 3.6954879711892374e-9,
+        "slideM": 2.927177522593638e-8,
+        "endSlideM": 2.927177522593638e-8,
+        "heightM": 7.450111721984953e-9,
+        "roll": 1.1917515685411217e-7,
+        "pitch": 5.94708677859046e-8,
+        "tilt": 1.191135630129736e-7,
+        "anklePitch": 2.9784364308227396e-8,
+        "ankleRoll": 1.4842031492712238e-8,
+        "triangleM2": 2.3234981733760707e-10,
+        "peakN": 0.0019371449961909093,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 10,
+          "draw": 0,
+          "k": 2,
+          "us": 2000,
+          "native": 0.06800000369548798,
+          "web": 0.068
+        },
+        "slideM": {
+          "site": 47,
+          "draw": 29,
+          "k": 2,
+          "us": 2000,
+          "native": 0.521393358707428,
+          "web": 0.5213933294356528
+        },
+        "endSlideM": {
+          "site": 47,
+          "draw": 29,
+          "k": 2,
+          "us": 2000,
+          "native": 0.521393358707428,
+          "web": 0.5213933294356528
+        },
+        "heightM": {
+          "site": 78,
+          "draw": 43,
+          "k": 2,
+          "us": 2000,
+          "native": -0.1251058131456375,
+          "web": -0.1251058056955258
+        },
+        "roll": {
+          "site": 15,
+          "draw": 42,
+          "k": 2,
+          "us": 2000,
+          "native": 3.1079821586608887,
+          "web": 3.107982039485732
+        },
+        "pitch": {
+          "site": 83,
+          "draw": 34,
+          "k": 2,
+          "us": 2000,
+          "native": -1.3555713891983032,
+          "web": -1.3555713297274354
+        },
+        "tilt": {
+          "site": 116,
+          "draw": 12,
+          "k": 2,
+          "us": 2000,
+          "native": 2.204319953918457,
+          "web": 2.20432007303202
+        },
+        "anklePitch": {
+          "site": 8,
+          "draw": 34,
+          "k": 2,
+          "us": 2000,
+          "native": -0.7474220395088196,
+          "web": -0.7474220097244553
+        },
+        "ankleRoll": {
+          "site": 42,
+          "draw": 37,
+          "k": 2,
+          "us": 2000,
+          "native": 0.2698121964931488,
+          "web": 0.2698121816511173
+        },
+        "triangleM2": {
+          "site": 16,
+          "draw": 37,
+          "k": 2,
+          "us": 2000,
+          "native": 0.006299999076873064,
+          "web": 0.006299998844523247
+        },
+        "peakN": {
+          "site": 15,
+          "draw": 0,
+          "k": 2,
+          "us": 2000,
+          "native": 40761.06640625,
+          "web": 40761.064469105004
+        },
+        "peakS": {
+          "site": 13,
+          "draw": 10,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "edge/2000/AnkleUpright": {
+      "trials": 6336,
+      "frames": 1907136,
+      "nativeHeld": 4565,
+      "webHeld": 4565,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 3.6954879711892374e-9,
+        "slideM": 1.4722240371245476e-8,
+        "endSlideM": 8.958015716709067e-8,
+        "heightM": 7.4392184079563606e-9,
+        "roll": 5.668630534769051e-8,
+        "pitch": 2.9556436187405666e-8,
+        "tilt": 5.578901725658558e-8,
+        "anklePitch": 2.9638584919666755e-8,
+        "ankleRoll": 1.1330152718813657e-7,
+        "triangleM2": 2.327879763952545e-10,
+        "peakN": 0.0018394974467810243,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 10,
+          "draw": 0,
+          "k": 3,
+          "us": 2000,
+          "native": 0.06800000369548798,
+          "web": 0.068
+        },
+        "slideM": {
+          "site": 54,
+          "draw": 29,
+          "k": 3,
+          "us": 2000,
+          "native": 0.25814497470855713,
+          "web": 0.25814495998631676
+        },
+        "endSlideM": {
+          "site": 46,
+          "draw": 31,
+          "k": 3,
+          "us": 2000,
+          "native": 0.05523953586816788,
+          "web": 0.055239625448325044
+        },
+        "heightM": {
+          "site": 9,
+          "draw": 21,
+          "k": 3,
+          "us": 2000,
+          "native": -0.16003790497779846,
+          "web": -0.16003791241701687
+        },
+        "roll": {
+          "site": 46,
+          "draw": 31,
+          "k": 3,
+          "us": 2000,
+          "native": 0.0003681380476336926,
+          "web": 0.0003681947339390403
+        },
+        "pitch": {
+          "site": 51,
+          "draw": 18,
+          "k": 3,
+          "us": 2000,
+          "native": -0.6380699276924133,
+          "web": -0.6380699572488495
+        },
+        "tilt": {
+          "site": 46,
+          "draw": 31,
+          "k": 3,
+          "us": 2000,
+          "native": 0.027232099324464798,
+          "web": 0.02723204353544754
+        },
+        "anklePitch": {
+          "site": 50,
+          "draw": 37,
+          "k": 3,
+          "us": 2000,
+          "native": -0.5977674126625061,
+          "web": -0.597767442301091
+        },
+        "ankleRoll": {
+          "site": 46,
+          "draw": 31,
+          "k": 3,
+          "us": 2000,
+          "native": -0.026861095800995827,
+          "web": -0.02686098249946864
+        },
+        "triangleM2": {
+          "site": 59,
+          "draw": 3,
+          "k": 3,
+          "us": 2000,
+          "native": 0.006299999542534351,
+          "web": 0.006299999775322328
+        },
+        "peakN": {
+          "site": 78,
+          "draw": 36,
+          "k": 3,
+          "us": 2000,
+          "native": 34388.28125,
+          "web": 34388.27941050255
+        },
+        "peakS": {
+          "site": 16,
+          "draw": 10,
+          "k": 3,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "edge/1000/Fixed": {
+      "trials": 6336,
+      "frames": 3807936,
+      "nativeHeld": 2946,
+      "webHeld": 2946,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 3.3378600994282692e-9,
+        "slideM": 2.960552392128335e-8,
+        "endSlideM": 2.9698542514111637e-8,
+        "heightM": 7.449260902570032e-9,
+        "roll": 1.1920292308786884e-7,
+        "pitch": 5.938261904425701e-8,
+        "tilt": 1.1919017817163535e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3249376295692015e-10,
+        "peakN": 0.0019494187290547416,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 9,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0.1340000033378601,
+          "web": 0.134
+        },
+        "slideM": {
+          "site": 46,
+          "draw": 32,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5329225659370422,
+          "web": 0.5329225363315183
+        },
+        "endSlideM": {
+          "site": 20,
+          "draw": 25,
+          "k": 0,
+          "us": 1000,
+          "native": 0.528664767742157,
+          "web": 0.5286647380436145
+        },
+        "heightM": {
+          "site": 81,
+          "draw": 39,
+          "k": 0,
+          "us": 1000,
+          "native": -0.12903478741645813,
+          "web": -0.12903479486571903
+        },
+        "roll": {
+          "site": 12,
+          "draw": 10,
+          "k": 0,
+          "us": 1000,
+          "native": 3.064551830291748,
+          "web": 3.064551711088825
+        },
+        "pitch": {
+          "site": 42,
+          "draw": 17,
+          "k": 0,
+          "us": 1000,
+          "native": -1.1714013814926147,
+          "web": -1.1714014408752338
+        },
+        "tilt": {
+          "site": 19,
+          "draw": 41,
+          "k": 0,
+          "us": 1000,
+          "native": 2.4661989212036133,
+          "web": 2.4661990403937915
+        },
+        "anklePitch": {
+          "site": 4,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 4,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 89,
+          "draw": 3,
+          "k": 0,
+          "us": 1000,
+          "native": 0.006300000008195639,
+          "web": 0.006299999775701876
+        },
+        "peakN": {
+          "site": 49,
+          "draw": 19,
+          "k": 0,
+          "us": 1000,
+          "native": 36099.3515625,
+          "web": 36099.35351191873
+        },
+        "peakS": {
+          "site": 16,
+          "draw": 11,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "edge/1000/FixedUpright": {
+      "trials": 6336,
+      "frames": 3807936,
+      "nativeHeld": 3451,
+      "webHeld": 3451,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 3.3378600994282692e-9,
+        "slideM": 7.44402825492152e-9,
+        "endSlideM": 7.44402825492152e-9,
+        "heightM": 7.433013038404823e-9,
+        "roll": 3.7150892640003264e-9,
+        "pitch": 7.425441234110153e-9,
+        "tilt": 1.3144055954761313e-8,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.327706786001138e-10,
+        "peakN": 0.0018332421022932976,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 9,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0.1340000033378601,
+          "web": 0.134
+        },
+        "slideM": {
+          "site": 17,
+          "draw": 19,
+          "k": 1,
+          "us": 1000,
+          "native": 0.17088346183300018,
+          "web": 0.17088345438897193
+        },
+        "endSlideM": {
+          "site": 17,
+          "draw": 19,
+          "k": 1,
+          "us": 1000,
+          "native": 0.17088346183300018,
+          "web": 0.17088345438897193
+        },
+        "heightM": {
+          "site": 37,
+          "draw": 35,
+          "k": 1,
+          "us": 1000,
+          "native": -0.16003704071044922,
+          "web": -0.16003703327743618
+        },
+        "roll": {
+          "site": 117,
+          "draw": 27,
+          "k": 1,
+          "us": 1000,
+          "native": -0.06575562059879303,
+          "web": -0.06575561688370377
+        },
+        "pitch": {
+          "site": 79,
+          "draw": 23,
+          "k": 1,
+          "us": 1000,
+          "native": -0.15098395943641663,
+          "web": -0.15098396686185786
+        },
+        "tilt": {
+          "site": 11,
+          "draw": 38,
+          "k": 1,
+          "us": 1000,
+          "native": 0.25178927183151245,
+          "web": 0.2517892849755684
+        },
+        "anklePitch": {
+          "site": 4,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 4,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 87,
+          "draw": 14,
+          "k": 1,
+          "us": 1000,
+          "native": 0.0061577362939715385,
+          "web": 0.00615773606120086
+        },
+        "peakN": {
+          "site": 9,
+          "draw": 45,
+          "k": 1,
+          "us": 1000,
+          "native": 40394.234375,
+          "web": 40394.2362082421
+        },
+        "peakS": {
+          "site": 44,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0.5809999704360962,
+          "web": 0.581
+        }
+      },
+      "changes": []
+    },
+    "edge/1000/Ankle": {
+      "trials": 6336,
+      "frames": 3807936,
+      "nativeHeld": 131,
+      "webHeld": 131,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 3.3378600994282692e-9,
+        "slideM": 2.9513907540135165e-8,
+        "endSlideM": 2.663858500451255e-8,
+        "heightM": 7.4482771339479115e-9,
+        "roll": 1.1910256780822692e-7,
+        "pitch": 5.91549893513843e-8,
+        "tilt": 1.1899002316795304e-7,
+        "anklePitch": 2.975880408762066e-8,
+        "ankleRoll": 1.5849936252365637e-8,
+        "triangleM2": 2.324911088300019e-10,
+        "peakN": 0.0019394230694160797,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 9,
+          "draw": 0,
+          "k": 2,
+          "us": 1000,
+          "native": 0.1340000033378601,
+          "web": 0.134
+        },
+        "slideM": {
+          "site": 14,
+          "draw": 0,
+          "k": 2,
+          "us": 1000,
+          "native": 0.518240749835968,
+          "web": 0.5182407793498756
+        },
+        "endSlideM": {
+          "site": 13,
+          "draw": 29,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5269708037376404,
+          "web": 0.5269707770990554
+        },
+        "heightM": {
+          "site": 4,
+          "draw": 13,
+          "k": 2,
+          "us": 1000,
+          "native": -0.16002929210662842,
+          "web": -0.16002928465835128
+        },
+        "roll": {
+          "site": 50,
+          "draw": 7,
+          "k": 2,
+          "us": 1000,
+          "native": -2.9072659015655518,
+          "web": -2.907265782462984
+        },
+        "pitch": {
+          "site": 53,
+          "draw": 11,
+          "k": 2,
+          "us": 1000,
+          "native": -1.009698510169983,
+          "web": -1.0096984510149936
+        },
+        "tilt": {
+          "site": 118,
+          "draw": 15,
+          "k": 2,
+          "us": 1000,
+          "native": 2.2995076179504395,
+          "web": 2.2995077369404626
+        },
+        "anklePitch": {
+          "site": 64,
+          "draw": 24,
+          "k": 2,
+          "us": 1000,
+          "native": -0.7342520356178284,
+          "web": -0.7342520058590243
+        },
+        "ankleRoll": {
+          "site": 10,
+          "draw": 30,
+          "k": 2,
+          "us": 1000,
+          "native": -0.5530732870101929,
+          "web": -0.5530732711602566
+        },
+        "triangleM2": {
+          "site": 28,
+          "draw": 41,
+          "k": 2,
+          "us": 1000,
+          "native": 0.006133471615612507,
+          "web": 0.006133471383121398
+        },
+        "peakN": {
+          "site": 49,
+          "draw": 5,
+          "k": 2,
+          "us": 1000,
+          "native": 33155.6015625,
+          "web": 33155.60350192307
+        },
+        "peakS": {
+          "site": 14,
+          "draw": 13,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "edge/1000/AnkleUpright": {
+      "trials": 6336,
+      "frames": 3807936,
+      "nativeHeld": 4575,
+      "webHeld": 4575,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 3.3378600994282692e-9,
+        "slideM": 1.4545819937428206e-8,
+        "endSlideM": 1.4545819937428206e-8,
+        "heightM": 7.444369676257168e-9,
+        "roll": 1.4557465954911919e-8,
+        "pitch": 3.600010245463636e-8,
+        "tilt": 6.87441961688684e-9,
+        "anklePitch": 2.9583551941492203e-8,
+        "ankleRoll": 1.4833811123882157e-8,
+        "triangleM2": 2.3278034187723673e-10,
+        "peakN": 0.0028090705891372636,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 9,
+          "draw": 0,
+          "k": 3,
+          "us": 1000,
+          "native": 0.1340000033378601,
+          "web": 0.134
+        },
+        "slideM": {
+          "site": 53,
+          "draw": 29,
+          "k": 3,
+          "us": 1000,
+          "native": 0.2840507924556732,
+          "web": 0.2840507779098533
+        },
+        "endSlideM": {
+          "site": 53,
+          "draw": 29,
+          "k": 3,
+          "us": 1000,
+          "native": 0.2840507924556732,
+          "web": 0.2840507779098533
+        },
+        "heightM": {
+          "site": 50,
+          "draw": 17,
+          "k": 3,
+          "us": 1000,
+          "native": -0.16004765033721924,
+          "web": -0.16004765778158891
+        },
+        "roll": {
+          "site": 87,
+          "draw": 6,
+          "k": 3,
+          "us": 1000,
+          "native": -0.3135315775871277,
+          "web": -0.31353156302966173
+        },
+        "pitch": {
+          "site": 46,
+          "draw": 8,
+          "k": 3,
+          "us": 1000,
+          "native": -1.0138148069381714,
+          "web": -1.0138148429382738
+        },
+        "tilt": {
+          "site": 46,
+          "draw": 8,
+          "k": 3,
+          "us": 1000,
+          "native": 0.1355465203523636,
+          "web": 0.1355465272267832
+        },
+        "anklePitch": {
+          "site": 20,
+          "draw": 47,
+          "k": 3,
+          "us": 1000,
+          "native": -0.6647433042526245,
+          "web": -0.6647433338361765
+        },
+        "ankleRoll": {
+          "site": 86,
+          "draw": 21,
+          "k": 3,
+          "us": 1000,
+          "native": -0.2550623416900635,
+          "web": -0.25506232685625235
+        },
+        "triangleM2": {
+          "site": 117,
+          "draw": 1,
+          "k": 3,
+          "us": 1000,
+          "native": 0.006299999542534351,
+          "web": 0.006299999775314693
+        },
+        "peakN": {
+          "site": 11,
+          "draw": 8,
+          "k": 3,
+          "us": 1000,
+          "native": 69236.78125,
+          "web": 69236.77844092941
+        },
+        "peakS": {
+          "site": 18,
+          "draw": 42,
+          "k": 3,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "gap/2000/Fixed": {
+      "trials": 7872,
+      "frames": 2369472,
+      "nativeHeld": 2658,
+      "webHeld": 2658,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 1.4818371807390207e-8,
+        "endSlideM": 1.4764706679493145e-8,
+        "heightM": 1.4899753153496675e-8,
+        "roll": 1.1913234621019342e-7,
+        "pitch": 5.950904480300778e-8,
+        "tilt": 1.1899789109648395e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3261157323234416e-10,
+        "peakN": 0.007424134179018438,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 154,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 242,
+          "draw": 38,
+          "k": 0,
+          "us": 2000,
+          "native": 0.4137926697731018,
+          "web": 0.4137926845914736
+        },
+        "endSlideM": {
+          "site": 240,
+          "draw": 46,
+          "k": 0,
+          "us": 2000,
+          "native": 0.3700498938560486,
+          "web": 0.3700498790913419
+        },
+        "heightM": {
+          "site": 192,
+          "draw": 20,
+          "k": 0,
+          "us": 2000,
+          "native": -0.28249725699424744,
+          "web": -0.2824972420944943
+        },
+        "roll": {
+          "site": 202,
+          "draw": 26,
+          "k": 0,
+          "us": 2000,
+          "native": 2.6292805671691895,
+          "web": 2.6292804480368432
+        },
+        "pitch": {
+          "site": 187,
+          "draw": 46,
+          "k": 0,
+          "us": 2000,
+          "native": -1.028238296508789,
+          "web": -1.0282382369997443
+        },
+        "tilt": {
+          "site": 201,
+          "draw": 16,
+          "k": 0,
+          "us": 2000,
+          "native": 2.134281635284424,
+          "web": 2.1342815162865327
+        },
+        "anklePitch": {
+          "site": 136,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 136,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 228,
+          "draw": 29,
+          "k": 0,
+          "us": 2000,
+          "native": 0.005447407253086567,
+          "web": 0.005447407020474994
+        },
+        "peakN": {
+          "site": 161,
+          "draw": 16,
+          "k": 0,
+          "us": 2000,
+          "native": 176068.609375,
+          "web": 176068.60195086582
+        },
+        "peakS": {
+          "site": 149,
+          "draw": 20,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "gap/2000/FixedUpright": {
+      "trials": 7872,
+      "frames": 2369472,
+      "nativeHeld": 3028,
+      "webHeld": 3028,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 1.2821735340118323e-8,
+        "endSlideM": 1.2821735340118323e-8,
+        "heightM": 1.4833964501193009e-8,
+        "roll": 3.6977614997768526e-9,
+        "pitch": 7.424702741509748e-9,
+        "tilt": 9.442350790145326e-9,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.326832060361994e-10,
+        "peakN": 0.0019469032049528323,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 154,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 194,
+          "draw": 19,
+          "k": 1,
+          "us": 2000,
+          "native": 0.26186567544937134,
+          "web": 0.261865662627636
+        },
+        "endSlideM": {
+          "site": 194,
+          "draw": 19,
+          "k": 1,
+          "us": 2000,
+          "native": 0.26186567544937134,
+          "web": 0.261865662627636
+        },
+        "heightM": {
+          "site": 241,
+          "draw": 9,
+          "k": 1,
+          "us": 2000,
+          "native": -0.3800342082977295,
+          "web": -0.380034193463765
+        },
+        "roll": {
+          "site": 249,
+          "draw": 46,
+          "k": 1,
+          "us": 2000,
+          "native": -0.0851684957742691,
+          "web": -0.0851684920765076
+        },
+        "pitch": {
+          "site": 200,
+          "draw": 8,
+          "k": 1,
+          "us": 2000,
+          "native": -0.1634327918291092,
+          "web": -0.16343279925381193
+        },
+        "tilt": {
+          "site": 158,
+          "draw": 38,
+          "k": 1,
+          "us": 2000,
+          "native": 0.2545730769634247,
+          "web": 0.2545730675210739
+        },
+        "anklePitch": {
+          "site": 136,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 136,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 212,
+          "draw": 33,
+          "k": 1,
+          "us": 2000,
+          "native": 0.006299997214227915,
+          "web": 0.006299997446911121
+        },
+        "peakN": {
+          "site": 154,
+          "draw": 45,
+          "k": 1,
+          "us": 2000,
+          "native": 38416.8125,
+          "web": 38416.810553096795
+        },
+        "peakS": {
+          "site": 232,
+          "draw": 10,
+          "k": 1,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "gap/2000/Ankle": {
+      "trials": 7872,
+      "frames": 2369472,
+      "nativeHeld": 97,
+      "webHeld": 97,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 1.4898292766130083e-8,
+        "endSlideM": 1.4857459984529697e-8,
+        "heightM": 1.4899990297134735e-8,
+        "roll": 1.1914214903541165e-7,
+        "pitch": 5.9538268537551176e-8,
+        "tilt": 1.1920037756851798e-7,
+        "anklePitch": 4.8647933015288913e-8,
+        "ankleRoll": 2.4843047952138875e-8,
+        "triangleM2": 2.3122489339888475e-10,
+        "peakN": 0.007629503408679739,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 154,
+          "draw": 0,
+          "k": 2,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 189,
+          "draw": 15,
+          "k": 2,
+          "us": 2000,
+          "native": 0.2589465081691742,
+          "web": 0.25894649327088143
+        },
+        "endSlideM": {
+          "site": 143,
+          "draw": 15,
+          "k": 2,
+          "us": 2000,
+          "native": 0.29001787304878235,
+          "web": 0.29001788790624233
+        },
+        "heightM": {
+          "site": 194,
+          "draw": 24,
+          "k": 2,
+          "us": 2000,
+          "native": -0.3296867311000824,
+          "web": -0.3296867162000921
+        },
+        "roll": {
+          "site": 150,
+          "draw": 37,
+          "k": 2,
+          "us": 2000,
+          "native": -2.898017168045044,
+          "web": -2.898017287187193
+        },
+        "pitch": {
+          "site": 197,
+          "draw": 20,
+          "k": 2,
+          "us": 2000,
+          "native": 1.3814390897750854,
+          "web": 1.381439149313354
+        },
+        "tilt": {
+          "site": 180,
+          "draw": 10,
+          "k": 2,
+          "us": 2000,
+          "native": 2.247939348220825,
+          "web": 2.2479392290204476
+        },
+        "anklePitch": {
+          "site": 271,
+          "draw": 11,
+          "k": 2,
+          "us": 2000,
+          "native": -1.039700984954834,
+          "web": -1.039701033602767
+        },
+        "ankleRoll": {
+          "site": 244,
+          "draw": 30,
+          "k": 2,
+          "us": 2000,
+          "native": -0.5040844082832336,
+          "web": -0.5040844331262816
+        },
+        "triangleM2": {
+          "site": 243,
+          "draw": 34,
+          "k": 2,
+          "us": 2000,
+          "native": 0.006299995351582766,
+          "web": 0.006299995582807659
+        },
+        "peakN": {
+          "site": 194,
+          "draw": 17,
+          "k": 2,
+          "us": 2000,
+          "native": 136408.140625,
+          "web": 136408.1329954966
+        },
+        "peakS": {
+          "site": 148,
+          "draw": 15,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "gap/2000/AnkleUpright": {
+      "trials": 7872,
+      "frames": 2369472,
+      "nativeHeld": 3913,
+      "webHeld": 3913,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 1.64875490205052e-8,
+        "endSlideM": 1.64875490205052e-8,
+        "heightM": 1.4895675248816076e-8,
+        "roll": 9.334023738031671e-8,
+        "pitch": 3.1415341873443315e-7,
+        "tilt": 7.939893038183543e-8,
+        "anklePitch": 2.1728311374452636e-7,
+        "ankleRoll": 2.2959299827984836e-7,
+        "triangleM2": 5.911364115221418e-10,
+        "peakN": 0.0032052277674665675,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 154,
+          "draw": 0,
+          "k": 3,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 200,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.07950459420681,
+          "web": 0.07950457771926098
+        },
+        "endSlideM": {
+          "site": 200,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.07950459420681,
+          "web": 0.07950457771926098
+        },
+        "heightM": {
+          "site": 202,
+          "draw": 30,
+          "k": 3,
+          "us": 2000,
+          "native": -0.3800482749938965,
+          "web": -0.38004828988957173
+        },
+        "roll": {
+          "site": 200,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": -0.0002614166878629476,
+          "web": -0.00026132334762556727
+        },
+        "pitch": {
+          "site": 200,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": -0.000231500860536471,
+          "web": -0.00023118670711773658
+        },
+        "tilt": {
+          "site": 200,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.039058584719896317,
+          "web": 0.0390586641188267
+        },
+        "anklePitch": {
+          "site": 200,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.01708155684173107,
+          "web": 0.017081774124844816
+        },
+        "ankleRoll": {
+          "site": 200,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.03475213423371315,
+          "web": 0.03475236382671143
+        },
+        "triangleM2": {
+          "site": 200,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.0063001359812915325,
+          "web": 0.006300135390155121
+        },
+        "peakN": {
+          "site": 155,
+          "draw": 46,
+          "k": 3,
+          "us": 2000,
+          "native": 80349.2890625,
+          "web": 80349.28585727223
+        },
+        "peakS": {
+          "site": 161,
+          "draw": 15,
+          "k": 3,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "gap/1000/Fixed": {
+      "trials": 7872,
+      "frames": 4731072,
+      "nativeHeld": 2691,
+      "webHeld": 2691,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 6.914138789282376e-9,
+        "slideM": 1.4719389707096298e-8,
+        "endSlideM": 1.4604403519857811e-8,
+        "heightM": 1.4890321697880182e-8,
+        "roll": 1.1918039577452078e-7,
+        "pitch": 5.959975690750241e-8,
+        "tilt": 1.1911795061436692e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3229120797024772e-10,
+        "peakN": 0.007713209342909977,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 197,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0.1509999930858612,
+          "web": 0.151
+        },
+        "slideM": {
+          "site": 242,
+          "draw": 6,
+          "k": 0,
+          "us": 1000,
+          "native": 0.25710880756378174,
+          "web": 0.25710879284439203
+        },
+        "endSlideM": {
+          "site": 206,
+          "draw": 46,
+          "k": 0,
+          "us": 1000,
+          "native": 0.27893951535224915,
+          "web": 0.2789395007478456
+        },
+        "heightM": {
+          "site": 154,
+          "draw": 34,
+          "k": 0,
+          "us": 1000,
+          "native": -0.37783196568489075,
+          "web": -0.37783195079456905
+        },
+        "roll": {
+          "site": 164,
+          "draw": 17,
+          "k": 0,
+          "us": 1000,
+          "native": -3.1343510150909424,
+          "web": -3.1343508959105466
+        },
+        "pitch": {
+          "site": 192,
+          "draw": 4,
+          "k": 0,
+          "us": 1000,
+          "native": 1.1747455596923828,
+          "web": 1.174745500092626
+        },
+        "tilt": {
+          "site": 246,
+          "draw": 22,
+          "k": 0,
+          "us": 1000,
+          "native": 2.073714017868042,
+          "web": 2.0737141369859926
+        },
+        "anklePitch": {
+          "site": 136,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 136,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 184,
+          "draw": 43,
+          "k": 0,
+          "us": 1000,
+          "native": 0.005330586805939674,
+          "web": 0.005330587038230882
+        },
+        "peakN": {
+          "site": 153,
+          "draw": 8,
+          "k": 0,
+          "us": 1000,
+          "native": 151030.828125,
+          "web": 151030.82041179066
+        },
+        "peakS": {
+          "site": 150,
+          "draw": 30,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5809999704360962,
+          "web": 0.581
+        }
+      },
+      "changes": []
+    },
+    "gap/1000/FixedUpright": {
+      "trials": 7872,
+      "frames": 4731072,
+      "nativeHeld": 3136,
+      "webHeld": 3136,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 6.914138789282376e-9,
+        "slideM": 1.2786540826148496e-8,
+        "endSlideM": 1.2786540826148496e-8,
+        "heightM": 1.487363565644273e-8,
+        "roll": 3.7172636635496303e-9,
+        "pitch": 7.377584460011022e-9,
+        "tilt": 1.3349505612048063e-8,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3271589863482767e-10,
+        "peakN": 0.0019285332527942955,
+        "peakS": 2.813339239349233e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 197,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0.1509999930858612,
+          "web": 0.151
+        },
+        "slideM": {
+          "site": 199,
+          "draw": 42,
+          "k": 1,
+          "us": 1000,
+          "native": 0.2863542437553406,
+          "web": 0.28635423096879975
+        },
+        "endSlideM": {
+          "site": 199,
+          "draw": 42,
+          "k": 1,
+          "us": 1000,
+          "native": 0.2863542437553406,
+          "web": 0.28635423096879975
+        },
+        "heightM": {
+          "site": 195,
+          "draw": 31,
+          "k": 1,
+          "us": 1000,
+          "native": -0.3798501193523407,
+          "web": -0.37985010447870504
+        },
+        "roll": {
+          "site": 247,
+          "draw": 25,
+          "k": 1,
+          "us": 1000,
+          "native": -0.06550021469593048,
+          "web": -0.06550021097866682
+        },
+        "pitch": {
+          "site": 159,
+          "draw": 17,
+          "k": 1,
+          "us": 1000,
+          "native": -0.1964922994375229,
+          "web": -0.19649229205993843
+        },
+        "tilt": {
+          "site": 158,
+          "draw": 38,
+          "k": 1,
+          "us": 1000,
+          "native": 0.2534891963005066,
+          "web": 0.2534892096500122
+        },
+        "anklePitch": {
+          "site": 136,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 136,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 212,
+          "draw": 33,
+          "k": 1,
+          "us": 1000,
+          "native": 0.006299997214227915,
+          "web": 0.0062999974469438134
+        },
+        "peakN": {
+          "site": 157,
+          "draw": 38,
+          "k": 1,
+          "us": 1000,
+          "native": 35985.5625,
+          "web": 35985.56442853325
+        },
+        "peakS": {
+          "site": 246,
+          "draw": 6,
+          "k": 1,
+          "us": 1000,
+          "native": 0.5669999718666077,
+          "web": 0.5670000000000001
+        }
+      },
+      "changes": []
+    },
+    "gap/1000/Ankle": {
+      "trials": 7872,
+      "frames": 4731072,
+      "nativeHeld": 98,
+      "webHeld": 98,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 6.914138789282376e-9,
+        "slideM": 2.286240841087306e-8,
+        "endSlideM": 2.286240841087306e-8,
+        "heightM": 1.4896201716574353e-8,
+        "roll": 1.191988951987355e-7,
+        "pitch": 5.9540006036584714e-8,
+        "tilt": 1.1919359810264041e-7,
+        "anklePitch": 3.9423706965635574e-8,
+        "ankleRoll": 2.766893669736703e-8,
+        "triangleM2": 2.3202388361315274e-10,
+        "peakN": 0.003893051529303193,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 197,
+          "draw": 0,
+          "k": 2,
+          "us": 1000,
+          "native": 0.1509999930858612,
+          "web": 0.151
+        },
+        "slideM": {
+          "site": 272,
+          "draw": 42,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5182746052742004,
+          "web": 0.5182746281366089
+        },
+        "endSlideM": {
+          "site": 272,
+          "draw": 42,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5182746052742004,
+          "web": 0.5182746281366089
+        },
+        "heightM": {
+          "site": 200,
+          "draw": 36,
+          "k": 2,
+          "us": 1000,
+          "native": -0.32406556606292725,
+          "web": -0.32406555116672553
+        },
+        "roll": {
+          "site": 147,
+          "draw": 46,
+          "k": 2,
+          "us": 1000,
+          "native": 2.035430431365967,
+          "web": 2.0354303121670716
+        },
+        "pitch": {
+          "site": 140,
+          "draw": 40,
+          "k": 2,
+          "us": 1000,
+          "native": 1.1362360715866089,
+          "web": 1.136236131126615
+        },
+        "tilt": {
+          "site": 150,
+          "draw": 40,
+          "k": 2,
+          "us": 1000,
+          "native": 2.630479335784912,
+          "web": 2.630479216591314
+        },
+        "anklePitch": {
+          "site": 271,
+          "draw": 35,
+          "k": 2,
+          "us": 1000,
+          "native": -1.002584457397461,
+          "web": -1.002584496821168
+        },
+        "ankleRoll": {
+          "site": 189,
+          "draw": 34,
+          "k": 2,
+          "us": 1000,
+          "native": -0.5072118639945984,
+          "web": -0.5072118916635351
+        },
+        "triangleM2": {
+          "site": 196,
+          "draw": 8,
+          "k": 2,
+          "us": 1000,
+          "native": 0.006299999542534351,
+          "web": 0.006299999774558235
+        },
+        "peakN": {
+          "site": 152,
+          "draw": 8,
+          "k": 2,
+          "us": 1000,
+          "native": 82451.75,
+          "web": 82451.74610694847
+        },
+        "peakS": {
+          "site": 152,
+          "draw": 9,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "gap/1000/AnkleUpright": {
+      "trials": 7872,
+      "frames": 4731072,
+      "nativeHeld": 3937,
+      "webHeld": 3937,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 6.914138789282376e-9,
+        "slideM": 1.4693986027936035e-8,
+        "endSlideM": 1.4693986027936035e-8,
+        "heightM": 1.4893217104017253e-8,
+        "roll": 1.4848265617040113e-8,
+        "pitch": 2.970204437957591e-8,
+        "tilt": 7.448192340664406e-9,
+        "anklePitch": 2.6842686962069706e-8,
+        "ankleRoll": 1.4855257468582295e-8,
+        "triangleM2": 2.3276410833494854e-10,
+        "peakN": 0.0038966733700362965,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 197,
+          "draw": 0,
+          "k": 3,
+          "us": 1000,
+          "native": 0.1509999930858612,
+          "web": 0.151
+        },
+        "slideM": {
+          "site": 153,
+          "draw": 42,
+          "k": 3,
+          "us": 1000,
+          "native": 0.32039353251457214,
+          "web": 0.3203935178205861
+        },
+        "endSlideM": {
+          "site": 153,
+          "draw": 42,
+          "k": 3,
+          "us": 1000,
+          "native": 0.32039353251457214,
+          "web": 0.3203935178205861
+        },
+        "heightM": {
+          "site": 287,
+          "draw": 17,
+          "k": 3,
+          "us": 1000,
+          "native": -0.38004404306411743,
+          "web": -0.3800440281709003
+        },
+        "roll": {
+          "site": 248,
+          "draw": 17,
+          "k": 3,
+          "us": 1000,
+          "native": -0.37579187750816345,
+          "web": -0.37579186265989784
+        },
+        "pitch": {
+          "site": 164,
+          "draw": 2,
+          "k": 3,
+          "us": 1000,
+          "native": -0.5212457776069641,
+          "web": -0.5212458073090085
+        },
+        "tilt": {
+          "site": 192,
+          "draw": 15,
+          "k": 3,
+          "us": 1000,
+          "native": 0.1436292827129364,
+          "web": 0.14362927526474406
+        },
+        "anklePitch": {
+          "site": 207,
+          "draw": 5,
+          "k": 3,
+          "us": 1000,
+          "native": -0.7259212732315063,
+          "web": -0.7259213000741933
+        },
+        "ankleRoll": {
+          "site": 167,
+          "draw": 19,
+          "k": 3,
+          "us": 1000,
+          "native": -0.2781960666179657,
+          "web": -0.27819605176270823
+        },
+        "triangleM2": {
+          "site": 242,
+          "draw": 36,
+          "k": 3,
+          "us": 1000,
+          "native": 0.006299999542534351,
+          "web": 0.00629999977529846
+        },
+        "peakN": {
+          "site": 155,
+          "draw": 16,
+          "k": 3,
+          "us": 1000,
+          "native": 77388.8671875,
+          "web": 77388.86329082663
+        },
+        "peakS": {
+          "site": 164,
+          "draw": 32,
+          "k": 3,
+          "us": 1000,
+          "native": 0.5809999704360962,
+          "web": 0.581
+        }
+      },
+      "changes": []
+    },
+    "rail/2000/Fixed": {
+      "trials": 5952,
+      "frames": 1791552,
+      "nativeHeld": 1011,
+      "webHeld": 1011,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 2.8944196928115673e-8,
+        "endSlideM": 2.8944196928115673e-8,
+        "heightM": 1.4881665122423726e-8,
+        "roll": 1.1916536823974866e-7,
+        "pitch": 5.94288667166154e-8,
+        "tilt": 1.191105831743755e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.325692659288503e-10,
+        "peakN": 0.002651953400345519,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 300,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 363,
+          "draw": 29,
+          "k": 0,
+          "us": 2000,
+          "native": 0.512860894203186,
+          "web": 0.512860923147383
+        },
+        "endSlideM": {
+          "site": 363,
+          "draw": 29,
+          "k": 0,
+          "us": 2000,
+          "native": 0.512860894203186,
+          "web": 0.512860923147383
+        },
+        "heightM": {
+          "site": 398,
+          "draw": 37,
+          "k": 0,
+          "us": 2000,
+          "native": -0.2562865912914276,
+          "web": -0.25628660617309273
+        },
+        "roll": {
+          "site": 368,
+          "draw": 10,
+          "k": 0,
+          "us": 2000,
+          "native": 2.860461473464966,
+          "web": 2.860461592630334
+        },
+        "pitch": {
+          "site": 404,
+          "draw": 29,
+          "k": 0,
+          "us": 2000,
+          "native": -1.2479743957519531,
+          "web": -1.2479743363230864
+        },
+        "tilt": {
+          "site": 421,
+          "draw": 9,
+          "k": 0,
+          "us": 2000,
+          "native": 2.7243707180023193,
+          "web": 2.7243708371129025
+        },
+        "anklePitch": {
+          "site": 300,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 300,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 378,
+          "draw": 43,
+          "k": 0,
+          "us": 2000,
+          "native": 0.004041423089802265,
+          "web": 0.004041423322371531
+        },
+        "peakN": {
+          "site": 336,
+          "draw": 38,
+          "k": 0,
+          "us": 2000,
+          "native": 69094.1171875,
+          "web": 69094.1145355466
+        },
+        "peakS": {
+          "site": 362,
+          "draw": 2,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "rail/2000/FixedUpright": {
+      "trials": 5952,
+      "frames": 1791552,
+      "nativeHeld": 1313,
+      "webHeld": 1313,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 1.4814671156493375e-8,
+        "endSlideM": 1.4814671156493375e-8,
+        "heightM": 1.4847162443931694e-8,
+        "roll": 6.631461463291188e-9,
+        "pitch": 1.3054063774387004e-8,
+        "tilt": 1.4125234482076365e-8,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.318386767286018e-10,
+        "peakN": 0.001952462233020924,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 300,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 391,
+          "draw": 10,
+          "k": 1,
+          "us": 2000,
+          "native": 0.2639361619949341,
+          "web": 0.26393617680960524
+        },
+        "endSlideM": {
+          "site": 391,
+          "draw": 10,
+          "k": 1,
+          "us": 2000,
+          "native": 0.2639361619949341,
+          "web": 0.26393617680960524
+        },
+        "heightM": {
+          "site": 357,
+          "draw": 30,
+          "k": 1,
+          "us": 2000,
+          "native": -0.3100019693374634,
+          "web": -0.31000195449030093
+        },
+        "roll": {
+          "site": 307,
+          "draw": 19,
+          "k": 1,
+          "us": 2000,
+          "native": 0.14366964995861053,
+          "web": 0.14366964332714907
+        },
+        "pitch": {
+          "site": 394,
+          "draw": 19,
+          "k": 1,
+          "us": 2000,
+          "native": -0.2606852948665619,
+          "web": -0.26068530792062566
+        },
+        "tilt": {
+          "site": 393,
+          "draw": 38,
+          "k": 1,
+          "us": 2000,
+          "native": 0.28407737612724304,
+          "web": 0.2840773902524775
+        },
+        "anklePitch": {
+          "site": 300,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 300,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 348,
+          "draw": 8,
+          "k": 1,
+          "us": 2000,
+          "native": 0.006051369942724705,
+          "web": 0.0060513701745633815
+        },
+        "peakN": {
+          "site": 337,
+          "draw": 4,
+          "k": 1,
+          "us": 2000,
+          "native": 35220.48828125,
+          "web": 35220.49023371223
+        },
+        "peakS": {
+          "site": 357,
+          "draw": 31,
+          "k": 1,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "rail/2000/Ankle": {
+      "trials": 5952,
+      "frames": 1791552,
+      "nativeHeld": 32,
+      "webHeld": 32,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 2.9758710606841987e-8,
+        "endSlideM": 2.9758710606841987e-8,
+        "heightM": 1.4881350318685094e-8,
+        "roll": 1.1919280762384687e-7,
+        "pitch": 5.9522722306581954e-8,
+        "tilt": 1.1920886988647794e-7,
+        "anklePitch": 2.9764421372036054e-8,
+        "ankleRoll": 1.4892718724901499e-8,
+        "triangleM2": 2.3215184809244338e-10,
+        "peakN": 0.0035414556768955663,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 300,
+          "draw": 0,
+          "k": 2,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 369,
+          "draw": 46,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5796830058097839,
+          "web": 0.5796830355684945
+        },
+        "endSlideM": {
+          "site": 369,
+          "draw": 46,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5796830058097839,
+          "web": 0.5796830355684945
+        },
+        "heightM": {
+          "site": 324,
+          "draw": 46,
+          "k": 2,
+          "us": 2000,
+          "native": -0.35225000977516174,
+          "web": -0.35225002465651206
+        },
+        "roll": {
+          "site": 370,
+          "draw": 18,
+          "k": 2,
+          "us": 2000,
+          "native": -2.7065322399139404,
+          "web": -2.706532359106748
+        },
+        "pitch": {
+          "site": 388,
+          "draw": 30,
+          "k": 2,
+          "us": 2000,
+          "native": 1.4491695165634155,
+          "web": 1.4491694570406932
+        },
+        "tilt": {
+          "site": 345,
+          "draw": 34,
+          "k": 2,
+          "us": 2000,
+          "native": 2.1207053661346436,
+          "web": 2.1207052469257737
+        },
+        "anklePitch": {
+          "site": 349,
+          "draw": 13,
+          "k": 2,
+          "us": 2000,
+          "native": -0.5924475789070129,
+          "web": -0.5924475491425916
+        },
+        "ankleRoll": {
+          "site": 423,
+          "draw": 1,
+          "k": 2,
+          "us": 2000,
+          "native": 0.2747577130794525,
+          "web": 0.27475772797217124
+        },
+        "triangleM2": {
+          "site": 317,
+          "draw": 2,
+          "k": 2,
+          "us": 2000,
+          "native": 0.006030363496392965,
+          "web": 0.006030363728544813
+        },
+        "peakN": {
+          "site": 396,
+          "draw": 19,
+          "k": 2,
+          "us": 2000,
+          "native": 66322.546875,
+          "web": 66322.55041645568
+        },
+        "peakS": {
+          "site": 324,
+          "draw": 27,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "rail/2000/AnkleUpright": {
+      "trials": 5952,
+      "frames": 1791552,
+      "nativeHeld": 1743,
+      "webHeld": 1743,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 1.4886518406864724e-8,
+        "endSlideM": 1.4886518406864724e-8,
+        "heightM": 1.4894165012435678e-8,
+        "roll": 1.4788265889631447e-8,
+        "pitch": 2.9488909314423495e-8,
+        "tilt": 7.389813039271331e-9,
+        "anklePitch": 2.9249979993650754e-8,
+        "ankleRoll": 1.4875950693493678e-8,
+        "triangleM2": 2.3282266913005056e-10,
+        "peakN": 0.0019520498681231402,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 300,
+          "draw": 0,
+          "k": 3,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 367,
+          "draw": 10,
+          "k": 3,
+          "us": 2000,
+          "native": 0.2729049623012543,
+          "web": 0.27290494741473587
+        },
+        "endSlideM": {
+          "site": 367,
+          "draw": 10,
+          "k": 3,
+          "us": 2000,
+          "native": 0.2729049623012543,
+          "web": 0.27290494741473587
+        },
+        "heightM": {
+          "site": 402,
+          "draw": 34,
+          "k": 3,
+          "us": 2000,
+          "native": -0.3762747049331665,
+          "web": -0.3762746900390015
+        },
+        "roll": {
+          "site": 321,
+          "draw": 3,
+          "k": 3,
+          "us": 2000,
+          "native": -0.3389800190925598,
+          "web": -0.3389800043042939
+        },
+        "pitch": {
+          "site": 336,
+          "draw": 20,
+          "k": 3,
+          "us": 2000,
+          "native": -0.5239446759223938,
+          "web": -0.5239447054113031
+        },
+        "tilt": {
+          "site": 398,
+          "draw": 38,
+          "k": 3,
+          "us": 2000,
+          "native": 0.14308275282382965,
+          "web": 0.1430827602136427
+        },
+        "anklePitch": {
+          "site": 362,
+          "draw": 42,
+          "k": 3,
+          "us": 2000,
+          "native": -0.5356932878494263,
+          "web": -0.5356933170994063
+        },
+        "ankleRoll": {
+          "site": 340,
+          "draw": 21,
+          "k": 3,
+          "us": 2000,
+          "native": 0.25779131054878235,
+          "web": 0.25779129567283166
+        },
+        "triangleM2": {
+          "site": 317,
+          "draw": 32,
+          "k": 3,
+          "us": 2000,
+          "native": 0.0060297343879938126,
+          "web": 0.006029734620816482
+        },
+        "peakN": {
+          "site": 336,
+          "draw": 13,
+          "k": 3,
+          "us": 2000,
+          "native": 41692.22265625,
+          "web": 41692.22460829987
+        },
+        "peakS": {
+          "site": 309,
+          "draw": 19,
+          "k": 3,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "rail/1000/Fixed": {
+      "trials": 5952,
+      "frames": 3577152,
+      "nativeHeld": 1051,
+      "webHeld": 1051,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 4.768371586472142e-9,
+        "slideM": 2.9756333064234752e-8,
+        "endSlideM": 2.9711410998167764e-8,
+        "heightM": 1.489395140552574e-8,
+        "roll": 1.1920751274985264e-7,
+        "pitch": 5.954767345883738e-8,
+        "tilt": 1.1919488329681371e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.326089026255529e-10,
+        "peakN": 0.0019514612140483223,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 300,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0.2549999952316284,
+          "web": 0.255
+        },
+        "slideM": {
+          "site": 364,
+          "draw": 31,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5081338286399841,
+          "web": 0.5081337988836511
+        },
+        "endSlideM": {
+          "site": 367,
+          "draw": 19,
+          "k": 0,
+          "us": 1000,
+          "native": 0.51488196849823,
+          "web": 0.514881938786819
+        },
+        "heightM": {
+          "site": 395,
+          "draw": 8,
+          "k": 0,
+          "us": 1000,
+          "native": -0.367973655462265,
+          "web": -0.3679736703562164
+        },
+        "roll": {
+          "site": 369,
+          "draw": 40,
+          "k": 0,
+          "us": 1000,
+          "native": 2.8425111770629883,
+          "web": 2.8425110578554755
+        },
+        "pitch": {
+          "site": 398,
+          "draw": 5,
+          "k": 0,
+          "us": 1000,
+          "native": -1.0555731058120728,
+          "web": -1.0555730462643993
+        },
+        "tilt": {
+          "site": 366,
+          "draw": 11,
+          "k": 0,
+          "us": 1000,
+          "native": 2.4495697021484375,
+          "web": 2.449569582953554
+        },
+        "anklePitch": {
+          "site": 300,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 300,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 377,
+          "draw": 47,
+          "k": 0,
+          "us": 1000,
+          "native": 0.004041469190269709,
+          "web": 0.004041469422878611
+        },
+        "peakN": {
+          "site": 361,
+          "draw": 19,
+          "k": 0,
+          "us": 1000,
+          "native": 49308.87109375,
+          "web": 49308.869142288786
+        },
+        "peakS": {
+          "site": 334,
+          "draw": 17,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "rail/1000/FixedUpright": {
+      "trials": 5952,
+      "frames": 3577152,
+      "nativeHeld": 1417,
+      "webHeld": 1417,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 4.768371586472142e-9,
+        "slideM": 1.4764292233238052e-8,
+        "endSlideM": 1.4764292233238052e-8,
+        "heightM": 1.4899552536196126e-8,
+        "roll": 3.715258184433523e-9,
+        "pitch": 1.07319269027073e-8,
+        "tilt": 1.4669205572470645e-8,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3269459623054267e-10,
+        "peakN": 0.0019514612140483223,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 300,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0.2549999952316284,
+          "web": 0.255
+        },
+        "slideM": {
+          "site": 362,
+          "draw": 10,
+          "k": 1,
+          "us": 1000,
+          "native": 0.26389166712760925,
+          "web": 0.263891652363317
+        },
+        "endSlideM": {
+          "site": 362,
+          "draw": 10,
+          "k": 1,
+          "us": 1000,
+          "native": 0.26389166712760925,
+          "web": 0.263891652363317
+        },
+        "heightM": {
+          "site": 335,
+          "draw": 29,
+          "k": 1,
+          "us": 1000,
+          "native": -0.3752463757991791,
+          "web": -0.37524636089962654
+        },
+        "roll": {
+          "site": 369,
+          "draw": 19,
+          "k": 1,
+          "us": 1000,
+          "native": 0.089194655418396,
+          "web": 0.08919465913365418
+        },
+        "pitch": {
+          "site": 363,
+          "draw": 19,
+          "k": 1,
+          "us": 1000,
+          "native": -0.2634721100330353,
+          "web": -0.2634720993011084
+        },
+        "tilt": {
+          "site": 363,
+          "draw": 38,
+          "k": 1,
+          "us": 1000,
+          "native": 0.29212144017219543,
+          "web": 0.29212142550298986
+        },
+        "anklePitch": {
+          "site": 300,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 300,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 376,
+          "draw": 43,
+          "k": 1,
+          "us": 1000,
+          "native": 0.004041795618832111,
+          "web": 0.004041795851526708
+        },
+        "peakN": {
+          "site": 360,
+          "draw": 19,
+          "k": 1,
+          "us": 1000,
+          "native": 49308.87109375,
+          "web": 49308.869142288786
+        },
+        "peakS": {
+          "site": 389,
+          "draw": 25,
+          "k": 1,
+          "us": 1000,
+          "native": 0.5809999704360962,
+          "web": 0.581
+        }
+      },
+      "changes": []
+    },
+    "rail/1000/Ankle": {
+      "trials": 5952,
+      "frames": 3577152,
+      "nativeHeld": 35,
+      "webHeld": 35,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 4.768371586472142e-9,
+        "slideM": 2.9602779783033384e-8,
+        "endSlideM": 2.9330295525653582e-8,
+        "heightM": 1.4891282484885693e-8,
+        "roll": 1.191674892098149e-7,
+        "pitch": 5.9548692199484776e-8,
+        "tilt": 1.1915714059895777e-7,
+        "anklePitch": 2.9767077469600167e-8,
+        "ankleRoll": 1.9171052745292627e-8,
+        "triangleM2": 2.3266566191032512e-10,
+        "peakN": 0.0019495162123348564,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 300,
+          "draw": 0,
+          "k": 2,
+          "us": 1000,
+          "native": 0.2549999952316284,
+          "web": 0.255
+        },
+        "slideM": {
+          "site": 396,
+          "draw": 38,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5175686478614807,
+          "web": 0.5175686182587009
+        },
+        "endSlideM": {
+          "site": 366,
+          "draw": 6,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5548098683357239,
+          "web": 0.5548098976660194
+        },
+        "heightM": {
+          "site": 336,
+          "draw": 34,
+          "k": 2,
+          "us": 1000,
+          "native": -0.3737705945968628,
+          "web": -0.3737705797055803
+        },
+        "roll": {
+          "site": 400,
+          "draw": 20,
+          "k": 2,
+          "us": 1000,
+          "native": 2.914141893386841,
+          "web": 2.9141417742193516
+        },
+        "pitch": {
+          "site": 418,
+          "draw": 7,
+          "k": 2,
+          "us": 1000,
+          "native": 1.4627091884613037,
+          "web": 1.4627091289126115
+        },
+        "tilt": {
+          "site": 390,
+          "draw": 35,
+          "k": 2,
+          "us": 1000,
+          "native": 2.8782031536102295,
+          "web": 2.87820327276737
+        },
+        "anklePitch": {
+          "site": 342,
+          "draw": 37,
+          "k": 2,
+          "us": 1000,
+          "native": -0.5155062079429626,
+          "web": -0.5155062377100401
+        },
+        "ankleRoll": {
+          "site": 321,
+          "draw": 13,
+          "k": 2,
+          "us": 1000,
+          "native": -0.6346571445465088,
+          "web": -0.6346571637175615
+        },
+        "triangleM2": {
+          "site": 332,
+          "draw": 30,
+          "k": 2,
+          "us": 1000,
+          "native": 0.006299981847405434,
+          "web": 0.0062999820800710956
+        },
+        "peakN": {
+          "site": 324,
+          "draw": 8,
+          "k": 2,
+          "us": 1000,
+          "native": 50467.30078125,
+          "web": 50467.30273076621
+        },
+        "peakS": {
+          "site": 306,
+          "draw": 24,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "rail/1000/AnkleUpright": {
+      "trials": 5952,
+      "frames": 3577152,
+      "nativeHeld": 1771,
+      "webHeld": 1771,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 4.768371586472142e-9,
+        "slideM": 1.4898157651987987e-8,
+        "endSlideM": 1.4898157651987987e-8,
+        "heightM": 1.4894437350143619e-8,
+        "roll": 1.4802029268956574e-8,
+        "pitch": 2.9136225876413846e-8,
+        "tilt": 7.380069805273948e-9,
+        "anklePitch": 2.9712740712284358e-8,
+        "ankleRoll": 1.484997469436422e-8,
+        "triangleM2": 2.3280768111921812e-10,
+        "peakN": 0.00194949732394889,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 300,
+          "draw": 0,
+          "k": 3,
+          "us": 1000,
+          "native": 0.2549999952316284,
+          "web": 0.255
+        },
+        "slideM": {
+          "site": 400,
+          "draw": 38,
+          "k": 3,
+          "us": 1000,
+          "native": 0.2921183109283447,
+          "web": 0.2921183258265024
+        },
+        "endSlideM": {
+          "site": 400,
+          "draw": 38,
+          "k": 3,
+          "us": 1000,
+          "native": 0.2921183109283447,
+          "web": 0.2921183258265024
+        },
+        "heightM": {
+          "site": 402,
+          "draw": 12,
+          "k": 3,
+          "us": 1000,
+          "native": -0.3849751651287079,
+          "web": -0.38497515023427054
+        },
+        "roll": {
+          "site": 308,
+          "draw": 35,
+          "k": 3,
+          "us": 1000,
+          "native": 0.30638834834098816,
+          "web": 0.3063883335389589
+        },
+        "pitch": {
+          "site": 401,
+          "draw": 35,
+          "k": 3,
+          "us": 1000,
+          "native": -0.6839286684989929,
+          "web": -0.6839286976352188
+        },
+        "tilt": {
+          "site": 367,
+          "draw": 38,
+          "k": 3,
+          "us": 1000,
+          "native": 0.15233179926872253,
+          "web": 0.15233179188865273
+        },
+        "anklePitch": {
+          "site": 372,
+          "draw": 7,
+          "k": 3,
+          "us": 1000,
+          "native": -0.5440791249275208,
+          "web": -0.54407909521478
+        },
+        "ankleRoll": {
+          "site": 356,
+          "draw": 35,
+          "k": 3,
+          "us": 1000,
+          "native": -0.265548437833786,
+          "web": -0.2655484526837607
+        },
+        "triangleM2": {
+          "site": 421,
+          "draw": 47,
+          "k": 3,
+          "us": 1000,
+          "native": 0.006299999076873064,
+          "web": 0.006299999309680745
+        },
+        "peakN": {
+          "site": 371,
+          "draw": 1,
+          "k": 3,
+          "us": 1000,
+          "native": 34667.7890625,
+          "web": 34667.787113002676
+        },
+        "peakS": {
+          "site": 322,
+          "draw": 24,
+          "k": 3,
+          "us": 1000,
+          "native": 0.5809999704360962,
+          "web": 0.581
+        }
+      },
+      "changes": []
+    },
+    "island/2000/Fixed": {
+      "trials": 48960,
+      "frames": 14736960,
+      "nativeHeld": 6791,
+      "webHeld": 6791,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 2.9763771891566648e-8,
+        "endSlideM": 2.9763771891566648e-8,
+        "heightM": 1.4899436628912355e-8,
+        "roll": 1.1920705178525282e-7,
+        "pitch": 5.9603137980701604e-8,
+        "tilt": 1.1920207132476435e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3281239609762583e-10,
+        "peakN": 0.0030749455327168107,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 424,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 1037,
+          "draw": 19,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5530024170875549,
+          "web": 0.5530024468513268
+        },
+        "endSlideM": {
+          "site": 1037,
+          "draw": 19,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5530024170875549,
+          "web": 0.5530024468513268
+        },
+        "heightM": {
+          "site": 1200,
+          "draw": 18,
+          "k": 0,
+          "us": 2000,
+          "native": -0.36778193712234497,
+          "web": -0.36778192222290834
+        },
+        "roll": {
+          "site": 1414,
+          "draw": 21,
+          "k": 0,
+          "us": 2000,
+          "native": -3.048943519592285,
+          "web": -3.048943638799337
+        },
+        "pitch": {
+          "site": 565,
+          "draw": 22,
+          "k": 0,
+          "us": 2000,
+          "native": -1.465362548828125,
+          "web": -1.465362608431263
+        },
+        "tilt": {
+          "site": 493,
+          "draw": 23,
+          "k": 0,
+          "us": 2000,
+          "native": 3.0854110717773438,
+          "web": 3.0854109525752724
+        },
+        "anklePitch": {
+          "site": 424,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 424,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 788,
+          "draw": 24,
+          "k": 0,
+          "us": 2000,
+          "native": 0.006299999542534351,
+          "web": 0.0062999997753467474
+        },
+        "peakN": {
+          "site": 916,
+          "draw": 43,
+          "k": 0,
+          "us": 2000,
+          "native": 65827.3046875,
+          "web": 65827.30161255447
+        },
+        "peakS": {
+          "site": 458,
+          "draw": 13,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "island/2000/FixedUpright": {
+      "trials": 48960,
+      "frames": 14736960,
+      "nativeHeld": 10300,
+      "webHeld": 10300,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 1.489871459536829e-8,
+        "endSlideM": 1.489871459536829e-8,
+        "heightM": 1.4887050592271578e-8,
+        "roll": 6.872229674215191e-9,
+        "pitch": 1.4613780519034947e-8,
+        "tilt": 1.4844961593318828e-8,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3274699962466672e-10,
+        "peakN": 0.0019513407532940619,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 424,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 1432,
+          "draw": 10,
+          "k": 1,
+          "us": 2000,
+          "native": 0.26610496640205383,
+          "web": 0.26610498130076843
+        },
+        "endSlideM": {
+          "site": 1432,
+          "draw": 10,
+          "k": 1,
+          "us": 2000,
+          "native": 0.26610496640205383,
+          "web": 0.26610498130076843
+        },
+        "heightM": {
+          "site": 958,
+          "draw": 29,
+          "k": 1,
+          "us": 2000,
+          "native": -0.26053181290626526,
+          "web": -0.26053182779331585
+        },
+        "roll": {
+          "site": 463,
+          "draw": 46,
+          "k": 1,
+          "us": 2000,
+          "native": 0.13124780356884003,
+          "web": 0.13124779669661035
+        },
+        "pitch": {
+          "site": 688,
+          "draw": 38,
+          "k": 1,
+          "us": 2000,
+          "native": -0.2720284163951874,
+          "web": -0.2720284310089679
+        },
+        "tilt": {
+          "site": 945,
+          "draw": 38,
+          "k": 1,
+          "us": 2000,
+          "native": 0.2606371343135834,
+          "web": 0.26063714915854497
+        },
+        "anklePitch": {
+          "site": 424,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 424,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 754,
+          "draw": 23,
+          "k": 1,
+          "us": 2000,
+          "native": 0.005717194173485041,
+          "web": 0.005717193940738041
+        },
+        "peakN": {
+          "site": 1053,
+          "draw": 46,
+          "k": 1,
+          "us": 2000,
+          "native": 41301.421875,
+          "web": 41301.41992365925
+        },
+        "peakS": {
+          "site": 688,
+          "draw": 25,
+          "k": 1,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "island/2000/Ankle": {
+      "trials": 48960,
+      "frames": 14736960,
+      "nativeHeld": 307,
+      "webHeld": 307,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 2.9798760792232315e-8,
+        "endSlideM": 2.9775183985059073e-8,
+        "heightM": 1.489784623442958e-8,
+        "roll": 1.8542553140588752e-7,
+        "pitch": 5.9585884004675904e-8,
+        "tilt": 1.284220762509669e-7,
+        "anklePitch": 2.9797342815385264e-8,
+        "ankleRoll": 4.923382806998333e-8,
+        "triangleM2": 2.327963785284104e-10,
+        "peakN": 0.0038729711232008412,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 424,
+          "draw": 0,
+          "k": 2,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 833,
+          "draw": 23,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5055602192878723,
+          "web": 0.5055601894891115
+        },
+        "endSlideM": {
+          "site": 477,
+          "draw": 19,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5271745920181274,
+          "web": 0.5271745622429435
+        },
+        "heightM": {
+          "site": 1196,
+          "draw": 12,
+          "k": 2,
+          "us": 2000,
+          "native": -0.3601234555244446,
+          "web": -0.36012344062659835
+        },
+        "roll": {
+          "site": 514,
+          "draw": 36,
+          "k": 2,
+          "us": 2000,
+          "native": 0.004980255383998156,
+          "web": 0.0049804408095295615
+        },
+        "pitch": {
+          "site": 1250,
+          "draw": 31,
+          "k": 2,
+          "us": 2000,
+          "native": -1.0765531063079834,
+          "web": -1.0765530467220994
+        },
+        "tilt": {
+          "site": 514,
+          "draw": 36,
+          "k": 2,
+          "us": 2000,
+          "native": 0.29419293999671936,
+          "web": 0.2941930684187956
+        },
+        "anklePitch": {
+          "site": 954,
+          "draw": 43,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5062938332557678,
+          "web": 0.506293803458425
+        },
+        "ankleRoll": {
+          "site": 514,
+          "draw": 36,
+          "k": 2,
+          "us": 2000,
+          "native": -0.27090105414390564,
+          "web": -0.27090100491007757
+        },
+        "triangleM2": {
+          "site": 576,
+          "draw": 3,
+          "k": 2,
+          "us": 2000,
+          "native": 0.0062996516935527325,
+          "web": 0.006299651926349111
+        },
+        "peakN": {
+          "site": 1196,
+          "draw": 19,
+          "k": 2,
+          "us": 2000,
+          "native": 68126.8671875,
+          "web": 68126.86331452888
+        },
+        "peakS": {
+          "site": 458,
+          "draw": 14,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "island/2000/AnkleUpright": {
+      "trials": 48960,
+      "frames": 14736960,
+      "nativeHeld": 12538,
+      "webHeld": 12538,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 1.4899890155017914e-8,
+        "endSlideM": 9.122463212336406e-8,
+        "heightM": 1.4901116784926671e-8,
+        "roll": 4.400334894794078e-7,
+        "pitch": 1.4803349852984989e-7,
+        "tilt": 8.052909979822109e-8,
+        "anklePitch": 4.803246361744645e-7,
+        "ankleRoll": 4.073821396333166e-7,
+        "triangleM2": 2.3282822544934412e-10,
+        "peakN": 0.001951975624251645,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 424,
+          "draw": 0,
+          "k": 3,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 720,
+          "draw": 19,
+          "k": 3,
+          "us": 2000,
+          "native": 0.35358384251594543,
+          "web": 0.3535838276160553
+        },
+        "endSlideM": {
+          "site": 633,
+          "draw": 21,
+          "k": 3,
+          "us": 2000,
+          "native": 0.0008861462119966745,
+          "web": 0.0008862374366287979
+        },
+        "heightM": {
+          "site": 978,
+          "draw": 40,
+          "k": 3,
+          "us": 2000,
+          "native": -0.37565746903419495,
+          "web": -0.37565745413307816
+        },
+        "roll": {
+          "site": 633,
+          "draw": 21,
+          "k": 3,
+          "us": 2000,
+          "native": -0.3066762685775757,
+          "web": -0.30667670861106516
+        },
+        "pitch": {
+          "site": 633,
+          "draw": 21,
+          "k": 3,
+          "us": 2000,
+          "native": -0.0018072925740852952,
+          "web": -0.001807440607583825
+        },
+        "tilt": {
+          "site": 633,
+          "draw": 21,
+          "k": 3,
+          "us": 2000,
+          "native": 0.04378120228648186,
+          "web": 0.043781282815581656
+        },
+        "anklePitch": {
+          "site": 633,
+          "draw": 21,
+          "k": 3,
+          "us": 2000,
+          "native": -0.00823914259672165,
+          "web": -0.008239622921357824
+        },
+        "ankleRoll": {
+          "site": 633,
+          "draw": 21,
+          "k": 3,
+          "us": 2000,
+          "native": -0.26336947083473206,
+          "web": -0.2633698782168717
+        },
+        "triangleM2": {
+          "site": 867,
+          "draw": 6,
+          "k": 3,
+          "us": 2000,
+          "native": 0.006300000008195639,
+          "web": 0.006299999775367413
+        },
+        "peakN": {
+          "site": 964,
+          "draw": 43,
+          "k": 3,
+          "us": 2000,
+          "native": 45206.8046875,
+          "web": 45206.802735524376
+        },
+        "peakS": {
+          "site": 461,
+          "draw": 23,
+          "k": 3,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "island/1000/Fixed": {
+      "trials": 48960,
+      "frames": 29424960,
+      "nativeHeld": 6766,
+      "webHeld": 6766,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 4.768371586472142e-9,
+        "slideM": 2.979491930954481e-8,
+        "endSlideM": 2.975190827037011e-8,
+        "heightM": 1.4900888911650867e-8,
+        "roll": 1.1920908482565551e-7,
+        "pitch": 5.9576207078748666e-8,
+        "tilt": 1.1918716191772205e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3283001394924785e-10,
+        "peakN": 0.0019518453336786479,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 424,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0.2549999952316284,
+          "web": 0.255
+        },
+        "slideM": {
+          "site": 961,
+          "draw": 26,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5401856303215027,
+          "web": 0.5401856005265834
+        },
+        "endSlideM": {
+          "site": 956,
+          "draw": 26,
+          "k": 0,
+          "us": 1000,
+          "native": 0.535713791847229,
+          "web": 0.5357137620953207
+        },
+        "heightM": {
+          "site": 1148,
+          "draw": 33,
+          "k": 0,
+          "us": 1000,
+          "native": -0.2948261499404907,
+          "web": -0.2948261350396018
+        },
+        "roll": {
+          "site": 1191,
+          "draw": 6,
+          "k": 0,
+          "us": 1000,
+          "native": 3.1328556537628174,
+          "web": 3.1328555345537326
+        },
+        "pitch": {
+          "site": 610,
+          "draw": 25,
+          "k": 0,
+          "us": 1000,
+          "native": 1.3014841079711914,
+          "web": 1.3014841675473985
+        },
+        "tilt": {
+          "site": 1154,
+          "draw": 21,
+          "k": 0,
+          "us": 1000,
+          "native": 3.0330874919891357,
+          "web": 3.0330876111762977
+        },
+        "anklePitch": {
+          "site": 424,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 424,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 1030,
+          "draw": 8,
+          "k": 0,
+          "us": 1000,
+          "native": 0.005455194041132927,
+          "web": 0.005455194273962941
+        },
+        "peakN": {
+          "site": 1002,
+          "draw": 12,
+          "k": 0,
+          "us": 1000,
+          "native": 36085.125,
+          "web": 36085.126951845334
+        },
+        "peakS": {
+          "site": 458,
+          "draw": 30,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "island/1000/FixedUpright": {
+      "trials": 48960,
+      "frames": 29424960,
+      "nativeHeld": 10417,
+      "webHeld": 10417,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 4.768371586472142e-9,
+        "slideM": 1.4776761425583373e-8,
+        "endSlideM": 1.4776761425583373e-8,
+        "heightM": 1.490005224757951e-8,
+        "roll": 7.422969017234493e-9,
+        "pitch": 1.486364031855203e-8,
+        "tilt": 1.4361963007747391e-8,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3281925085744115e-10,
+        "peakN": 0.001951461352291517,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 424,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0.2549999952316284,
+          "web": 0.255
+        },
+        "slideM": {
+          "site": 1430,
+          "draw": 46,
+          "k": 1,
+          "us": 1000,
+          "native": 0.260761022567749,
+          "web": 0.2607610077909876
+        },
+        "endSlideM": {
+          "site": 1430,
+          "draw": 46,
+          "k": 1,
+          "us": 1000,
+          "native": 0.260761022567749,
+          "web": 0.2607610077909876
+        },
+        "heightM": {
+          "site": 727,
+          "draw": 11,
+          "k": 1,
+          "us": 1000,
+          "native": -0.38003677129745483,
+          "web": -0.3800367563974026
+        },
+        "roll": {
+          "site": 1262,
+          "draw": 46,
+          "k": 1,
+          "us": 1000,
+          "native": 0.15753252804279327,
+          "web": 0.1575325354657623
+        },
+        "pitch": {
+          "site": 945,
+          "draw": 38,
+          "k": 1,
+          "us": 1000,
+          "native": -0.2601362466812134,
+          "web": -0.2601362615448537
+        },
+        "tilt": {
+          "site": 686,
+          "draw": 38,
+          "k": 1,
+          "us": 1000,
+          "native": 0.2573242485523224,
+          "web": 0.2573242341903594
+        },
+        "anklePitch": {
+          "site": 424,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 424,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 514,
+          "draw": 40,
+          "k": 1,
+          "us": 1000,
+          "native": 0.004384592641144991,
+          "web": 0.00438459240832574
+        },
+        "peakN": {
+          "site": 884,
+          "draw": 19,
+          "k": 1,
+          "us": 1000,
+          "native": 49308.87109375,
+          "web": 49308.86914228865
+        },
+        "peakS": {
+          "site": 704,
+          "draw": 25,
+          "k": 1,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "island/1000/Ankle": {
+      "trials": 48960,
+      "frames": 29424960,
+      "nativeHeld": 311,
+      "webHeld": 311,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 4.768371586472142e-9,
+        "slideM": 2.9777096011152082e-8,
+        "endSlideM": 2.9777096011152082e-8,
+        "heightM": 1.4900228773040425e-8,
+        "roll": 1.1920485043503959e-7,
+        "pitch": 5.9604257973688846e-8,
+        "tilt": 1.1920797016173879e-7,
+        "anklePitch": 2.9782672994471682e-8,
+        "ankleRoll": 2.823128930629082e-8,
+        "triangleM2": 2.3282895490056577e-10,
+        "peakN": 0.0036262240464566275,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 424,
+          "draw": 0,
+          "k": 2,
+          "us": 1000,
+          "native": 0.2549999952316284,
+          "web": 0.255
+        },
+        "slideM": {
+          "site": 1213,
+          "draw": 29,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5766542553901672,
+          "web": 0.5766542851672632
+        },
+        "endSlideM": {
+          "site": 1213,
+          "draw": 29,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5766542553901672,
+          "web": 0.5766542851672632
+        },
+        "heightM": {
+          "site": 850,
+          "draw": 46,
+          "k": 2,
+          "us": 1000,
+          "native": -0.3561767041683197,
+          "web": -0.3561767190685485
+        },
+        "roll": {
+          "site": 1196,
+          "draw": 34,
+          "k": 2,
+          "us": 1000,
+          "native": -3.140752077102661,
+          "web": -3.1407519578978107
+        },
+        "pitch": {
+          "site": 1056,
+          "draw": 26,
+          "k": 2,
+          "us": 1000,
+          "native": -1.0360229015350342,
+          "web": -1.0360228419307762
+        },
+        "tilt": {
+          "site": 1088,
+          "draw": 21,
+          "k": 2,
+          "us": 1000,
+          "native": 2.3980860710144043,
+          "web": 2.398085951806434
+        },
+        "anklePitch": {
+          "site": 515,
+          "draw": 21,
+          "k": 2,
+          "us": 1000,
+          "native": -0.7777543067932129,
+          "web": -0.7777543365758859
+        },
+        "ankleRoll": {
+          "site": 1378,
+          "draw": 18,
+          "k": 2,
+          "us": 1000,
+          "native": -0.5106725096702576,
+          "web": -0.5106724814389683
+        },
+        "triangleM2": {
+          "site": 882,
+          "draw": 45,
+          "k": 2,
+          "us": 1000,
+          "native": 0.006291652098298073,
+          "web": 0.006291651865469118
+        },
+        "peakN": {
+          "site": 1037,
+          "draw": 13,
+          "k": 2,
+          "us": 1000,
+          "native": 67031.8046875,
+          "web": 67031.80106127595
+        },
+        "peakS": {
+          "site": 458,
+          "draw": 14,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "island/1000/AnkleUpright": {
+      "trials": 48960,
+      "frames": 29424960,
+      "nativeHeld": 12742,
+      "webHeld": 12742,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 4.768371586472142e-9,
+        "slideM": 1.4890553678981178e-8,
+        "endSlideM": 1.4890553678981178e-8,
+        "heightM": 1.4899981415350538e-8,
+        "roll": 1.4900907230330773e-8,
+        "pitch": 2.974626911456113e-8,
+        "tilt": 7.4331002464234075e-9,
+        "anklePitch": 2.9796483502764204e-8,
+        "ankleRoll": 1.4885116417229227e-8,
+        "triangleM2": 2.32828450963396e-10,
+        "peakN": 0.0019521825306583196,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 424,
+          "draw": 0,
+          "k": 3,
+          "us": 1000,
+          "native": 0.2549999952316284,
+          "web": 0.255
+        },
+        "slideM": {
+          "site": 593,
+          "draw": 19,
+          "k": 3,
+          "us": 1000,
+          "native": 0.28104785084724426,
+          "web": 0.2810478359566906
+        },
+        "endSlideM": {
+          "site": 593,
+          "draw": 19,
+          "k": 3,
+          "us": 1000,
+          "native": 0.28104785084724426,
+          "web": 0.2810478359566906
+        },
+        "heightM": {
+          "site": 630,
+          "draw": 28,
+          "k": 3,
+          "us": 1000,
+          "native": -0.38004428148269653,
+          "web": -0.3800442665827151
+        },
+        "roll": {
+          "site": 613,
+          "draw": 44,
+          "k": 3,
+          "us": 1000,
+          "native": -0.2680048942565918,
+          "web": -0.26800487935568457
+        },
+        "pitch": {
+          "site": 1251,
+          "draw": 30,
+          "k": 3,
+          "us": 1000,
+          "native": -0.5986406803131104,
+          "web": -0.5986407100593795
+        },
+        "tilt": {
+          "site": 848,
+          "draw": 38,
+          "k": 3,
+          "us": 1000,
+          "native": 0.14978061616420746,
+          "web": 0.1497806087311072
+        },
+        "anklePitch": {
+          "site": 524,
+          "draw": 8,
+          "k": 3,
+          "us": 1000,
+          "native": 0.5313577651977539,
+          "web": 0.5313577949942374
+        },
+        "ankleRoll": {
+          "site": 994,
+          "draw": 8,
+          "k": 3,
+          "us": 1000,
+          "native": 0.26189374923706055,
+          "web": 0.26189376412217696
+        },
+        "triangleM2": {
+          "site": 827,
+          "draw": 30,
+          "k": 3,
+          "us": 1000,
+          "native": 0.004077774006873369,
+          "web": 0.00407777423970182
+        },
+        "peakN": {
+          "site": 1209,
+          "draw": 43,
+          "k": 3,
+          "us": 1000,
+          "native": 40788.515625,
+          "web": 40788.51757718253
+        },
+        "peakS": {
+          "site": 459,
+          "draw": 3,
+          "k": 3,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "tiles/2000/Fixed": {
+      "trials": 54720,
+      "frames": 16470720,
+      "nativeHeld": 19565,
+      "webHeld": 19565,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 2.9783026489482722e-8,
+        "endSlideM": 2.9783026489482722e-8,
+        "heightM": 1.4900931544215013e-8,
+        "roll": 1.1920881215488066e-7,
+        "pitch": 5.956394044659419e-8,
+        "tilt": 1.1920291731470911e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.328077557123276e-10,
+        "peakN": 0.005142509820871055,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 1456,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 2246,
+          "draw": 42,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5108211040496826,
+          "web": 0.5108211338327091
+        },
+        "endSlideM": {
+          "site": 2246,
+          "draw": 42,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5108211040496826,
+          "web": 0.5108211338327091
+        },
+        "heightM": {
+          "site": 2226,
+          "draw": 11,
+          "k": 0,
+          "us": 2000,
+          "native": -0.2939067482948303,
+          "web": -0.2939067333938988
+        },
+        "roll": {
+          "site": 2001,
+          "draw": 31,
+          "k": 0,
+          "us": 2000,
+          "native": 2.1810083389282227,
+          "web": 2.181008458137035
+        },
+        "pitch": {
+          "site": 1684,
+          "draw": 36,
+          "k": 0,
+          "us": 2000,
+          "native": -1.441657543182373,
+          "web": -1.4416574836184326
+        },
+        "tilt": {
+          "site": 2533,
+          "draw": 43,
+          "k": 0,
+          "us": 2000,
+          "native": 2.467939853668213,
+          "web": 2.4679397344652956
+        },
+        "anklePitch": {
+          "site": 1444,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 1444,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 1865,
+          "draw": 29,
+          "k": 0,
+          "us": 2000,
+          "native": 0.005392236169427633,
+          "web": 0.005392235936619878
+        },
+        "peakN": {
+          "site": 1763,
+          "draw": 8,
+          "k": 0,
+          "us": 2000,
+          "native": 135609.21875,
+          "web": 135609.22389250982
+        },
+        "peakS": {
+          "site": 1608,
+          "draw": 32,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "tiles/2000/FixedUpright": {
+      "trials": 54720,
+      "frames": 16470720,
+      "nativeHeld": 23136,
+      "webHeld": 23136,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 1.4468108044951578e-8,
+        "endSlideM": 1.4468108044951578e-8,
+        "heightM": 1.4896231970151774e-8,
+        "roll": 7.4198440169759294e-9,
+        "pitch": 1.4035867579309524e-8,
+        "tilt": 1.487964096380523e-8,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.32830202166745e-10,
+        "peakN": 0.0026292062393622473,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 1456,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 2264,
+          "draw": 46,
+          "k": 1,
+          "us": 2000,
+          "native": 0.2567217946052551,
+          "web": 0.25672180907336317
+        },
+        "endSlideM": {
+          "site": 2264,
+          "draw": 46,
+          "k": 1,
+          "us": 2000,
+          "native": 0.2567217946052551,
+          "web": 0.25672180907336317
+        },
+        "heightM": {
+          "site": 2287,
+          "draw": 47,
+          "k": 1,
+          "us": 2000,
+          "native": -0.3800390958786011,
+          "web": -0.3800390809823691
+        },
+        "roll": {
+          "site": 1838,
+          "draw": 46,
+          "k": 1,
+          "us": 2000,
+          "native": 0.16924850642681122,
+          "web": 0.1692484990069672
+        },
+        "pitch": {
+          "site": 2331,
+          "draw": 38,
+          "k": 1,
+          "us": 2000,
+          "native": -0.26495587825775146,
+          "web": -0.2649558642218839
+        },
+        "tilt": {
+          "site": 2066,
+          "draw": 38,
+          "k": 1,
+          "us": 2000,
+          "native": 0.2594126760959625,
+          "web": 0.25941266121632156
+        },
+        "anklePitch": {
+          "site": 1444,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 1444,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 1904,
+          "draw": 40,
+          "k": 1,
+          "us": 2000,
+          "native": 0.004708119668066502,
+          "web": 0.0047081194352362995
+        },
+        "peakN": {
+          "site": 1939,
+          "draw": 47,
+          "k": 1,
+          "us": 2000,
+          "native": 71973.921875,
+          "web": 71973.92450420624
+        },
+        "peakS": {
+          "site": 1722,
+          "draw": 46,
+          "k": 1,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "tiles/2000/Ankle": {
+      "trials": 54720,
+      "frames": 16470720,
+      "nativeHeld": 726,
+      "webHeld": 726,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 2.9685389368871995e-8,
+        "endSlideM": 2.9633933196215878e-8,
+        "heightM": 1.4898727473955375e-8,
+        "roll": 1.192019336571093e-7,
+        "pitch": 5.956483328795059e-8,
+        "tilt": 1.1920232978468448e-7,
+        "anklePitch": 4.622008953347745e-8,
+        "ankleRoll": 2.8256307516016932e-8,
+        "triangleM2": 2.3249832788174718e-10,
+        "peakN": 0.007759899308439344,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 1456,
+          "draw": 0,
+          "k": 2,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 2348,
+          "draw": 6,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5157694816589355,
+          "web": 0.5157695113443249
+        },
+        "endSlideM": {
+          "site": 2354,
+          "draw": 31,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5287507772445679,
+          "web": 0.5287507476106347
+        },
+        "heightM": {
+          "site": 2374,
+          "draw": 11,
+          "k": 2,
+          "us": 2000,
+          "native": -0.26204952597618103,
+          "web": -0.2620495408749085
+        },
+        "roll": {
+          "site": 2506,
+          "draw": 25,
+          "k": 2,
+          "us": 2000,
+          "native": -2.311004400253296,
+          "web": -2.3110045194552296
+        },
+        "pitch": {
+          "site": 1720,
+          "draw": 21,
+          "k": 2,
+          "us": 2000,
+          "native": -1.1936830282211304,
+          "web": -1.193682968656297
+        },
+        "tilt": {
+          "site": 2330,
+          "draw": 23,
+          "k": 2,
+          "us": 2000,
+          "native": 2.963907480239868,
+          "web": 2.963907599442198
+        },
+        "anklePitch": {
+          "site": 1511,
+          "draw": 37,
+          "k": 2,
+          "us": 2000,
+          "native": -1.0302127599716187,
+          "web": -1.0302127137515291
+        },
+        "ankleRoll": {
+          "site": 2367,
+          "draw": 17,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5246683955192566,
+          "web": 0.5246683672629491
+        },
+        "triangleM2": {
+          "site": 2106,
+          "draw": 6,
+          "k": 2,
+          "us": 2000,
+          "native": 0.006297932472079992,
+          "web": 0.00629793270457832
+        },
+        "peakN": {
+          "site": 1740,
+          "draw": 17,
+          "k": 2,
+          "us": 2000,
+          "native": 193986.421875,
+          "web": 193986.4141151007
+        },
+        "peakS": {
+          "site": 1454,
+          "draw": 33,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "tiles/2000/AnkleUpright": {
+      "trials": 54720,
+      "frames": 16470720,
+      "nativeHeld": 29680,
+      "webHeld": 29680,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 8.106231685900411e-9,
+        "slideM": 1.9003141171758386e-8,
+        "endSlideM": 2.903933724344651e-8,
+        "heightM": 1.791186232669162e-8,
+        "roll": 6.192531720501529e-7,
+        "pitch": 4.2683092011432935e-7,
+        "tilt": 6.338026363461591e-8,
+        "anklePitch": 3.387467502682928e-7,
+        "ankleRoll": 6.675366962735629e-7,
+        "triangleM2": 1.2817140864276877e-9,
+        "peakN": 0.0037543857179116458,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 1456,
+          "draw": 0,
+          "k": 3,
+          "us": 2000,
+          "native": 0.2540000081062317,
+          "web": 0.254
+        },
+        "slideM": {
+          "site": 2028,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.04563087597489357,
+          "web": 0.0456308569717524
+        },
+        "endSlideM": {
+          "site": 1979,
+          "draw": 45,
+          "k": 3,
+          "us": 2000,
+          "native": 0.0020703435875475407,
+          "web": 0.002070372626884784
+        },
+        "heightM": {
+          "site": 2028,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": -0.3800448477268219,
+          "web": -0.3800448298149596
+        },
+        "roll": {
+          "site": 2028,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": -0.00035342283081263304,
+          "web": -0.0003528035776405829
+        },
+        "pitch": {
+          "site": 2028,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": -0.00018795952200889587,
+          "web": -0.0001883863529290102
+        },
+        "tilt": {
+          "site": 2028,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.03910601884126663,
+          "web": 0.03910608222153027
+        },
+        "anklePitch": {
+          "site": 2028,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.007331447210162878,
+          "web": 0.00733110846341261
+        },
+        "ankleRoll": {
+          "site": 2028,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.038023196160793304,
+          "web": 0.03802386369748958
+        },
+        "triangleM2": {
+          "site": 2028,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.0063002509996294975,
+          "web": 0.006300249717915411
+        },
+        "peakN": {
+          "site": 1696,
+          "draw": 19,
+          "k": 3,
+          "us": 2000,
+          "native": 101072.359375,
+          "web": 101072.36312938572
+        },
+        "peakS": {
+          "site": 1534,
+          "draw": 36,
+          "k": 3,
+          "us": 2000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "tiles/1000/Fixed": {
+      "trials": 54720,
+      "frames": 32886720,
+      "nativeHeld": 19747,
+      "webHeld": 19747,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 7.271766661043344e-9,
+        "slideM": 2.9795910960750405e-8,
+        "endSlideM": 2.9752660002380082e-8,
+        "heightM": 1.4900492117941866e-8,
+        "roll": 1.1920882503346775e-7,
+        "pitch": 5.95785394352788e-8,
+        "tilt": 1.1918211573203052e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3278512450986e-10,
+        "peakN": 0.005636616435367614,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 1658,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0.21699999272823334,
+          "web": 0.217
+        },
+        "slideM": {
+          "site": 2348,
+          "draw": 46,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5490759015083313,
+          "web": 0.5490758717124203
+        },
+        "endSlideM": {
+          "site": 2101,
+          "draw": 19,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5603684782981873,
+          "web": 0.5603685080508473
+        },
+        "heightM": {
+          "site": 2366,
+          "draw": 2,
+          "k": 0,
+          "us": 1000,
+          "native": -0.3157007098197937,
+          "web": -0.3157006949193016
+        },
+        "roll": {
+          "site": 1721,
+          "draw": 18,
+          "k": 0,
+          "us": 1000,
+          "native": -3.135026693344116,
+          "web": -3.135026574135291
+        },
+        "pitch": {
+          "site": 2516,
+          "draw": 17,
+          "k": 0,
+          "us": 1000,
+          "native": 1.1173443794250488,
+          "web": 1.1173443198465094
+        },
+        "tilt": {
+          "site": 2366,
+          "draw": 29,
+          "k": 0,
+          "us": 1000,
+          "native": 2.917855739593506,
+          "web": 2.9178558587756216
+        },
+        "anklePitch": {
+          "site": 1444,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 1444,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 2577,
+          "draw": 39,
+          "k": 0,
+          "us": 1000,
+          "native": 0.004725697450339794,
+          "web": 0.00472569721755467
+        },
+        "peakN": {
+          "site": 1983,
+          "draw": 19,
+          "k": 0,
+          "us": 1000,
+          "native": 136133.9375,
+          "web": 136133.94313661644
+        },
+        "peakS": {
+          "site": 1455,
+          "draw": 33,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "tiles/1000/FixedUpright": {
+      "trials": 54720,
+      "frames": 32886720,
+      "nativeHeld": 23272,
+      "webHeld": 23272,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 7.271766661043344e-9,
+        "slideM": 1.489072959381943e-8,
+        "endSlideM": 1.489072959381943e-8,
+        "heightM": 1.4883497434503568e-8,
+        "roll": 7.014597319665583e-9,
+        "pitch": 1.484418798991527e-8,
+        "tilt": 1.4759327704449987e-8,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.3283001394924785e-10,
+        "peakN": 0.0037840414443053305,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 1658,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0.21699999272823334,
+          "web": 0.217
+        },
+        "slideM": {
+          "site": 2247,
+          "draw": 25,
+          "k": 1,
+          "us": 1000,
+          "native": 0.25494641065597534,
+          "web": 0.25494639576524575
+        },
+        "endSlideM": {
+          "site": 2247,
+          "draw": 25,
+          "k": 1,
+          "us": 1000,
+          "native": 0.25494641065597534,
+          "web": 0.25494639576524575
+        },
+        "heightM": {
+          "site": 2026,
+          "draw": 22,
+          "k": 1,
+          "us": 1000,
+          "native": -0.3800247609615326,
+          "web": -0.38002474607803516
+        },
+        "roll": {
+          "site": 1535,
+          "draw": 46,
+          "k": 1,
+          "us": 1000,
+          "native": 0.17159296572208405,
+          "web": 0.17159297273668137
+        },
+        "pitch": {
+          "site": 2331,
+          "draw": 38,
+          "k": 1,
+          "us": 1000,
+          "native": -0.2648090720176697,
+          "web": -0.26480908686185767
+        },
+        "tilt": {
+          "site": 2044,
+          "draw": 19,
+          "k": 1,
+          "us": 1000,
+          "native": 0.27401235699653625,
+          "web": 0.27401234223720855
+        },
+        "anklePitch": {
+          "site": 1444,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 1444,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 1605,
+          "draw": 27,
+          "k": 1,
+          "us": 1000,
+          "native": 0.004454400856047869,
+          "web": 0.004454401088877883
+        },
+        "peakN": {
+          "site": 1938,
+          "draw": 34,
+          "k": 1,
+          "us": 1000,
+          "native": 80440.671875,
+          "web": 80440.67565904144
+        },
+        "peakS": {
+          "site": 1798,
+          "draw": 4,
+          "k": 1,
+          "us": 1000,
+          "native": 0.5809999704360962,
+          "web": 0.581
+        }
+      },
+      "changes": []
+    },
+    "tiles/1000/Ankle": {
+      "trials": 54720,
+      "frames": 32886720,
+      "nativeHeld": 740,
+      "webHeld": 740,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 7.271766661043344e-9,
+        "slideM": 2.980122082441028e-8,
+        "endSlideM": 2.980122082441028e-8,
+        "heightM": 1.4900732481226697e-8,
+        "roll": 1.1920595133219081e-7,
+        "pitch": 5.9599240431751355e-8,
+        "tilt": 1.1919995834830388e-7,
+        "anklePitch": 4.8752114789607504e-8,
+        "ankleRoll": 3.216130352312607e-8,
+        "triangleM2": 4.1519645534171534e-10,
+        "peakN": 0.006896732957102358,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 1658,
+          "draw": 0,
+          "k": 2,
+          "us": 1000,
+          "native": 0.21699999272823334,
+          "web": 0.217
+        },
+        "slideM": {
+          "site": 2065,
+          "draw": 19,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5564568042755127,
+          "web": 0.5564567744742919
+        },
+        "endSlideM": {
+          "site": 2065,
+          "draw": 19,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5564568042755127,
+          "web": 0.5564567744742919
+        },
+        "heightM": {
+          "site": 2068,
+          "draw": 29,
+          "k": 2,
+          "us": 1000,
+          "native": -0.36655449867248535,
+          "web": -0.36655451357321783
+        },
+        "roll": {
+          "site": 2234,
+          "draw": 15,
+          "k": 2,
+          "us": 1000,
+          "native": 2.7523844242095947,
+          "web": 2.7523843050036434
+        },
+        "pitch": {
+          "site": 1887,
+          "draw": 20,
+          "k": 2,
+          "us": 1000,
+          "native": 1.0169847011566162,
+          "web": 1.0169846415573758
+        },
+        "tilt": {
+          "site": 2475,
+          "draw": 42,
+          "k": 2,
+          "us": 1000,
+          "native": 2.155186414718628,
+          "web": 2.1551862955186696
+        },
+        "anklePitch": {
+          "site": 1491,
+          "draw": 15,
+          "k": 2,
+          "us": 1000,
+          "native": -1.061281681060791,
+          "web": -1.0612817298129058
+        },
+        "ankleRoll": {
+          "site": 1571,
+          "draw": 16,
+          "k": 2,
+          "us": 1000,
+          "native": 0.07140203565359116,
+          "web": 0.07140200349228763
+        },
+        "triangleM2": {
+          "site": 1571,
+          "draw": 16,
+          "k": 2,
+          "us": 1000,
+          "native": 0.0036499977577477694,
+          "web": 0.0036499981729442247
+        },
+        "peakN": {
+          "site": 1957,
+          "draw": 38,
+          "k": 2,
+          "us": 1000,
+          "native": 156181.296875,
+          "web": 156181.30377173296
+        },
+        "peakS": {
+          "site": 1455,
+          "draw": 38,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "tiles/1000/AnkleUpright": {
+      "trials": 54720,
+      "frames": 32886720,
+      "nativeHeld": 30290,
+      "webHeld": 30290,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 7.271766661043344e-9,
+        "slideM": 1.4870243258968685e-8,
+        "endSlideM": 1.4870243258968685e-8,
+        "heightM": 1.4898910327687531e-8,
+        "roll": 5.476366654036044e-8,
+        "pitch": 5.1582317084353235e-8,
+        "tilt": 1.4776951329231736e-8,
+        "anklePitch": 2.9737391771256227e-8,
+        "ankleRoll": 5.210020128515458e-8,
+        "triangleM2": 2.3282554877102069e-10,
+        "peakN": 0.0035006912221433595,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 1658,
+          "draw": 0,
+          "k": 3,
+          "us": 1000,
+          "native": 0.21699999272823334,
+          "web": 0.217
+        },
+        "slideM": {
+          "site": 2370,
+          "draw": 10,
+          "k": 3,
+          "us": 1000,
+          "native": 0.25274258852005005,
+          "web": 0.2527425736498068
+        },
+        "endSlideM": {
+          "site": 2370,
+          "draw": 10,
+          "k": 3,
+          "us": 1000,
+          "native": 0.25274258852005005,
+          "web": 0.2527425736498068
+        },
+        "heightM": {
+          "site": 2497,
+          "draw": 14,
+          "k": 3,
+          "us": 1000,
+          "native": -0.3800443410873413,
+          "web": -0.380044326188431
+        },
+        "roll": {
+          "site": 1678,
+          "draw": 38,
+          "k": 3,
+          "us": 1000,
+          "native": 0.00036757468478754163,
+          "web": 0.000367629448454082
+        },
+        "pitch": {
+          "site": 1608,
+          "draw": 29,
+          "k": 3,
+          "us": 1000,
+          "native": -1.1471892595291138,
+          "web": -1.1471893111114309
+        },
+        "tilt": {
+          "site": 1570,
+          "draw": 29,
+          "k": 3,
+          "us": 1000,
+          "native": 0.264726847410202,
+          "web": 0.2647268326332507
+        },
+        "anklePitch": {
+          "site": 1701,
+          "draw": 2,
+          "k": 3,
+          "us": 1000,
+          "native": -0.5826030969619751,
+          "web": -0.5826030672245833
+        },
+        "ankleRoll": {
+          "site": 1678,
+          "draw": 38,
+          "k": 3,
+          "us": 1000,
+          "native": -0.046369586139917374,
+          "web": -0.04636953403971609
+        },
+        "triangleM2": {
+          "site": 1881,
+          "draw": 15,
+          "k": 3,
+          "us": 1000,
+          "native": 0.006299999542534351,
+          "web": 0.0062999997753599
+        },
+        "peakN": {
+          "site": 2547,
+          "draw": 34,
+          "k": 3,
+          "us": 1000,
+          "native": 86360.96875,
+          "web": 86360.97225069122
+        },
+        "peakS": {
+          "site": 1491,
+          "draw": 13,
+          "k": 3,
+          "us": 1000,
+          "native": 0.5440000295639038,
+          "web": 0.544
+        }
+      },
+      "changes": []
+    },
+    "ramp/2000/Fixed": {
+      "trials": 192,
+      "frames": 57792,
+      "nativeHeld": 0,
+      "webHeld": 0,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.8477439855946187e-9,
+        "slideM": 2.8200532686817326e-8,
+        "endSlideM": 2.969389889528884e-8,
+        "heightM": 7.424835635205795e-9,
+        "roll": 1.1841678260182675e-7,
+        "pitch": 3.8378181965725844e-8,
+        "tilt": 1.1794042764634582e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 1.9711010428025144e-10,
+        "peakN": 0.0017759096808731556,
+        "peakS": 2.8133392282470027e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 2587,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        },
+        "slideM": {
+          "site": 2586,
+          "draw": 16,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5286310911178589,
+          "web": 0.5286310629173262
+        },
+        "endSlideM": {
+          "site": 2585,
+          "draw": 22,
+          "k": 0,
+          "us": 2000,
+          "native": 0.7198030352592468,
+          "web": 0.7198030055653479
+        },
+        "heightM": {
+          "site": 2585,
+          "draw": 25,
+          "k": 0,
+          "us": 2000,
+          "native": -0.22819401323795319,
+          "web": -0.22819400581311755
+        },
+        "roll": {
+          "site": 2584,
+          "draw": 7,
+          "k": 0,
+          "us": 2000,
+          "native": -3.1341190338134766,
+          "web": -3.134118915396694
+        },
+        "pitch": {
+          "site": 2584,
+          "draw": 15,
+          "k": 0,
+          "us": 2000,
+          "native": -1.2939866781234741,
+          "web": -1.293986716501656
+        },
+        "tilt": {
+          "site": 2585,
+          "draw": 3,
+          "k": 0,
+          "us": 2000,
+          "native": 2.8656930923461914,
+          "web": 2.8656929744057638
+        },
+        "anklePitch": {
+          "site": 2584,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 2584,
+          "draw": 0,
+          "k": 0,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 2586,
+          "draw": 29,
+          "k": 0,
+          "us": 2000,
+          "native": 0.005939654540270567,
+          "web": 0.005939654737380671
+        },
+        "peakN": {
+          "site": 2584,
+          "draw": 17,
+          "k": 0,
+          "us": 2000,
+          "native": 43218.8359375,
+          "web": 43218.83416159032
+        },
+        "peakS": {
+          "site": 2584,
+          "draw": 25,
+          "k": 0,
+          "us": 2000,
+          "native": 0.5580000281333923,
+          "web": 0.558
+        }
+      },
+      "changes": []
+    },
+    "ramp/2000/FixedUpright": {
+      "trials": 192,
+      "frames": 57792,
+      "nativeHeld": 0,
+      "webHeld": 0,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.8477439855946187e-9,
+        "slideM": 1.1953544654108583e-8,
+        "endSlideM": 1.1953544654108583e-8,
+        "heightM": 2.14683949784078e-9,
+        "roll": 3.016401614597264e-9,
+        "pitch": 7.370993787558788e-9,
+        "tilt": 7.389965722692793e-9,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 0,
+        "peakN": 0.0004788798232766567,
+        "peakS": 1.8477439855946187e-9
+      },
+      "worst": {
+        "firstS": {
+          "site": 2587,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        },
+        "slideM": {
+          "site": 2586,
+          "draw": 29,
+          "k": 1,
+          "us": 2000,
+          "native": 0.40026673674583435,
+          "web": 0.4002667247922897
+        },
+        "endSlideM": {
+          "site": 2586,
+          "draw": 29,
+          "k": 1,
+          "us": 2000,
+          "native": 0.40026673674583435,
+          "web": 0.4002667247922897
+        },
+        "heightM": {
+          "site": 2586,
+          "draw": 29,
+          "k": 1,
+          "us": 2000,
+          "native": -0.09565326571464539,
+          "web": -0.09565326356780589
+        },
+        "roll": {
+          "site": 2586,
+          "draw": 16,
+          "k": 1,
+          "us": 2000,
+          "native": -0.06580264121294022,
+          "web": -0.06580264422934183
+        },
+        "pitch": {
+          "site": 2586,
+          "draw": 17,
+          "k": 1,
+          "us": 2000,
+          "native": -0.22262948751449585,
+          "web": -0.22262948014350206
+        },
+        "tilt": {
+          "site": 2586,
+          "draw": 4,
+          "k": 1,
+          "us": 2000,
+          "native": 0.1803063154220581,
+          "web": 0.18030632281202383
+        },
+        "anklePitch": {
+          "site": 2584,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 2584,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 2584,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0,
+          "web": 0
+        },
+        "peakN": {
+          "site": 2585,
+          "draw": 19,
+          "k": 1,
+          "us": 2000,
+          "native": 11226.322265625,
+          "web": 11226.322744504823
+        },
+        "peakS": {
+          "site": 2587,
+          "draw": 0,
+          "k": 1,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        }
+      },
+      "changes": []
+    },
+    "ramp/2000/Ankle": {
+      "trials": 192,
+      "frames": 57792,
+      "nativeHeld": 0,
+      "webHeld": 0,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.8477439855946187e-9,
+        "slideM": 2.2359872953181537e-8,
+        "endSlideM": 2.2359872953181537e-8,
+        "heightM": 6.607434516192612e-9,
+        "roll": 1.1869742211345624e-7,
+        "pitch": 5.928745383521061e-8,
+        "tilt": 1.1168412328288468e-7,
+        "anklePitch": 2.7634878940752117e-8,
+        "ankleRoll": 1.3034283652402223e-8,
+        "triangleM2": 2.270748086091734e-10,
+        "peakN": 0.00048370458534918725,
+        "peakS": 2.5272369419404583e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 2587,
+          "draw": 0,
+          "k": 2,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        },
+        "slideM": {
+          "site": 2587,
+          "draw": 46,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5482374429702759,
+          "web": 0.5482374653301488
+        },
+        "endSlideM": {
+          "site": 2587,
+          "draw": 46,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5482374429702759,
+          "web": 0.5482374653301488
+        },
+        "heightM": {
+          "site": 2587,
+          "draw": 46,
+          "k": 2,
+          "us": 2000,
+          "native": -0.14997076988220215,
+          "web": -0.14997076327476763
+        },
+        "roll": {
+          "site": 2585,
+          "draw": 29,
+          "k": 2,
+          "us": 2000,
+          "native": -3.1175715923309326,
+          "web": -3.1175717110283547
+        },
+        "pitch": {
+          "site": 2586,
+          "draw": 19,
+          "k": 2,
+          "us": 2000,
+          "native": -1.430310606956482,
+          "web": -1.4303106662439358
+        },
+        "tilt": {
+          "site": 2585,
+          "draw": 18,
+          "k": 2,
+          "us": 2000,
+          "native": 2.3975579738616943,
+          "web": 2.3975580855458176
+        },
+        "anklePitch": {
+          "site": 2586,
+          "draw": 47,
+          "k": 2,
+          "us": 2000,
+          "native": -0.8584403395652771,
+          "web": -0.8584403119303982
+        },
+        "ankleRoll": {
+          "site": 2585,
+          "draw": 14,
+          "k": 2,
+          "us": 2000,
+          "native": 0.2601054310798645,
+          "web": 0.26010544411414815
+        },
+        "triangleM2": {
+          "site": 2587,
+          "draw": 20,
+          "k": 2,
+          "us": 2000,
+          "native": 0.005991160403937101,
+          "web": 0.00599116063101191
+        },
+        "peakN": {
+          "site": 2584,
+          "draw": 43,
+          "k": 2,
+          "us": 2000,
+          "native": 12516.2265625,
+          "web": 12516.226078795415
+        },
+        "peakS": {
+          "site": 2586,
+          "draw": 25,
+          "k": 2,
+          "us": 2000,
+          "native": 0.5860000252723694,
+          "web": 0.586
+        }
+      },
+      "changes": []
+    },
+    "ramp/2000/AnkleUpright": {
+      "trials": 192,
+      "frames": 57792,
+      "nativeHeld": 78,
+      "webHeld": 78,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.8477439855946187e-9,
+        "slideM": 1.372156466228347e-8,
+        "endSlideM": 1.372156466228347e-8,
+        "heightM": 3.6762495547737473e-9,
+        "roll": 1.4715449747626508e-8,
+        "pitch": 1.4827435002029432e-8,
+        "tilt": 3.719420257897177e-9,
+        "anklePitch": 1.4417602722804901e-8,
+        "ankleRoll": 1.4632441702744359e-8,
+        "triangleM2": 2.2879677753079308e-10,
+        "peakN": 0.00048381974556832574,
+        "peakS": 2.0027160596569615e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 2587,
+          "draw": 0,
+          "k": 3,
+          "us": 2000,
+          "native": 0.03400000184774399,
+          "web": 0.034
+        },
+        "slideM": {
+          "site": 2585,
+          "draw": 29,
+          "k": 3,
+          "us": 2000,
+          "native": 0.2720377445220947,
+          "web": 0.2720377582436594
+        },
+        "endSlideM": {
+          "site": 2585,
+          "draw": 29,
+          "k": 3,
+          "us": 2000,
+          "native": 0.2720377445220947,
+          "web": 0.2720377582436594
+        },
+        "heightM": {
+          "site": 2584,
+          "draw": 29,
+          "k": 3,
+          "us": 2000,
+          "native": -0.06998439133167267,
+          "web": -0.06998439500792222
+        },
+        "roll": {
+          "site": 2587,
+          "draw": 16,
+          "k": 3,
+          "us": 2000,
+          "native": -0.3138033449649811,
+          "web": -0.3138033596804308
+        },
+        "pitch": {
+          "site": 2584,
+          "draw": 10,
+          "k": 3,
+          "us": 2000,
+          "native": -0.31414783000946045,
+          "web": -0.31414784483689545
+        },
+        "tilt": {
+          "site": 2586,
+          "draw": 4,
+          "k": 3,
+          "us": 2000,
+          "native": 0.07604002207517624,
+          "web": 0.07604001835575598
+        },
+        "anklePitch": {
+          "site": 2584,
+          "draw": 39,
+          "k": 3,
+          "us": 2000,
+          "native": -0.28539910912513733,
+          "web": -0.28539912354274005
+        },
+        "ankleRoll": {
+          "site": 2587,
+          "draw": 9,
+          "k": 3,
+          "us": 2000,
+          "native": -0.2562739849090576,
+          "web": -0.2562739995414993
+        },
+        "triangleM2": {
+          "site": 2586,
+          "draw": 18,
+          "k": 3,
+          "us": 2000,
+          "native": 0.005992101039737463,
+          "web": 0.0059921012685342405
+        },
+        "peakN": {
+          "site": 2584,
+          "draw": 25,
+          "k": 3,
+          "us": 2000,
+          "native": 9235.9521484375,
+          "web": 9235.951664617754
+        },
+        "peakS": {
+          "site": 2587,
+          "draw": 0,
+          "k": 3,
+          "us": 2000,
+          "native": 0.5540000200271606,
+          "web": 0.554
+        }
+      },
+      "changes": []
+    },
+    "ramp/1000/Fixed": {
+      "trials": 192,
+      "frames": 115392,
+      "nativeHeld": 0,
+      "webHeld": 0,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.5199184411063271e-9,
+        "slideM": 2.8811564356523434e-8,
+        "endSlideM": 2.8811564356523434e-8,
+        "heightM": 7.443393346129312e-9,
+        "roll": 1.1907197183802509e-7,
+        "pitch": 5.386168733245711e-8,
+        "tilt": 1.1886414919004551e-7,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 2.127823924003014e-10,
+        "peakN": 0.00194139288214501,
+        "peakS": 2.95639037695139e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 2586,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0.03200000151991844,
+          "web": 0.032
+        },
+        "slideM": {
+          "site": 2587,
+          "draw": 4,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5112996101379395,
+          "web": 0.5112995813263751
+        },
+        "endSlideM": {
+          "site": 2587,
+          "draw": 4,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5112996101379395,
+          "web": 0.5112995813263751
+        },
+        "heightM": {
+          "site": 2587,
+          "draw": 4,
+          "k": 0,
+          "us": 1000,
+          "native": -0.13982515037059784,
+          "web": -0.13982515781399119
+        },
+        "roll": {
+          "site": 2584,
+          "draw": 15,
+          "k": 0,
+          "us": 1000,
+          "native": 2.894176483154297,
+          "web": 2.894176364082325
+        },
+        "pitch": {
+          "site": 2584,
+          "draw": 10,
+          "k": 0,
+          "us": 1000,
+          "native": -1.5671478509902954,
+          "web": -1.5671479048519827
+        },
+        "tilt": {
+          "site": 2584,
+          "draw": 33,
+          "k": 0,
+          "us": 1000,
+          "native": 2.626732349395752,
+          "web": 2.626732468259901
+        },
+        "anklePitch": {
+          "site": 2584,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 2584,
+          "draw": 0,
+          "k": 0,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 2584,
+          "draw": 27,
+          "k": 0,
+          "us": 1000,
+          "native": 0.005992482881993055,
+          "web": 0.005992482669210663
+        },
+        "peakN": {
+          "site": 2585,
+          "draw": 46,
+          "k": 0,
+          "us": 1000,
+          "native": 38294.265625,
+          "web": 38294.26756639288
+        },
+        "peakS": {
+          "site": 2584,
+          "draw": 1,
+          "k": 0,
+          "us": 1000,
+          "native": 0.5809999704360962,
+          "web": 0.581
+        }
+      },
+      "changes": []
+    },
+    "ramp/1000/FixedUpright": {
+      "trials": 192,
+      "frames": 115392,
+      "nativeHeld": 0,
+      "webHeld": 0,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.5199184411063271e-9,
+        "slideM": 1.4829770689228639e-8,
+        "endSlideM": 1.4829770689228639e-8,
+        "heightM": 2.380800223633628e-9,
+        "roll": 3.5982389290367678e-9,
+        "pitch": 7.415037944769054e-9,
+        "tilt": 7.253710770926958e-9,
+        "anklePitch": 0,
+        "ankleRoll": 0,
+        "triangleM2": 0,
+        "peakN": 0.00047720596558065154,
+        "peakS": 1.5199184411063271e-9
+      },
+      "worst": {
+        "firstS": {
+          "site": 2586,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0.03200000151991844,
+          "web": 0.032
+        },
+        "slideM": {
+          "site": 2584,
+          "draw": 29,
+          "k": 1,
+          "us": 1000,
+          "native": 0.36048373579978943,
+          "web": 0.36048372097001874
+        },
+        "endSlideM": {
+          "site": 2584,
+          "draw": 29,
+          "k": 1,
+          "us": 1000,
+          "native": 0.36048373579978943,
+          "web": 0.36048372097001874
+        },
+        "heightM": {
+          "site": 2587,
+          "draw": 29,
+          "k": 1,
+          "us": 1000,
+          "native": -0.07563620805740356,
+          "web": -0.07563620567660334
+        },
+        "roll": {
+          "site": 2586,
+          "draw": 17,
+          "k": 1,
+          "us": 1000,
+          "native": -0.06594468653202057,
+          "web": -0.0659446901302595
+        },
+        "pitch": {
+          "site": 2584,
+          "draw": 38,
+          "k": 1,
+          "us": 1000,
+          "native": -0.16908586025238037,
+          "web": -0.16908585283734243
+        },
+        "tilt": {
+          "site": 2585,
+          "draw": 33,
+          "k": 1,
+          "us": 1000,
+          "native": 0.13118326663970947,
+          "web": 0.13118327389342024
+        },
+        "anklePitch": {
+          "site": 2584,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "ankleRoll": {
+          "site": 2584,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "triangleM2": {
+          "site": 2584,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0,
+          "web": 0
+        },
+        "peakN": {
+          "site": 2584,
+          "draw": 36,
+          "k": 1,
+          "us": 1000,
+          "native": 8221.11328125,
+          "web": 8221.112804044034
+        },
+        "peakS": {
+          "site": 2586,
+          "draw": 0,
+          "k": 1,
+          "us": 1000,
+          "native": 0.03200000151991844,
+          "web": 0.032
+        }
+      },
+      "changes": []
+    },
+    "ramp/1000/Ankle": {
+      "trials": 192,
+      "frames": 115392,
+      "nativeHeld": 0,
+      "webHeld": 0,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.5199184411063271e-9,
+        "slideM": 1.495958779074158e-8,
+        "endSlideM": 1.495958779074158e-8,
+        "heightM": 7.140179808517999e-9,
+        "roll": 1.1785534503871986e-7,
+        "pitch": 5.722520812767584e-8,
+        "tilt": 1.1894631724018723e-7,
+        "anklePitch": 2.8442278310336633e-8,
+        "ankleRoll": 1.147592462724667e-8,
+        "triangleM2": 2.2682916135663422e-10,
+        "peakN": 0.000485310634758207,
+        "peakS": 2.8610229518832853e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 2586,
+          "draw": 0,
+          "k": 2,
+          "us": 1000,
+          "native": 0.03200000151991844,
+          "web": 0.032
+        },
+        "slideM": {
+          "site": 2587,
+          "draw": 46,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5438135266304016,
+          "web": 0.5438135116708138
+        },
+        "endSlideM": {
+          "site": 2587,
+          "draw": 46,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5438135266304016,
+          "web": 0.5438135116708138
+        },
+        "heightM": {
+          "site": 2587,
+          "draw": 46,
+          "k": 2,
+          "us": 1000,
+          "native": -0.14783674478530884,
+          "web": -0.14783675192548865
+        },
+        "roll": {
+          "site": 2587,
+          "draw": 37,
+          "k": 2,
+          "us": 1000,
+          "native": -2.015103578567505,
+          "web": -2.01510369642285
+        },
+        "pitch": {
+          "site": 2585,
+          "draw": 39,
+          "k": 2,
+          "us": 1000,
+          "native": -1.3831334114074707,
+          "web": -1.3831334686326788
+        },
+        "tilt": {
+          "site": 2584,
+          "draw": 42,
+          "k": 2,
+          "us": 1000,
+          "native": 2.5527336597442627,
+          "web": 2.5527335407979455
+        },
+        "anklePitch": {
+          "site": 2585,
+          "draw": 10,
+          "k": 2,
+          "us": 1000,
+          "native": -0.8510757088661194,
+          "web": -0.8510757373083977
+        },
+        "ankleRoll": {
+          "site": 2585,
+          "draw": 13,
+          "k": 2,
+          "us": 1000,
+          "native": -0.12507787346839905,
+          "web": -0.12507788494432368
+        },
+        "triangleM2": {
+          "site": 2587,
+          "draw": 20,
+          "k": 2,
+          "us": 1000,
+          "native": 0.00599122466519475,
+          "web": 0.005991224892023911
+        },
+        "peakN": {
+          "site": 2584,
+          "draw": 30,
+          "k": 2,
+          "us": 1000,
+          "native": 8217.765625,
+          "web": 8217.766110310635
+        },
+        "peakS": {
+          "site": 2587,
+          "draw": 46,
+          "k": 2,
+          "us": 1000,
+          "native": 0.5950000286102295,
+          "web": 0.595
+        }
+      },
+      "changes": []
+    },
+    "ramp/1000/AnkleUpright": {
+      "trials": 192,
+      "frames": 115392,
+      "nativeHeld": 75,
+      "webHeld": 75,
+      "flagChanges": 0,
+      "outcomeChanges": 0,
+      "holdChanges": 0,
+      "triangleOverOneMm2": 0,
+      "peakOverOneN": 0,
+      "peakTimeChanges": 0,
+      "maxAbs": {
+        "firstS": 1.5199184411063271e-9,
+        "slideM": 7.869942697524834e-9,
+        "endSlideM": 7.869942697524834e-9,
+        "heightM": 3.233603884655878e-9,
+        "roll": 1.4482380517044646e-8,
+        "pitch": 1.475083927227061e-8,
+        "tilt": 3.4104664647927052e-9,
+        "anklePitch": 1.4875964238214578e-8,
+        "ankleRoll": 1.4863201835968454e-8,
+        "triangleM2": 2.317507765553506e-10,
+        "peakN": 0.00047646402526879683,
+        "peakS": 2.384185793236071e-8
+      },
+      "worst": {
+        "firstS": {
+          "site": 2586,
+          "draw": 0,
+          "k": 3,
+          "us": 1000,
+          "native": 0.03200000151991844,
+          "web": 0.032
+        },
+        "slideM": {
+          "site": 2585,
+          "draw": 29,
+          "k": 3,
+          "us": 1000,
+          "native": 0.2519358694553375,
+          "web": 0.2519358773252802
+        },
+        "endSlideM": {
+          "site": 2585,
+          "draw": 29,
+          "k": 3,
+          "us": 1000,
+          "native": 0.2519358694553375,
+          "web": 0.2519358773252802
+        },
+        "heightM": {
+          "site": 2587,
+          "draw": 29,
+          "k": 3,
+          "us": 1000,
+          "native": -0.10953821986913681,
+          "web": -0.10953821663553293
+        },
+        "roll": {
+          "site": 2587,
+          "draw": 35,
+          "k": 3,
+          "us": 1000,
+          "native": -0.31336599588394165,
+          "web": -0.31336601036632217
+        },
+        "pitch": {
+          "site": 2584,
+          "draw": 16,
+          "k": 3,
+          "us": 1000,
+          "native": -0.31433412432670593,
+          "web": -0.3143341390775452
+        },
+        "tilt": {
+          "site": 2587,
+          "draw": 25,
+          "k": 3,
+          "us": 1000,
+          "native": 0.0702715739607811,
+          "web": 0.07027157737124756
+        },
+        "anklePitch": {
+          "site": 2585,
+          "draw": 20,
+          "k": 3,
+          "us": 1000,
+          "native": -0.265665203332901,
+          "web": -0.26566521820886524
+        },
+        "ankleRoll": {
+          "site": 2587,
+          "draw": 2,
+          "k": 3,
+          "us": 1000,
+          "native": -0.26204073429107666,
+          "web": -0.2620407194278748
+        },
+        "triangleM2": {
+          "site": 2586,
+          "draw": 28,
+          "k": 3,
+          "us": 1000,
+          "native": 0.005992000922560692,
+          "web": 0.005992000690809915
+        },
+        "peakN": {
+          "site": 2584,
+          "draw": 45,
+          "k": 3,
+          "us": 1000,
+          "native": 11121.296875,
+          "web": 11121.297351464025
+        },
+        "peakS": {
+          "site": 2587,
+          "draw": 36,
+          "k": 3,
+          "us": 1000,
+          "native": 0.6000000238418579,
+          "web": 0.6
+        }
+      },
+      "changes": []
+    }
+  },
+  "totals": {
+    "trials": 993792,
+    "frames": 448200192,
+    "nativeHeld": 258501,
+    "webHeld": 258501,
+    "flagChanges": 0,
+    "outcomeChanges": 0,
+    "holdChanges": 0,
+    "triangleOverOneMm2": 0,
+    "peakOverOneN": 0,
+    "peakTimeChanges": 0,
+    "maxAbs": {
+      "firstS": 8.106231685900411e-9,
+      "slideM": 2.980122082441028e-8,
+      "endSlideM": 9.122463212336406e-8,
+      "heightM": 1.791186232669162e-8,
+      "roll": 6.192531720501529e-7,
+      "pitch": 4.2683092011432935e-7,
+      "tilt": 1.284220762509669e-7,
+      "anklePitch": 4.803246361744645e-7,
+      "ankleRoll": 6.675366962735629e-7,
+      "triangleM2": 1.2817140864276877e-9,
+      "peakN": 0.007759899308439344,
+      "peakS": 2.95639037695139e-8
+    },
+    "worst": {
+      "firstS": {
+        "site": 154,
+        "draw": 0,
+        "k": 0,
+        "us": 2000,
+        "native": 0.2540000081062317,
+        "web": 0.254
+      },
+      "slideM": {
+        "site": 2065,
+        "draw": 19,
+        "k": 2,
+        "us": 1000,
+        "native": 0.5564568042755127,
+        "web": 0.5564567744742919
+      },
+      "endSlideM": {
+        "site": 633,
+        "draw": 21,
+        "k": 3,
+        "us": 2000,
+        "native": 0.0008861462119966745,
+        "web": 0.0008862374366287979
+      },
+      "heightM": {
+        "site": 2028,
+        "draw": 4,
+        "k": 3,
+        "us": 2000,
+        "native": -0.3800448477268219,
+        "web": -0.3800448298149596
+      },
+      "roll": {
+        "site": 2028,
+        "draw": 4,
+        "k": 3,
+        "us": 2000,
+        "native": -0.00035342283081263304,
+        "web": -0.0003528035776405829
+      },
+      "pitch": {
+        "site": 2028,
+        "draw": 4,
+        "k": 3,
+        "us": 2000,
+        "native": -0.00018795952200889587,
+        "web": -0.0001883863529290102
+      },
+      "tilt": {
+        "site": 514,
+        "draw": 36,
+        "k": 2,
+        "us": 2000,
+        "native": 0.29419293999671936,
+        "web": 0.2941930684187956
+      },
+      "anklePitch": {
+        "site": 633,
+        "draw": 21,
+        "k": 3,
+        "us": 2000,
+        "native": -0.00823914259672165,
+        "web": -0.008239622921357824
+      },
+      "ankleRoll": {
+        "site": 2028,
+        "draw": 4,
+        "k": 3,
+        "us": 2000,
+        "native": 0.038023196160793304,
+        "web": 0.03802386369748958
+      },
+      "triangleM2": {
+        "site": 2028,
+        "draw": 4,
+        "k": 3,
+        "us": 2000,
+        "native": 0.0063002509996294975,
+        "web": 0.006300249717915411
+      },
+      "peakN": {
+        "site": 1740,
+        "draw": 17,
+        "k": 2,
+        "us": 2000,
+        "native": 193986.421875,
+        "web": 193986.4141151007
+      },
+      "peakS": {
+        "site": 13,
+        "draw": 10,
+        "k": 2,
+        "us": 2000,
+        "native": 0.5440000295639038,
+        "web": 0.544
+      }
+    },
+    "changes": []
+  },
+  "browser": "webkit",
+  "version": "27.2",
+  "engine": "MuJoCo 4.1.0 WASM",
+  "site": null,
+  "parts": 4,
+  "checksums": true
+}

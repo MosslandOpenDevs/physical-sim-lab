@@ -146,7 +146,7 @@ async function check(browser,width){
   await noOverflow();
   await page.goto(base+"explore/");
   await find("#cards a").first().waitFor();
-  assert.equal(await find("#cards a").count(),39);
+  assert.equal(await find("#cards a").count(),40);
   await noOverflow();
   await page.evaluate(async()=>{
     for(const img of document.images){

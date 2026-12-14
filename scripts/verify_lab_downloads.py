@@ -29,6 +29,7 @@ STUDIES = {
     "balance": ("robots/balance", "g1-balance", "g1-balance", "g1", 20484, 10),
     "step": ("lab/step/data", "fr3-step", "fr3-step", "fr3-probe", 50176, 27),
     "wrist": ("lab/wrist/data", "fr3-wrist", "fr3-wrist", "fr3-probe", 145408, 42),
+    "foothold": ("robots/foothold/data", "g1-foothold", "g1-foothold", "g1", 993792, 78),
 }
 
 
@@ -56,6 +57,10 @@ def verify(study, fetch):
         require(len(meta["slices"]["sha256"]) * meta["slices"]["size"] == 1024, "Missing slice hashes")
     if study == "step":
         require(meta.get("nativeRuns") == runs, "Native comparison count mismatch")
+    if study == "foothold":
+        require(meta["nativeRuns"] == meta["wasmRuns"] == meta["fixtures"]*meta["draws"]*8 == runs
+                and meta["estimates"] == 46584 and meta["shiftedEstimates"] == 582300
+                and meta["training"] == 122880 and meta["validation"] == 6144, "Ankle study dimensions")
     if study == "wrist":
         require(meta["learnedRuns"] == 49152 and meta["durationRuns"] == 61440 and
                 meta["restoredRuns"] == 30720, "Wrist panel dimensions")
@@ -73,7 +78,7 @@ def verify(study, fetch):
     require(len(entries) == count, f"{filename} file count mismatch")
     model_file = "robots/g1/g1.mjb.gz" if model == "g1" else f"robots/assets/{model}.mjb"
     assets = [(model_file, "modelSha256")]
-    if model == "g1":
+    if model == "g1" and study != "foothold":
         assets.append(("robots/g1/policy.f32", "policySha256"))
     for path, key in assets:
         downloaded = fetch(path)

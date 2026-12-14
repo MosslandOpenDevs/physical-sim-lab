@@ -9,6 +9,14 @@ on:
       - scripts/probe_bundle.py
       - scripts/step_bundle.py
       - scripts/wrist_bundle.py
+      - scripts/foothold_bundle.py
+      - scripts/g1_foothold.*
+      - scripts/*_g1_foothold.py
+      - scripts/train_g1_sampling.py
+      - scripts/g1_sensor_mix.py
+      - scripts/shift_g1_scan.py
+      - scripts/inspect_g1_foot_contact.py
+      - docs/g1-*.md
       - scripts/fr3_wrist_kit.py
       - scripts/fr3_wrist_example.py
       - scripts/lab_archive.py
