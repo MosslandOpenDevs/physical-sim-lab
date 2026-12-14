@@ -6,14 +6,41 @@ const dt=.002;
 const clip=(t,min,max)=>Math.min(max,Math.max(min,t));
 const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0);
 
-export async function createSocket(bytes,millimetres) {
+export async function createSocket(bytes,millimetres,{timeMs=20,search=false,record=false}={}) {
   const reference=await createReach(bytes);
   const {mujoco,model}=reference.freeView;
   const data=new mujoco.MjData(model);
   const plan=reference.planSocket(millimetres/1000);
   const plug=mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_GEOM.value,"plug");
   const force=new mujoco.DoubleBuffer(6);
-  let step,peak,contactTime;
+  if (![10,20,30].includes(timeMs)) throw new Error("Unsupported contact time constant");
+  for(let i=0;i<model.ngeom;i++){
+    const name=mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM.value,i)??"";
+    if(i===plug||name.startsWith("socket-wall-")) model.geom_solref[i*2]=timeMs/1000;
+  }
+  // Precompute relative corrections. The controller observes load and depth only.
+  const paths=[plan.positions];
+  if(search){
+    for(const delta of [-3.5,3.5]) paths.push(reference.planSocket((millimetres+delta)/1000).positions);
+  }
+  const trace=[];
+  let step,peak,contactTime,peakTime,attempt,trigger,previousLoad,committed;
+  function targetAt(time) {
+    const normal=clip((time-.25)/2.5,0,1)*80;
+    if (!search) return {position:normal,path:0};
+    if (!committed && previousLoad>5 && (trigger===null||time-trigger>=.72) && attempt<2) {
+      trigger=time;
+      attempt++;
+    }
+    if (trigger===null) return {position:normal,path:0};
+    const elapsed=time-trigger;
+    // Unload above the rim, translate laterally, then advance to waypoint 58.
+    if(elapsed<.18) return {position:54-12*elapsed/.18,path:attempt-1};
+    if(elapsed<.34) return {position:42,path:attempt-1,blend:(elapsed-.18)/.16};
+    if (elapsed<.72) return {position:42+16*(elapsed-.34)/.38,path:attempt};
+    if(measure().depth>.004) committed=true;
+    return {position:58+22*clip((elapsed-.72)/.52,0,1),path:attempt};
+  }
   function measure(){
     const center=data.geom_xpos.slice(3*plug,3*plug+3);
     const relative=Array.from(center,(value,i)=>value-plan.origin[i]);
@@ -29,20 +56,26 @@ export async function createSocket(bytes,millimetres) {
     data.ctrl.set(plan.positions[0]);
     mujoco.mj_forward(model,data);
     step=peak=0;
-    contactTime=null;
+    contactTime=peakTime=trigger=null;
+    attempt=previousLoad=0;
+    committed=false;
+    trace.length=0;
+    if(record) trace.push({time:0,...measure(),load:0,q:Array.from(data.qpos),attempt});
   }
   function advanceTo(time){
     const end=Math.floor(Math.min(time,duration)/dt+1e-8);
     while(step<end){
-      const position=clip((step*dt-.25)/2.5,0,1)*80, index=Math.floor(position);
-      const a=plan.positions[index],b=plan.positions[Math.min(80,index+1)];
+      const {position,path,blend=0}=targetAt(step*dt);
+      const index=Math.floor(position);
+      const a=paths[path][index],b=paths[path][Math.min(80,index+1)];
       for(let i=0;i<model.nu;i++){
         data.ctrl[i]=a[i]+(b[i]-a[i])*(position-index);
+        if (blend) data.ctrl[i]+=blend*(paths[path+1][index][i]-a[i]);
         data.qfrc_applied[i]=data.qfrc_bias[i];
       }
       mujoco.mj_step(model,data);
       step++;
-      if (!data.ncon) continue;
+      if (!data.ncon&&!record&&!search) continue;
       const contacts=data.contact;
       let total=0;
       try {
@@ -56,14 +89,24 @@ export async function createSocket(bytes,millimetres) {
         }
       } finally {contacts.delete();}
       if (total>.05&&contactTime===null) contactTime=step*dt;
-      peak=Math.max(peak,total);
+      if(total>peak) {peakTime=step*dt;peak=total;}
+      previousLoad=total;
+      if(record){
+        mujoco.mj_fwdPosition(model,data);
+        trace.push({time:step*dt,...measure(),load:total,q:Array.from(data.qpos),attempt});
+      }
     }
     mujoco.mj_fwdPosition(model,data);
   }
   reset();
-  return {mujoco,model,data,focus:plan.origin,spec:{robot:"fr3"},reset,advanceTo,
+  function showFrame(index){
+    const pose=reference.lockedView.data;
+    pose.qpos.set(trace[index].q);
+    mujoco.mj_fwdPosition(model,pose);
+  }
+  return {mujoco,model,data,trace,showFrame,replay:{...reference.lockedView,focus:plan.origin},focus:plan.origin,spec:{robot:"fr3"},reset,advanceTo,
     metrics(){
       const {depth,side,lateral}=measure();
-      return {time:step*dt,depth,side,lateral,peak,contactTime,seated:depth>=.024&&lateral<=.002};
+      return {time:step*dt,depth,side,lateral,peak,contactTime,peakTime,attempt,seated:depth>=.024&&lateral<=.002};
     }, dispose(){force.delete();data.delete();reference.dispose();}};
 }
