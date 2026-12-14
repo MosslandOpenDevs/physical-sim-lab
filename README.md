@@ -2,7 +2,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 30 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [FR3 dataset](web/public/lab/study.csv) · [Reproduce locally](#reproduce)
+**[Explore 31 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [FR3 dataset](web/public/lab/study.csv) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -34,6 +34,28 @@ Search increased peak load in **23 paired conditions** by more than 0.001 N. At 
 
 [Protocol and reproduction](docs/insertion.md) · [CSV](web/public/lab/study.csv) · [JSON with model hash](web/public/lab/study.json) · [Phone screenshot](docs/fr3-phone.png) · [Negative-offset boundary](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=-3.2&b=-3.3)
 
+### What caused the load spike?
+
+[Compare the two withdrawal commands](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.3&b=3.3&ac=Search&bc=Continuous&frame=933). Search starts withdrawal at a fixed waypoint. Continuous starts at the previous commanded waypoint. Both seated in all 303 trials. The median peak fell from 63.4 to 22.6 N. The largest increase was 0.0144 N or less. [Download the additional 303 trials](web/public/lab/feedback/continuous.csv).
+
+## Contact policy test
+
+**[Can the arm correct an offset it never saw during training?](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy)** At +6.85 mm, the fixed 3.5 mm correction stalls. A small conditional flow matching network predicts a 6.61 mm shift toward the center and seats the plug.
+
+[![At +6.85 mm the fixed correction stalls while Flow seats. The plots show final errors by offset for three controllers.](docs/fr3-policy.png)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy)
+
+Both learned controllers used 183 simulated corrections. We evaluated each method at 100 new combinations of offset and contact setting, first with nominal observations and then with a +0.75 mm bias on the sensed contact centroid. Mean final lateral error includes failed trials.
+
+| One-retry policy | Seated, nominal | Mean error | Seated, biased | Mean error with bias |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed shift | 70 / 100 | 1.410 mm | 70 / 100 | 1.410 mm |
+| Affine regression | 98 / 100 | 0.238 mm | 98 / 100 | **1.354 mm** |
+| Conditional flow matching | 98 / 100 | **0.115 mm** | 98 / 100 | 1.441 mm |
+
+[Add sensor bias](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy&ac=Affine&bc=Flow&offset=6.85&tau=25&bias=0.75) to see the error ranking reverse. [Inspect the shared failure](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy&offset=2.05&tau=25). All three policies miss the 5 N trigger at +2.05 mm. The plug reaches depth with a lateral error just above 2 mm.
+
+[Training and evaluation protocol](docs/feedback.md) · [Teacher demonstrations](web/public/lab/feedback/train.csv) · [Nominal trials](web/public/lab/feedback/test.csv) · [Biased trials](web/public/lab/feedback/bias.csv) · [Weights](web/public/lab/feedback/weights.json)
+
 ## Run the 3D demos
 
 [![Catalog with the FR3 insertion microscope and challenge cards for Go2, G1 and FR3.](docs/experiment-catalog.png)](https://mosslandopendevs.github.io/physical-sim-lab/explore/)
@@ -43,6 +65,7 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 | Browser demo | What to watch | Source | Browser model or results |
 | --- | --- | --- | --- |
 | [FR3 insertion microscope](https://mosslandopendevs.github.io/physical-sim-lab/lab/) | Compare direct and contact-triggered insertion across 303 conditions per controller. | [Model](web/public/robots/socket/model.js) | [Protocol and data](docs/insertion.md) |
+| [FR3 contact policy test](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy) | Evaluate a fixed shift, affine regression and conditional flow matching on unseen offsets. | [Policy](web/public/lab/feedback/policy.js) | [Training and results](docs/feedback.md) |
 | [Single-cube drop](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/drop-test.xml) | A cube falls, contacts the floor and settles. | [USD](scenes/drop-test.usda) | [MJCF](scenes/drop-test.xml) |
 | [Two-cube stack](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/stack-test.xml) | The orange cube hits the floor first. The blue cube lands on it. | [USD](scenes/stack-test.usda) | [MJCF](scenes/stack-test.xml) |
 | [Incline friction](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/ramp-test.xml) | The orange cube slides downhill. The blue cube holds near its release point. | [USD](scenes/ramp-test.usda) | [MJCF](scenes/ramp-test.xml) |

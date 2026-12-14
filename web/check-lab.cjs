@@ -67,6 +67,19 @@ async function check(browser,width){
       assert.equal(obj.runs[1].summary.seated,true);
     }else assert.equal((await fs.readFile(await file.path())).readUInt32BE(16),1800);
   }
+  await page.goto(base+"lab/?study=policy");
+  await ready(page);await noOverflow();
+  assert.equal(await find(".band button").count(),150);
+  assert.deepEqual(await find("dd").allTextContents(),["0.72 mm","3.113 mm","158.1 N","25.98 mm","0.245 mm","0.0 N"]);
+  if(width===1440)await capture(page,"fr3-policy",{fullPage:true});
+  await find("#trade").click();await ready(page);
+  assert.equal(await find(".decision").last().innerText(),"No trigger");
+  await find("#retry").click();await ready(page);
+  await find("#share").click();await page.waitForURL(/frame=/);
+  await page.reload();await ready(page);
+  assert.equal(await find("#bias").inputValue(),"0.75");
+  await find(".band button").first().click();await ready(page);
+  assert.equal(await find("#shift").inputValue(),"-6.85");
   if(width===1440){
     await page.goto(base+"lab/?a=0&b=7&bt=15&ac=bad&frame=-1&camera=1,2");
     await ready(page);
@@ -82,7 +95,7 @@ async function check(browser,width){
   }
   await page.goto(base+"explore/");
   await find("#cards a").first().waitFor();
-  assert.equal(await find("#cards a").count(),30);
+  assert.equal(await find("#cards a").count(),31);
   await noOverflow();
   await page.evaluate(async()=>Promise.all([...document.images].map(img=>{img.loading="eager";return img.decode();})));
   await capture(page,"catalog-"+width);

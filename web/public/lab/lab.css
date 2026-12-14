@@ -56,3 +56,13 @@ dd{margin:3px 0;color:var(--tone);font:clamp(14px,1.55vw,21px) ui-monospace,mono
 pre{color:#a1b2c0;overflow:auto}
 .row button:focus-visible{outline:3px solid white;z-index:3}
 @media(max-width:700px){.stage span{font-size:11px}.row button{height:40px}#figure{margin-top:8px}}
+
+#switch{color:var(--a)}
+.controls{padding:10px 14px;background:#13232e;border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+#split,.decision{font:13px ui-monospace,monospace;color:var(--tone,var(--a));margin-left:auto}
+.band{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:2px;margin:6px 0}
+.band button{border:0;border-radius:1px;padding:0;height:66px;background:linear-gradient(to top,var(--bar) var(--height),#0b1823 var(--height))}
+.band button.current,.band button:hover,.band button:focus-visible{outline:2px solid white;z-index:1}
+.band button:nth-child(25){border-right:2px solid #597184}
+.barAxis{display:flex;justify-content:space-between;color:var(--mute);font:12px ui-monospace,monospace}
+@media(max-width:700px){.band{gap:1px}.controls{padding:10px}#split{margin:6px 0}nav div a{margin-right:10px}}

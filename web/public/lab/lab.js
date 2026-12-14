@@ -1,10 +1,12 @@
+import {setupPolicy} from "./feedback/panel.js";
+import {readTrials,classify} from "./feedback/data.js";
 import {createSocket,duration} from "../robots/socket/model.js";
 
 const id=name=>document.getElementById(name);
 const query=new URLSearchParams(location.search);
 let zoom=false;
 const colors={"Seated":"#63d9bd","Blocked":"#ff876e","Outside tolerance":"#ffcc71","Partial":"#ac9aff"};
-const controllers=["Direct","Search"], constants=[10,20,30], last=2000;
+const controllers=["Direct","Search","Continuous"], constants=[10,20,30], last=2000;
 const inRange=(v,min,max,initial)=>Number.isFinite(v)&&v>=min&&v<=max?v:initial;
 const choice=(v,list,initial)=>list.includes(v)?v:initial;
 const settings=["a","b"].map((key,i)=>({
@@ -17,6 +19,11 @@ let cutaway=query.get("cut")!=="0";
 let camera=query.get("camera")?.split(",").map(Number);
 if(camera?.length!==3||!camera.every(Number.isFinite)||Math.hypot(...camera)<48||Math.hypot(...camera)>330) camera=null;
 let animation=null,previous=0,startFrame=0,bytes,report,ready=false;
+const policy=query.get("study")==="policy"?setupPolicy(query,settings,reset=>{
+  if(reset)frame=last;
+  refresh();
+}):null;
+const precision=policy?2:1;
 const panels=settings.map((selection,i)=>{
   const card=id("card").content.firstElementChild.cloneNode(true);
   id("compare").append(card);
@@ -25,6 +32,7 @@ const panels=settings.map((selection,i)=>{
   select("tag").textContent=letter;
   for(const [key,field] of [["offset","offset"],["timeMs","tau"],["controller","policy"]]){
     const input=select(field);
+    if(!input)continue;
     input.setAttribute("aria-label",letter+" "+key);
     input.addEventListener("change",()=>{
       if(!input.checkValidity()||!input.value){input.value=selection[key];return;}
@@ -38,16 +46,20 @@ function panelParams(){
   const params=new URLSearchParams();
   for(const {selection,letter} of panels){
     const key=letter.toLowerCase();
-    params.set(key,selection.offset);
-    params.set(key+"t",selection.timeMs);
+    if(!policy){
+      params.set(key,selection.offset);
+      params.set(key+"t",selection.timeMs);
+    }
     params.set(key+"c",selection.controller);
   }
+  policy?.params(params);
   params.set("frame",frame);
   params.set("cut",Number(cutaway));
   if(camera) params.set("camera",camera.map(x=>x.toFixed(4)).join(","));
   return params;
 }
 function renderMap(){
+  if(policy)return policy.render();
   const controller=id("layer").value;
   const trials=report.rows.filter(row=>row.controller===controller);
   const count=trials.filter(row=>row.state==="Seated").length;
@@ -163,19 +175,22 @@ function refresh(){
   ready=false;
   for(const panel of panels){
     const {selection,select}=panel;
-    select("offset").value=selection.offset.toFixed(1);
-    select("tau").value=selection.timeMs;
+    if(!policy){
+      select("offset").value=selection.offset.toFixed(1);
+      select("tau").value=selection.timeMs;
+    }
     select("policy").value=selection.controller;
   }
   if(!report) return;
   renderMap();
   for(const panel of panels){
     const {selection,select}=panel;
-    const trial=report.rows.find(r=>r.timeMs===selection.timeMs&&r.offset===selection.offset&&r.controller===selection.controller);
+    const trial=policy?policy.lookup(selection):report.rows.find(r=>r.timeMs===selection.timeMs&&r.offset===selection.offset&&r.controller===selection.controller);
+    if(policy)select("decision").textContent=trial.correctionMm===null?"No trigger":"Shift "+trial.correctionMm.toFixed(2)+" mm";
     select("result").textContent="Final · "+trial.state;
     select("result").style.color=colors[trial.state];
     for(const name of ["first","peak"]) select(name).disabled=true;
-    select("first").textContent=trial.contactTime===null?"No contact":"Contact · "+trial.contactTime.toFixed(3)+" s";
+    select("first").textContent=trial.contactTime===undefined?"Recorded result":trial.contactTime===null?"No contact":"Contact · "+trial.contactTime.toFixed(3)+" s";
     select("peak").textContent="Peak · "+trial.peakN.toFixed(1)+" N";
     if(!bytes){
       panel.values.forEach((el,i)=>{el.textContent=[trial.depthMm.toFixed(2)+" mm",trial.lateralMm.toFixed(3)+" mm","—"][i];});
@@ -200,7 +215,8 @@ async function compute(){
     for(const panel of panels){
       const {select,selection}=panel;
       if(!panel.run){
-        const run=await createSocket(bytes,selection.offset,{timeMs:selection.timeMs,search:selection.controller==="Search",record:true});
+        const options=policy?policy.options(selection):{search:selection.controller!=="Direct",continuous:selection.controller==="Continuous"};
+        const run=await createSocket(bytes,selection.offset,{timeMs:selection.timeMs,...options,record:true});
         if(token!==revision){run.dispose();return;}
         run.advanceTo(duration);
         panel.run=run;
@@ -235,6 +251,7 @@ chart.onclick=event=>seek(Math.round((event.offsetX-36)/(chart.clientWidth-60)*l
 new ResizeObserver(plot).observe(chart);
 id("cut").onclick=()=>{cutaway=!cutaway;draw();};
 id("home").onclick=()=>{camera=null;panels.forEach(panel=>panel.view?.setCamera());};
+if(!policy){
 id("zoom").onclick=()=>{
   zoom=!zoom;
   id("zoom").setAttribute("aria-pressed",String(zoom));
@@ -259,6 +276,7 @@ document.addEventListener("keydown",e=>{
   }
 });
 id("retry").onclick=()=>preset(3.3,"Search");
+}
 id("share").onclick=async()=>{
   const url=new URL(location.href);
   url.search=panelParams();
@@ -279,7 +297,7 @@ id("figure").onclick=()=>{
   const ctx=canvas.getContext("2d");
   ctx.fillStyle="#09141d";ctx.fillRect(0,0,1800,760);
   ctx.font="bold 42px sans-serif";ctx.fillStyle="white";
-  ctx.fillText("FR3   /   Plug normal load (N)",70,72);
+  ctx.fillText("FR3   /   Plug normal load (N)"+(policy?"   ·   Centroid bias "+settings[0].bias+" mm":""),70,72);
   ctx.font="26px monospace";ctx.fillStyle="#b7c5ce";
   for(const v of [0,60,120,180]){
     const y=620-2.5*v;
@@ -289,7 +307,7 @@ id("figure").onclick=()=>{
   panels.forEach(({letter,selection,run},i)=>{
     ctx.strokeStyle=ctx.fillStyle=i?"#ffb878":"#72e1d0";
     ctx.lineWidth=3;
-    ctx.fillText(letter+"   "+selection.controller+"   "+selection.offset.toFixed(1)+" mm   "+selection.timeMs+" ms   Peak "+run.metrics().peak.toFixed(1)+" N",70+840*i,132);
+    ctx.fillText(letter+"   "+selection.controller+"   "+selection.offset.toFixed(precision)+" mm   "+selection.timeMs+" ms   Peak "+run.metrics().peak.toFixed(1)+" N",70+840*i,132);
     ctx.beginPath();
     run.trace.forEach((sample,index)=>ctx.lineTo(130+1580*index/last,620-2.5*sample.load));
     ctx.stroke();
@@ -301,16 +319,22 @@ id("figure").onclick=()=>{
 id("export").onclick=()=>{
   const data={engine:report.engine,modelSha256:report.modelSha256,stepSeconds:.002,view:panelParams().toString(),
     units:{depth:"m",lateral:"m",side:"m",load:"N",time:"s",q:"rad",point:"m, world coordinates",offset:"mm",timeMs:"ms"},
-    runs:panels.map(p=>({settings:p.selection,summary:p.run.metrics(),trace:p.run.trace}))};
+    runs:panels.map(p=>({settings:p.selection,summary:p.run.metrics(),feedback:p.run.feedback(),trace:p.run.trace}))};
   download(new Blob([JSON.stringify(data)],{type:"application/json"}),"fr3-comparison.json");
 };
-for(const [name,color] of Object.entries(colors)){
+if(!policy)for(const [name,color] of Object.entries(colors)){
   const span=document.createElement("span");
   span.style.color=color;span.textContent="● "+name;id("legend").append(span);
 }
 try{
-  id("layer").value=settings[1].controller;
-  report=await (await fetch("study.json")).json();
+  if(!policy)id("layer").value=settings[1].controller;
+  const data=await (await fetch("study.json")).json();
+  if(policy)await policy.load();
+  else{
+    const continuous=readTrials(await (await fetch("feedback/continuous.csv")).text());
+    data.rows.push(...continuous.map(row=>({...row,state:classify(row)})));
+  }
+  report=data;
   refresh();
   const response=await fetch("../robots/assets/fr3-socket.mjb");
   if(!response.ok) throw new Error("Model unavailable");
