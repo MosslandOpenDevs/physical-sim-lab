@@ -1,0 +1,33 @@
+# 모스랜드 물리 시뮬레이션 연구실
+
+[English](README.md) · **한국어** · [日本語](README.ja.md)
+
+[실험 32개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+
+브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
+
+[![한국어 라이트 테마로 본 실험 목록](docs/display/catalog-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light)
+
+## 0.1 mm 차이가 결과를 바꿀까요?
+
+[FR3 삽입 과정을 확대해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ko) 같은 로봇 팔과 소켓에서 접촉 시정수를 20 ms로 맞추고 목표 위치를 0.1 mm 바꿨습니다. **두 경우 모두 안착하지 못했지만 이유가 다릅니다.**
+
+| 목표 위치 오차 | 4초 후 깊이 | 최종 좌우 오차 | 판정 |
+| --- | ---: | ---: | --- |
+| +3.2 mm | 24.80 mm | 2.329 mm | 깊이는 충분하지만 중심에서 2 mm 넘게 벗어남 |
+| +3.3 mm | 0.54 mm | 3.186 mm | 소켓 입구에 걸림 |
+
+1. 접촉 시각과 최대 하중 버튼을 번갈아 눌러 보세요. 두 화면이 같은 시점으로 움직입니다. 빨간 점은 접촉력이 가장 큰 곳입니다.
+2. 조건 지도에서 A나 B에 적용할 셀을 고르세요. 그래프를 누르면 그 순간의 삽입 깊이와 법선 하중을 확인할 수 있습니다.
+3. 화면 링크를 복사하거나 A/B 시계열을 내려받으세요. CSV 열 이름과 제어기 식별자는 언어와 관계없이 같습니다.
+
+## 직접 시험할 수 있는 질문
+
+- [하중 중심을 잘못 측정하면 어떤 정책이 유리할까요?](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy&lang=ko) 처음 보는 조건 100개에서 고정 보정과 두 학습 모델을 비교하고 관측값에 0.75 mm 편향을 더해 보세요.
+- [학습 시드를 바꿔도 결과가 같을까요?](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1&lang=ko) 같은 시연으로 다섯 번 학습했을 때 2,130개 조건 중 48개에서 마지막 0.20초 동안 안착을 유지했는지가 달라졌습니다.
+- [내 제어기는 얼마나 빨리 균형을 되찾을까요?](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/?lang=ko) Go2 착지 조건을 고정하고 관절 이득을 바꿔 보세요. 공개 순위에 참가하려면 평가한 JSON 파일을 GitHub 사용자 이름으로 저장하고 [제출 폴더](web/landing-entries)에 추가해 풀 리퀘스트를 보내세요. 병합 후 공개 기록이 갱신됩니다.
+- [건물의 그림자가 냉방부하에 미치는 영향](https://mosslandopendevs.github.io/physical-sim-lab/solar/?lang=ko)과 [전실 문을 열 때의 기류 변화](https://mosslandopendevs.github.io/physical-sim-lab/door/?lang=ko)도 비교할 수 있습니다.
+
+[데이터 묶음](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip)에는 CSV 12개와 학습 가중치 파일 5개가 있습니다. 16,605행에는 같은 조건에서 반복한 시행이 포함됩니다. 실물 로봇으로 보정하지 않은 결과입니다. 건물 모형은 교육용 예시이며 설비 설계나 안전 판정에 사용할 수 없습니다. 외부 뷰어로 열리는 실험에는 해당 사이트의 화면 설정이 적용됩니다.
+
+[실험 재현 방법](docs/insertion.md#reproduce) · [데이터 구조](docs/fr3-data.md) · [전체 실험 안내와 소스](README.md#run-the-3d-demos)

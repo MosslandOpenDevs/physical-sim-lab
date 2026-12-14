@@ -1,3 +1,4 @@
+import { palette } from "../ui/colors.js";
 import { duration, stepSeconds, events, equipment, stateAt, feedback } from "./model.js";
 import { createFloorView } from "./view.js";
 
@@ -108,9 +109,9 @@ function chart() {
     context.stroke();
   }
   context.font = "10px system-ui";
-  context.fillStyle = "#b5c7d7";
+  context.fillStyle = palette.muted;
   context.fillText("Pa", 10, 12);
-  context.strokeStyle = "#33485b";
+  context.strokeStyle = palette.line;
   for (let tick = low; tick <= high; tick += 5) {
     line(x(0), y(tick), x(duration), y(tick));
     context.fillText(tick, 10, y(tick) + 3);
@@ -120,7 +121,7 @@ function chart() {
   context.strokeStyle = "#8ca2b5";
   line(x(index * stepSeconds), y(low), x(index * stepSeconds), y(high));
   cases.forEach((frames, group) => {
-    context.strokeStyle = context.fillStyle = group ? "#ffc081" : "#62dfc2";
+    context.strokeStyle = context.fillStyle = group ? palette.fault : palette.normal;
     const featured = selected && (selected.group === null || selected.group === group);
     context.globalAlpha = selected && !featured ? 0.55 : 1;
     context.lineWidth = featured ? 3 : 2;
@@ -209,3 +210,4 @@ try {
   get("view-error").hidden = false;
 }
 update();
+window.addEventListener("moss:display", chart);

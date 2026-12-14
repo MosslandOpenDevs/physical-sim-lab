@@ -1,3 +1,4 @@
+import { palette } from "../ui/colors.js";
 import {setupAtlas} from "./stress/atlas.js";
 import {summarizeTrace} from "./stress/metrics.js";
 import {setupPolicy} from "./feedback/panel.js";
@@ -135,20 +136,20 @@ function plot(){
   const max=loadCeiling();
   const y=force=>h-24-(h-38)*force/max;
   ctx.font="12px monospace";
-  ctx.fillStyle="#a1b2c0";
+  ctx.fillStyle=palette.muted;
   for(const v of [0,max/3,2*max/3,max]){
     ctx.fillText(v,0,y(v)+4);
     ctx.fillRect(36,y(v),w-60,.35);
   }
   for(let i=0;i<=4;i++) ctx.fillText(i+"s",x(i*500)-6,h-4);
   panels.forEach(({run},side)=>{
-    ctx.strokeStyle=side?"#ffb878":"#72e1d0";
+    ctx.strokeStyle=side?palette.b:palette.a;
     ctx.lineWidth=2;
     ctx.beginPath();
     run.trace.forEach((sample,i)=>ctx.lineTo(x(i),y(sample.load)));
     ctx.stroke();
   });
-  ctx.fillStyle="white";
+  ctx.fillStyle=palette.ink;
   ctx.fillRect(x(frame),4,1,h-25);
 }
 function draw(){
@@ -325,7 +326,9 @@ if(!policy){
 }
 id("share").onclick=async()=>{
   const url=new URL(location.href);
-  url.search=panelParams();
+  const params=panelParams();
+  for(const key of ["lang","theme"])if(url.searchParams.has(key))params.set(key,url.searchParams.get(key));
+  url.search=params;
   url.hash="";
   history.replaceState(null,"",url);
   try{await navigator.clipboard.writeText(url.href);id("note").textContent="View link copied.";}
@@ -343,7 +346,8 @@ id("figure").onclick=()=>{
   const ctx=canvas.getContext("2d");
   ctx.fillStyle="#09141d";ctx.fillRect(0,0,1800,760);
   ctx.font="bold 42px sans-serif";ctx.fillStyle="white";
-  ctx.fillText("FR3   /   Plug normal load (N)"+(atlas?"   ·   "+settings[0].tiltDeg+"°   ·   μ "+settings[0].friction:policy?"   ·   Centroid bias "+settings[0].bias+" mm":""),70,72);
+  const t=window.MossI18n?.t ?? (text=>text);
+  ctx.fillText("FR3   /   "+t("Plug normal load (N)")+(atlas?"   ·   "+settings[0].tiltDeg+"°   ·   μ "+settings[0].friction:policy?"   ·   "+t("Centroid bias")+" "+settings[0].bias+" mm":""),70,72);
   ctx.font="26px monospace";ctx.fillStyle="#b7c5ce";
   const max=loadCeiling();
   for(const v of [0,max/3,2*max/3,max]){
@@ -354,13 +358,13 @@ id("figure").onclick=()=>{
   panels.forEach(({letter,selection,run},i)=>{
     ctx.strokeStyle=ctx.fillStyle=i?"#ffb878":"#72e1d0";
     ctx.lineWidth=3;
-    ctx.fillText(letter+"   "+selection.controller+"   "+selection.offset.toFixed(precision)+" mm   "+selection.timeMs+" ms   Peak "+run.summary.peak.toFixed(1)+" N",70+840*i,132);
+    ctx.fillText(letter+"   "+t(selection.controller)+"   "+selection.offset.toFixed(precision)+" mm   "+selection.timeMs+" ms   "+t("Peak")+" "+run.summary.peak.toFixed(1)+" N",70+840*i,132);
     ctx.beginPath();
     run.trace.forEach((sample,index)=>ctx.lineTo(130+1580*index/last,620-450*sample.load/max));
     ctx.stroke();
   });
   ctx.fillStyle="#b7c5ce";ctx.font="22px monospace";
-  ctx.fillText("Mossland Physical Simulation Lab    /    "+report.engine+"   ·   2 ms steps   ·   Simulated contact forces",70,724);
+  ctx.fillText("Mossland Physical Simulation Lab    /    "+report.engine+"   ·   "+t("2 ms steps")+"   ·   "+t("Simulated contact forces"),70,724);
   canvas.toBlob(blob=>download(blob,"fr3-load.png"));
 };
 id("export").onclick=()=>{
@@ -410,3 +414,4 @@ try{
   id("note").textContent="Unable to load the experiment. Download the trial records below.";
   console.error(error);
 }
+window.addEventListener("moss:display", plot);

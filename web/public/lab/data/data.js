@@ -38,9 +38,9 @@ try{
   id("steps").textContent=m.stepSeconds*1000+" ms";
   id("hash").textContent=m.modelSha256;
   const groups=["All",...new Set(m.files.map(r=>r.group))];
-  const url=new URL(location.href);
   function select(group){
-    for(const button of id("filters").children)button.setAttribute("aria-pressed",button.textContent===group);
+    const url=new URL(location.href);
+    for(const button of id("filters").children)button.setAttribute("aria-pressed",button.dataset.key===group);
     id("files").replaceChildren(...m.files.filter(file=>group==="All"||file.group===group).map(row));
     if(group==="All")url.searchParams.delete("group");
     else url.searchParams.set("group",group);
@@ -48,10 +48,11 @@ try{
   }
   for(const group of groups){
     const filter=tag("button",group);
+    filter.dataset.key=group;
     filter.onclick=()=>select(group);
     id("filters").append(filter);
   }
-  const selected=url.searchParams.get("group");
+  const selected=new URL(location.href).searchParams.get("group");
   select(groups.includes(selected)?selected:"All");
 }catch{
   id("status").textContent="Manifest unavailable. Use the ZIP link above for the offline copy.";

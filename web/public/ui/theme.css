@@ -1,0 +1,77 @@
+/* Shared chrome. Preserve simulation lighting and categorical heatmap colors. */
+:root[data-theme] {
+  color-scheme: dark;
+  --page:#09141d; --ink:#edf3f6; --muted:#afc1d0; --paper:#13232e;
+  --panel:#13232e; --line:#344b5b; --field:#1b3040;
+  --reference:#ffb878; --shaded:#72e1d0;
+  --tint:#1d4247; --focus:#72e1d0;
+  color:var(--ink); background:var(--page);
+}
+:root[data-theme="light"] {
+  color-scheme:light;
+  --page:#f2f6f7; --paper:white; --panel:white; --field:#f8fbfc;
+  --ink:#112b38; --mute:#496271; --muted:#496271; --dim:#496271;
+  --normal:#006856; --fault:#9c470c; --accent:#00685b;
+  --a:#00685b; --b:#964500; --line:#c5d5dc; --tint:#d7eeeb;
+  --reference:#984418; --shaded:#00685b; --focus:#00685b;
+}
+[data-theme] body {background:var(--page);color:var(--ink)}
+[data-theme] .top,[data-theme] .masthead {background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
+[data-theme] :is(nav,.header-inner) {flex-wrap:wrap;gap:12px 18px;padding-block:13px}
+[data-theme] :is(nav,.header-inner)>a:first-child {margin-right:auto}
+[data-theme] nav>div {display:flex;flex-wrap:wrap;gap:10px 16px}
+[data-theme] nav>div>a {margin:0}
+[data-theme] .preferences {display:inline-flex;align-items:center;gap:4px;margin:0;flex-shrink:0}
+.preferences :is(#lab-language,#lab-theme) {
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  height:36px;border-radius:8px;cursor:pointer;padding:0 9px;font:550 14px system-ui,sans-serif;
+}
+.preferences #lab-theme {width:37px;display:grid;place-content:center}
+.preferences :is(#lab-language,#lab-theme):hover {background:var(--tint);border-color:var(--focus)}
+[data-theme="dark"] .moon,[data-theme="light"] .sun {display:none}
+.preferences :focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+html:lang(ko) {word-break:keep-all;overflow-wrap:anywhere}
+html:is(:lang(ja),:lang(ko)) :is(h1,h2,h3,small) {letter-spacing:-.025em;line-height:1.3;text-wrap:balance}
+html:is(:lang(ja),:lang(ko)) :is(p,dd,dt,summary,td,th) {line-height:1.6}
+html:is(:lang(ja),:lang(ko)) .hero h1 {font-size:clamp(35px,4.1vw,68px);line-height:1.18}
+[data-theme] #room {background:var(--field);color:var(--ink)}
+[data-theme] .model-note summary {color:var(--ink)}
+[data-theme] .dock-tag {color:#edf3f6}
+[data-theme] .notice {background:var(--field);color:var(--ink)}
+[data-theme] thead th {background:var(--field)}
+[data-theme] tbody tr:has([aria-pressed="true"]) {background:var(--field)}
+[data-theme] :is(tbody,.toggle,.legend,.task-list,.dock-controls) button[aria-pressed="true"],
+[data-theme] .dock-controls button[aria-current="step"] {background:var(--tint);color:var(--focus)}
+[data-theme] .time-bar button {background:#08675d}
+[data-theme="dark"] .time-slider input {accent-color:var(--shaded)}
+[data-theme="light"] :is(button:not(.cell,.row button,.band button),select,input:not([type=range])) {
+  background-color:var(--field);color:var(--ink);border-color:#b0c5ce;
+}
+[data-theme="light"] :is(.commands,.events,.playback,.case-picker) button:hover:enabled,
+[data-theme="light"] :is(.contact-button,.toggle button):hover:enabled {background:#d8eeed;color:var(--ink)}
+[data-theme="light"] :is(#filters button,#cutaway,.case-picker button)[aria-pressed=true] {
+  background:var(--tint);color:var(--a);border-color:var(--a);
+}
+[data-theme="light"] :is(#play,#retry,.enter,.primary,header .tag) {background:var(--tone,var(--a));color:white}
+[data-theme="light"] :is(.run-status[data-seated="true"],.contact-button[aria-pressed="true"]) {color:var(--normal,var(--a))}
+[data-theme="light"] :is(.run-status[data-seated="false"],.events .fault-text,td.mismatch) {color:var(--fault)}
+[data-theme="light"] :is(.playback-status,.controls) {background:var(--panel);color:var(--ink)}
+[data-theme="light"] .hero {background:linear-gradient(115deg,#fff 18%,#e0efef)}
+[data-theme="light"] :is(.hero p,#participate p,#cards dt,pre) {color:var(--mute)}
+[data-theme="light"] .hero b {color:#965400}
+[data-theme="light"] .hero span+span b {color:#ae3e2a}
+[data-theme="light"] #participate {background:#e1f0f1}
+[data-theme="light"] :is(#key,#legend):has(span[style]) {background:#102431;border-radius:6px;padding:8px 12px}
+[data-theme="light"] .votes div {background:linear-gradient(to right,#bce4df var(--share),#edf4f5 var(--share))}
+[data-theme="light"] .band button {background:linear-gradient(to top,var(--bar) var(--height),#eaf0f4 var(--height))}
+[data-theme="light"] :is(.band,.row) button:is(.current,.chosen,:hover,:focus-visible) {outline-color:#112b38}
+@media(max-width:800px) {
+  [data-theme] :is(nav,.header-inner) {gap:9px 12px;padding-block:10px}
+  [data-theme] :is(nav,.header-inner)>a:first-child {flex:1 1 130px;line-height:1.3;min-width:0}
+  [data-theme] :is(nav,.header-inner)>:not(:first-child,.preferences) {order:2}
+  [data-theme] nav>div {width:100%;gap:7px 13px;font-size:13px}
+  .preferences :is(#lab-language,#lab-theme) {height:40px}
+  .preferences #lab-theme {width:40px}
+  [data-theme] .hero a div {flex-wrap:wrap}
+  [data-theme] .hero a div span {flex:1}
+}

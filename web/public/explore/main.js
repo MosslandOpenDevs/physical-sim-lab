@@ -5,12 +5,13 @@ const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:te
 const params=new URLSearchParams(location.search);
 const domains=["All","Robotics","Industry","Buildings","Fundamentals","Challenges"];
 let active=domains.includes(params.get("domain"))?params.get("domain"):"All";
-const search=get("input"),method=get("select");
+const search=get("input"),method=get("#catalog select");
 search.value=params.get("q")??"";
 method.value=params.get("method")||"";
 if(method.selectedIndex===-1) method.selectedIndex=0;
 for(const domain of domains){
   const button=node("button",domain);
+  button.dataset.key=domain;
   button.onclick=()=>{active=domain;render();};
   get("#filters").append(button);
 }
@@ -22,14 +23,16 @@ function render(){
     else url.searchParams.delete(key);
   }
   history.replaceState(null,"",url);
-  for(const button of get("#filters").children) button.setAttribute("aria-pressed",button.textContent===active);
+  for(const button of get("#filters").children) button.setAttribute("aria-pressed",button.dataset.key===active);
   get("#participate").hidden=active!=="Challenges";
   const cards=get("#cards");
   cards.replaceChildren();
   const items=experiments.filter(item=>
     (active==="All"||item.domain===active||(active==="Challenges"&&item.challenge))&&
     (!method.value||item.method===method.value)&&
-    [item.title,item.domain,item.description,item.method].join(" ").toLowerCase().includes(q));
+    [item.title,item.domain,item.description,item.method].flatMap(text => [
+      text,...(window.MossMessages?.[text] || [])
+    ]).join(" ").toLowerCase().includes(q));
   get("#count").textContent=items.length+" / "+experiments.length;
   if(!items.length){
     const reset=node("button","No matches · Clear filters");

@@ -7,7 +7,7 @@ test("Catalog routes cover the public demo table and have local assets",async()=
   const root=new URL("./public/explore/",import.meta.url);
   const site="https://mosslandopendevs.github.io/physical-sim-lab/";
   const readme=String(await readFile(new URL("../README.md",import.meta.url)));
-  const table=readme.split("## Run the 3D demos")[1].split("In the MuJoCo Live demos")[0];
+  const table=readme.split("## Run the 3D demos")[1].split("| Browser demo |")[1].split("In the MuJoCo Live demos")[0];
   const links=[...table.matchAll(/^\| \[.*?\]\((https:\/\/[^)]+)\)/gm)].map(match=>match[1]);
   const routes=new Set();
   for(const item of experiments){

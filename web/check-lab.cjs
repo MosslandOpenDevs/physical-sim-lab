@@ -29,6 +29,12 @@ async function check(browser,width){
     const [a,b]=boxes;
     await capture(page,"boundary",{clip:{x:a.x,y:a.y,width:b.right-a.x,height:a.height}});
     await capture(page,"microscope",{clip:b});
+    // Capture neutral thumbnails from the rendered scene, without baked-in UI text.
+    const hide=await page.addStyleTag({content:".stage span{visibility:hidden}"});
+    await capture(page,"pair",{clip:{x:a.x,y:a.y,width:b.right-a.x,height:a.height}});
+    await capture(page,"preview-a",{clip:a});
+    await capture(page,"preview-b",{clip:b});
+    await hide.evaluate(el=>el.remove());
     const box=await find("#map").boundingBox();
     await capture(page,"fr3-lab",{clip:{x:0,y:0,width,height:box.y-4}});
   }

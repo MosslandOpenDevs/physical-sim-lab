@@ -1,3 +1,4 @@
+import { palette } from "../ui/colors.js";
 import { minutesPerStep } from "../solar/model.js";
 import { compareDesign, designs, floorFootprint } from "./model.js";
 import { createSection } from "./view.js";
@@ -6,7 +7,7 @@ const get = id => document.getElementById(id);
 const slider = get("time");
 const roomSelect = get("room");
 const play = get("play");
-const colors = ["#9e4f1c", "#08675d"];
+
 const cases = designs.map(compareDesign).map((design, index) => {
   const card = get("design").content.firstElementChild.cloneNode(true);
   card.classList.add(index ? "shaded" : "reference");
@@ -27,6 +28,7 @@ function timeAt(minute) {
 }
 
 function chart(canvas, key, unit) {
+  const colors = [palette.reference, palette.shaded];
   const { clientWidth: width, clientHeight: height } = canvas;
   if (!width || !height) return;
   const rooms = cases.map(item => item.rooms.find(room => room.id === roomSelect.value));
@@ -45,9 +47,9 @@ function chart(canvas, key, unit) {
     ctx.stroke();
   }
   ctx.font = "10px system-ui";
-  ctx.fillStyle = "#4b646e";
+  ctx.fillStyle = palette.muted;
   ctx.fillText(unit, 7, 30);
-  ctx.strokeStyle = "#dae4e6";
+  ctx.strokeStyle = palette.line;
   for (let tick = 0; tick <= 3; tick++) {
     const value = max * tick / 3;
     ctx.fillText(value.toFixed(key === "load" ? 1 : 0), 7, y(value) + 3);
@@ -60,7 +62,7 @@ function chart(canvas, key, unit) {
   ctx.textAlign = "left";
   rooms.forEach((room, i) => {
     ctx.strokeStyle = ctx.fillStyle = colors[i];
-    ctx.fillText(cases[i].label, 12 + 120 * i, 15);
+    ctx.fillText(window.MossI18n?.t(cases[i].label) ?? cases[i].label, 12 + 120 * i, 15);
     ctx.lineWidth = 2;
     ctx.beginPath();
     room.actual.forEach((frame, j) => j ? ctx.lineTo(x(frame.minute), y(frame[key])) : ctx.moveTo(x(0), y(frame[key])));
@@ -121,3 +123,4 @@ try {
   get("view-error").hidden = false;
 }
 update();
+window.addEventListener("moss:display", drawCharts);

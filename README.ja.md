@@ -1,0 +1,33 @@
+# Mossland 物理シミュレーション研究室
+
+[English](README.md) · [한국어](README.ko.md) · **日本語**
+
+[32件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+
+ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
+
+[![日本語のダークテーマで表示したFR3の挿入過程。3.284秒時点の断面と荷重を比較](docs/display/microscope-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642)
+
+## 0.1 mmの差で何が変わるか
+
+[FR3の挿入過程を拡大してみましょう。](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja)同じアームとソケットを使い、接触の時定数を20 msに固定して、目標位置を横に0.1 mmずらしました。**どちらも挿入の完了条件を満たしませんが、原因は異なります。**
+
+| 目標位置のずれ | 4秒後の深さ | 最終的な横ずれ | 結果 |
+| --- | ---: | ---: | --- |
+| +3.2 mm | 24.80 mm | 2.329 mm | 深さは十分でも、中心からのずれが2 mmを超える |
+| +3.3 mm | 0.54 mm | 3.186 mm | ソケットの入口で止まる |
+
+1. 接触時刻とピーク荷重のボタンを交互に押すと、両方の画面が同じ時刻に移動します。赤い点は接触力が最も大きい箇所です。
+2. 条件マップからAまたはBに適用する条件を選びます。グラフをクリックすると、その時点の挿入深さと法線荷重を確認できます。
+3. 表示中の実験へのリンクをコピーするか、AとBの時系列データをダウンロードします。CSVの列名と制御器の識別子は各言語で共通です。
+
+## 次に試せること
+
+- [荷重中心の測定に偏りがあると、どの方策が有利になるか](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy&lang=ja)。学習に使わなかった100条件で固定補正と2つの学習モデルを比べ、観測値に0.75 mmのバイアスを加えます。
+- [学習時の乱数シードを変えても結果は同じか](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1&lang=ja)。同じ実演データで5回学習したところ、2,130条件のうち48条件で、最後の0.20秒間に挿入状態を維持できるかどうかが変わりました。
+- [自分の制御器でどれだけ早く姿勢を立て直せるか](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/?lang=ja)。Go2の着地条件を固定して関節ゲインを調整します。ランキングに参加するには、評価済みのJSONファイルをGitHubのユーザー名で保存し、[提出先](web/landing-entries)に追加してプルリクエストを送ります。マージ後に公開記録が更新されます。
+- [建物自身の影と冷房負荷の関係](https://mosslandopendevs.github.io/physical-sim-lab/solar/?lang=ja)や[前室の扉を開けたときの気流の変化](https://mosslandopendevs.github.io/physical-sim-lab/door/?lang=ja)も比較できます。
+
+[一括ダウンロード](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip)にはCSVファイル12個と学習済みの重みファイル5個が含まれます。全16,605行には同じ条件での反復試行が含まれます。実機での校正は行っていません。建物モデルは教育用の例であり、設備設計や安全性の判定には使用できません。外部ビューアで開く実験には、リンク先の表示設定が適用されます。
+
+[再現手順](docs/insertion.md#reproduce) · [データの構成](docs/fr3-data.md) · [全実験の解説とソース](README.md#run-the-3d-demos)

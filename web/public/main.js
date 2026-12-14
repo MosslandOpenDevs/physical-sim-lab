@@ -115,7 +115,7 @@ function updateCellBadge(button) {
   button.dataset.cases = cases.join("");
   button.setAttribute("aria-pressed", Boolean(cases.length));
   button.setAttribute("aria-label", cases.length
-    ? `${button.title} · Case ${cases.join(" and ")}` : button.title);
+    ? `${button.dataset.description} · Case ${cases.join(" and ")}` : button.dataset.description);
 }
 
 function assign(slot, cell, button) {
@@ -194,7 +194,7 @@ function drawHeatmap(cells) {
       button.tabIndex = -1;
       button.setAttribute("aria-pressed", "false");
       button.className = `cell ${cell.outcome}`;
-      button.title = `Offset ${displayMM(offset)}, slack change ${displayMM(slack)} · ${outcomes[cell.outcome]}, ${cell.depth.toFixed(1)} mm inserted`;
+      button.title = button.dataset.description = `Offset ${displayMM(offset)}, slack change ${displayMM(slack)} · ${outcomes[cell.outcome]}, ${cell.depth.toFixed(1)} mm inserted`;
       button.setAttribute("aria-label", button.title);
       const normalized = Math.min(1, cell.depth / 140);
       button.style.setProperty("--depth-color", `hsl(${264 - 208 * normalized} ${52 + 34 * normalized}% ${27 + 28 * normalized}%)`);

@@ -1,3 +1,4 @@
+import { palette } from "../ui/colors.js";
 import { createFloorView } from "../fire/view.js";
 import { doorState, duration, editDoor, example, openAt } from "./model.js";
 
@@ -29,8 +30,8 @@ function drawChart(canvas, key, unit) {
     ctx.stroke();
   }
   ctx.font = "10px system-ui";
-  ctx.fillStyle = "#b5c7d7";
-  ctx.strokeStyle = "#33485b";
+  ctx.fillStyle = palette.muted;
+  ctx.strokeStyle = palette.line;
   ctx.fillText(unit, 9, 13);
   for (let tick = 0; tick <= 4; tick++) {
     const value = high * tick / 4;
@@ -41,10 +42,10 @@ function drawChart(canvas, key, unit) {
   for (const tick of [0, 8, 16, 24]) ctx.fillText(tick + " s", x(tick), height - 8);
   ctx.strokeStyle = "#839bad";
   line(x(time), y(0), x(time), y(high));
-  ctx.strokeStyle = "#62dfc2";
+  ctx.strokeStyle = palette.normal;
   ctx.lineWidth = 2;
   line(x(0), y(closed[key]), x(duration), y(closed[key]));
-  ctx.strokeStyle = "#ffc081";
+  ctx.strokeStyle = palette.fault;
   ctx.setLineDash([5, 3]);
   ctx.beginPath();
   let value = closed[key];
@@ -56,7 +57,7 @@ function drawChart(canvas, key, unit) {
   }
   ctx.lineTo(x(duration), y(value));
   ctx.stroke();
-  ctx.fillStyle = "#ffc081";
+  ctx.fillStyle = palette.fault;
   ctx.beginPath();
   ctx.arc(x(time), y((openAt(events, time) ? opened : closed)[key]), 3.5, 0, 2 * Math.PI);
   ctx.fill();
@@ -129,3 +130,4 @@ try {
   get("view-error").hidden = false;
 }
 update();
+window.addEventListener("moss:display", drawCharts);

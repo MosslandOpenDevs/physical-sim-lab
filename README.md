@@ -1,5 +1,7 @@
 # Mossland Physical Simulation Lab
 
+**English** · [한국어 빠른 시작](README.ko.md) · [日本語クイックガイド](README.ja.md)
+
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
 **[Explore 32 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Reproduce locally](#reproduce)
@@ -90,7 +92,15 @@ The archive contains 16,605 simulation rows. Several tables share physical condi
 
 ## Run the 3D demos
 
-[![Catalog with the FR3 insertion microscope and challenge cards for Go2, G1 and FR3.](docs/experiment-catalog.png)](https://mosslandopendevs.github.io/physical-sim-lab/explore/)
+[English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Display settings and link options](docs/display.md)
+
+The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 23 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+
+| [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
+| --- | --- |
+| [![Korean experiment catalog in light mode](docs/display/catalog-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [![Japanese FR3 microscope in dark mode with both contact forces at 3.284 s](docs/display/microscope-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
+
+[English catalog screenshot](docs/experiment-catalog.png) · [Japanese phone layout](docs/display/phone-ja.webp)
 
 Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Robotics#catalog), [industry](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Industry#catalog), [buildings](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Buildings#catalog) or [fundamentals](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Fundamentals#catalog). Filter by dynamics, kinematics, analytical models or rules. For a first contribution, try the [Go2 landing challenge](#go2-landing-challenge) and replay your entry before submitting it.
 

@@ -1,3 +1,4 @@
+import { palette } from "../ui/colors.js";
 import { minutesPerStep, simulateDay } from "./model.js";
 import { createBuildingView } from "./view.js";
 
@@ -35,11 +36,11 @@ function updateChart() {
   const xAt = minute => plot.left + minute / 1440 * (plot.right - plot.left);
   const yAt = value => plot.bottom - value / max * (plot.bottom - plot.top);
   context.font = "10px system-ui";
-  context.fillStyle = "#4b646e";
+  context.fillStyle = palette.muted;
   context.fillText(unit, 11, 12);
   for (let i = 0; i <= 3; i++) {
     const y = yAt(max * i / 3);
-    context.strokeStyle = "#dae4e6";
+    context.strokeStyle = palette.line;
     context.lineWidth = 1;
     context.beginPath();
     context.moveTo(plot.left, y);
@@ -55,7 +56,7 @@ function updateChart() {
   context.moveTo(activeX, plot.top);
   context.lineTo(activeX, plot.bottom);
   context.stroke();
-  for (const [frames, color] of [[selected.baseline, "#9e4f1c"], [selected.actual, "#08675d"]]) {
+  for (const [frames, color] of [[selected.baseline, palette.reference], [selected.actual, palette.shaded]]) {
     context.strokeStyle = color;
     context.fillStyle = color;
     context.lineWidth = 2.2;
@@ -156,3 +157,4 @@ try {
   get("view-error").hidden = false;
 }
 selectRoom(selected.id);
+window.addEventListener("moss:display", updateChart);
