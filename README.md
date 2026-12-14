@@ -23,6 +23,14 @@ The loop shows simulation time from 1.50 to 4.00 s at half speed. [View the full
 2. [Test recovery at +3.3 mm](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.3&b=3.3&bc=Search&frame=933). Play from the load spike to watch B withdraw, shift laterally and seat. A stays blocked.
 3. [Inspect the trade-off at +2.1 mm](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=2.1&b=2.1&bc=Search). Search seats the plug but raises peak load from 21.4 N to 56.1 N. Select **Copy view link** to share a frame or **Download A/B traces** to analyze all 2,001 samples per trial.
 
+### What happens at each controller’s peak?
+
+[Align the two load peaks at 0 ms](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.2&b=3.2&bc=Search&sync=peak&span=40&speed=0.1). With the same +3.2 mm offset and 20 ms contact time constant, Direct peaks at **2.416 s** and Search at **1.866 s**. Play the 80 ms window at 0.1× speed. Switch the plot to tip depth to see how each plug moves after the spike.
+
+[![Two FR3 cutaways at their individual peak times, with the 146.5 N and 67.0 N peaks aligned to the center of the graph.](docs/display/fr3-figure-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.2&b=3.2&bc=Search&sync=peak&span=40&speed=0.1)
+
+**Save figure** captures the selected poses and chart at 1,800 × 1,240 px. [Export and verify the traces](docs/insertion.md#export-and-check-a-comparison) to keep all 4,002 samples, including the ones outside the plot. [Phone view](docs/display/fr3-peaks-ko.webp) · [Tablet view](docs/display/fr3-peaks-ja.webp)
+
 ### What the sweep found
 
 The same 101 signed offsets and three contact settings were tested once per controller. A seat requires both ≥24 mm tip depth and ≤2 mm lateral center error at 4 seconds. The load is a sum of simulated contact normals. It has no wrist-sensor calibration.

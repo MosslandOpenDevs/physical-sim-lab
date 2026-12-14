@@ -42,7 +42,7 @@ The same scripts accept `LAB_BROWSER=webkit`. Install the browser in the tempora
 
 ```bash
 PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" "$pw/node_modules/.bin/playwright" install webkit
-for suite in display lab pairs library probe transfer recovery; do
+for suite in display lab pairs timeline library probe transfer recovery; do
   LAB_BROWSER=webkit PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" NODE_PATH="$pw/node_modules" \
     node "web/check-$suite.cjs" http://127.0.0.1:8995/ "$pw/webkit-$suite" || break
 done

@@ -68,14 +68,12 @@ export function setupAtlas(query,settings,refresh){
     <p id="hint" aria-live="polite"></p>`;
   if(["peakN","impulseNs"].includes(query.get("metric")))id("metric").value=query.get("metric");
   id("metric").onchange=()=>{if(rows)render();};
-  const download=id("export");
   id("method").innerHTML=`<h2>Change the approach, keep the weights</h2>
     <p>All three policies use a single load-triggered correction. Fixed shifts 3.5 mm. Affine and Flow predict the shift from contact centroid and load using the same frozen models as the <a href="?study=policy">policy test</a>.</p>
     <p>We rotate the commanded wrist around its nominal local Y axis while leaving the wrist path fixed. This changes the tip position. The sliding friction is set on both the plug and walls. The input offset refers to the wrist target. Only the simulator sees the tilt and friction settings.</p>
     <p>Final seating requires ≥24 mm depth and ≤2 mm lateral error at 4 s. Held means both limits are met at every 2 ms sample from 3.80 through 4.00 s. Normal impulse integrates the sum of normal loads over the entire run. No sensor bias or hardware calibration is applied.</p>
     <div class="actions">${frictionLevels.map(f=>'<a href="'+csv(f)+'" download>μ '+f+' · CSV ↓</a>').join("")}
     <a href="${repo}docs/stress.md">Protocol ↗</a></div>`;
-  id("method").querySelector(".actions").prepend(download);
 
   if(replication){
     document.title="FR3 training seeds · Mossland Lab";
@@ -189,12 +187,7 @@ export function setupAtlas(query,settings,refresh){
     }
   }
   return {
-    async load(){
-      const read=async url=>{
-        const response=await fetch(url);
-        if(!response.ok)throw new Error("Missing atlas data");
-        return response.text();
-      };
+    async load(read){
       const files=await Promise.all([...frictionLevels.map(csv),"feedback/weights.json"].map(read));
       weights=JSON.parse(files.pop());
       rows=files.flatMap(readTrials);

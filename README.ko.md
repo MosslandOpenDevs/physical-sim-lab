@@ -21,6 +21,14 @@
 2. 조건 지도에서 A나 B에 적용할 셀을 고르세요. 그래프를 누르면 그 순간의 삽입 깊이와 법선 하중을 확인할 수 있습니다.
 3. 화면 링크를 복사하거나 A/B 시계열을 내려받으세요. CSV 열 이름과 제어기 식별자는 언어와 관계없이 같습니다.
 
+## 최대 하중이 걸린 순간을 맞춰 보면 어떨까요?
+
+[두 제어기의 최대 하중 시점을 0 ms로 맞춰 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.2&b=3.2&bc=Search&sync=peak&span=40&speed=0.1&lang=ko&theme=light) 목표 위치 오차를 +3.2 mm, 접촉 시정수를 20 ms로 맞춰도 직선 삽입은 **2.416초**, 탐색은 **1.866초**에 최대 하중을 기록합니다. 전후 40 ms씩을 0.1배속으로 재생한 뒤 그래프를 ‘끝단 깊이’로 바꾸면 힘이 줄어든 직후 플러그가 어느 쪽으로 움직이는지 보입니다.
+
+[![각각 최대 하중이 걸린 시점의 3D 단면과 두 하중 곡선을 한 장에 담은 그림](docs/display/fr3-figure-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.2&b=3.2&bc=Search&sync=peak&span=40&speed=0.1&lang=ko&theme=light)
+
+**그림 저장**을 누르면 현재 단면과 그래프를 한 장의 PNG로 받습니다. 구간을 확대해도 CSV와 JSON에는 두 실험의 전체 표본 4,002개가 담깁니다. **저장한 실험 결과 대조하기**에서 JSON을 다시 선택하면 이 기기에서 재계산한 값과 대조합니다. [휴대폰 화면](docs/display/fr3-peaks-ko.webp) · [검증 방법](docs/insertion.md#export-and-check-a-comparison)
+
 ## 좌우로 똑같이 어긋나도 결과가 다를까요?
 
 [−3.2 mm와 +3.2 mm를 나란히 재생해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ko&pair=3.2) 접촉 시정수가 20 ms일 때 삽입 깊이는 각각 **15.33 mm와 24.80 mm**입니다. 둘 다 안착에 실패했지만 한쪽은 중간에서 멈추고 다른 쪽은 중심을 벗어난 채 깊숙이 들어갔습니다.

@@ -172,3 +172,45 @@ pre{color:#a1b2c0;overflow:auto}
   #compare:not(.stack) dl>div{display:block}
   #compare:not(.stack) :is(select,.events button){font-size:11px}
 }
+.events .stamp{color:var(--tone);font:600 14px ui-monospace,monospace;margin-right:auto}
+.plot-title{margin:14px 0 5px}
+.trace-controls,.trace-controls label,.trace-key,.trace-footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.trace-controls{gap:8px 17px}
+.trace-controls label span{font-size:13px;color:var(--muted)}
+.trace-controls select,.trace-controls button,#rate{font-size:13px;padding:5px 8px}
+.trace-controls option:disabled{color:var(--muted)}
+.trace-key{gap:14px}
+.trace-key b{display:flex;align-items:center;gap:7px;color:var(--a)}
+.trace-key b::before{content:"";border-top:3px solid currentColor;width:32px}
+.trace-key b+b{color:var(--b)}
+.trace-key b+b::before{border-top-style:dashed}
+.trace-key span:empty{display:none}
+#plot{touch-action:pan-y;height:146px}
+.trace-footer{justify-content:space-between;margin-top:10px;color:var(--muted);font-size:13px}
+.trace-footer>span{flex:1 1 340px}
+.trace-footer .actions button{margin:0;font-size:13px;padding:6px 10px}
+#verify-traces{margin:12px auto;font-size:14px;color:var(--muted)}
+#verify-traces summary{cursor:pointer;width:fit-content}
+#verify-traces p{max-width:86ch}
+#saved{max-width:100%}
+#checked{display:block;margin:10px 0;color:var(--ink)}
+#checked[data-match=true]{color:var(--a)}
+#checked[data-match=false]{color:var(--b)}
+.transport :focus-visible,#verify-traces :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+@media(max-width:720px){
+  .transport{padding:12px}
+  #compare:not(.stack) .events .stamp{margin-bottom:1px;font-size:12px}
+  .transport>.actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+  #clock{text-align:center;white-space:nowrap;font-size:13px}
+  #scrub{grid-column:1/-1;min-width:0;width:100%}
+  .transport>.actions :is(button,select){font-size:13px;padding:7px 3px}
+  .plot-title{display:grid;grid-template-columns:1fr;gap:12px}
+  .trace-controls{display:grid;grid-template-columns:1.18fr 1.06fr .85fr;gap:7px}
+  .trace-controls label{display:grid;gap:3px;min-width:0}
+  .trace-controls label span{font-size:12px}
+  .trace-controls select{width:100%;min-width:0;font-size:12px;padding:7px 2px}
+  .trace-controls #origin{grid-column:1/-1}
+  .trace-footer .actions{width:100%;gap:5px}
+  .trace-footer .actions button{font-size:12px;padding:8px 4px;flex:auto}
+  #syncHint{font-size:12px}
+}

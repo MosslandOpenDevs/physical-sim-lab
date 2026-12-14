@@ -1,0 +1,65 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {align,axis,eventFrame,settingsFrom,windowFor} from "./public/lab/timing.js";
+import {compareSaved,tracesCsv} from "./public/lab/traces.js";
+import {indexAt} from "./public/lab/trace-plot.js";
+import {replay,verify} from "./verify-fr3-comparison.js";
+
+const runs=[2.416,1.866].map((peakTime,i)=>({summary:{peakTime,contactTime:i?1.864:null},
+  trace:[{attempt:0},{attempt:i}]}));
+test("Arrival, peak and retry clocks require an event in each trace",()=>{
+  assert.equal(align(runs,"contact"),null);
+  assert.equal(align(runs,"retry"),null);
+  assert.equal(eventFrame(runs[1],"retry"),1);
+  assert.equal(align(runs,"bad"),null);
+  const ab=align(runs,"peak"),ba=align([...runs].reverse(),"peak");
+  assert.deepEqual(ab,{event:"peak",anchors:[1208,933],delta:-275,start:275,end:2000});
+  assert.equal(ba.delta,275);assert.equal(ba.end,1725);
+  assert.deepEqual(windowFor(ab,0,100),{lo:275,hi:2000});
+  assert.deepEqual(windowFor(ba,40,2000),{lo:1705,hi:1725});
+  const visible=windowFor(ab,40,1208);
+  assert.deepEqual(visible,{lo:1188,hi:1228});
+  assert.equal(indexAt(44,1000,visible),1188);
+  assert.equal(indexAt(968,1000,visible),1228);
+  const bad=settingsFrom(new URLSearchParams("signal=__proto__&sync=random&span=-40&center=-1&frame=4000&speed=50"));
+  assert.deepEqual(bad,{event:"elapsed",spanMs:0,speed:1,frame:2000,signal:"load",center:2000});
+});
+const query=new URLSearchParams("sync=peak&frame=1208&signal=load&span=40&center=1208&speed=0.1");
+const inputs=["Direct","Search"].map(controller=>({offset:3.2,timeMs:20,controller}));
+test("2 ms peak comparison reproduces two independent clocks and 4,002 raw samples",async()=>{
+  const bundle=await replay("insertion",inputs,query);
+  const restored=JSON.parse(JSON.stringify(bundle));
+  const csv=tracesCsv(bundle);
+  assert.equal(csv.trim().split("\r\n").length,4003);
+  assert.deepEqual(bundle.timeline.frames,[1208,933]);
+  assert.deepEqual(bundle.runs.map(r=>r.state),["Outside tolerance","Seated"]);
+  const result=await verify(restored,csv);
+  assert.ok(result.csvChecked);
+  assert.equal(result.samples,4002);
+  const clock=align(bundle.runs,"peak");
+  for(const signal of ["load","depth","lateral"]){
+    const scale=axis(bundle.runs,clock,bundle.timeline.windows[0],signal);
+    for(const [i,run] of bundle.runs.entries()){
+      const {lo,hi}=bundle.timeline.windows[i];
+      for(const sample of run.trace.slice(lo,hi+1)){
+        const value=sample[signal]*(signal==="load"?1:1000);
+        assert.ok(value>=scale.min&&value<=scale.max);
+      }
+    }
+  }
+  const damaged=structuredClone(restored);
+  damaged.runs[1].trace[933].q[4]+=.001;
+  assert.equal(compareSaved(damaged,bundle),"sample");
+  restored.runs[0].summary.seated=true;
+  assert.equal(compareSaved(restored,bundle),"summary");
+  restored.runs[0].trial.sha256="invalid";
+  assert.equal(compareSaved(restored,bundle),"source");
+  restored.runs[1].settings.controller="Other";
+  await assert.rejects(verify(restored),/Unsupported controller/);
+});
+test("Local replay rejects unapproved study names, conditions and model identifiers",async()=>{
+  await assert.rejects(replay("toString",inputs,query),/Unsupported controller/);
+  await assert.rejects(replay("insertion",inputs.map(s=>({...s,offset:12.3})),query),/absent/);
+  await assert.rejects(replay("seeds",inputs.map(s=>({...s,controller:"Flow 999"})),query),/Unsupported controller/);
+  await assert.rejects(replay("policy",inputs.map(s=>({...s,controller:"Fixed",bias:5})),query),/Unknown centroid/);
+});

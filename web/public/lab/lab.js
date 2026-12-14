@@ -1,4 +1,7 @@
-import { palette } from "../ui/colors.js";
+import {align,clamp,events,last,relative,settingsFrom,windowFor} from "./timing.js";
+import {colorsForPlot,indexAt,tracePlot} from "./trace-plot.js";
+import {comparisonFigure} from "./print.js";
+import {compareSaved,makeBundle,tracesCsv} from "./traces.js";
 import {setupAtlas} from "./stress/atlas.js";
 import {summarizeTrace} from "./stress/metrics.js";
 import {setupPolicy} from "./feedback/panel.js";
@@ -8,10 +11,10 @@ import {setupDirections} from "./directions.js";
 
 const id=name=>document.getElementById(name);
 const query=new URLSearchParams(location.search);
-let zoom=false;
+let zoom=query.get("zoom")==="1";
 const colors={"Seated":"#63d9bd","Blocked":"#ff876e","Outside tolerance":"#ffcc71","Partial":"#ac9aff"};
 const icons={"Seated":"●","Partial":"◆","Outside tolerance":"▲","Blocked":"×"};
-const controllers=["Direct","Search","Continuous"], constants=[10,20,30], last=2000;
+const controllers=["Direct","Search","Continuous"], constants=[10,20,30];
 const inRange=(v,min,max,initial)=>Number.isFinite(v)&&v>=min&&v<=max?v:initial;
 const choice=(v,list,initial)=>list.includes(v)?v:initial;
 const settings=["a","b"].map((key,i)=>({
@@ -19,7 +22,8 @@ const settings=["a","b"].map((key,i)=>({
   timeMs:choice(Number(query.get(key+"t")),constants,20),
   controller:choice(query.get(key+"c"),controllers,"Direct"),
 }));
-let frame=/^\d+$/.test(query.get("frame"))?inRange(Number(query.get("frame")),0,last,last):last;
+const timing=settingsFrom(query);
+let frame=timing.frame;
 let cutaway=query.get("cut")!=="0";
 function stack(enabled){
   id("stack").setAttribute("aria-pressed",String(enabled));
@@ -36,7 +40,6 @@ const policy=setup?setup(query,settings,reset=>{
   if(reset)frame=last;
   refresh();
 }):null;
-const precision=policy?2:1;
 const panels=settings.map((selection,i)=>{
   const card=id("card").content.firstElementChild.cloneNode(true);
   id("compare").append(card);
@@ -72,6 +75,18 @@ function panelParams(){
   }
   policy?.params(params);
   directions?.params(params);
+  if(!policy){
+    if(zoom)params.set("zoom","1");
+    if(id("target").value==="A")params.set("target","A");
+    params.set("layer",id("layer").value);
+  }
+  if(timing.event!=="elapsed")params.set("sync",timing.event);
+  if(timing.signal!=="load")params.set("signal",timing.signal);
+  if(timing.speed!==1)params.set("speed",timing.speed);
+  if(timing.spanMs){
+    params.set("span",timing.spanMs);
+    params.set("center",timing.center);
+  }
   params.set("frame",frame);
   params.set("cut",Number(cutaway));
   if(id("compare").classList.contains("stack"))params.set("stack","1");
@@ -144,71 +159,131 @@ function renderMap(){
   }
 }
 const chart=id("plot");
-function loadCeiling(){
-  return Math.max(180,...panels.map(p=>Math.ceil(p.run.summary.peak/30)*30));
+let clock,visible,plotColors=colorsForPlot();
+const syncedEvents=events.filter(v=>v!=="elapsed");
+const timeState=()=>({...timing,clock,window:visible,frame});
+const runs=()=>panels.map(p=>p.run);
+id("signal").value=timing.signal;
+id("span").value=timing.spanMs;
+id("rate").value=timing.speed;
+function range(){
+  timing.center=clamp(timing.center,clock.start,clock.end);
+  visible=windowFor(clock,timing.spanMs,timing.center);
+  frame=clamp(frame,visible.lo,visible.hi);
+  id("scrub").min=visible.lo;
+  id("scrub").max=visible.hi;
+}
+function configureTime(jump=false){
+  const runList=runs();
+  const prior=clock;
+  const choices=new Map(events.map(name=>[name,align(runList,name)]));
+  const available=syncedEvents.filter(key=>choices.get(key));
+  const unsupported=!choices.get(timing.event);
+  if(unsupported)timing.event="elapsed";
+  clock=choices.get(timing.event);
+  if(jump||(!prior&&!query.has("frame")&&timing.event!=="elapsed")){
+    frame=timing.center=clock.anchors[0];
+  }else if(prior&&prior.event===clock.event&&prior.event!=="elapsed"){
+    const shift=clock.anchors[0]-prior.anchors[0];
+    frame+=shift;timing.center+=shift;
+  }
+  if(!timing.spanMs||Math.abs(timing.center-frame)*2>timing.spanMs)timing.center=frame;
+  for(const option of id("sync").options)option.disabled=!choices.get(option.value);
+  id("sync").value=timing.event;
+  id("sync").disabled=!available.length;
+  id("origin").hidden=clock.event==="elapsed";
+  id("syncHint").textContent=!available.length?
+    "No shared contact event. Both trials use elapsed time.":
+    unsupported?"This event is missing from one trial. Showing elapsed time.":
+    clock.event==="elapsed"?"Select a point on the plot to inspect both trials.":
+    "Zero marks the selected event in each trial. Only overlapping times are shown.";
+  range();
 }
 function plot(){
-  if(!ready) return;
+  if(!ready)return;
   const w=chart.clientWidth,h=chart.clientHeight;
-  if(!w) return;
+  if(!w)return;
   const ratio=Math.min(devicePixelRatio,2);
   if(chart.width!==Math.floor(w*ratio))chart.width=w*ratio;
   if(chart.height!==Math.floor(h*ratio))chart.height=h*ratio;
   const ctx=chart.getContext("2d");
   ctx.setTransform(ratio,0,0,ratio,0,0);
   ctx.clearRect(0,0,w,h);
-  const x=i=>36+(w-60)*i/last;
-  const max=loadCeiling();
-  const y=force=>h-24-(h-38)*force/max;
-  ctx.font="12px monospace";
-  ctx.fillStyle=palette.muted;
-  for(const v of [0,max/3,2*max/3,max]){
-    ctx.fillText(v,0,y(v)+4);
-    ctx.fillRect(36,y(v),w-60,.35);
-  }
-  for(let i=0;i<=4;i++) ctx.fillText(i+"s",x(i*500)-6,h-4);
-  panels.forEach(({run},side)=>{
-    ctx.strokeStyle=side?palette.b:palette.a;
-    ctx.lineWidth=2;
-    ctx.beginPath();
-    run.trace.forEach((sample,i)=>ctx.lineTo(x(i),y(sample.load)));
-    ctx.stroke();
-  });
-  ctx.fillStyle=palette.ink;
-  ctx.fillRect(x(frame),4,1,h-25);
+  tracePlot(ctx,w,h,runs(),timeState(),plotColors);
 }
 function draw(){
-  if(!ready) return;
+  if(!ready)return;
+  const relativeTime=clock.event!=="elapsed";
+  const stamp=relativeTime?relative(frame,clock):(frame*.002).toFixed(3)+" s";
   id("scrub").value=frame;
-  id("scrub").setAttribute("aria-valuetext",(frame*.002).toFixed(3)+" seconds");
-  id("clock").textContent=(frame*.002).toFixed(3)+" s";
+  id("scrub").setAttribute("aria-valuetext",stamp);
+  id("clock").textContent=stamp;
   id("cut").setAttribute("aria-pressed",String(cutaway));
-  const clearance=Math.max(0,...panels.map(p=>-p.run.trace[frame].depth*1000));
-  for(const panel of panels){
-    const row=panel.run.trace[frame];
+  const clearance=Math.max(0,...panels.map((p,i)=>-p.run.trace[frame+i*clock.delta].depth*1000));
+  for(const [i,panel] of panels.entries()){
+    const index=frame+i*clock.delta;
+    const row=panel.run.trace[index];
     const values=[(row.depth*1000).toFixed(2)+" mm",(row.lateral*1000).toFixed(3)+" mm",row.load.toFixed(1)+" N"];
-    panel.values.forEach((el,i)=>{el.textContent=values[i];});
+    panel.values.forEach((el,j)=>{el.textContent=values[j];});
     panel.select("phase").textContent=(row.attempt?"Retry "+row.attempt+" · ":"")+(row.load>.05?"Contact":"Free");
-    panel.view?.draw(panel.run,frame,cutaway,clearance);
+    panel.select("stamp").hidden=!relativeTime;
+    if(relativeTime)panel.select("stamp").textContent=panel.letter+" "+(index*.002).toFixed(3)+" s";
+    panel.view?.draw(panel.run,index,cutaway,clearance);
   }
   plot();
 }
 function pause(){
   cancelAnimationFrame(animation);
   animation=null;
-  id("play").textContent=frame===last?"Replay":"Play";
+  id("play").textContent=frame===(visible?.hi??last)?"Replay":"Play";
 }
-function seek(index){
-  frame=Math.max(0,Math.min(last,index));
+function seek(index,recenter=false){
+  if(!ready)return;
+  frame=clamp(index,clock.start,clock.end);
+  if(recenter){
+    timing.center=frame;
+    range();
+  }else frame=clamp(frame,visible.lo,visible.hi);
   pause();
   draw();
 }
+function seekEvent(seconds,index){
+  const absolute=Math.round(seconds/.002);
+  const target=absolute-index*clock.delta;
+  if(target<clock.start||target>clock.end){
+    timing.event="elapsed";
+    configureTime();
+    id("syncHint").textContent="That point lies outside the shared range. Showing elapsed time.";
+    seek(absolute,true);
+  }else seek(target,true);
+}
 function tick(now){
-  frame=Math.min(last,startFrame+Math.floor((now-previous)/2));
+  frame=Math.min(visible.hi,startFrame+Math.floor((now-previous)*timing.speed/2));
   draw();
-  if(frame===last) pause();
+  if(frame===visible.hi)pause();
   else animation=requestAnimationFrame(tick);
 }
+function signal(){
+  timing.signal=id("signal").value;
+  id("threshold").textContent=timing.signal==="load"?"":timing.signal==="depth"?"≥ 24 mm":"≤ 2 mm";
+  plot();
+}
+id("signal").onchange=signal;
+signal();
+id("rate").onchange=()=>{
+  timing.speed=Number(id("rate").value);
+  previous=performance.now();startFrame=frame;
+};
+id("span").onchange=()=>{
+  timing.spanMs=Number(id("span").value);
+  seek(frame,true);
+};
+id("sync").onchange=()=>{
+  timing.event=id("sync").value;
+  configureTime(timing.event!=="elapsed");
+  seek(frame,true);
+};
+id("origin").onclick=()=>seek(clock.anchors[0],true);
 function recordFor(selection){
   if(policy)return policy.lookup(selection);
   return report.rows.find(r=>r.timeMs===selection.timeMs&&r.offset===selection.offset&&r.controller===selection.controller);
@@ -216,6 +291,8 @@ function recordFor(selection){
 function refresh(){
   pause();
   ready=false;
+  id("saved").value="";
+  id("checked").textContent="";
   for(const panel of panels){
     const {selection,select}=panel;
     if(!policy){
@@ -241,6 +318,8 @@ function refresh(){
       select("hold").textContent=(trial.held?"Held from "+trial.stableFrom.toFixed(3)+" s":"No 0.20 s final hold")+
         "   ·   "+trial.impulseNs.toFixed(2)+" N·s total";
     }
+    panel.state=trial.state;
+    select("stamp").hidden=true;
     select("result").textContent="Final · "+trial.state;
     select("result").style.color=colors[trial.state];
     for(const name of ["first","peak"]) select(name).disabled=true;
@@ -258,9 +337,11 @@ function refresh(){
   if(runner) compute();
 }
 let revision=0;
+const replayControls=["play","scrub","export","figure","traceCsv","saved","span"];
 async function compute(){
   const token=++revision;
-  for(const name of ["play","scrub","export","figure"]) id(name).disabled=true;
+  id("sync").disabled=true;
+  for(const name of replayControls) id(name).disabled=true;
   id("note").textContent="Calculating the two four-second trials…";
   try{
     for(const panel of panels){
@@ -281,20 +362,22 @@ async function compute(){
         throw new Error("Replay does not match the recorded trial");
       }
     }
-    for(const panel of panels){
+    for(const [index,panel] of panels.entries()){
       const {select}=panel;
       const {contactTime,peakTime,peak}=panel.run.summary;
       const first=select("first"),maximum=select("peak");
       first.disabled=contactTime===null;
       first.textContent=contactTime===null?"No contact":"Contact · "+contactTime.toFixed(3)+" s";
-      first.onclick=()=>seek(Math.round(contactTime/.002));
+      first.onclick=()=>seekEvent(contactTime,index);
       maximum.disabled=peakTime===null;
       maximum.textContent="Peak · "+peak.toFixed(1)+" N";
-      maximum.onclick=()=>seek(Math.round(peakTime/.002));
+      maximum.onclick=()=>seekEvent(peakTime,index);
     }
+    configureTime();
     ready=true;
+    pause();
     id("compare").classList.remove("pending","preview");
-    for(const name of ["play","scrub","export","figure"]) id(name).disabled=false;
+    for(const name of replayControls) id(name).disabled=false;
     id("note").textContent=panels.every(p=>p.view)?"Drag to rotate both views. Select a contact or peak to align the timeline.":"WebGL unavailable. Both calculated traces and downloads are available.";
     draw();
   }catch(error){
@@ -305,13 +388,13 @@ async function compute(){
 }
 id("play").onclick=()=>{
   if(animation!==null){pause();return;}
-  startFrame=frame===last?0:frame;
+  startFrame=frame===visible.hi?visible.lo:frame;
   previous=performance.now();
   id("play").textContent="Pause";
   animation=requestAnimationFrame(tick);
 };
 document.addEventListener("keydown",event=>{
-  if(!ready||event.altKey||event.metaKey||event.ctrlKey||event.target.matches("button,select,input,a"))return;
+  if(!ready||event.altKey||event.metaKey||event.ctrlKey||event.target.matches("button,select,input,a,summary"))return;
   if(event.code==="Space"){event.preventDefault();id("play").click();}
   if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
     event.preventDefault();
@@ -319,7 +402,18 @@ document.addEventListener("keydown",event=>{
   }
 });
 id("scrub").oninput=event=>seek(Number(event.target.value));
-chart.onclick=event=>ready&&seek(Math.round((event.offsetX-36)/(chart.clientWidth-60)*last));
+function seekPlot(event){
+  if(!ready||event.isPrimary===false)return;
+  const box=chart.getBoundingClientRect();
+  seek(indexAt(event.clientX-box.left,box.width,visible));
+}
+chart.onpointerdown=event=>{
+  if(event.isPrimary&&event.button===0)chart.setPointerCapture(event.pointerId);
+};
+chart.onpointermove=event=>{
+  if(chart.hasPointerCapture(event.pointerId)&&event.pointerType!=="touch")seekPlot(event);
+};
+chart.onpointerup=event=>{if(event.button===0)seekPlot(event);};
 new ResizeObserver(plot).observe(chart);
 id("cut").onclick=()=>{cutaway=!cutaway;draw();};
 id("home").onclick=()=>{camera=null;panels.forEach(panel=>panel.view?.setCamera());};
@@ -366,51 +460,83 @@ function download(blob,name){
   a.href=url;a.download=name;a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+const files=new Map();
+let verified=false;
+async function digest(bytes){
+  if(!globalThis.crypto?.subtle)return null;
+  const value=await crypto.subtle.digest("SHA-256",bytes);
+  return Array.from(new Uint8Array(value),v=>v.toString(16).padStart(2,"0")).join("");
+}
+async function read(path){
+  const response=await fetch(path);
+  if(!response.ok)throw new Error("Missing experiment file");
+  const bytes=await response.arrayBuffer();
+  files.set(path,{path,bytes:bytes.byteLength,sha256:await digest(bytes)});
+  return new TextDecoder().decode(bytes);
+}
+function currentBundle(){
+  const display={lang:document.documentElement.lang,theme:document.documentElement.dataset.theme};
+  const link=new URL(location.href);
+  const params=panelParams();
+  for(const [key,value] of Object.entries(display))params.set(key,value);
+  link.search=params;link.hash="";
+  const study=atlas?params.has("replicas")?"seeds":"stress":policy?"policy":"insertion";
+  return makeBundle({report,panels,study,files,display,verified,time:timeState(),replayUrl:link.href,view:params.toString()});
+}
 id("figure").onclick=()=>{
-  const canvas=document.createElement("canvas");
-  canvas.width=1800;canvas.height=760;
-  const ctx=canvas.getContext("2d");
-  ctx.fillStyle="#09141d";ctx.fillRect(0,0,1800,760);
-  ctx.font="bold 42px sans-serif";ctx.fillStyle="white";
-  const t=window.MossI18n?.t ?? (text=>text);
-  ctx.fillText("FR3   /   "+t("Plug normal load (N)")+(atlas?"   ·   "+settings[0].tiltDeg+"°   ·   μ "+settings[0].friction:policy?"   ·   "+t("Centroid bias")+" "+settings[0].bias+" mm":""),70,72);
-  ctx.font="26px monospace";ctx.fillStyle="#b7c5ce";
-  const max=loadCeiling();
-  for(const v of [0,max/3,2*max/3,max]){
-    const y=620-450*v/max;
-    ctx.fillText(v,55,y+8);ctx.fillRect(130,y,1580,1);
-  }
-  for(let i=0;i<=4;i++) ctx.fillText(i+" s",110+395*i,665);
-  panels.forEach(({letter,selection,run},i)=>{
-    ctx.strokeStyle=ctx.fillStyle=i?"#ffb878":"#72e1d0";
-    ctx.lineWidth=3;
-    ctx.fillText(letter+"   "+t(selection.controller)+"   "+selection.offset.toFixed(precision)+" mm   "+selection.timeMs+" ms   "+t("Peak")+" "+run.summary.peak.toFixed(1)+" N",70+840*i,132);
-    ctx.beginPath();
-    run.trace.forEach((sample,index)=>ctx.lineTo(130+1580*index/last,620-450*sample.load/max));
-    ctx.stroke();
+  pause();
+  const canvas=comparisonFigure(panels,timeState(),report,cutaway);
+  canvas.toBlob(blob=>{
+    if(blob)download(blob,"fr3-comparison.png");
+    else id("note").textContent="Could not create the image. Try saving the traces.";
   });
-  ctx.fillStyle="#b7c5ce";ctx.font="22px monospace";
-  ctx.fillText("Mossland Physical Simulation Lab    /    "+report.engine+"   ·   "+t("2 ms steps")+"   ·   "+t("Simulated contact forces"),70,724);
-  canvas.toBlob(blob=>download(blob,"fr3-load.png"));
 };
-id("export").onclick=()=>{
-  const data={engine:report.engine,modelSha256:report.modelSha256,stepSeconds:.002,view:panelParams().toString(),
-    units:{depth:"m",lateral:"m",side:"m",load:"N",time:"s",q:"rad",impulseNs:"N s",stableFrom:"s",tiltDeg:"degrees",centroidMm:"mm",correction:"mm",point:"m, world coordinates",offset:"mm",timeMs:"ms"},
-    runs:panels.map(p=>({settings:p.selection,summary:p.run.summary,feedback:p.run.feedback,stability:summarizeTrace(p.run.trace),trace:p.run.trace}))};
-  download(new Blob([JSON.stringify(data)],{type:"application/json"}),"fr3-comparison.json");
+id("export").onclick=()=>download(new Blob([JSON.stringify(currentBundle())],{type:"application/json"}),"fr3-comparison.json");
+id("traceCsv").onclick=()=>download(new Blob([tracesCsv(currentBundle())],{type:"text/csv;charset=utf-8"}),"fr3-traces.csv");
+
+const messages={
+  format:"Choose a comparison JSON saved by this version of the microscope.",
+  conditions:"The trial settings differ. Open the replay link in your saved file.",
+  source:"The experiment, simulator or source files differ.",
+  summary:"The saved outcome or summary does not match the new run.",
+  sample:"At least one saved sample differs from the new run.",
+  match:"Both runs match. Checked all 4,002 samples and both outcomes.",
+};
+id("saved").onchange=async()=>{
+  const file=id("saved").files[0],token=revision;
+  if(!file)return;
+  let result="format";
+  try{
+    if(file.size<=4*1024*1024){
+      const data=JSON.parse(await file.text());
+      if(token!==revision||file!==id("saved").files[0])return;
+      result=compareSaved(data,currentBundle());
+    }
+  }catch{result="format";}
+  if(token===revision){
+    id("checked").dataset.match=String(result==="match");
+    id("checked").textContent=messages[result];
+  }
 };
 if(!policy)for(const [name,color] of Object.entries(colors)){
   const span=document.createElement("span");
   span.style.color=color;span.textContent=icons[name]+" "+name;id("legend").append(span);
 }
 try{
-  if(!policy)id("layer").value=settings[1].controller;
+  if(!policy){
+    id("layer").value=choice(query.get("layer"),controllers,settings[1].controller);
+    id("target").value=query.get("target")==="A"?"A":"B";
+    if(zoom){
+      id("zoom").setAttribute("aria-pressed","true");
+      id("zoom").textContent="Full sweep";
+    }
+  }
   refresh();
   const modelResponse=fetch("../robots/assets/fr3-socket.mjb").catch(()=>null);
-  const data=await (await fetch("study.json")).json();
-  if(policy)await policy.load();
+  const data=JSON.parse(await read("study.json"));
+  if(policy)await policy.load(read);
   else{
-    const continuous=readTrials(await (await fetch("feedback/continuous.csv")).text());
+    const continuous=readTrials(await read("feedback/continuous.csv"));
     data.rows.push(...continuous.map(row=>({...row,state:classify(row)})));
   }
   report=data;
@@ -419,10 +545,9 @@ try{
   const response=await modelResponse;
   if(!response?.ok) throw new Error("Model unavailable");
   const bytes=new Uint8Array(await response.arrayBuffer());
-  if(crypto.subtle){
-    const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
-    if(hash!==report.modelSha256)throw new Error("Model hash mismatch");
-  }
+  const hash=await digest(bytes);
+  if(hash!==null&&hash!==report.modelSha256)throw new Error("Model hash mismatch");
+  verified=hash!==null;
   const run=createRunner(bytes);
   try{
     const {studio}=await import("./studio.js");
@@ -440,4 +565,4 @@ try{
   id("note").textContent="Unable to load the experiment. Download the trial records below.";
   console.error(error);
 }
-window.addEventListener("moss:display", plot);
+window.addEventListener("moss:display",()=>{plotColors=colorsForPlot();plot();});

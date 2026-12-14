@@ -43,13 +43,11 @@ export function setupPolicy(query,settings,refresh){
     <div id="bands"></div><div class="barAxis"><span>−6.85</span><span>−2.05 &nbsp; | &nbsp; +2.05</span><span>+6.85 mm</span></div>
     <p id="readout">The center line skips near-aligned conditions. Coral bars indicate a failed seat.</p>`;
   const method=el("method");
-  const download=el("export");
   method.innerHTML=`<h2>Test a learned correction</h2>
     <p>Each policy gets one lateral correction after the plug load exceeds 5 N. It observes the normal-load centroid along the plug’s local X axis. Fixed moves 3.5 mm against its sign. Affine and Flow also use total load to predict the distance. Each withdraws from the previous commanded waypoint. The red dot in 3D marks the strongest contact, not the centroid.</p>
     <p>Affine is a least-squares fit. Flow integrates a neural velocity field for 16 steps from a fixed zero latent. Both learned from 183 simulated corrections with privileged target labels. Test offsets and time constants are disjoint from training. Bias adds +0.75 mm to the observed centroid only.</p>
     <p>The plug seats at ≥24 mm depth and ≤2 mm lateral error at 4 s. Each trace uses 2 ms steps. No physical calibration. The selected command appears in the header even before the trigger.</p>
     <div class="actions"><a href="feedback/train.csv" download>Training ↓</a><a href="feedback/test.csv" download>Nominal ↓</a><a href="feedback/bias.csv" download>Biased ↓</a><a href="feedback/weights.json" download>Weights ↓</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/feedback.md">Protocol ↗</a></div>`;
-  method.querySelector(".actions").prepend(download);
   function setConditions(values,controllers){
     Object.assign(state,values);
     settings.forEach((s,i)=>Object.assign(s,state,{controller:controllers?.[i]??s.controller}));
@@ -71,12 +69,8 @@ export function setupPolicy(query,settings,refresh){
   el("trade").onclick=()=>preset(2.05,0,"Fixed");
   el("retry").onclick=()=>preset(6.85,.75,"Affine");
   return {
-    async load(){
-      const [nominal,biased,network]=await Promise.all(["test.csv","bias.csv","weights.json"].map(async file=>{
-        const response=await fetch("feedback/"+file);
-        if(!response.ok)throw new Error("Missing policy data");
-        return response.text();
-      }));
+    async load(read){
+      const [nominal,biased,network]=await Promise.all(["test.csv","bias.csv","weights.json"].map(file=>read("feedback/"+file)));
       weights=JSON.parse(network);
       records=[readTrials(nominal),readTrials(biased)].map(rows=>rows.map(r=>({...r,state:classify(r)})));
     },

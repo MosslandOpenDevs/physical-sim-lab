@@ -19,7 +19,37 @@ Select **A** or **B**, choose the controller for the map and pick a cell. Press 
 
 The synchronized cameras show the collision geometry in socket coordinates. The arm inset shows the full pose. The cutaway hides one wall only in the renderer. The red marker is the world position of the strongest normal contact for a loaded step. Ticks on the right are spaced 1 mm apart. The **Final** badge always refers to the endpoint. The depth, lateral error and load update with the selected step.
 
-Click the plot, an event or the slider to move both trials. With focus outside controls, Space toggles playback and the left or right arrow steps by 2 ms. Hold Shift with an arrow to move 100 ms. **No contact** disables the contact shortcut. **Fit view** restores the camera. **Copy view link** encodes both offsets, time constants, controllers, camera, cutaway and frame. **Save plot** exports a PNG of both load histories. **Download A/B traces** exports JSON. The 303 map cells come from the committed summary. The two timelines are recomputed in the browser.
+Click the plot, an event or the slider to move both trials. With focus outside controls, Space toggles playback and the left or right arrow steps by 2 ms. Hold Shift with an arrow to move 100 ms. **Fit view** restores the camera. **Copy view link** encodes both offsets, contact time constants, controllers, camera, cutaway, map selection, time window, playback speed and frame. The 303 map cells come from the committed summary for each controller. The browser recomputes both time series.
+
+## Align two events
+
+[See a 550 ms difference in peak timing](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.2&b=3.2&bc=Search&sync=peak&span=40&speed=0.1). Both runs start from +3.2 mm at a contact time constant of 20 ms. Direct reaches 146.49 N at sample 1,208 and Search reaches 66.99 N at sample 933. In this view the two peaks sit at zero. Each 3D view displays its own absolute time. A plug can be near the entrance at the cursor and still finish seated at 4 s.
+
+[![Browser view with the two load peaks on the same vertical line.](display/fr3-peaks-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.2&b=3.2&bc=Search&sync=peak&span=40&speed=0.1)
+
+- **Align by** offers trial start, first contact above 0.05 N, peak normal load or the first sample with a retry command. An event must occur in both runs. [One run without contact](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=0&b=3.3&sync=contact) falls back to elapsed time.
+- Both clocks retain the original 2 ms sampling. For event indices `eA` and `eB`, the sample shown with A's index `i` is `i + eB − eA` in B. The chart and slider stop where either trial ends. There is no interpolation or padding. Selecting a point outside the shared range switches back to elapsed time.
+- **Plot** switches among normal load, tip depth and lateral error. The two curves use the same vertical scale. The dashed horizontal guide marks the 24 mm or 2 mm seating criterion. A is solid with a circular cursor. B is dashed with a diamond.
+- **Window** shows the full common range or up to 40 or 200 ms on each side of the current cursor. A/B event shortcuts recenter the window. [Align the first retries](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.3&b=3.3&ac=Search&bc=Continuous&sync=retry&signal=depth&span=200&speed=0.25) to compare two withdrawal trajectories.
+
+## Export and check a comparison
+
+**Save figure** draws both 3D views at the selected samples, the endpoint verdicts and the current plot into a 1,800 × 1,240 PNG. It uses the selected language and theme. If WebGL is unavailable, the plot and measurements remain available with the viewports marked unavailable.
+
+| Download | What it preserves |
+| --- | --- |
+| `fr3-traces.csv` | A then B, 2,001 samples each in time order, independent of the visible range. `frame` is zero-based. `relativeMs` is measured from each alignment event. `inView` indicates the displayed interval, `cursor` the two selected rows. |
+| `fr3-comparison.json` | Both unrounded traces, settings, outcomes, feedback, hold and impulse summaries, source-table and weight hashes, model hash, engine, units, thresholds and `replayUrl`. The `timeline` object stores both anchors and frame indices. |
+
+Open `replayUrl` from a saved JSON. Under **Check a saved comparison**, choose that JSON to compare both trajectories with the freshly calculated trials. The check covers all 4,002 samples, outcomes, settings and source fingerprints. The file stays in the browser. To verify the same pair locally after `npm --prefix web ci`, use the files from the same saved view.
+
+```sh
+node web/verify-fr3-comparison.js fr3-comparison.json fr3-traces.csv
+```
+
+The [verifier](../web/verify-fr3-comparison.js) accepts only published trial conditions and local project assets. It reads no URL from the file. A fresh replay allows an absolute numerical difference of 10⁻⁹ in each stored unit. The optional CSV must match the saved JSON byte for byte after serializing the same rows. A successful check can report `replayByteIdentical: false` for a new run in a different engine. In the peak example, Chrome 158 and Playwright WebKit 27.2 differed only in `lateralM`, by at most 4.34 × 10⁻¹⁹ m. Both reproduced the two verdicts and the 550 ms time difference.
+
+For reproducible fingerprints use HTTPS or localhost. Where Web Crypto is unavailable, `modelVerified` is false and browser file hashes are null. Changing the camera, language or zoom does not change the dynamics.
 
 ## Opposite offsets
 
@@ -64,7 +94,7 @@ npm --prefix web ci
 node web/run-fr3-study.js
 node web/fr3-feedback.js continuous
 node web/plot-fr3-study.js
-node --test web/fr3-study.test.js web/fr3-pairs.test.js
+node --test web/fr3-study.test.js web/fr3-pairs.test.js web/fr3-timeline.test.js
 node web/audit-fr3-replay.js
 python3 scripts/build_cable_site.py _site
 python3 -m http.server 8995 --bind 127.0.0.1 --directory _site
@@ -82,6 +112,7 @@ npm install --prefix "$pw" playwright@1.66.0
 "$pw/node_modules/.bin/playwright" install chromium
 NODE_PATH="$pw/node_modules" node web/check-lab.cjs http://127.0.0.1:8995/ "$pw/captures"
 NODE_PATH="$pw/node_modules" node web/check-pairs.cjs http://127.0.0.1:8995/ "$pw/captures"
+NODE_PATH="$pw/node_modules" node web/check-timeline.cjs http://127.0.0.1:8995/ "$pw/timeline"
 ```
 
 The check covers 390, 768 and 1440 CSS pixels, a touch-enabled phone viewport, condition selection, export, link restoration, a missing model, invalid URL parameters and the catalog. These are desktop browser checks. Physical phones and robot hardware remain untested.

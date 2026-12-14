@@ -43,8 +43,7 @@ export function studio(container,onOrbit){
   dot.renderOrder=5;
   dot.visible=false;
   scene.add(dot);
-  const render=()=>{
-    const w=container.clientWidth,h=container.clientHeight;
+  const render=(w=container.clientWidth,h=container.clientHeight)=>{
     if(!w||!h)return;
     renderer.setViewport(0,0,w,h);
     renderer.render(scene,camera);
@@ -154,5 +153,24 @@ export function studio(container,onOrbit){
     }
     render();
   }
-  return {draw,setCamera};
+  // Redraw at the publication size, even when exporting from a narrow phone.
+  // Copy immediately so the live viewer need not preserve its drawing buffer.
+  function capture(ctx,x,y,width,height){
+    const ratio=renderer.getPixelRatio(),aspect=camera.aspect;
+    if(renderer.getContext().isContextLost())return false;
+    try{
+      renderer.setDrawingBufferSize(width,height,1);
+      camera.aspect=width/height;
+      camera.updateProjectionMatrix();
+      render(width,height);
+      ctx.drawImage(renderer.domElement,x,y,width,height);
+      return true;
+    }finally{
+      renderer.setDrawingBufferSize(container.clientWidth,container.clientHeight,ratio);
+      camera.aspect=aspect;
+      camera.updateProjectionMatrix();
+      render();
+    }
+  }
+  return {draw,setCamera,capture};
 }

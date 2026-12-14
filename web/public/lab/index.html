@@ -45,14 +45,39 @@
 <select class="policy"><option value="Direct">Direct</option><option value="Search">Search</option><option value="Continuous">Continuous</option></select></header>
 <div class="stage"><div class="viewport"></div><span class="result"></span><span class="scale">14 mm aperture</span><span class="phase"></span></div>
 <dl><div><dt>Tip depth</dt><dd></dd></div><div><dt>Lateral error</dt><dd></dd></div><div><dt>Normal load</dt><dd></dd></div></dl>
-<div class="events"><button class="first"></button><button class="peak"></button></div>
+<div class="events"><output class="stamp" hidden></output><button class="first"></button><button class="peak"></button></div>
 </article>
 </template>
 <section class="transport">
-<div class="actions"><button id="play" disabled>Play</button><output id="clock"></output><input type="range" id="scrub" min="0" max="2000" step="1" value="2000" aria-label="Simulation time" disabled><button id="cut" aria-pressed="true">Cutaway</button><button id="home">Fit view</button><button id="stack" aria-pressed="false" aria-controls="compare">Stack views</button></div>
-<div class="plot-title"><b>Plug normal load · N</b><span>Click the chart to seek · <button id="figure" disabled>Save plot ↓</button></span></div>
-<canvas id="plot" height="126" aria-label="Normal load over four seconds. Use the replay slider to navigate."></canvas>
+<div class="actions"><button id="play" disabled>Play</button><output id="clock"></output><select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option><option value="0.1">0.1×</option></select><input type="range" id="scrub" min="0" max="2000" step="1" value="2000" aria-label="Simulation time" disabled><button id="cut" aria-pressed="true">Cutaway</button><button id="home">Fit view</button><button id="stack" aria-pressed="false" aria-controls="compare">Stack views</button></div>
+<div class="plot-title">
+  <div class="trace-controls">
+    <label><span>Plot</span><select id="signal">
+      <option value="load">Normal load · N</option><option value="depth">Tip depth · mm</option><option value="lateral">Lateral error · mm</option>
+    </select></label>
+    <label><span>Align by</span><select id="sync" aria-describedby="syncHint" disabled>
+      <option value="elapsed">Trial start</option><option value="contact">First contact</option>
+      <option value="peak">Peak load</option><option value="retry">First retry</option>
+    </select></label>
+    <label><span>Window</span><select id="span" disabled>
+      <option value="0">Full range</option><option value="200">±200 ms</option><option value="40">±40 ms</option>
+    </select></label>
+    <button id="origin" hidden>Jump to 0 ms</button>
+  </div>
+  <div class="trace-key" aria-hidden="true"><b>A</b><b>B</b><span id="threshold"></span></div>
+</div>
+<canvas id="plot" height="146" aria-label="Comparison plot. Use the replay slider to navigate."></canvas>
+<div class="trace-footer">
+  <span id="syncHint" role="status">Select a point on the plot to inspect both trials.</span>
+  <div class="actions"><button id="figure" disabled>Save figure ↓</button><button id="traceCsv" disabled>Traces · CSV ↓</button><button id="export" disabled>Traces · JSON ↓</button></div>
+</div>
 </section>
+<details id="verify-traces">
+  <summary>Check a saved comparison</summary>
+  <p>Open the replay link from a saved JSON file. Choose that file here to compare both complete traces with the current simulation. The file stays on this device.</p>
+  <input id="saved" type="file" accept=".json,application/json" aria-label="Saved comparison JSON" disabled>
+  <output id="checked" role="status"></output>
+</details>
 <section id="map">
 <div class="title"><div><small>303 CONDITIONS PER CONTROLLER</small><h2>Where does seating fail?</h2></div>
 <div class="actions"><label>Assign cell to <select id="target"><option>A</option><option selected>B</option></select></label>
@@ -67,7 +92,7 @@
 <p>All controllers share a 10 mm square plug, 14 mm aperture and four-second trajectory budget. The horizontal axis is commanded lateral offset. Rows vary the MuJoCo contact time constant for both plug and socket. The outcome badge describes the final frame.</p>
 <p>Direct follows a position trajectory. Search reacts to a simulated normal load above 5 N by withdrawing, shifting −3.5 mm from the initial target and probing again. If still loaded, it can probe +3.5 mm. Continuous uses the same search but withdraws from the last command instead of jumping to a fixed waypoint. The trace shows the summed normal forces at the plug, in newtons. First contact uses 0.05 N.</p>
 <p>Seating requires at least 24 mm tip depth and at most 2 mm center error. Outside tolerance means the depth criterion alone passed. Blocked means contact with less than 3 mm final depth. All other failures are partial. The chart uses simulated data. No physical calibration has been performed.</p>
-<div class="actions"><button id="export" disabled>Download A/B traces</button><a href="study.json" download>Direct + Search · JSON ↓</a><a href="feedback/continuous.csv" download>Continuous · CSV ↓</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#insertion-microscope">Source &amp; protocol ↗</a></div>
+<div class="actions"><a href="study.json" download>Direct + Search · JSON ↓</a><a href="feedback/continuous.csv" download>Continuous · CSV ↓</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#insertion-microscope">Source &amp; protocol ↗</a></div>
 <pre>npm --prefix web ci
 node web/run-fr3-study.js
 node web/fr3-feedback.js continuous

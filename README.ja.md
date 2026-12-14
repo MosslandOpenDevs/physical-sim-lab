@@ -21,6 +21,14 @@
 2. 条件マップからAまたはBに適用する条件を選びます。グラフをクリックすると、その時点の挿入深さと法線荷重を確認できます。
 3. 表示中の実験へのリンクをコピーするか、AとBの時系列データをダウンロードします。CSVの列名と制御器の識別子は各言語で共通です。
 
+## 荷重のピークをそろえて比べる
+
+[それぞれのピークを0 msにそろえます。](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.2&b=3.2&bc=Search&sync=peak&span=40&speed=0.1&lang=ja&theme=dark)位置ずれを+3.2 mm、接触時定数を20 msに設定すると、荷重が最大になるのは直進挿入で **2.416秒**、探索で **1.866秒** です。前後40 msを0.1倍速で再生し、グラフを「先端の深さ」に切り替えると、荷重が下がった直後のプラグの動きを追えます。
+
+[![それぞれのピーク時の3D断面と、ピークを中央にそろえた荷重曲線](docs/display/fr3-figure-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.2&b=3.2&bc=Search&sync=peak&span=40&speed=0.1&lang=ja&theme=dark)
+
+**図を保存** で断面とグラフを1枚のPNGにまとめられます。時間軸を拡大しても、CSVとJSONには両試行の全4,002サンプルが入ります。**保存した結果と照合する** でJSONを選び直すと、端末内で再計算した値と照合できます。[タブレット画面](docs/display/fr3-peaks-ja.webp) · [検証手順](docs/insertion.md#export-and-check-a-comparison)
+
 ## 左右に同じ幅だけずらすと、結果も同じか
 
 [−3.2 mm と +3.2 mm の試行を並べて再生します。](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&pair=3.2)接触の時定数が20 msの場合、挿入深さはそれぞれ **15.33 mm と 24.80 mm** です。片方は途中で止まり、もう片方は深く入っても中心からずれたままです。どちらも完了条件を満たしません。
