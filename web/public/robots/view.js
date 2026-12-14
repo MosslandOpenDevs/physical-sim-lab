@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-function meshGeometry(model,id) {
+export function meshGeometry(model,id) {
   const start=model.mesh_vertadr[id]*3;
   const size=model.mesh_vertnum[id]*3;
   const faces=model.mesh_faceadr[id]*3;

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiment catalog · Mossland Physical Simulation Lab</title>
+<meta name="description" content="Explore robot control challenges, industrial contact experiments, building models and OpenUSD physics scenes.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../lab/lab.css"><link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script></head>
+<body>
+<nav><a href="./"><b>MOSSLAND</b> / Physical Simulation Lab</a><div><a href="?domain=Challenges">Challenges</a><a href="../lab/study.csv">FR3 data ↓</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab">GitHub ↗</a></div></nav>
+<main>
+<section class="hero">
+<div><small>FEATURED EXPERIMENT &nbsp; / &nbsp; FRANKA FR3</small>
+<h1>What changes<br>in 0.1 mm?</h1>
+<p>One plug slides deep into the socket. The other stalls at the rim. Neither seats. Inspect both failures, then test how the arm responds to contact.</p>
+<a class="enter" href="../lab/">Open insertion microscope →</a></div>
+<a href="../lab/" aria-label="Compare plug positions at 4 seconds"><img src="art/boundary.webp" alt="Two views of the FR3 plug at the end of direct insertion">
+<div><span>+3.2 mm · <b>Outside tolerance</b></span><span>+3.3 mm · <b>Blocked</b></span></div></a>
+</section>
+<section id="catalog">
+<div class="title"><h2>Experiments <output id="count"></output></h2>
+<div class="actions"><input type="search" placeholder="Search by robot or task" aria-label="Search experiments"><select aria-label="Model type"><option value="">All models</option><option>Dynamics</option><option>Kinematics</option><option>Analytical</option><option>Rules</option></select></div></div>
+<div class="actions" id="filters"></div>
+<details><summary>How to read the model labels</summary>
+<p><b>Dynamics</b> advances physical states and contacts. <b>Kinematics</b> evaluates poses and geometry. <b>Analytical</b> uses simplified equations. <b>Rules</b> uses scripted events and thresholds. See individual protocols for assumptions. Building examples are educational illustrations only.</p></details>
+<div id="cards"></div>
+<noscript><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#run-the-3d-demos">Browse the full list on GitHub</a></noscript>
+</section>
+</main></body></html>

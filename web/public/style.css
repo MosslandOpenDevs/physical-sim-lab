@@ -123,3 +123,4 @@ dd { margin: 3px 0 0; font-size: 1.04rem; font-weight: 680; font-variant-numeric
   .case-heading h3 { font-size: 0.85rem; }
   dd { font-size: 0.88rem; }
 }
+.header-inner{flex-wrap:wrap}

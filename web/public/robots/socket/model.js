@@ -7,13 +7,13 @@ const clip=(t,min,max)=>Math.min(max,Math.max(min,t));
 const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0);
 
 export async function createSocket(bytes,millimetres,{timeMs=20,search=false,record=false}={}) {
+  if (![10,20,30].includes(timeMs)) throw new Error("Unsupported contact time constant");
   const reference=await createReach(bytes);
   const {mujoco,model}=reference.freeView;
   const data=new mujoco.MjData(model);
   const plan=reference.planSocket(millimetres/1000);
   const plug=mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_GEOM.value,"plug");
   const force=new mujoco.DoubleBuffer(6);
-  if (![10,20,30].includes(timeMs)) throw new Error("Unsupported contact time constant");
   for(let i=0;i<model.ngeom;i++){
     const name=mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM.value,i)??"";
     if(i===plug||name.startsWith("socket-wall-")) model.geom_solref[i*2]=timeMs/1000;
@@ -60,7 +60,7 @@ export async function createSocket(bytes,millimetres,{timeMs=20,search=false,rec
     attempt=previousLoad=0;
     committed=false;
     trace.length=0;
-    if(record) trace.push({time:0,...measure(),load:0,q:Array.from(data.qpos),attempt});
+    if(record) trace.push({time:0,...measure(),load:0,point:null,q:Array.from(data.qpos),attempt});
   }
   function advanceTo(time){
     const end=Math.floor(Math.min(time,duration)/dt+1e-8);
@@ -77,14 +77,19 @@ export async function createSocket(bytes,millimetres,{timeMs=20,search=false,rec
       step++;
       if (!data.ncon&&!record&&!search) continue;
       const contacts=data.contact;
-      let total=0;
+      let total=0,strongest=0,point=null;
       try {
         for (let i=0;i<contacts.size();i++){
           const contact=contacts.get(i);
           try {
             if(!contact.geom.includes(plug)) continue;
             mujoco.mj_contactForce(model,data,i,force);
-            total+=force.GetView()[0];
+            const normal=force.GetView()[0];
+            total+=normal;
+            if(record&&normal>strongest){
+              point=Array.from(contact.pos);
+              strongest=normal;
+            }
           } finally {contact.delete();}
         }
       } finally {contacts.delete();}
@@ -93,7 +98,7 @@ export async function createSocket(bytes,millimetres,{timeMs=20,search=false,rec
       previousLoad=total;
       if(record){
         mujoco.mj_fwdPosition(model,data);
-        trace.push({time:step*dt,...measure(),load:total,q:Array.from(data.qpos),attempt});
+        trace.push({time:step*dt,...measure(),load:total,point,q:Array.from(data.qpos),attempt});
       }
     }
     mujoco.mj_fwdPosition(model,data);

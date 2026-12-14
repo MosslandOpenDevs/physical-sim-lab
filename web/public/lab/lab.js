@@ -1,0 +1,336 @@
+import {createSocket,duration} from "../robots/socket/model.js";
+
+const id=name=>document.getElementById(name);
+const query=new URLSearchParams(location.search);
+let zoom=false;
+const colors={"Seated":"#63d9bd","Blocked":"#ff876e","Outside tolerance":"#ffcc71","Partial":"#ac9aff"};
+const controllers=["Direct","Search"], constants=[10,20,30], last=2000;
+const inRange=(v,min,max,initial)=>Number.isFinite(v)&&v>=min&&v<=max?v:initial;
+const choice=(v,list,initial)=>list.includes(v)?v:initial;
+const settings=["a","b"].map((key,i)=>({
+  offset:Math.round(inRange(query.get(key)?.trim()?Number(query.get(key)):NaN,-5,5,3.2+i*.1)*10)/10,
+  timeMs:choice(Number(query.get(key+"t")),constants,20),
+  controller:choice(query.get(key+"c"),controllers,"Direct"),
+}));
+let frame=/^\d+$/.test(query.get("frame"))?inRange(Number(query.get("frame")),0,last,last):last;
+let cutaway=query.get("cut")!=="0";
+let camera=query.get("camera")?.split(",").map(Number);
+if(camera?.length!==3||!camera.every(Number.isFinite)||Math.hypot(...camera)<48||Math.hypot(...camera)>330) camera=null;
+let animation=null,previous=0,startFrame=0,bytes,report,ready=false;
+const panels=settings.map((selection,i)=>{
+  const card=id("card").content.firstElementChild.cloneNode(true);
+  id("compare").append(card);
+  const select=className=>card.querySelector("."+className);
+  const letter=i?"B":"A";
+  select("tag").textContent=letter;
+  for(const [key,field] of [["offset","offset"],["timeMs","tau"],["controller","policy"]]){
+    const input=select(field);
+    input.setAttribute("aria-label",letter+" "+key);
+    input.addEventListener("change",()=>{
+      if(!input.checkValidity()||!input.value){input.value=selection[key];return;}
+      selection[key]=key==="controller"?input.value:Number(input.value);
+      refresh();
+    });
+  }
+  return {selection,select,values:card.querySelectorAll("dd"),letter};
+});
+function panelParams(){
+  const params=new URLSearchParams();
+  for(const {selection,letter} of panels){
+    const key=letter.toLowerCase();
+    params.set(key,selection.offset);
+    params.set(key+"t",selection.timeMs);
+    params.set(key+"c",selection.controller);
+  }
+  params.set("frame",frame);
+  params.set("cut",Number(cutaway));
+  if(camera) params.set("camera",camera.map(x=>x.toFixed(4)).join(","));
+  return params;
+}
+function renderMap(){
+  const controller=id("layer").value;
+  const trials=report.rows.filter(row=>row.controller===controller);
+  const count=trials.filter(row=>row.state==="Seated").length;
+  id("summary").textContent=controller+" seated in "+count+" of 303 conditions. Rows show contact time constants. Columns show lateral offset.";
+  const target=settings[id("target").selectedIndex];
+  const center=Math.max(-45,Math.min(45,Math.round(target.offset*10)));
+  const lo=zoom?center-5:-50,hi=zoom?center+5:50;
+  id("heat").replaceChildren();
+  id("heat").style.setProperty("--columns",hi-lo+1);
+  id("axis").replaceChildren();
+  for(let i=0;i<=(zoom?2:4);i++){
+    const tick=document.createElement("span");
+    const mm=(lo+i*(hi-lo)/(zoom?2:4))/10;
+    tick.textContent=(mm>0?"+":"")+mm.toFixed(1)+(i===0?" mm":"");
+    id("axis").append(tick);
+  }
+  for(const timeMs of constants){
+    const line=document.createElement("div");
+    line.className="row";
+    const heading=document.createElement("span");
+    heading.textContent=timeMs+" ms";
+    line.append(heading);
+    for(const trial of trials.filter(row=>row.timeMs===timeMs&&row.offset*10>=lo&&row.offset*10<=hi)){
+      const cell=document.createElement("button");
+      cell.tabIndex=trial.offset===target.offset&&timeMs===target.timeMs?0:-1;
+      cell.style.backgroundColor=colors[trial.state];
+      const description=[timeMs+" ms",trial.offset.toFixed(1)+" mm",trial.state,trial.peakN.toFixed(1)+" N peak"].join(" · ");
+      cell.title=description;
+      cell.setAttribute("aria-label",description);
+      cell.onpointerenter=()=>{id("hover").textContent=description;};
+      cell.onfocus=cell.onpointerenter;
+      cell.onkeydown=e=>{
+        const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:lo-hi-1,ArrowDown:hi-lo+1};
+        if(!(e.key in steps))return;
+        e.preventDefault();
+        const cells=[...id("heat").querySelectorAll("button")];
+        const next=cells[cells.indexOf(cell)+steps[e.key]];
+        if(next){cell.tabIndex=-1;next.tabIndex=0;next.focus();}
+      };
+      cell.classList.toggle("chosen",settings.some(item=>item.timeMs===timeMs&&item.offset===trial.offset&&item.controller===controller));
+      cell.onclick=()=>{
+        Object.assign(settings[id("target").selectedIndex],{timeMs,offset:trial.offset,controller});
+        refresh();
+        id("compare").scrollIntoView();
+      };
+      line.append(cell);
+    }
+    id("heat").append(line);
+  }
+}
+const chart=id("plot");
+function plot(){
+  if(!ready) return;
+  const w=chart.clientWidth,h=chart.clientHeight;
+  if(!w) return;
+  const ratio=Math.min(devicePixelRatio,2);
+  chart.width=w*ratio;
+  chart.height=h*ratio;
+  const ctx=chart.getContext("2d");
+  ctx.scale(ratio,ratio);
+  const x=i=>36+(w-60)*i/last;
+  const y=force=>h-24-(h-38)*force/180;
+  ctx.font="12px monospace";
+  ctx.fillStyle="#a1b2c0";
+  for(const v of [0,60,120,180]){
+    ctx.fillText(v,0,y(v)+4);
+    ctx.fillRect(36,y(v),w-60,.35);
+  }
+  for(let i=0;i<=4;i++) ctx.fillText(i+"s",x(i*500)-6,h-4);
+  panels.forEach(({run},side)=>{
+    ctx.strokeStyle=side?"#ffb878":"#72e1d0";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    run.trace.forEach((sample,i)=>ctx.lineTo(x(i),y(sample.load)));
+    ctx.stroke();
+  });
+  ctx.fillStyle="white";
+  ctx.fillRect(x(frame),4,1,h-25);
+}
+function draw(){
+  if(!ready) return;
+  id("scrub").value=frame;
+  id("clock").textContent=(frame*.002).toFixed(3)+" s";
+  id("cut").setAttribute("aria-pressed",String(cutaway));
+  const clearance=Math.max(0,...panels.map(p=>-p.run.trace[frame].depth*1000));
+  for(const panel of panels){
+    const row=panel.run.trace[frame];
+    const values=[(row.depth*1000).toFixed(2)+" mm",(row.lateral*1000).toFixed(3)+" mm",row.load.toFixed(1)+" N"];
+    panel.values.forEach((el,i)=>{el.textContent=values[i];});
+    panel.select("phase").textContent=(row.attempt?"Retry "+row.attempt+" · ":"")+(row.load>.05?"Contact":"Free");
+    panel.view?.draw(panel.run,frame,cutaway,clearance);
+  }
+  plot();
+}
+function pause(){
+  cancelAnimationFrame(animation);
+  animation=null;
+  id("play").textContent=frame===last?"Replay":"Play";
+}
+function seek(index){
+  frame=Math.max(0,Math.min(last,index));
+  pause();
+  draw();
+}
+function tick(now){
+  frame=Math.min(last,startFrame+Math.floor((now-previous)/2));
+  draw();
+  if(frame===last) pause();
+  else animation=requestAnimationFrame(tick);
+}
+function refresh(){
+  pause();
+  ready=false;
+  for(const panel of panels){
+    const {selection,select}=panel;
+    select("offset").value=selection.offset.toFixed(1);
+    select("tau").value=selection.timeMs;
+    select("policy").value=selection.controller;
+  }
+  if(!report) return;
+  renderMap();
+  for(const panel of panels){
+    const {selection,select}=panel;
+    const trial=report.rows.find(r=>r.timeMs===selection.timeMs&&r.offset===selection.offset&&r.controller===selection.controller);
+    select("result").textContent="Final · "+trial.state;
+    select("result").style.color=colors[trial.state];
+    for(const name of ["first","peak"]) select(name).disabled=true;
+    select("first").textContent=trial.contactTime===null?"No contact":"Contact · "+trial.contactTime.toFixed(3)+" s";
+    select("peak").textContent="Peak · "+trial.peakN.toFixed(1)+" N";
+    if(!bytes){
+      panel.values.forEach((el,i)=>{el.textContent=[trial.depthMm.toFixed(2)+" mm",trial.lateralMm.toFixed(3)+" mm","—"][i];});
+      select("phase").textContent="Recorded end";
+      continue;
+    }
+    const key=JSON.stringify(selection);
+    if(key!==panel.key){
+      panel.run?.dispose();
+      panel.run=null;
+      panel.key=key;
+    }
+  }
+  if(bytes) compute();
+}
+let revision=0;
+async function compute(){
+  const token=++revision;
+  for(const name of ["play","scrub","export","figure"]) id(name).disabled=true;
+  id("note").textContent="Calculating the two four-second trials…";
+  try{
+    for(const panel of panels){
+      const {select,selection}=panel;
+      if(!panel.run){
+        const run=await createSocket(bytes,selection.offset,{timeMs:selection.timeMs,search:selection.controller==="Search",record:true});
+        if(token!==revision){run.dispose();return;}
+        run.advanceTo(duration);
+        panel.run=run;
+      }
+      const {contactTime,peakTime,peak}=panel.run.metrics();
+      const first=select("first"),maximum=select("peak");
+      first.disabled=contactTime===null;
+      first.textContent=contactTime===null?"No contact":"Contact · "+contactTime.toFixed(3)+" s";
+      first.onclick=()=>seek(Math.round(contactTime/.002));
+      maximum.disabled=peakTime===null;
+      maximum.textContent="Peak · "+peak.toFixed(1)+" N";
+      maximum.onclick=()=>seek(Math.round(peakTime/.002));
+    }
+    ready=true;
+    for(const name of ["play","scrub","export","figure"]) id(name).disabled=false;
+    id("note").textContent=panels.every(p=>p.view)?"Drag to rotate both views. Select a contact or peak to align the timeline.":"WebGL unavailable. Both calculated traces and downloads are available.";
+    draw();
+  }catch(error){
+    id("note").textContent="Replay unavailable. Use the recorded results and CSV below.";
+    console.error(error);
+  }
+}
+id("play").onclick=()=>{
+  if(animation!==null){pause();return;}
+  startFrame=frame===last?0:frame;
+  previous=performance.now();
+  id("play").textContent="Pause";
+  animation=requestAnimationFrame(tick);
+};
+id("scrub").oninput=event=>seek(Number(event.target.value));
+chart.onclick=event=>seek(Math.round((event.offsetX-36)/(chart.clientWidth-60)*last));
+new ResizeObserver(plot).observe(chart);
+id("cut").onclick=()=>{cutaway=!cutaway;draw();};
+id("home").onclick=()=>{camera=null;panels.forEach(panel=>panel.view?.setCamera());};
+id("zoom").onclick=()=>{
+  zoom=!zoom;
+  id("zoom").setAttribute("aria-pressed",String(zoom));
+  id("zoom").textContent=zoom?"Full sweep":"Zoom ±0.5 mm";
+  if(report)renderMap();
+};
+id("layer").onchange=id("target").onchange=()=>{if(report)renderMap();};
+function preset(offset,controller){
+  Object.assign(settings[0],{offset,timeMs:20,controller:"Direct"});
+  Object.assign(settings[1],{offset:controller==="Direct"?3.3:offset,timeMs:20,controller});
+  frame=last;
+  id("layer").value=controller;
+  refresh();
+}
+id("edge").onclick=()=>preset(3.2,"Direct");
+id("trade").onclick=()=>preset(2.1,"Search");
+document.addEventListener("keydown",e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches("input,select,button,a"))return;
+  if(["a","b"].includes(e.key.toLowerCase())){
+    id("target").value=e.key.toUpperCase();
+    if(report)renderMap();
+  }
+});
+id("retry").onclick=()=>preset(3.3,"Search");
+id("share").onclick=async()=>{
+  const url=new URL(location.href);
+  url.search=panelParams();
+  url.hash="";
+  history.replaceState(null,"",url);
+  try{await navigator.clipboard.writeText(url.href);id("note").textContent="View link copied.";}
+  catch{id("note").textContent="Copy the updated URL from the address bar.";}
+};
+function download(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+id("figure").onclick=()=>{
+  const canvas=document.createElement("canvas");
+  canvas.width=1800;canvas.height=760;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#09141d";ctx.fillRect(0,0,1800,760);
+  ctx.font="bold 42px sans-serif";ctx.fillStyle="white";
+  ctx.fillText("FR3   /   Plug normal load (N)",70,72);
+  ctx.font="26px monospace";ctx.fillStyle="#b7c5ce";
+  for(const v of [0,60,120,180]){
+    const y=620-2.5*v;
+    ctx.fillText(v,55,y+8);ctx.fillRect(130,y,1580,1);
+  }
+  for(let i=0;i<=4;i++) ctx.fillText(i+" s",110+395*i,665);
+  panels.forEach(({letter,selection,run},i)=>{
+    ctx.strokeStyle=ctx.fillStyle=i?"#ffb878":"#72e1d0";
+    ctx.lineWidth=3;
+    ctx.fillText(letter+"   "+selection.controller+"   "+selection.offset.toFixed(1)+" mm   "+selection.timeMs+" ms   Peak "+run.metrics().peak.toFixed(1)+" N",70+840*i,132);
+    ctx.beginPath();
+    run.trace.forEach((sample,index)=>ctx.lineTo(130+1580*index/last,620-2.5*sample.load));
+    ctx.stroke();
+  });
+  ctx.fillStyle="#b7c5ce";ctx.font="22px monospace";
+  ctx.fillText("Mossland Physical Simulation Lab    /    "+report.engine+"   ·   2 ms steps   ·   Simulated contact forces",70,724);
+  canvas.toBlob(blob=>download(blob,"fr3-load.png"));
+};
+id("export").onclick=()=>{
+  const data={engine:report.engine,modelSha256:report.modelSha256,stepSeconds:.002,view:panelParams().toString(),
+    units:{depth:"m",lateral:"m",side:"m",load:"N",time:"s",q:"rad",point:"m, world coordinates",offset:"mm",timeMs:"ms"},
+    runs:panels.map(p=>({settings:p.selection,summary:p.run.metrics(),trace:p.run.trace}))};
+  download(new Blob([JSON.stringify(data)],{type:"application/json"}),"fr3-comparison.json");
+};
+for(const [name,color] of Object.entries(colors)){
+  const span=document.createElement("span");
+  span.style.color=color;span.textContent="● "+name;id("legend").append(span);
+}
+try{
+  id("layer").value=settings[1].controller;
+  report=await (await fetch("study.json")).json();
+  refresh();
+  const response=await fetch("../robots/assets/fr3-socket.mjb");
+  if(!response.ok) throw new Error("Model unavailable");
+  bytes=new Uint8Array(await response.arrayBuffer());
+  if(crypto.subtle){
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
+    if(hash!==report.modelSha256){bytes=null;throw new Error("Model hash mismatch");}
+  }
+  try{
+    const {studio}=await import("./studio.js");
+    for(const panel of panels){
+      panel.view=studio(panel.select("viewport"),position=>{
+        camera=position;
+        for(const other of panels) if(other!==panel) other.view?.setCamera(position);
+      });
+      if(camera) panel.view.setCamera(camera);
+    }
+  }catch{for(const panel of panels)panel.view=null;}
+  refresh();
+}catch(error){
+  id("note").textContent="Unable to load the experiment. Download the trial records below.";
+  console.error(error);
+}

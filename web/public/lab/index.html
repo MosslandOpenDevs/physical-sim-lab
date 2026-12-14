@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FR3 insertion microscope · Mossland Lab</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../vendor/mujoco.js","three":"../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js"}}</script>
+<script type="module" src="lab.js"></script>
+</head>
+<body>
+<nav><a href="../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a><div><a href="#map">Sweep</a><a href="#method">Method</a><a href="study.csv" download>CSV ↓</a></div></nav>
+<main>
+<div class="title"><div><small>FRANKA FR3 &nbsp; / &nbsp; CONTACT DYNAMICS</small>
+<h1>Insertion microscope</h1></div>
+<div class="actions"><button id="edge">0.1 mm boundary</button><button id="trade">Load trade-off</button><button id="retry">Test recovery</button><button id="share">Copy view link</button></div></div>
+<p id="note" role="status">Loading 606 trial records…</p>
+<section id="compare"></section>
+<template id="card">
+<article>
+<header><b class="tag"></b><label>Offset <input class="offset" type="number" min="-5" max="5" step="0.1"> mm</label>
+<select class="tau"><option value="10">10 ms</option><option value="20">20 ms</option><option value="30">30 ms</option></select>
+<select class="policy"><option>Direct</option><option>Search</option></select></header>
+<div class="stage"><div class="viewport"></div><span class="result"></span><span class="scale">14 mm aperture</span><span class="phase"></span></div>
+<dl><div><dt>Tip depth</dt><dd></dd></div><div><dt>Lateral error</dt><dd></dd></div><div><dt>Normal load</dt><dd></dd></div></dl>
+<div class="events"><button class="first"></button><button class="peak"></button></div>
+</article>
+</template>
+<section class="transport">
+<div class="actions"><button id="play" disabled>Play</button><output id="clock"></output><input type="range" id="scrub" min="0" max="2000" step="1" value="2000" aria-label="Simulation time" disabled><button id="cut" aria-pressed="true">Cutaway</button><button id="home">Fit view</button></div>
+<div class="plot-title"><b>Plug normal load · N</b><span>Click the chart to seek · <button id="figure" disabled>Save plot ↓</button></span></div>
+<canvas id="plot" height="126" aria-label="Normal load over four seconds. Use the replay slider to navigate."></canvas>
+</section>
+<section id="map">
+<div class="title"><div><small>303 CONDITIONS PER CONTROLLER</small><h2>Where does seating fail?</h2></div>
+<div class="actions"><label>Assign cell to <select id="target"><option>A</option><option selected>B</option></select></label>
+<button id="zoom" aria-pressed="false">Zoom ±0.5 mm</button>
+<select id="layer" aria-label="Map controller"><option>Direct</option><option>Search</option></select></div></div>
+<p id="summary"></p><div id="legend"></div><div id="heat"></div><div class="axis" id="axis"><span>−5 mm</span><span>−2.5</span><span>0</span><span>+2.5</span><span>+5 mm</span></div>
+<p id="hover">Choose a cell or use the arrow keys in the map. A and B select the destination.</p>
+</section>
+<section id="method">
+<h2>Reproduce the comparison</h2>
+<p>The red dot marks the strongest active contact when total load exceeds 0.05 N. The inset shows the full arm with the socket marked in amber. Ruler ticks are 1 mm apart. The cutaway hides one wall for viewing only.</p>
+<p>Two controllers share a 10 mm square plug, 14 mm aperture and four-second trajectory budget. The horizontal axis is commanded lateral offset. Rows vary the MuJoCo contact time constant for both plug and socket. The outcome badge describes the final frame.</p>
+<p>Direct follows a position trajectory. Search reacts to a simulated normal load above 5 N by withdrawing, shifting −3.5 mm from the initial target and probing again. If still loaded, it can probe +3.5 mm. The trace shows the summed normal forces at the plug, in newtons. First contact uses 0.05 N.</p>
+<p>Seating requires at least 24 mm tip depth and at most 2 mm center error. Outside tolerance means the depth criterion alone passed. Blocked means contact with less than 3 mm final depth. All other failures are partial. The chart uses simulated data. No physical calibration has been performed.</p>
+<div class="actions"><button id="export" disabled>Download A/B traces</button><a href="study.json" download>All trials · JSON ↓</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#insertion-microscope">Source &amp; protocol ↗</a></div>
+<pre>npm --prefix web ci
+node web/run-fr3-study.js
+node --test web/fr3-study.test.js</pre>
+</section>
+</main>
+</body></html>

@@ -1,13 +1,48 @@
 # Mossland Physical Simulation Lab
 
-Reproducible OpenUSD physics experiments and browser-based building performance models.
+Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
+
+**[Explore 30 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [FR3 dataset](web/public/lab/study.csv) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
+[![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
+
+## Insertion microscope
+
+**[Why does 0.1 mm change the failure?](https://mosslandopendevs.github.io/physical-sim-lab/lab/)** At +3.2 mm the FR3 plug reaches 24.80 mm depth but misses the lateral tolerance. At +3.3 mm it stops just 0.54 mm inside the socket. **Both trials fail** with a 20 ms contact time constant.
+
+[![FR3 direct insertion at 4 seconds. The left plug is deep but off-center. The right plug stalls at the entrance. Both miss the seating criteria.](docs/fr3-lab.png)](https://mosslandopendevs.github.io/physical-sim-lab/lab/)
+
+### Try it in 30 seconds
+
+1. [Jump to first contact](https://mosslandopendevs.github.io/physical-sim-lab/lab/?frame=932) and press **Play**. Drag either cutaway to rotate both. The red point marks the strongest current plug contact.
+2. [Test recovery at +3.3 mm](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.3&b=3.3&bc=Search&frame=933). Play from the load spike to watch B withdraw, shift laterally and seat. A stays blocked.
+3. [Inspect the trade-off at +2.1 mm](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=2.1&b=2.1&bc=Search). Search seats the plug but raises peak load from 21.4 N to 56.1 N. Select **Copy view link** to share a frame or **Download A/B traces** to analyze all 2,001 samples per trial.
+
+### What the sweep found
+
+The same 101 signed offsets and three contact settings were tested once per controller. A seat requires both ≥24 mm tip depth and ≤2 mm lateral center error at 4 seconds. The load is a sum of simulated contact normals. It has no wrist-sensor calibration.
+
+| Controller | Seated | Median peak | Largest peak |
+| --- | ---: | ---: | ---: |
+| Direct | 123 / 303 | 99.8 N | 160.1 N |
+| Contact-triggered search | 303 / 303 | 63.4 N | 90.4 N |
+
+![Peak normal load by signed offset for 10, 20 and 30 ms contact settings. Red marks identify 4, 8 and 11 conditions where search raises the peak.](docs/fr3-load.svg)
+
+Search increased peak load in **23 paired conditions** by more than 0.001 N. At 30 ms the median peak rose from 37.6 to 59.6 N. The grid describes a fixed simulated geometry and a hand-designed controller. These counts do not estimate hardware reliability or generalization to other sockets.
+
+[Protocol and reproduction](docs/insertion.md) · [CSV](web/public/lab/study.csv) · [JSON with model hash](web/public/lab/study.json) · [Phone screenshot](docs/fr3-phone.png) · [Negative-offset boundary](https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=-3.2&b=-3.3)
 
 ## Run the 3D demos
 
+[![Catalog with the FR3 insertion microscope and challenge cards for Go2, G1 and FR3.](docs/experiment-catalog.png)](https://mosslandopendevs.github.io/physical-sim-lab/explore/)
+
+Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Robotics#catalog), [industry](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Industry#catalog), [buildings](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Buildings#catalog) or [fundamentals](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Fundamentals#catalog). Filter by dynamics, kinematics, analytical models or rules. For a first contribution, try the [Go2 landing challenge](#go2-landing-challenge) and replay your entry before submitting it.
+
 | Browser demo | What to watch | Source | Browser model or results |
 | --- | --- | --- | --- |
+| [FR3 insertion microscope](https://mosslandopendevs.github.io/physical-sim-lab/lab/) | Compare direct and contact-triggered insertion across 303 conditions per controller. | [Model](web/public/robots/socket/model.js) | [Protocol and data](docs/insertion.md) |
 | [Single-cube drop](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/drop-test.xml) | A cube falls, contacts the floor and settles. | [USD](scenes/drop-test.usda) | [MJCF](scenes/drop-test.xml) |
 | [Two-cube stack](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/stack-test.xml) | The orange cube hits the floor first. The blue cube lands on it. | [USD](scenes/stack-test.usda) | [MJCF](scenes/stack-test.xml) |
 | [Incline friction](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/ramp-test.xml) | The orange cube slides downhill. The blue cube holds near its release point. | [USD](scenes/ramp-test.usda) | [MJCF](scenes/ramp-test.xml) |

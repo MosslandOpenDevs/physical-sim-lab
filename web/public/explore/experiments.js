@@ -1,0 +1,41 @@
+const robot="Robotics", industry="Industry", building="Buildings", basics="Fundamentals";
+const dynamics="Dynamics", pose="Kinematics", rules="Rules", energy="Analytical";
+
+const local=[
+  [robot,dynamics,"Go2 landing","How fast can the quadruped recover from a tilted drop?","robots/landing/","go2-landing",true],
+  [robot,dynamics,"G1 walking","Track 1.00 m/s without falling. Compare speed RMSE on the leaderboard.","robots/g1/#leaderboard","g1-walking-challenge",true],
+  [robot,pose,"FR3 column insertion","Plan an elbow detour and measure clearance along the route.","robots/insertion/","fr3-column-insertion",true],
+  [robot,dynamics,"G1 low-grip recovery","Cross four slippery courses with different gait parameters.","robots/slip/#leaderboard","g1-low-grip-recovery",true],
+  [industry,dynamics,"Cable insertion","Pair alignment and slack settings from a grid of 437 trials.","","rack-cable-cutaway"],
+  [industry,dynamics,"Cable retry","Withdraw and correct the plug after wall contact.","retry/","cable-retry-compare"],
+  [robot,dynamics,"Go2 stair dynamics","Compare foot placement schedules under gravity at three riser heights.","robots/stairs-dynamics/","go2-stair-dynamics"],
+  [robot,dynamics,"G1 speed tracking","Change the walking speed command with a fixed policy.","robots/g1/","g1-speed-tracking"],
+  [robot,dynamics,"Open Robot Bench","Run live actuation and contact tests with Go2 and FR3.","robots/","open-robot-bench"],
+  [robot,pose,"FR3 obstacle reach","Compare reachable poses with joint 3 locked and free.","robots/reach/","fr3-obstacle-reach"],
+  [robot,pose,"Go2 stair clearance","Inspect foot overlap on a prescribed path across three steps.","robots/stairs/","go2-stair-ascent"],
+  [robot,dynamics,"FR3 socket","Inspect the wrist and plug at four target offsets.","robots/socket/","fr3-contact-insertion"],
+  [industry,dynamics,"Cart delivery","Control a loaded cart at a doorway. Only cart and cargo dynamics are simulated.","robots/cart/","humanoid-cart-delivery"],
+  [industry,rules,"Parcel transfer","Compare fixed and updated grasps after scripted slips.","parcel/","parcel-dock"],
+  [robot,rules,"Hotel housekeeping","Release a snagged sheet corner and try a second grasp.","housekeeping/","housekeeping"],
+  [robot,energy,"Robot barista","Measure spillage from the overlap of the cup and stream.","barista/","barista-compare"],
+  [robot,rules,"Obstacle arena","Trade course time against a hurdle fall threshold.","arena/","obstacle-arena"],
+  [building,energy,"Self-shadow","Trace window exposure and room cooling with a neighboring wing.","solar/","building-self-shadow"],
+  [building,energy,"Overhang depth","Follow the sun patch across the floor and compare peak cooling.","daylight/","overhang-daylight"],
+  [building,rules,"HVAC and smoke control","Compare normal and stuck dampers in an illustrative sequence.","fire/","hvac-smoke-control"],
+  [building,energy,"Vestibule airflow","Open a door and track modeled air exchange and pressure.","door/","vestibule-door"],
+];
+const live=[
+  [basics,"Single-cube drop","drop-test"],[basics,"Two-cube stack","stack-test"],
+  [basics,"Incline friction","ramp-test"],[industry,"Robot tray push","robot-tray"],
+  [industry,"Data-center cable","rack-cable"],[industry,"Cable presets","rack-cable-cases/interactive"],
+  [industry,"Wafer transfer","wafer-transfer"],[industry,"Automotive fixture fit","fixture-fit"],
+];
+export const experiments=[
+  [robot,dynamics,"FR3 insertion microscope","Compare 606 trials, scrub contact loads and export joint trajectories.","lab/","microscope"],
+  ...local,
+].map(([domain,method,title,description,path,art,challenge=false])=>({
+  domain,method,title,description,url:"../"+path,art:"art/"+art+".webp",challenge,
+})).concat(live.map(([domain,title,scene])=>({
+  domain,method:dynamics,title,description:"MuJoCo Live · MJCF",
+  url:"https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/"+scene+".xml",
+})));
