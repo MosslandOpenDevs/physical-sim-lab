@@ -33,6 +33,10 @@ async function check(browser,width){
     await capture(page,"fr3-lab",{clip:{x:0,y:0,width,height:box.y-4}});
   }
   if(width===390) await capture(page,"fr3-phone",{fullPage:true});
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await find("#clock").innerText(),"3.998 s");
+  await page.keyboard.press("Shift+ArrowLeft");
+  assert.equal(await find("#clock").innerText(),"3.898 s");
   await find("#trade").click();await ready(page);
   assert.deepEqual(await find(".peak").allTextContents(),["Peak · 21.4 N","Peak · 56.1 N"]);
   await find("#zoom").click();
@@ -80,6 +84,22 @@ async function check(browser,width){
   assert.equal(await find("#bias").inputValue(),"0.75");
   await find(".band button").first().click();await ready(page);
   assert.equal(await find("#shift").inputValue(),"-6.85");
+  await page.goto(base+"lab/?study=stress");await ready(page);await noOverflow();
+  assert.equal(await find("#matrix button").count(),355);
+  assert.deepEqual(await find(".result").allTextContents(),["Final · Seated","Final · Outside tolerance"]);
+  assert.equal(await find("#tiltDeg").inputValue(),"-4");
+  if(width===1440)await capture(page,"fr3-stress",{fullPage:true});
+  await find("#edge").click();await ready(page);
+  assert.deepEqual(await find(".result").allTextContents(),["Final · Blocked","Final · Seated"]);
+  await find("#metric").selectOption("impulseNs");
+  await find("#matrix button").first().click();await ready(page);
+  assert.equal(await find("#offset").inputValue(),"-6.85");
+  await find("#friction").selectOption("0.15");await ready(page);
+  await find("#share").click();await page.waitForURL(/frame=/);await page.reload();await ready(page);
+  assert.equal(await find("#metric").inputValue(),"impulseNs");
+  assert.equal(await find("#friction").inputValue(),"0.15");
+  assert.equal(await find("#tiltDeg").inputValue(),"-4");
+  await find("#trade").click();await ready(page);
   if(width===1440){
     await page.goto(base+"lab/?a=0&b=7&bt=15&ac=bad&frame=-1&camera=1,2");
     await ready(page);
@@ -95,7 +115,7 @@ async function check(browser,width){
   }
   await page.goto(base+"explore/");
   await find("#cards a").first().waitFor();
-  assert.equal(await find("#cards a").count(),31);
+  assert.equal(await find("#cards a").count(),32);
   await noOverflow();
   await page.evaluate(async()=>Promise.all([...document.images].map(img=>{img.loading="eager";return img.decode();})));
   await capture(page,"catalog-"+width);

@@ -8,7 +8,7 @@ export function readTrials(csv){
     return Object.fromEntries(keys.map((key,i)=>{
       const value=values[i];
       if(key==="controller")return [key,value];
-      if(key==="seated")return [key,value==="true"];
+      if(key==="seated"||key==="held")return [key,value==="true"];
       if(value!==""&&!Number.isFinite(Number(value)))throw new Error("Non-numeric trial field");
       return [key,value===""?null:Number(value)];
     }));

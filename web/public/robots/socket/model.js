@@ -6,22 +6,27 @@ const dt=.002;
 const clip=(t,min,max)=>Math.min(max,Math.max(min,t));
 const dot=(a,b)=>a.reduce((sum,v,i)=>sum+v*b[i],0);
 
-export async function createSocket(bytes,millimetres,{timeMs=20,search=false,record=false,continuous=false,correct=null}={}) {
+export async function createSocket(bytes,millimetres,{timeMs=20,search=false,record=false,continuous=false,correct=null,tiltDeg=0,friction=null}={}) {
   if (![10,15,20,25,30].includes(timeMs)) throw new Error("Unsupported contact time constant");
+  if (!Number.isFinite(tiltDeg)||Math.abs(tiltDeg)>4) throw new Error("Unsupported wrist tilt");
+  if (friction!==null&&![.15,.5,1].includes(friction)) throw new Error("Unsupported friction");
   const reference=await createReach(bytes);
   const {mujoco,model}=reference.freeView;
   const data=new mujoco.MjData(model);
-  const plan=reference.planSocket(millimetres/1000);
+  const plan=reference.planSocket(millimetres/1000,tiltDeg);
   const plug=mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_GEOM.value,"plug");
   const force=new mujoco.DoubleBuffer(6);
   for(let i=0;i<model.ngeom;i++){
     const name=mujoco.mj_id2name(model,mujoco.mjtObj.mjOBJ_GEOM.value,i)??"";
-    if(i===plug||name.startsWith("socket-wall-")) model.geom_solref[i*2]=timeMs/1000;
+    if(i===plug||name.startsWith("socket-wall-")){
+      model.geom_solref[i*2]=timeMs/1000;
+      if(friction!==null)model.geom_friction[i*3]=friction;
+    }
   }
   // The fixed search probes both sides. A supplied correction uses a single relative move.
   const paths=[plan.positions];
   if(search&&!correct){
-    for(const delta of [-3.5,3.5]) paths.push(reference.planSocket((millimetres+delta)/1000).positions);
+    for(const delta of [-3.5,3.5]) paths.push(reference.planSocket((millimetres+delta)/1000,tiltDeg).positions);
   }
   const trace=[];
   let rewind,command,centroid,correction,observation;
@@ -34,7 +39,7 @@ export async function createSocket(bytes,millimetres,{timeMs=20,search=false,rec
         observation={centroidMm:centroid,loadN:previousLoad};
         correction=correct({...observation});
         if(!Number.isFinite(correction)||Math.abs(correction)>8) throw new Error("Invalid correction");
-        paths[1]=reference.planSocket((millimetres+correction)/1000).positions;
+        paths[1]=reference.planSocket((millimetres+correction)/1000,tiltDeg).positions;
       }
       rewind=continuous?command:54;
       trigger=time;

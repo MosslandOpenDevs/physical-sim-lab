@@ -18,7 +18,7 @@ Select **A** or **B**, choose the controller for the map and pick a cell. Press 
 
 The synchronized cameras show the collision geometry in socket coordinates. The arm inset shows the full pose. The cutaway hides one wall only in the renderer. The red marker is the world position of the strongest normal contact for a loaded step. Ticks on the right are spaced 1 mm apart. The **Final** badge always refers to the endpoint. The depth, lateral error and load update with the selected step.
 
-Click the plot, an event or the slider to move both trials. **No contact** disables the contact shortcut. **Fit view** restores the camera. **Copy view link** encodes both offsets, time constants, controllers, camera, cutaway and frame. **Save plot** exports a PNG of both load histories. **Download A/B traces** exports JSON. The 303 map cells come from the committed summary. The two timelines are recomputed in the browser.
+Click the plot, an event or the slider to move both trials. With focus outside controls, Space toggles playback and the left or right arrow steps by 2 ms. Hold Shift with an arrow to move 100 ms. **No contact** disables the contact shortcut. **Fit view** restores the camera. **Copy view link** encodes both offsets, time constants, controllers, camera, cutaway and frame. **Save plot** exports a PNG of both load histories. **Download A/B traces** exports JSON. The 303 map cells come from the committed summary. The two timelines are recomputed in the browser.
 
 ## Data dictionary
 
@@ -80,3 +80,5 @@ NODE_PATH="$pw/node_modules" node web/capture-fr3.cjs http://127.0.0.1:8995/ doc
 The measurement runs five fresh browser contexts with a 390 × 860 CSS pixel viewport, 10 Mbps page network emulation and 40 ms latency. Preview time ends after both preview resources and 303 map buttons are present and two animation frames have elapsed. Ready time includes both recalculated timelines. Each cached seek measures a contact or peak jump through two animation frames. Playback sampling counts browser animation callbacks for 1.2 seconds. The script reports nearest-rank percentiles. An emulated viewport does not reproduce the CPU, GPU or thermal limits of a phone.
 
 On an Apple M4 Pro running macOS 27.2.1 and headless Chrome 158.0.8127.108, the uncompressed Python server produced a 0.614 s preview, 8.435 s readiness and 34.2 ms cached seek at the 75th percentile. The median callback rate was 59.9 per second. The local server and public site have different transfer sizes and cache behavior.
+
+The same script against the public GitHub Pages build at commit `2fdd545` measured 0.413 s for preview, 3.211 s for readiness and 33.5 ms for a cached seek at the 75th percentile. The median callback rate was 60.0 per second. The slowest preview took 1.413 s. This small sample describes one desktop browser under network emulation, with other simulation jobs running on the same machine.

@@ -1,3 +1,5 @@
+import {setupAtlas} from "./stress/atlas.js";
+import {summarizeTrace} from "./stress/metrics.js";
 import {setupPolicy} from "./feedback/panel.js";
 import {readTrials,classify} from "./feedback/data.js";
 import {createRunner} from "./runner.js";
@@ -6,6 +8,7 @@ const id=name=>document.getElementById(name);
 const query=new URLSearchParams(location.search);
 let zoom=false;
 const colors={"Seated":"#63d9bd","Blocked":"#ff876e","Outside tolerance":"#ffcc71","Partial":"#ac9aff"};
+const icons={"Seated":"●","Partial":"◆","Outside tolerance":"▲","Blocked":"×"};
 const controllers=["Direct","Search","Continuous"], constants=[10,20,30], last=2000;
 const inRange=(v,min,max,initial)=>Number.isFinite(v)&&v>=min&&v<=max?v:initial;
 const choice=(v,list,initial)=>list.includes(v)?v:initial;
@@ -19,7 +22,9 @@ let cutaway=query.get("cut")!=="0";
 let camera=query.get("camera")?.split(",").map(Number);
 if(camera?.length!==3||!camera.every(Number.isFinite)||Math.hypot(...camera)<48||Math.hypot(...camera)>330) camera=null;
 let animation=null,previous=0,startFrame=0,runner,report,ready=false;
-const policy=query.get("study")==="policy"?setupPolicy(query,settings,reset=>{
+const atlas=query.get("study")==="stress";
+const setup=atlas?setupAtlas:query.get("study")==="policy"?setupPolicy:null;
+const policy=setup?setup(query,settings,reset=>{
   if(reset)frame=last;
   refresh();
 }):null;
@@ -88,7 +93,7 @@ function renderMap(){
       cell.style.backgroundColor=colors[trial.state];
       cell.dataset.outcome=trial.state;
       const description=[timeMs+" ms",trial.offset.toFixed(1)+" mm",trial.state,trial.peakN.toFixed(1)+" N peak"].join(" · ");
-      if(zoom)cell.textContent={"Seated":"●","Partial":"◆","Outside tolerance":"▲","Blocked":"×"}[trial.state];
+      if(zoom)cell.textContent=icons[trial.state];
       cell.title=description;
       cell.setAttribute("aria-label",description);
       cell.onpointerenter=()=>{id("hover").textContent=description;};
@@ -113,6 +118,9 @@ function renderMap(){
   }
 }
 const chart=id("plot");
+function loadCeiling(){
+  return Math.max(180,...panels.map(p=>Math.ceil(p.run.summary.peak/30)*30));
+}
 function plot(){
   if(!ready) return;
   const w=chart.clientWidth,h=chart.clientHeight;
@@ -124,10 +132,11 @@ function plot(){
   ctx.setTransform(ratio,0,0,ratio,0,0);
   ctx.clearRect(0,0,w,h);
   const x=i=>36+(w-60)*i/last;
-  const y=force=>h-24-(h-38)*force/180;
+  const max=loadCeiling();
+  const y=force=>h-24-(h-38)*force/max;
   ctx.font="12px monospace";
   ctx.fillStyle="#a1b2c0";
-  for(const v of [0,60,120,180]){
+  for(const v of [0,max/3,2*max/3,max]){
     ctx.fillText(v,0,y(v)+4);
     ctx.fillRect(36,y(v),w-60,.35);
   }
@@ -174,6 +183,10 @@ function tick(now){
   if(frame===last) pause();
   else animation=requestAnimationFrame(tick);
 }
+function recordFor(selection){
+  if(policy)return policy.lookup(selection);
+  return report.rows.find(r=>r.timeMs===selection.timeMs&&r.offset===selection.offset&&r.controller===selection.controller);
+}
 function refresh(){
   pause();
   ready=false;
@@ -196,8 +209,12 @@ function refresh(){
   chart.getContext("2d").clearRect(0,0,chart.width,chart.height);
   for(const panel of panels){
     const {selection,select}=panel;
-    const trial=policy?policy.lookup(selection):report.rows.find(r=>r.timeMs===selection.timeMs&&r.offset===selection.offset&&r.controller===selection.controller);
+    const trial=recordFor(selection);
     if(policy)select("decision").textContent=trial.correctionMm===null?"No trigger":"Shift "+trial.correctionMm.toFixed(2)+" mm";
+    if(atlas){
+      select("hold").textContent=(trial.held?"Held from "+trial.stableFrom.toFixed(3)+" s":"No 0.20 s final hold")+
+        "   ·   "+trial.impulseNs.toFixed(2)+" N·s total";
+    }
     select("result").textContent="Final · "+trial.state;
     select("result").style.color=colors[trial.state];
     for(const name of ["first","peak"]) select(name).disabled=true;
@@ -228,7 +245,11 @@ async function compute(){
         panel.run=run;
       }
       const {summary}=panel.run;
-      const row=policy?policy.lookup(selection):report.rows.find(r=>r.timeMs===selection.timeMs&&r.offset===selection.offset&&r.controller===selection.controller);
+      const row=recordFor(selection);
+      if(atlas){
+        const held=summarizeTrace(panel.run.trace);
+        if(held.held!==row.held||Math.abs(held.impulseNs-row.impulseNs)>1e-5)throw new Error("Hold or impulse mismatch");
+      }
       if(Math.abs(row.depthMm-summary.depth*1000)>1e-5||Math.abs(row.lateralMm-summary.lateral*1000)>1e-5||
         Math.abs(row.peakN-summary.peak)>1e-5||(row.state==="Seated")!==summary.seated){
         throw new Error("Replay does not match the recorded trial");
@@ -263,36 +284,44 @@ id("play").onclick=()=>{
   id("play").textContent="Pause";
   animation=requestAnimationFrame(tick);
 };
+document.addEventListener("keydown",event=>{
+  if(!ready||event.altKey||event.metaKey||event.ctrlKey||event.target.matches("button,select,input,a"))return;
+  if(event.code==="Space"){event.preventDefault();id("play").click();}
+  if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+    event.preventDefault();
+    seek(frame+(event.key==="ArrowLeft"?-1:1)*(event.shiftKey?50:1));
+  }
+});
 id("scrub").oninput=event=>seek(Number(event.target.value));
 chart.onclick=event=>ready&&seek(Math.round((event.offsetX-36)/(chart.clientWidth-60)*last));
 new ResizeObserver(plot).observe(chart);
 id("cut").onclick=()=>{cutaway=!cutaway;draw();};
 id("home").onclick=()=>{camera=null;panels.forEach(panel=>panel.view?.setCamera());};
 if(!policy){
-id("zoom").onclick=()=>{
-  zoom=!zoom;
-  id("zoom").setAttribute("aria-pressed",String(zoom));
-  id("zoom").textContent=zoom?"Full sweep":"Zoom ±0.5 mm";
-  if(report)renderMap();
-};
-id("layer").onchange=id("target").onchange=()=>{if(report)renderMap();};
-function preset(offset,controller){
-  Object.assign(settings[0],{offset,timeMs:20,controller:"Direct"});
-  Object.assign(settings[1],{offset:controller==="Direct"?3.3:offset,timeMs:20,controller});
-  frame=last;
-  id("layer").value=controller;
-  refresh();
-}
-id("edge").onclick=()=>preset(3.2,"Direct");
-id("trade").onclick=()=>preset(2.1,"Search");
-document.addEventListener("keydown",e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches("input,select,button,a"))return;
-  if(["a","b"].includes(e.key.toLowerCase())){
-    id("target").value=e.key.toUpperCase();
+  id("zoom").onclick=()=>{
+    zoom=!zoom;
+    id("zoom").setAttribute("aria-pressed",String(zoom));
+    id("zoom").textContent=zoom?"Full sweep":"Zoom ±0.5 mm";
     if(report)renderMap();
+  };
+  id("layer").onchange=id("target").onchange=()=>{if(report)renderMap();};
+  function preset(offset,controller){
+    Object.assign(settings[0],{offset,timeMs:20,controller:"Direct"});
+    Object.assign(settings[1],{offset:controller==="Direct"?3.3:offset,timeMs:20,controller});
+    frame=last;
+    id("layer").value=controller;
+    refresh();
   }
-});
-id("retry").onclick=()=>preset(3.3,"Search");
+  id("edge").onclick=()=>preset(3.2,"Direct");
+  id("trade").onclick=()=>preset(2.1,"Search");
+  document.addEventListener("keydown",e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches("input,select,button,a"))return;
+    if(["a","b"].includes(e.key.toLowerCase())){
+      id("target").value=e.key.toUpperCase();
+      if(report)renderMap();
+    }
+  });
+  id("retry").onclick=()=>preset(3.3,"Search");
 }
 id("share").onclick=async()=>{
   const url=new URL(location.href);
@@ -314,10 +343,11 @@ id("figure").onclick=()=>{
   const ctx=canvas.getContext("2d");
   ctx.fillStyle="#09141d";ctx.fillRect(0,0,1800,760);
   ctx.font="bold 42px sans-serif";ctx.fillStyle="white";
-  ctx.fillText("FR3   /   Plug normal load (N)"+(policy?"   ·   Centroid bias "+settings[0].bias+" mm":""),70,72);
+  ctx.fillText("FR3   /   Plug normal load (N)"+(atlas?"   ·   "+settings[0].tiltDeg+"°   ·   μ "+settings[0].friction:policy?"   ·   Centroid bias "+settings[0].bias+" mm":""),70,72);
   ctx.font="26px monospace";ctx.fillStyle="#b7c5ce";
-  for(const v of [0,60,120,180]){
-    const y=620-2.5*v;
+  const max=loadCeiling();
+  for(const v of [0,max/3,2*max/3,max]){
+    const y=620-450*v/max;
     ctx.fillText(v,55,y+8);ctx.fillRect(130,y,1580,1);
   }
   for(let i=0;i<=4;i++) ctx.fillText(i+" s",110+395*i,665);
@@ -326,7 +356,7 @@ id("figure").onclick=()=>{
     ctx.lineWidth=3;
     ctx.fillText(letter+"   "+selection.controller+"   "+selection.offset.toFixed(precision)+" mm   "+selection.timeMs+" ms   Peak "+run.summary.peak.toFixed(1)+" N",70+840*i,132);
     ctx.beginPath();
-    run.trace.forEach((sample,index)=>ctx.lineTo(130+1580*index/last,620-2.5*sample.load));
+    run.trace.forEach((sample,index)=>ctx.lineTo(130+1580*index/last,620-450*sample.load/max));
     ctx.stroke();
   });
   ctx.fillStyle="#b7c5ce";ctx.font="22px monospace";
@@ -335,13 +365,12 @@ id("figure").onclick=()=>{
 };
 id("export").onclick=()=>{
   const data={engine:report.engine,modelSha256:report.modelSha256,stepSeconds:.002,view:panelParams().toString(),
-    units:{depth:"m",lateral:"m",side:"m",load:"N",time:"s",q:"rad",point:"m, world coordinates",offset:"mm",timeMs:"ms"},
-    runs:panels.map(p=>({settings:p.selection,summary:p.run.summary,feedback:p.run.feedback,trace:p.run.trace}))};
+    units:{depth:"m",lateral:"m",side:"m",load:"N",time:"s",q:"rad",impulseNs:"N s",stableFrom:"s",tiltDeg:"degrees",centroidMm:"mm",correction:"mm",point:"m, world coordinates",offset:"mm",timeMs:"ms"},
+    runs:panels.map(p=>({settings:p.selection,summary:p.run.summary,feedback:p.run.feedback,stability:summarizeTrace(p.run.trace),trace:p.run.trace}))};
   download(new Blob([JSON.stringify(data)],{type:"application/json"}),"fr3-comparison.json");
 };
 if(!policy)for(const [name,color] of Object.entries(colors)){
   const span=document.createElement("span");
-  const icons={"Seated":"●","Partial":"◆","Outside tolerance":"▲","Blocked":"×"};
   span.style.color=color;span.textContent=icons[name]+" "+name;id("legend").append(span);
 }
 try{

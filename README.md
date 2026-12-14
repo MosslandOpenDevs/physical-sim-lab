@@ -2,7 +2,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 31 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [FR3 dataset](web/public/lab/study.csv) · [Reproduce locally](#reproduce)
+**[Explore 32 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [FR3 dataset](web/public/lab/study.csv) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -58,6 +58,24 @@ Both learned controllers used 183 simulated corrections. We evaluated each metho
 
 [Training and evaluation protocol](docs/feedback.md) · [Teacher demonstrations](web/public/lab/feedback/train.csv) · [Nominal trials](web/public/lab/feedback/test.csv) · [Biased trials](web/public/lab/feedback/bias.csv) · [Weights](web/public/lab/feedback/weights.json)
 
+## Tilt and friction atlas
+
+**[See the ranking reverse at −4°](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress)** with a +6.85 mm offset, friction 0.50 and a 25 ms contact time constant. Fixed holds the plug while Flow exceeds the lateral tolerance by 0.089 mm. Select **Zero tilt**. Now Flow holds and Fixed stalls at the rim.
+
+[![Three maps of final holding outcomes by tilt and offset. Across friction and contact settings Flow leads at zero tilt, while Fixed leads for each tested nonzero tilt.](docs/fr3-stress.svg)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress)
+
+A hold requires uninterrupted seating for the final 0.20 s. The 6,390 trials use frozen policies and 2,130 matched settings per controller. Each policy sees the same grid of 71 offsets, five tilts, three friction coefficients and two time constants.
+
+| Policy | Held at 0° | Held across all tilts | P95 peak load | Mean normal impulse |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed | 336 / 426 | **1,604 / 2,130** | 159.92 N | 50.68 N·s |
+| Affine | 370 / 426 | 1,368 / 2,130 | 158.39 N | 48.47 N·s |
+| Flow | **389 / 426** | 1,406 / 2,130 | 158.40 N | 46.23 N·s |
+
+[Inspect a late seat](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&offset=-5.65&tilt=0&tau=15&mu=0.15&frame=1930). Fixed meets both limits from 3.86 s, leaving only 0.14 s before the trial ends. Switch the map between hold outcome, peak load and normal impulse to find other disagreements.
+
+[Protocol and three CSV files](docs/stress.md) · [3D screenshot](docs/fr3-stress.png) · [Sweep code](web/run-fr3-stress.js)
+
 ## Run the 3D demos
 
 [![Catalog with the FR3 insertion microscope and challenge cards for Go2, G1 and FR3.](docs/experiment-catalog.png)](https://mosslandopendevs.github.io/physical-sim-lab/explore/)
@@ -68,6 +86,7 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 | --- | --- | --- | --- |
 | [FR3 insertion microscope](https://mosslandopendevs.github.io/physical-sim-lab/lab/) | Compare direct and contact-triggered insertion across 303 conditions per controller. | [Model](web/public/robots/socket/model.js) | [Protocol and data](docs/insertion.md) |
 | [FR3 contact policy test](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=policy) | Evaluate a fixed shift, affine regression and conditional flow matching on unseen offsets. | [Policy](web/public/lab/feedback/policy.js) | [Training and results](docs/feedback.md) |
+| [FR3 tilt and friction atlas](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress) | Change wrist tilt and friction. Inspect final hold, peak load and normal impulse. | [Sweep](web/run-fr3-stress.js) | [Protocol](docs/stress.md) |
 | [Single-cube drop](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/drop-test.xml) | A cube falls, contacts the floor and settles. | [USD](scenes/drop-test.usda) | [MJCF](scenes/drop-test.xml) |
 | [Two-cube stack](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/stack-test.xml) | The orange cube hits the floor first. The blue cube lands on it. | [USD](scenes/stack-test.usda) | [MJCF](scenes/stack-test.xml) |
 | [Incline friction](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/ramp-test.xml) | The orange cube slides downhill. The blue cube holds near its release point. | [USD](scenes/ramp-test.usda) | [MJCF](scenes/ramp-test.xml) |

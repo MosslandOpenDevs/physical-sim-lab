@@ -143,15 +143,25 @@ export async function createReach(bytes) {
     const detour=route(tuned);
     return {direct,detour,socket:socket.position,axis};
   }
-  function planSocket(lateral) {
+  function planSocket(lateral,tiltDeg=0) {
     const goal=pose(lockedData,nominal);
     const axis=[goal.rotation[2],goal.rotation[5],goal.rotation[8]];
     const side=[goal.rotation[0],goal.rotation[3],goal.rotation[6]];
+    // Rotate the commanded wrist about its nominal local Y axis. Keep the
+    // socket frame and wrist translation fixed so tilt also moves the tip.
+    const rotation=goal.rotation.slice();
+    if(tiltDeg){
+      const angle=tiltDeg*Math.PI/180;
+      for(let i=0;i<3;i++){
+        rotation[3*i]=side[i]*Math.cos(angle)-axis[i]*Math.sin(angle);
+        rotation[3*i+2]=side[i]*Math.sin(angle)+axis[i]*Math.cos(angle);
+      }
+    }
     let q=nominal;
     const positions=Array.from({length:81},(_,index)=>{
       const progress=index/80, ramp=progress*progress*(3-2*progress);
       const position=goal.position.map((value,i)=>value-axis[i]*.075*(1-ramp)+side[i]*lateral);
-      q=match(q,nominal[2],{position,rotation:goal.rotation});
+      q=match(q,nominal[2],{position,rotation});
       return q;
     });
     return {positions,origin:Array.from(goal.position,(value,i)=>value+.020*axis[i]),axis,side};
