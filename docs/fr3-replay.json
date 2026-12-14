@@ -1,0 +1,147 @@
+{
+  "engine": "MuJoCo WASM 4.1.0",
+  "node": "25.4.0",
+  "platform": "darwin-arm64",
+  "framesPerTrial": 2001,
+  "script": "web/audit-fr3-probe.js",
+  "probe": {
+    "trials": 69360,
+    "tables": [
+      {
+        "file": "dt-1000us.csv",
+        "n": 12138,
+        "max": {
+          "depthMm": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "peakN": 0,
+          "marginMm": 0,
+          "impulseNs": 0
+        },
+        "sha256": "a5f55a0949d66e3a16151e9923b5a353b25eaa2f82e2845f1b630628671a51c1"
+      },
+      {
+        "file": "dt-250us.csv",
+        "n": 12138,
+        "max": {
+          "depthMm": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "peakN": 0,
+          "marginMm": 0,
+          "impulseNs": 0
+        },
+        "sha256": "ba0ae6f8aadf41636f5083bdf6d0a53d9f954775d2a639208ab41d6d1a50e993"
+      },
+      {
+        "file": "dt-500us.csv",
+        "n": 12138,
+        "max": {
+          "depthMm": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "peakN": 0,
+          "marginMm": 0,
+          "impulseNs": 0
+        },
+        "sha256": "371c074df8f56034b414be9425df7f498b14f4a52add24f4d9f1f4faa2e8146c"
+      },
+      {
+        "file": "scores.csv",
+        "n": 12138,
+        "max": {
+          "depthMm": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "peakN": 0,
+          "marginMm": 0,
+          "impulseNs": 0
+        },
+        "sha256": "ec46a80be6c2c52d849f23b71cced35adc014814e3b7e54ba97473733dbb0d3a"
+      },
+      {
+        "file": "seeds.csv",
+        "n": 20808,
+        "max": {
+          "depthMm": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "peakN": 0,
+          "marginMm": 0,
+          "impulseNs": 0
+        },
+        "sha256": "246fe40289cff9e93d913de14acda403134bc17039014a14273a92072f4f988c"
+      }
+    ]
+  },
+  "transfer": {
+    "trials": 51200,
+    "tables": [
+      {
+        "file": "dt-1000us.csv",
+        "n": 8192,
+        "max": {
+          "depthMm": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "peakN": 0,
+          "marginMm": 0,
+          "impulseNs": 0
+        },
+        "sha256": "7ceb05c5bd064c735bd0b42aa17c33ec7f9b6b4b20f462337dbc2ed1691bb232"
+      },
+      {
+        "file": "dt-250us.csv",
+        "n": 8192,
+        "max": {
+          "depthMm": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "peakN": 0,
+          "marginMm": 0,
+          "impulseNs": 0
+        },
+        "sha256": "d24f57d90371035c13c59acf8d3b050ad1d301c3c85174750a80312e713708da"
+      },
+      {
+        "file": "dt-500us.csv",
+        "n": 8192,
+        "max": {
+          "depthMm": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "peakN": 0,
+          "marginMm": 0,
+          "impulseNs": 0
+        },
+        "sha256": "42a4670e7ab4d7c0095dde602c9c1e537ac5fe52a46bebc364108a3d89361038"
+      },
+      {
+        "file": "scores.csv",
+        "n": 8192,
+        "max": {
+          "depthMm": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "peakN": 0,
+          "marginMm": 0,
+          "impulseNs": 0
+        },
+        "sha256": "e3a71c3dd86161e039925fae90dd7c05e1e7b63c4af1792157bebff6953458df"
+      },
+      {
+        "file": "seeds.csv",
+        "n": 18432,
+        "max": {
+          "depthMm": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "peakN": 0,
+          "marginMm": 0,
+          "impulseNs": 0
+        },
+        "sha256": "693a1005a9e18d98658c0d9b7f9e8e089962c6356843fb18de5c026449176f4d"
+      }
+    ]
+  }
+}

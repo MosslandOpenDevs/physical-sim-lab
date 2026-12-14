@@ -210,6 +210,8 @@ python3 scripts/build_cable_site.py _site
 
 ## Checks and limits
 
+The [replay audit](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-replay.json) reran 32,768 controller comparisons and 18,432 individual-fit trials under Node 25.4.0 on macOS arm64. All 51,200 summaries agreed with the 2,001-sample replays. The maximum absolute difference was zero for depth, both tip coordinates, closest wall margin, peak force and integrated impulse. For every trial, the input window exactly matched the 25 scheduled samples of the full trace. This checks the recording and replay paths of the same simulator.
+
 For 108 validation predictions, the largest absolute difference between the browser implementation and PyTorch was below 0.000005 mm per component. The check also replaces the excluded channels with non-finite sentinels to ensure that the masks actually remove them.
 
 A separate Python process replays the WASM actuator targets and applied torques using the same MuJoCo version in a native build. It covers 4 fixtures × 8 controllers × 4 integration steps. Across the 128 open-loop replays, the largest tip coordinate difference was below 1.84 × 10⁻¹¹ mm. Maximum differences in joint error and angular velocity were below 2.45 × 10⁻¹² mrad and 1.86 × 10⁻¹⁴ rad/s. This checks implementation consistency. Both runtimes use the same engine and commanded trajectory.

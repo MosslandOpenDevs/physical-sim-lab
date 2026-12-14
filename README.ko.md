@@ -55,6 +55,8 @@
 
 [20개 신호 중 하나를 골라 두 팔의 같은 시점 보기](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?lang=ko&a=Joints&b=JointsMix&ch=8&frame=1030&zoom=1#observations) · [모바일 화면](docs/display/transfer-ko.webp) · [발표용 그래프 예시](docs/display/transfer-figure-ko.webp) · [센서 기록 5,184쌍과 모의실험 51,200건](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/fr3-transfer.zip) · [실험 방법과 예시 선정 기준](docs/fr3-transfer.md)
 
+[두 센서 실험에서 얻은 기록 120,560건을 모두 다시 계산했습니다.](docs/fr3-replay.json) 각 실험에서 2,001개 시점의 값을 기록한 뒤 깊이, 끝단의 두 좌표, 벽과의 최소 간격, 최대 힘, 충격량을 대조했습니다. 여섯 값과 최종 안착 여부, 마지막 200 ms 동안의 안착 유지 여부가 모두 저장된 결과와 일치했습니다.
+
 ## 착지 조건을 바꿔도 같은 제어기가 더 빠를까요?
 
 [![Go2 착지 1.8초 후 한쪽은 네 발로 서고 다른 쪽은 넘어진 장면](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ko)

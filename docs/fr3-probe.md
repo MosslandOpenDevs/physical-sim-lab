@@ -143,6 +143,8 @@ python3 -m http.server 8995 --bind 127.0.0.1 --directory _site
 
 Open [the local study](http://127.0.0.1:8995/lab/probe/). With [Playwright installed separately](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/insertion.md#reproduce), run `NODE_PATH="$pw/node_modules" node web/check-probe.cjs http://127.0.0.1:8995/ "$pw/captures"` in another shell. For the slower full-trace check, run `node web/audit-fr3-probe.js 2000` and repeat with `1000`, `500`, `250` or `seeds`.
 
+**[Complete replay audit](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-replay.json).** We reran the four step sizes (48,552 records) and the individual fits (20,808 records) with the browser simulator under Node 25.4.0 on macOS arm64. Each replay produced 2,001 samples. First threshold crossing, final seating and the hold over the last 200 ms agreed with all 69,360 records. The maximum absolute difference was zero for depth, both tip coordinates, closest wall margin, peak force and integrated impulse. The check compares recorded summaries to fresh traces. It does not test a second physics model.
+
 To regenerate the research files, run these commands in order in a clean checkout. They overwrite the recorded files. Training and re-evaluation take longer than testing the committed results.
 
 ```sh

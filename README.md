@@ -148,6 +148,8 @@ Choose any cell to recompute both landings. Select a foot contact band to seek b
 | [Six-axis contact probe](docs/fr3-probe.md) | 69,360 | 13 | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/fr3-probe.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/SHA256SUMS) |
 | [Joint and wrist sensing](docs/fr3-transfer.md) | 51,200 | 18 | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/fr3-transfer.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/SHA256SUMS) |
 
+We [replayed all 120,560 runs](docs/fr3-replay.json) in the two sensing studies with traces enabled. The six audited metrics and both seating decisions matched the saved summaries. [Repeat the probe check](docs/fr3-probe.md#reproduction) or [the joint sensing check](docs/fr3-transfer.md#reproduce).
+
 **[Inspect the 512 mixed-training holds](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=transfer&file=dt-250us.csv&metric=marginMm&controller=FusionMix&result=Held#viewer)**. Choose a fit-margin range, download the matching rows or open one in 3D. The browser checks a selected CSV against the published digest before drawing the distribution. Use **Check a downloaded file** to verify a ZIP or data file locally.
 
 [![Research library with three FR3 archives and links to paired studies](docs/display/library-home-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=transfer)

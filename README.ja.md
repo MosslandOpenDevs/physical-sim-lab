@@ -55,6 +55,8 @@
 
 [20種類の信号から1つを選び、同じ時刻の動きを左右で確認](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/?lang=ja&a=Joints&b=JointsMix&ch=8&frame=1030&zoom=1#observations) · [タブレットでの表示例](docs/display/transfer-ja.webp) · [入力と補正量の画面](docs/display/transfer-inputs-ja.webp) · [計測データ5,184組と51,200試行の結果](https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/fr3-transfer.zip) · [実験方法と表示例の選び方](docs/fr3-transfer.md)
 
+[2つのセンサー実験を全120,560試行分、再計算しました。](docs/fr3-replay.json)各試行で2,001時点の値を記録し、挿入深さ、先端の2つの座標、壁との最小すき間、最大荷重、力積を照合しました。6つの値に加え、終了時に挿入が完了していたか、最後の200 msにわたってその状態を保てたかという判定も、すべて保存済みの結果と一致しました。
+
 ## 着地条件が変わると、順位も変わるか
 
 [![落下開始から1.8秒後。左は4本の脚で立ち、右は転倒しています。](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?lang=ja)
