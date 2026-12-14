@@ -39,7 +39,7 @@ export async function createProbe(bytes,{substeps=1}={}){
   }
   function configure({dxMm,dyMm,clearanceMm,timeMs}){
     if(![dxMm,dyMm].every(x=>Number.isFinite(x)&&Math.abs(x)<=5)||
-      ![.25,.375,.5,.75,1,2].includes(clearanceMm)||![10,13,15,20,23,25,30].includes(timeMs))
+      ![.25,.375,.4,.5,.7,.75,1,2].includes(clearanceMm)||![10,13,14,15,20,23,24,25,30].includes(timeMs))
       throw new Error("Unknown probe fixture");
     for(let i=0;i<model.ngeom;i++){
       const name=mj.mj_id2name(model,mj.mjtObj.mjOBJ_GEOM.value,i)??"";
@@ -88,7 +88,7 @@ export async function createProbe(bytes,{substeps=1}={}){
     }
     return {load,point};
   }
-  function run(fixture,{mode="direct",correct=null,record=false,observeOnly=false,commands=false,clocked=false}={}){
+  function run(fixture,{mode="direct",correct=null,record=false,observeOnly=false,commands=false,clocked=false,onHoldSample=null}={}){
     if(!["direct","hold","probe"].includes(mode))throw new Error("Unknown probe mode");
     if(clocked&&mode!=="probe")throw new Error("Timed study requires the probe path");
     if(mode!=="direct"&&!correct&&!observeOnly)throw new Error("Missing correction policy");
@@ -189,6 +189,7 @@ export async function createProbe(bytes,{substeps=1}={}){
         mj.mj_fwdPosition(model,data);
         last=measure(origin,clearanceMm);
         if(index>=1900){
+          onHoldSample?.(index,last);
           if(last.seated)stable??=index;
           else stable=null;
         }

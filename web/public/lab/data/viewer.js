@@ -93,7 +93,7 @@ export function viewer(url){
           button.setAttribute("aria-label","Match physical settings · "+record.row);
           button.onclick=()=>match(record);
         }
-        else if(name==="controller")cell.textContent=policy(record.controller);
+        else if(name==="controller")cell.textContent=policy(record.controller,source);
         else if(name==="verdict")cell.textContent=verdict(record);
         else if(name==="replay"){
           const anchor=add(cell,"a","3D ↗");
@@ -113,6 +113,9 @@ export function viewer(url){
     else if(source.key==="balance")el("replay-note").textContent=example?
       "Open 3D to compare A with the next 50 ms phase of the same push. The phase wraps from 750 to 0 ms.":
       "These trials use native MuJoCo. The browser shows their fall times in the step comparison. The live 3D replay uses a 2 ms browser step.";
+    else if(source.key==="step"&&!example)el("replay-note").textContent=item.path==="grid.csv"?
+      "This table defines test settings. Select an evaluation table to replay the arm.":
+      "These are independent Python results. Open the matching WASM table for 3D replay.";
     else if(example)el("replay-note").textContent="Open 3D to load this row as A with a comparison controller. Values in the table are rounded for display.";
     else if(item.path==="seeds.csv")el("replay-note").textContent="These rows use one fit at a time. The 3D viewer uses the average correction from three fits.";
     else el("replay-note").textContent="These are fitting records. Only evaluation trials have 3D replay links.";
@@ -207,7 +210,7 @@ export function viewer(url){
       "Select a row number to compare all phases of the same push.":
       "Select a row number to compare controllers and seeds at the same physical settings.";
     el("sort").value=["asc","desc"].includes(field("sort"))?field("sort"):"";
-    options("controller",["",...controllers],name=>name?policy(name):"All",field("controller"));
+    options("controller",["",...controllers],name=>name?policy(name,source):"All",field("controller"));
     el("controller").parentElement.hidden=!controllers.length;
     options("result",["",...results],v=>v||"All",field("result"));
     options("metric",metricKeys(sheet.fields),metricName,field("metric"));

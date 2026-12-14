@@ -2,7 +2,7 @@
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
-[실험 37개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 38개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -34,6 +34,21 @@
 [−3.2 mm와 +3.2 mm를 나란히 재생해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ko&pair=3.2) 접촉 시정수가 20 ms일 때 삽입 깊이는 각각 **15.33 mm와 24.80 mm**입니다. 둘 다 안착에 실패했지만 한쪽은 중간에서 멈추고 다른 쪽은 중심을 벗어난 채 깊숙이 들어갔습니다.
 
 그래프를 드래그하면 두 오차의 크기가 함께 바뀝니다. [±2.0 mm에서 재시도 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ko&pair=2&bc=Continuous&measure=attempt)에서는 −방향만 두 번 다시 시도합니다. **50쌍 · CSV**를 누르면 양쪽 수치와 차이를 내려받을 수 있습니다. [휴대폰 비교 화면](docs/display/fr3-pairs-ko.webp)
+
+## 삽입 보정, 추론 한 번이면 될까요?
+
+[같은 신경망을 한 번 또는 16번 실행해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) 손목에서 힘과 토크를 25번 측정하고 플러그를 어디로 옮길지 정합니다. 첫 화면에서는 한 번 계산한 쪽이 입구에서 0.31 mm만 들어갔고, 16번 계산한 쪽은 25.98 mm 깊이에서 안착을 유지했습니다.
+
+계산 간격 0.25 ms에서 신호가 정상일 때는 세 학습 시드 모두 **보정량을 바로 예측한 회귀 모델**이 학습한 제어기 중에서 가장 자주 안착을 유지했습니다. 그런데 [마지막 50 ms 동안 신호가 멈추면](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko&x=-3.6&y=-1.2&c=0.7&t=14&a=Regressor&b=Regressor&rb=frozen&channel=0&frame=1055&zoom=1#signals) 시드 1731의 안착 유지 횟수는 1,024건 중 638건에서 248건으로 줄었습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/fr3-step-ko-dark.svg">
+  <img alt="제어기 5종과 시드 3개의 안착 유지 횟수. 마지막 다섯 표본을 고정하면 모든 조합에서 유지 횟수가 줄었습니다." src="docs/fr3-step-ko-light.svg">
+</picture>
+
+브라우저와 Python에서 각각 50,176건을 실행하자 [안착 유지 판정이 7건에서 달랐습니다.](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko#boundary) 두 보정 명령을 각 환경에서 교차 실행한 결과를 2 ms 간격으로 살펴보세요. [판정에 필요한 벽 간격도 바꿔 볼 수 있습니다.](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko&um=50#sensitivity) 화면에 표시되는 미세한 차이는 시뮬레이션의 수치 민감도를 뜻합니다.
+
+[휴대폰에서 본 3D 비교](docs/display/fr3-step-ko.webp) · [손목 신호와 보정 궤적](docs/display/fr3-freeze-ko.webp) · [실험 자료 ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/data/fr3-step.zip) · [재현 방법](docs/fr3-step.md#reproduce)
 
 ## 힘으로 위치 오차를 알 수 있을까요?
 

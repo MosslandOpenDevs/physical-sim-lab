@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One prediction or sixteen? · Mossland Lab</title>
+<meta name="description" content="Guide a simulated FR3 by touch. Inspect 25 wrist readings, compare one and sixteen network calls, then replay the insertion against 1,024 hidden offsets and contact settings.">
+<script src="../../ui/boot.js"></script>
+<link rel="preload" as="script" href="../../ui/messages.js">
+<script defer src="../../ui/messages.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../../ui/theme.css">
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="main.js"></script>
+</head><body>
+<nav>
+<a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
+<div><a href="#signals">Wrist signal</a><a href="#action">Correction</a><a href="#results">All seeds</a><a href="#timing">Latency</a><a href="#method">Method</a></div>
+</nav>
+<main>
+<div class="row mast">
+<div><small>FR3 / TOUCH-GUIDED INSERTION</small><h1>One prediction or sixteen?</h1></div>
+<div class="actions" id="presets" role="group" aria-label="Worked examples">
+<button id="passes">1 vs 16</button><button id="simple">Direct fit</button><button id="frozen">50 ms freeze</button><button id="direction">Direction loss</button><button id="integrator">Physics step</button>
+<a class="jump" href="#grid">Offset map ↓</a>
+</div>
+</div>
+<div class="row intro"><p id="brief">Both sides use the same weights. Only the number of network calls changes.</p>
+<div class="actions"><span role="status" id="state">Loading trial records…</span><button id="reload" hidden>Reload</button><button id="link">Copy view link</button></div></div>
+<div id="experiment">
+<section class="panel" id="compare" aria-label="Two FR3 insertions">
+<div id="twins"></div>
+<template id="trial">
+<article>
+<header>
+<strong class="tag"></strong>
+<select class="policy"></select>
+<span class="outcome"></span>
+<select class="scenario"></select>
+<label><span>Seed</span> <select class="seed"></select></label>
+</header>
+<div class="picture">
+<div class="robot"></div><canvas class="section" hidden role="img" aria-label="Top view of the plug in the opening"></canvas>
+<span class="phase"></span><span class="time"></span>
+</div>
+<dl><div><dt>Tip depth</dt><dd class="depth">—</dd></div>
+<div><dt>Wall gap</dt><dd class="gap">—</dd></div>
+<div><dt>Wrist force</dt><dd class="force">—</dd></div></dl>
+</article>
+</template>
+<div class="transport">
+<div class="row">
+<div class="actions">
+<button id="play" disabled>Replay</button><select id="speed" aria-label="Playback speed"></select>
+<button id="probe" disabled>Probe</button><button id="decision" disabled>Predict</button><button id="insert" disabled>Reinsert</button>
+</div>
+<div class="actions"><button id="zoom" disabled aria-pressed="false">Zoom to signal</button>
+<select id="metric" aria-label="Time series"></select></div>
+</div>
+<canvas id="chart" role="img" aria-label="A and B measurements over time"></canvas>
+<input type="range" id="scrub" min="0" max="2000" value="2000" aria-label="Simulation time" disabled>
+<div class="row"><div class="actions">
+<select id="view" aria-label="View"></select><button id="home">Reset view</button>
+<button id="peakA" disabled>A peak</button><button id="peakB" disabled>B peak</button>
+</div>
+<div class="actions"><button id="figure" disabled>Save figure</button><button id="json" disabled>JSON</button><button id="csv" disabled>CSV</button></div></div>
+<p id="hint">The front wall is hidden. A red dot marks the strongest contact. The scale reads depth in mm.</p>
+</div>
+</section>
+<aside class="panel" id="grid">
+<div class="row"><h2>Where does it hold?</h2><button id="next" disabled>Next split</button></div>
+<div class="inputs">
+<label><span>X offset · mm</span><select id="x"></select></label>
+<label><span>Y offset · mm</span><select id="y"></select></label>
+<label><span>Side gap · mm</span><select id="c"></select></label>
+<label><span>Contact · ms</span><select id="t"></select></label>
+</div>
+<canvas id="map" width="340" height="340" role="group" tabindex="0" aria-label="Use arrow keys to move the selected offset"></canvas>
+<output id="hover" aria-live="polite"></output>
+<div class="key" id="legend"></div>
+<a class="jump" href="#compare">View the pair ↑</a>
+<p>Each tile compares the same offset. A hold requires at least 24 mm of depth and no wall overlap for the final 200 ms.</p>
+</aside>
+</div>
+<div class="sectionline"><small>01 / SENSE → DECIDE → MOVE</small><h2>From wrist readings to motion</h2></div>
+<div class="pair">
+<section class="panel block" id="signals">
+<div class="row"><h3>What the controller saw</h3><select id="channel" aria-label="Wrist channel"></select></div>
+<p>The arm probes for 240 ms. In the freeze test, the last five readings repeat the sample at 2.070 s. The sensor keeps measuring.</p>
+<canvas id="packets" role="img" aria-label="25 wrist readings and the values sent to each controller"></canvas>
+<div class="row"><span id="readings"></span><button id="see" disabled>Show in 3D</button></div>
+<input id="sample" type="range" min="0" max="24" value="24" disabled aria-label="Sensor sample">
+<div class="row"><b id="readTime"></b><div class="keys"><span class="A">A</span><span class="B">B</span><span>Raw reading</span></div></div>
+<p>No correction and Known offset ignore the signal. A missing value is shown as a dash.</p>
+</section>
+<section class="panel block" id="action">
+<div class="row"><h3>Where to move</h3><select id="align" aria-label="Coordinate system"></select></div>
+<p id="actionNote">Follow the network estimates from zero. The diamond marks the exact correction. Intermediate estimates are never sent to the arm.</p>
+<canvas id="path" role="img" aria-label="Two estimates and the exact target in X and Y"></canvas>
+<div class="row"><b id="step"></b><span id="actionValues"></span></div>
+<input id="iteration" type="range" min="0" max="16" value="16" disabled aria-label="Network evaluation">
+<div class="row"><span id="target"></span><div class="keys"><span class="A" id="errorA"></span><span class="B" id="errorB"></span></div></div>
+<p id="difference">The final command is limited to ±5 mm per axis. Errors use the command after this limit.</p>
+</section>
+</div>
+<section id="results">
+<div class="sectionline"><small>02 / MATCHED TRIALS</small><h2>What changes across 1,024 settings?</h2></div>
+<div class="panel block">
+<div id="paired"></div>
+<div class="key" id="counts"></div>
+<div class="row"><h3>Three training seeds</h3><div class="actions"><select id="summary" aria-label="Signal and physics for the results table"></select><a href="../data/?set=step&amp;file=clean.csv#viewer" id="library">Open trial data →</a></div></div>
+<p>Each number counts holds for one training seed. Choose a number to load that controller on side B. The two references need no training.</p>
+<div class="overflow"><table id="matrix"><thead><tr><th>Controller</th><th>Calls</th><th>1731</th><th>17</th><th>37</th></tr></thead><tbody></tbody></table></div>
+<p>With the full signal and a 0.25 ms physics step, direct regression held most often among the learned controllers for each seed. The two flow budgets share a checkpoint chosen at 16 steps.</p>
+<div class="subhead"><h3>How large are the errors?</h3><p id="compareNote"></p></div>
+<div class="overflow"><table id="measures"><thead><tr>
+<th>Side</th><th>Held</th><th>Mean error · mm</th><th>Median · mm</th><th>P95 · mm</th><th>P95 peak · N</th><th>Mean impulse · N·s</th></tr></thead><tbody></tbody></table></div>
+<p>Errors are distances from the ideal correction. P95 is the 95th percentile. Wrist force includes loads during the probe and the retry.</p>
+<div class="subhead"><h3>Can we reproduce this pair?</h3>
+<p>Each row below comes from a full simulation. Both implementations use the same MuJoCo model. Python runs the arm controller and network independently.</p></div>
+<div class="overflow"><table id="runtime"><thead><tr>
+<th>Side</th><th>Implementation</th><th>X · mm</th><th>Y · mm</th><th>Final depth · mm</th><th>Gap · mm</th><th>Peak · N</th><th>Outcome</th>
+</tr></thead><tbody></tbody></table></div>
+<div class="row"><p id="audit"></p><a href="data/native/checks.json">Full audit →</a></div>
+<div class="subhead" id="boundary"><div class="row"><h3>Seven trials that changed the verdict</h3>
+<div class="actions"><select id="case" aria-label="Disagreement"></select><button id="loadCase" disabled>Replay on A</button></div></div>
+<p>In seven trials the two implementations disagreed on the hold. Run each correction in both simulators and the verdict follows the correction in all seven. The gaps here are numerical diagnostics.</p>
+<p id="crossInfo"></p>
+<canvas id="agreement" role="img" aria-label="Four seating histories using exchanged corrections"></canvas>
+<input id="at" type="range" min="0" max="100" aria-label="Sample in the final 200 ms">
+<div class="row"><div class="keys"><span>Simulator / Command</span><b>W = WASM</b><b>P = Python</b></div><button id="first">First different sample</button></div>
+<div class="overflow"><table id="exchange"><thead><tr><th>Simulator / Command</th><th id="moment"></th><th>Wall gap · µm</th><th>Fit samples</th><th>Held</th></tr></thead><tbody></tbody></table></div>
+<p>Each short bar is a fit and each tall bar is a miss. The four rows cover all 101 samples, from 3.800 to 4.000 s.</p>
+</div>
+<div id="sensitivity" class="subhead">
+<div class="row"><h3>How much does the gap rule matter?</h3>
+<div class="actions"><label for="limit">Minimum gap</label><select disabled id="limit"></select>
+<button id="standard" disabled>Reset to zero</button></div></div>
+<p>Rescore the final 200 ms without moving the robot. Depth must still reach 24 mm throughout. Negative values allow some overlap. Positive values require extra clearance. This check leaves the map and original scores unchanged.</p>
+<p id="offlineRule">Loading the minimum gap and depth for both implementations…</p>
+<div id="activeRule" hidden>
+<div class="row"><b id="scope"></b><span>Browser holds out of 1,024 · gap in µm</span></div>
+<div id="scoreBars" role="group" aria-label="Hold counts by gap threshold"></div>
+<div class="overflow"><table id="criteria"><thead><tr>
+<th>Side</th><th>Controller</th><th>Original</th><th>Rescored</th><th>Change</th><th>Python</th><th>Disagreements</th><th>This gap · µm</th><th>Held</th>
+</tr></thead><tbody></tbody></table></div>
+<div class="row"><span>The final two columns describe the selected tile in the browser.</span>
+<div class="actions"><button id="nearA">Find a change on A</button><button id="nearB">Find a change on B</button></div></div>
+</div></div>
+</div>
+</section>
+<div class="sectionline"><small>03 / REPRODUCE</small><h2>Try the same networks here</h2></div>
+<div class="pair last">
+<section class="panel block" id="timing">
+<div class="row"><h3>Time a prediction</h3><button id="bench" disabled>Run on this device</button></div>
+<p>Seed 1731. After warm-up, each of 31 rounds measures 128 calls to the controller. Each time is a block average per correction, including scaling and clipping. Simulation and loading are excluded.</p>
+<progress id="operation" max="1" value="0" hidden aria-label="Timing progress"></progress>
+<div class="overflow"><table id="times"><thead><tr><th>Controller</th><th>Median · ms</th><th>P95 · ms</th></tr></thead><tbody></tbody></table></div>
+<div class="row"><span id="timed" role="status">Keep this tab in front while timing.</span><button id="timingData" hidden>Timing JSON</button></div>
+</section>
+<section class="panel block" id="method">
+<h3>What this experiment tests</h3>
+<p>A simulated seven-joint FR3 gets one chance to correct its aim after probing. Each network reads 25 six-axis force and torque samples and the gap on one side. Only the reference with known offset receives the answer.</p>
+<p>All examples were chosen after evaluation. These simulated contacts cannot predict safe loads or success on a physical robot. The tool holder and surface details are illustrative.</p>
+<div class="links">
+<a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-step.md">Method and commands ↗</a>
+<a href="data/manifest.json">File hashes →</a>
+<a href="data/fr3-step.zip">Download study ZIP</a>
+<a href="../transfer/">Compare sensor inputs →</a>
+</div>
+</section>
+</div>
+<footer><a href="../../explore/">All experiments</a><a href="../data/">Data library</a>
+<a href="https://github.com/MosslandOpenDevs/physical-sim-lab">GitHub ↗</a></footer>
+</main></body></html>

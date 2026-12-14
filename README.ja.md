@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[37件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[38件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -34,6 +34,21 @@
 [−3.2 mm と +3.2 mm の試行を並べて再生します。](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&pair=3.2)接触の時定数が20 msの場合、挿入深さはそれぞれ **15.33 mm と 24.80 mm** です。片方は途中で止まり、もう片方は深く入っても中心からずれたままです。どちらも完了条件を満たしません。
 
 グラフをドラッグすると、左右のずれ幅が一緒に変わります。[±2.0 mm で再試行回数を比べる](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&pair=2&bc=Continuous&measure=attempt)と、マイナス側だけが2回やり直しています。**50組のCSV** には両方の測定値とその差が入っています。[タブレット幅での表示例](docs/display/fr3-pairs-ja.webp)
+
+## 挿入の位置補正に、推論は何回必要？
+
+[同じモデルで推論を1回と16回に切り替えてみましょう。](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) 手首で力とトルクを25回計測し、プラグをどこへ動かすかを決めます。最初の例では1回の推論だと入口から0.31 mmで止まり、16回だと深さ25.98 mmで挿入を維持できました。
+
+時間刻みが0.25 msで信号が正常なとき、学習した制御器の中で最も多く挿入を維持できたのは、3つのシードとも**補正量を直接予測する回帰モデル**でした。ただし、[最後の50 msで信号が止まると](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja&x=-3.6&y=-1.2&c=0.7&t=14&a=Regressor&b=Regressor&rb=frozen&channel=0&frame=1055&zoom=1#signals)、シード1731の維持回数は1,024件中638件から248件に減りました。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/fr3-step-ja-dark.svg">
+  <img alt="5種類の推論方法と3つの学習シードで比較した挿入の維持回数。最後の5点を固定すると、すべての組み合わせで回数が減りました。" src="docs/fr3-step-ja-light.svg">
+</picture>
+
+ブラウザーとPythonでそれぞれ50,176件を実行し、[7件で維持判定が分かれました。](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja#boundary) 両方の補正指令をそれぞれの環境で試した結果を2 ms刻みで追えます。[壁との隙間の基準を変えた場合](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja&um=50#sensitivity)も確認できます。ここでの微小な差はシミュレーションの数値感度を示します。
+
+[タブレットでの3D比較](docs/display/fr3-step-ja.webp) · [手首の信号と補正の軌跡](docs/display/fr3-freeze-ja.webp) · [実験データのZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/data/fr3-step.zip) · [再現手順](docs/fr3-step.md#reproduce)
 
 ## 力の変化から位置ずれを推定できるか
 

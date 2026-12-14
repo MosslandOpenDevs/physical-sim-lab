@@ -22,6 +22,7 @@ STUDIES = {
     "probe": ("lab/probe/data", "fr3-probe", "fr3-probe", "fr3-probe", 69360, 23),
     "transfer": ("lab/transfer/data", "fr3-transfer", "fr3-transfer", "fr3-probe", 51200, 29),
     "balance": ("robots/balance", "g1-balance", "g1-balance", "g1", 20484, 10),
+    "step": ("lab/step/data", "fr3-step", "fr3-step", "fr3-probe", 50176, 27),
 }
 
 
@@ -45,6 +46,9 @@ def verify(study, fetch):
     meta = json.loads(manifest)
     require(meta.get("runs", meta.get("rows")) == runs, f"{filename} run count mismatch")
     entries = meta["files"]
+    if study == "step":
+        require(meta.get("nativeRuns") == runs, "Native comparison count mismatch")
+        require(len(meta["slices"]["sha256"]) * meta["slices"]["size"] == 1024, "Missing slice hashes")
     require(len(entries) == count, f"{filename} file count mismatch")
     model_file = "robots/g1/g1.mjb.gz" if model == "g1" else f"robots/assets/{model}.mjb"
     assets = [(model_file, "modelSha256")]

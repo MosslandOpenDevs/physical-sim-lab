@@ -1,0 +1,278 @@
+{
+  "study": "fr3-inference-v1",
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "scenarios": {
+    "clean": {
+      "byteOffset": 0,
+      "shape": [
+        2,
+        17408,
+        2
+      ],
+      "counts": [
+        {
+          "um": -50,
+          "wasm": 11616,
+          "native": 11617,
+          "wasmOnly": 0,
+          "nativeOnly": 1
+        },
+        {
+          "um": -10,
+          "wasm": 10231,
+          "native": 10231,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": -5,
+          "wasm": 9523,
+          "native": 9523,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": -1,
+          "wasm": 8876,
+          "native": 8875,
+          "wasmOnly": 1,
+          "nativeOnly": 0
+        },
+        {
+          "um": 0,
+          "wasm": 8461,
+          "native": 8464,
+          "wasmOnly": 0,
+          "nativeOnly": 3
+        },
+        {
+          "um": 1,
+          "wasm": 8444,
+          "native": 8444,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 5,
+          "wasm": 8386,
+          "native": 8386,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 10,
+          "wasm": 8328,
+          "native": 8328,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 50,
+          "wasm": 7890,
+          "native": 7890,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 100,
+          "wasm": 7263,
+          "native": 7263,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        }
+      ],
+      "nativeSha256": "b69a7960b25b94cef96f1caea747d7515d7629e4c5520f94bb602e423fe4a257",
+      "wasmSha256": "6d8abca9a76f5942f501c527eaa6baf91b4631c1e6c60c20deb1c947ba0ea9ee"
+    },
+    "frozen": {
+      "byteOffset": 557056,
+      "shape": [
+        2,
+        15360,
+        2
+      ],
+      "counts": [
+        {
+          "um": -50,
+          "wasm": 3626,
+          "native": 3624,
+          "wasmOnly": 2,
+          "nativeOnly": 0
+        },
+        {
+          "um": -10,
+          "wasm": 2466,
+          "native": 2466,
+          "wasmOnly": 2,
+          "nativeOnly": 2
+        },
+        {
+          "um": -5,
+          "wasm": 2093,
+          "native": 2090,
+          "wasmOnly": 4,
+          "nativeOnly": 1
+        },
+        {
+          "um": -1,
+          "wasm": 1749,
+          "native": 1748,
+          "wasmOnly": 2,
+          "nativeOnly": 1
+        },
+        {
+          "um": 0,
+          "wasm": 1519,
+          "native": 1516,
+          "wasmOnly": 3,
+          "nativeOnly": 0
+        },
+        {
+          "um": 1,
+          "wasm": 1504,
+          "native": 1504,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 5,
+          "wasm": 1478,
+          "native": 1478,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 10,
+          "wasm": 1455,
+          "native": 1455,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 50,
+          "wasm": 1304,
+          "native": 1304,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 100,
+          "wasm": 1145,
+          "native": 1145,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        }
+      ],
+      "nativeSha256": "5b0352e37366b723d170320212025c18e24e36ddefa1cf67e5b517f21287f904",
+      "wasmSha256": "a5e17bdb0503c144c0f679ab082afcfb7a58f434e79325e77af359f1df7bbb87"
+    },
+    "coarse": {
+      "byteOffset": 1048576,
+      "shape": [
+        2,
+        17408,
+        2
+      ],
+      "counts": [
+        {
+          "um": -50,
+          "wasm": 11746,
+          "native": 11745,
+          "wasmOnly": 1,
+          "nativeOnly": 0
+        },
+        {
+          "um": -10,
+          "wasm": 10479,
+          "native": 10479,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": -5,
+          "wasm": 9595,
+          "native": 9595,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": -1,
+          "wasm": 8774,
+          "native": 8772,
+          "wasmOnly": 2,
+          "nativeOnly": 0
+        },
+        {
+          "um": 0,
+          "wasm": 8302,
+          "native": 8301,
+          "wasmOnly": 1,
+          "nativeOnly": 0
+        },
+        {
+          "um": 1,
+          "wasm": 8274,
+          "native": 8274,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 5,
+          "wasm": 8223,
+          "native": 8223,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 10,
+          "wasm": 8164,
+          "native": 8164,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 50,
+          "wasm": 7689,
+          "native": 7689,
+          "wasmOnly": 0,
+          "nativeOnly": 0
+        },
+        {
+          "um": 100,
+          "wasm": 7087,
+          "native": 7088,
+          "wasmOnly": 0,
+          "nativeOnly": 1
+        }
+      ],
+      "nativeSha256": "08d9b5796fa3cd24d82139e736752cac2c6120860c66476ec824b200017ba19a",
+      "wasmSha256": "ec5f3996b53087868ffd3057992d0fb9f7ac300a6b713286ee15a68fa3948d65"
+    }
+  },
+  "columns": [
+    "minDepthMm",
+    "minGapMm"
+  ],
+  "dtype": "<f8",
+  "engines": [
+    "wasm",
+    "native"
+  ],
+  "thresholdUm": [
+    -50,
+    -10,
+    -5,
+    -1,
+    0,
+    1,
+    5,
+    10,
+    50,
+    100
+  ],
+  "missingGap": "NaN",
+  "startTime": 3.8,
+  "samplePeriod": 0.002,
+  "samples": 101,
+  "sha256": "5765d8532aba48099e825833cb264ff2a8ba2655b0172f17a38b186813a90ffb"
+}

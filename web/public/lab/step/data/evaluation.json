@@ -1,0 +1,41 @@
+{
+  "study": "fr3-inference-v1",
+  "engine": "MuJoCo WASM 4.1.0",
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "dtype": "<f4",
+  "shape": [
+    2,
+    1024,
+    25,
+    6
+  ],
+  "axes": [
+    "stepUs",
+    "gridIndex",
+    "sample",
+    "channel"
+  ],
+  "stepUs": [
+    250,
+    2000
+  ],
+  "channels": [
+    "fxN",
+    "fyN",
+    "fzN",
+    "txNmm",
+    "tyNmm",
+    "tzNmm"
+  ],
+  "samplePeriodSeconds": 0.01,
+  "sensingStartSeconds": 1.88,
+  "frozen": {
+    "stepUs": 250,
+    "lastValidSample": 19
+  },
+  "sharedXYWithFitting": 0,
+  "files": {
+    "grid.csv": "3f2b8d91fbfa8ce5007c7db0ea1eda91f16bb407b76641ad428086d65251bf21",
+    "evaluation.bin": "b33b95e117965c80d7be26f48937b27304e132fac48d0c7d6556a817d8e98e33"
+  }
+}

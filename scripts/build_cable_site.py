@@ -8,10 +8,12 @@ if __package__:
     from .g1_bundle import build_g1_bundle
     from .lab_archive import file_entry, package_files, sha
     from .probe_bundle import build_probe_bundle
+    from .step_bundle import build_step_bundle
 else:
     from g1_bundle import build_g1_bundle
     from lab_archive import file_entry, package_files, sha
     from probe_bundle import build_probe_bundle
+    from step_bundle import build_step_bundle
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,13 +77,15 @@ def main():
     build_probe_bundle(output)
     build_probe_bundle(output, timed=True)
     build_g1_bundle(output)
+    build_step_bundle(output)
 
     vendor = output / "vendor"
     vendor.mkdir(exist_ok=True)
     for library, files in (
         ("@mujoco/mujoco", ("mujoco.js", "mujoco.wasm")),
         ("three", ("build/three.module.js", "build/three.core.js",
-                   "examples/jsm/controls/OrbitControls.js", "LICENSE")),
+                   "examples/jsm/controls/OrbitControls.js", "examples/jsm/geometries/RoundedBoxGeometry.js",
+                   "LICENSE")),
     ):
         for file in files:
             name = "three-LICENSE" if file == "LICENSE" else Path(file).name

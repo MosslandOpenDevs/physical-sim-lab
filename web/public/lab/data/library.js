@@ -1,5 +1,6 @@
 // DOM-free helpers used by the archive browser and its round-trip tests.
 import {names} from "../probe/profile.js";
+import {titleOf,scenarioName} from "../step/analysis.js";
 
 export const collections=[
   {key:"insertion",directory:"",base:"../",archive:"fr3-research",card:"fr3-data",trial:"study.csv",
@@ -10,10 +11,12 @@ export const collections=[
     trial:"dt-250us.csv",image:"transfer",title:"Joint and wrist sensing",description:"Twenty signals at four integration steps."},
   {key:"balance",directory:"../../robots/balance/",base:"../../robots/balance/",archive:"g1-balance",card:"g1-balance",
     trial:"sweep.csv",image:"g1-balance",title:"G1 balance",description:"4,096 pushes, four physics steps and a feedback test."},
+  {key:"step",directory:"../step/data/",base:"../step/data/",archive:"fr3-step",card:"fr3-step",
+    trial:"clean.csv",image:"fr3-step",title:"FR3 inference budget",description:"One or sixteen predictions and a 50 ms sensor freeze."},
 ];
 export const collection=key=>collections.find(c=>c.key===key)??collections[0];
 export const studyURL=source=>source.key==="balance"?source.base:source.key==="insertion"?"../":"../"+source.key+"/";
-export const policy=name=>names[name]??name;
+export const policy=(name,source)=>(source?.key==="step"?titleOf[name]:names[name])??name;
 const modes=["Snapshot","Dwell","Axial","Sweep","Joints","JointsMix","Wrench","WrenchMix","Fusion","FusionMix"];
 const fixedTitles={
   "study.csv":"Direct and search","feedback/continuous.csv":"Continuous withdrawal",
@@ -25,12 +28,15 @@ const fixedTitles={
   "sweep.csv":"G1 push map · 2 ms","protocol.json":"Walk settings and reference trial",
   "resolution.json":"Fall times and step comparisons","feedback.json":"Feedback test · 129 walks",
   "feedback/motion.json":"Trajectory layout and checks","feedback/motion.bin.gz":"Four recorded walks",
+  "grid.csv":"Evaluation settings","evaluation.bin":"Test windows · 25 × 6","evaluation.json":"Test window layout",
+  "native/checks.json":"Native trials and prediction checks","native/cross.json":"Swapped commands · final 200 ms",
+  "hold.json":"Wall-gap thresholds","hold.bin":"Minimum depth and gap over 200 ms","report.json":"Matched results and map labels",
 };
 
 export function validPath(path){
   return typeof path==="string"&&/^(?:[\w-]+\/)*[\w-]+\.(csv|json|bin(?:\.gz)?)$/.test(path);
 }
-export const isWeight=item=>item.group==="Weights"||(item.path.endsWith(".bin")&&item.path!=="windows.bin");
+export const isWeight=item=>item.group==="Weights"||(item.path.endsWith(".bin")&&!["windows.bin","evaluation.bin","hold.bin"].includes(item.path));
 export function group(item){
   if(item.group)return item.group;
   if(isWeight(item))return "Weights";
@@ -40,11 +46,19 @@ export function group(item){
   return "Checks";
 }
 export function stepUs(file,source){
+  if(source.key==="step")return file.endsWith("coarse.csv")?2000:250;
   if(file==="seeds.csv")return source.key==="transfer"?250:2000;
   return Number(file.match(/^(?:native\/)?dt-(\d+)us\.csv$/)?.[1]??2000);
 }
 export function describe(item,source){
   if(fixedTitles[item.path])return fixedTitles[item.path];
+  if(source?.key==="step"){
+    const scenario=scenarioName[item.path.split("/").at(-1).split(".")[0]];
+    if(scenario)return (item.group==="Native"?"Python":"WASM")+" · "+scenario;
+    const [,key,seed]=item.path.match(/^([a-z]+)-(\d+)\.bin$/)??[];
+    const title={regressor:titleOf.Regressor,flow:"Flow matching",mean:titleOf.Mean,aligned:titleOf.Aligned}[key];
+    if(title)return title+" · seed "+seed;
+  }
   if(item.group==="Weights")return "Flow network · seed "+item.seed;
   if(item.group==="Tilt")return "Wrist tilt · μ "+Number(item.path.match(/\d+/)[0])/100;
   if(item.group==="Seeds")return "Flow trials · seed "+item.path.match(/\d+/)[0];
@@ -82,6 +96,7 @@ export const metricLabels={
   quietRms:"Quiet RMS · N",roundedQuietRms:"Quiet RMS with rounding · N",rawQuietRms:"Pelvis baseline RMS · N",
   peakN:"Peak force · N",depthMm:"Final depth · mm",lateralMm:"Lateral error · mm",
   marginMm:"Fit margin · mm",impulseNs:"Force integral · N·s",offset:"Offset · mm",
+  errorMm:"Correction error · mm",
   dxMm:"X · mm",dyMm:"Y · mm",clearanceMm:"Clearance per side · mm",
   tiltDeg:"Wrist tilt · °",contactTime:"First contact · s",triggerTime:"Start sensing · s",
   peakTime:"Peak time · s",timeMs:"Time constant · ms",shiftX:"Shift X · mm",shiftY:"Shift Y · mm",
@@ -121,7 +136,8 @@ export function metricNote(metric,source){
     case "clearanceMm":return "Gap on each side when the plug is centered and square to the opening.";
     case "tiltDeg":return "Commanded wrist rotation about its local Y axis.";
     case "contactTime":return "First time the sum of normal contact loads exceeds 0.05 N.";
-    case "triggerTime":return source.key==="transfer"?"Sensing starts at 1.880 s for every trial, even without contact.":
+    case "errorMm":return "Distance between the commanded shift and the exact two-axis correction.";
+    case "triggerTime":return ["step","transfer"].includes(source.key)?"Sensing starts at 1.880 s for every trial, even without contact.":
       "First time the force at the plug mount exceeds 5 N. A blank means the threshold was never crossed.";
     case "timeMs":return "MuJoCo contact time constant for the plug and socket walls.";
     case "shiftX":case "shiftY":case "correctionMm":return "Signed correction to the target path. A blank means no correction was issued.";
@@ -139,6 +155,7 @@ export function metricKeys(fields){
   return Object.keys(metricLabels).filter(name=>fields.includes(name));
 }
 export function verdict(r){
+  if(Object.hasOwn(r,"index")&&!r.controller)return "Test grid";
   if(Object.hasOwn(r,"fallTime"))return r.impulseNs==="0"?"No push":r.fallTime===""?"No fall":"Fall";
   if(r.state)return r.state;
   if(r.outcome)return {Held:"Held",Late:"Late fit",Shallow:"Too shallow",Interference:"Wall overlap"}[r.outcome];
@@ -210,6 +227,14 @@ export function trialLink(source,file,r){
       width:r.durationMs,...(r.fallTime?{ms:Math.round(Number(r.fallTime)*1000)-2400-Number(r.phaseMs),window:"all"}:{})});
   }
   if(file==="seeds.csv"||!r.controller||r.controller==="Teacher")return null;
+  if(source.key==="step"){
+    if(!["clean.csv","frozen.csv","coarse.csv"].includes(file))return null;
+    const regime=file.split(".")[0],seed=r.seed||"1731";
+    const pair=r.controller==="Flow16"?"Flow1":r.controller==="Flow1"?"Flow16":
+      r.controller==="Regressor"?"Mean":"Regressor";
+    return url(studyURL(source),{x:r.dxMm,y:r.dyMm,c:r.clearanceMm,t:r.timeMs,
+      a:r.controller,b:pair,sa:seed,sb:seed,ra:regime,rb:regime});
+  }
   if(source.key!=="insertion"){
     const timed=source.key==="transfer";
     const defaults=timed?["Fusion","FusionMix"]:["Dwell","Sweep"];

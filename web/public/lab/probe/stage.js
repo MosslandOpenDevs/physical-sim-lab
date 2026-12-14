@@ -46,7 +46,7 @@ function pose(state,i){
 
 // One canvas switches between two synchronized cameras. The close-up uses
 // millimetres in the socket frame. The full arm uses world poses in metres.
-export function makeStage(container,onOrbit){
+export function makeStage(container,onOrbit,decorate=null){
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
   renderer.shadowMap.type=THREE.PCFShadowMap;
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -102,6 +102,7 @@ export function makeStage(container,onOrbit){
   const foot=makeBox([.17,.17,.017],0x233847,0x668494);
   world.add(plate,post,foot);
   const arm=[];
+  const details=decorate?.({renderer,part,world,close,plug,walls,marker,bench,plate,post,foot});
   const cameras={},controllers={};
   for(const mode of ["cut","arm"]){
     const lens=new THREE.PerspectiveCamera(30,1,.01,800);
@@ -117,7 +118,7 @@ export function makeStage(container,onOrbit){
     controllers[mode]=orbit;
   }
   let camera=cameras.cut;
-  const home={cut:[51,38,120],arm:[1.29,-1.38,.99]};
+  const home={cut:[51,38,120],arm:[1.29,-1.38,.99],...details?.home};
   const target={cut:[0,0,0],arm:[.36,.04,.34]};
   let view="cut",silent=false;
   const render=()=>{
@@ -137,7 +138,7 @@ export function makeStage(container,onOrbit){
     controllers.arm.enabled=full;
     const controls=controllers[next];
     camera.near=full?.01:.4;camera.far=full?15:800;
-    camera.zoom=1;
+    camera.zoom=details?.zoom?.[view]??1;
     camera.fov=full?35:30;
     controls.minDistance=full?.32:45;
     controls.maxDistance=full?3.6:330;
@@ -208,7 +209,8 @@ export function makeStage(container,onOrbit){
       marker.position.fromArray(sample.point).sub(new THREE.Vector3(...run.focus))
         .applyMatrix4(rotation).multiplyScalar(1000);
     }
+    details?.update?.(run,frame,clearance,view);
     render();
   }
-  return {draw,setCamera};
+  return {draw,setCamera,theme:details?.theme};
 }

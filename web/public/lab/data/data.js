@@ -67,7 +67,11 @@ function questions(source){
   id("questions").hidden=first;
   id("questions").replaceChildren();
   if(first)return;
-  const choices=source.key==="balance"?[
+  const choices=source.key==="step"?[
+    ["1 ↔ 16","One prediction or sixteen?","Trace the correction from the same weights at two budgets.","?a=Flow1&b=Flow16"],
+    ["50 ms","What the controller saw","Freeze the last five inputs and inspect the original signal.","?a=Regressor&b=Regressor&rb=frozen&x=-3.6&y=-1.2&c=0.7&t=14&frame=1060#signals"],
+    ["7 / 50,176","Seven trials that changed the verdict","Compare all 101 samples with the commands exchanged.","#boundary"],
+  ]:source.key==="balance"?[
     ["50 ms","Does the supporting foot matter?","Compare the same push on two adjacent beats of the gait cycle.","?a=0&b=50&ms=862"],
     ["100 ↔ 200 ms","Can a gentler push cause a fall?","Keep the impulse fixed and double the push duration.","?mode=duration&a=600&ms=772"],
     ["4.398 s","Can recorded torques keep G1 upright?","Follow four replays of a walk without a push.","feedback/"],
@@ -155,7 +159,8 @@ async function choose(source,initial=false){
     id("label-total").textContent=m.rows?"Trial rows":"Evaluation runs";
     id("label-steps").textContent=base?"Simulation step":"Physics steps";
     id("label-models").textContent=balance?"Distinct pushes":"Weight files";
-    id("status").textContent=balance?"MuJoCo 4.1.0 · 8 s per walk · Browser and native trials, including four native reference rows":
+    id("status").textContent=source.key==="step"?"MuJoCo 4.1.0 · 50,176 browser trials and 50,176 independent Python trials":
+      balance?"MuJoCo 4.1.0 · 8 s per walk · Browser and native trials, including four native reference rows":
       m.engine+" · 4 s per trial · Simulated contact and control data";
     id("total").textContent=format(m.rows??m.runs);
     id("tables").textContent=m.files.filter(r=>r.rows).length;

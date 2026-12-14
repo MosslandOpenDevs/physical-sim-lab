@@ -7,7 +7,8 @@ const insertion=["study.csv",...["continuous","train","test","bias"].map(n=>"fee
   ...[15,50,100].map(n=>"stress/sweep-"+n+".csv"),...[17,37,79,101].map(n=>"seeds/flow-"+n+".csv")];
 const instrumented=["scores.csv","dt-1000us.csv","dt-500us.csv","dt-250us.csv","seeds.csv","fixtures.csv"];
 const balance=["sweep.csv",...[2000,1000,500,250].map(us=>"native/dt-"+us+"us.csv")];
-const files={insertion,probe:instrumented,transfer:instrumented,balance};
+const step=["grid.csv",...["clean","coarse","frozen"].flatMap(s=>[s+".csv","native/"+s+".csv"])];
+const files={insertion,probe:instrumented,transfer:instrumented,balance,step};
 const page=new URL("https://example.org/lab/data/");
 
 test("the table sorts numbers, preserves ties and leaves blanks at the end",()=>{
@@ -77,7 +78,7 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
       n++;
       assert.ok(verdict(r));
       const href=trialLink(source,path,r);
-      if(["fixtures.csv","seeds.csv","feedback/train.csv"].includes(path)||path.startsWith("native/")){
+      if(["fixtures.csv","seeds.csv","feedback/train.csv","grid.csv"].includes(path)||path.startsWith("native/")){
         assert.equal(href,null);continue;
       }
       playable++;
@@ -108,10 +109,14 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
         for(const [field,key] of [["x","dxMm"],["y","dyMm"],["c","clearanceMm"],["t","timeMs"]]){
           assert.equal(query.get(field),r[key]);
         }
-        assert.equal(Number(query.get("us")),stepUs(path,source));
+        if(source.key==="step"){
+          assert.equal(query.get("ra")+".csv",path);
+          assert.equal(query.get("rb"),query.get("ra"));
+          assert.equal(query.get("sa"),r.seed||"1731");
+        }else assert.equal(Number(query.get("us")),stepUs(path,source));
       }
     }
   }
-  assert.equal(n,{insertion:16605,probe:74544,transfer:56384,balance:20484}[source.key]);
-  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768,balance:4096}[source.key]);
+  assert.equal(n,{insertion:16605,probe:74544,transfer:56384,balance:20484,step:101376}[source.key]);
+  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768,balance:4096,step:50176}[source.key]);
 });

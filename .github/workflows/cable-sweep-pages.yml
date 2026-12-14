@@ -7,6 +7,8 @@ on:
       - web/**
       - scripts/build_cable_site.py
       - scripts/probe_bundle.py
+      - scripts/step_bundle.py
+      - scripts/lab_archive.py
       - scripts/verify_lab_downloads.py
       - docs/fr3-*.md
       - scripts/build_open_robots.py

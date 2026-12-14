@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" lang="en" role="img" aria-labelledby="headline explain">
+<title id="headline">What does a 50 ms freeze cost?</title>
+<desc id="explain">Holds out of 1,024 at a 0.25 ms physics step. Each column uses one training seed.</desc>
+<g font-family="system-ui, sans-serif" style="font-variant-numeric:tabular-nums">
+<rect x="0" y="0" width="1200" height="710" rx="18" fill="#f2f7fa"/>
+<text x="34" y="42" fill="#006755" font-size="17" font-weight="720" text-anchor="start">FR3    /    25 × 6    /    240 ms</text>
+<text x="34" y="93" fill="#122d3d" font-size="38" font-weight="720" text-anchor="start">What does a 50 ms freeze cost?</text>
+<text x="34" y="131" fill="#445f70" font-size="21" font-weight="480" text-anchor="start">Holds out of 1,024 at a 0.25 ms physics step. Each column uses one training seed.</text>
+<rect x="27" y="158" width="1146" height="390" rx="15" fill="#ffffff"/>
+<circle cx="53" cy="191" r="7" fill="#006755"/>
+<text x="69" y="197" fill="#122d3d" font-size="17" font-weight="600" text-anchor="start">Full signal</text>
+<rect x="46" y="214" width="14" height="14" rx="2" fill="#9f4308"/>
+<text x="69" y="227" fill="#122d3d" font-size="17" font-weight="600" text-anchor="start">Last five readings frozen</text>
+<text x="406" y="195" fill="#122d3d" font-size="21" font-weight="670" text-anchor="middle">Seed 1731</text>
+<rect x="283" y="232" width="1" height="295" rx="0" fill="#d3e2ea"/>
+<text x="283" y="224" fill="#445f70" font-size="15" font-weight="540" text-anchor="middle">0</text>
+<rect x="406" y="232" width="1" height="295" rx="0" fill="#d3e2ea"/>
+<text x="406" y="224" fill="#445f70" font-size="15" font-weight="540" text-anchor="middle">512</text>
+<rect x="529" y="232" width="1" height="295" rx="0" fill="#d3e2ea"/>
+<text x="529" y="224" fill="#445f70" font-size="15" font-weight="540" text-anchor="middle">1,024</text>
+<text x="710" y="195" fill="#122d3d" font-size="21" font-weight="670" text-anchor="middle">Seed 17</text>
+<rect x="587" y="232" width="1" height="295" rx="0" fill="#d3e2ea"/>
+<text x="587" y="224" fill="#445f70" font-size="15" font-weight="540" text-anchor="middle">0</text>
+<rect x="710" y="232" width="1" height="295" rx="0" fill="#d3e2ea"/>
+<text x="710" y="224" fill="#445f70" font-size="15" font-weight="540" text-anchor="middle">512</text>
+<rect x="833" y="232" width="1" height="295" rx="0" fill="#d3e2ea"/>
+<text x="833" y="224" fill="#445f70" font-size="15" font-weight="540" text-anchor="middle">1,024</text>
+<text x="1014" y="195" fill="#122d3d" font-size="21" font-weight="670" text-anchor="middle">Seed 37</text>
+<rect x="891" y="232" width="1" height="295" rx="0" fill="#d3e2ea"/>
+<text x="891" y="224" fill="#445f70" font-size="15" font-weight="540" text-anchor="middle">0</text>
+<rect x="1014" y="232" width="1" height="295" rx="0" fill="#d3e2ea"/>
+<text x="1014" y="224" fill="#445f70" font-size="15" font-weight="540" text-anchor="middle">512</text>
+<rect x="1137" y="232" width="1" height="295" rx="0" fill="#d3e2ea"/>
+<text x="1137" y="224" fill="#445f70" font-size="15" font-weight="540" text-anchor="middle">1,024</text>
+<text x="46" y="268" fill="#122d3d" font-size="19" font-weight="620" text-anchor="start">Direct regression</text>
+<rect x="283" y="260" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="342.578125" y="258" width="93.69140625" height="6" rx="3" fill="#445f70"/>
+<circle cx="436.26953125" cy="261" r="8" fill="#006755"/>
+<rect x="336.578125" y="255" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="450.26953125" y="268" fill="#006755" font-size="19" font-weight="700" text-anchor="start">638</text>
+<text x="330.578125" y="268" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">248</text>
+<rect x="587" y="260" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="618.23046875" y="258" width="101.619140625" height="6" rx="3" fill="#445f70"/>
+<circle cx="719.849609375" cy="261" r="8" fill="#006755"/>
+<rect x="612.23046875" y="255" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="733.849609375" y="268" fill="#006755" font-size="19" font-weight="700" text-anchor="start">553</text>
+<text x="606.23046875" y="268" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">130</text>
+<rect x="891" y="260" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="923.19140625" y="258" width="109.306640625" height="6" rx="3" fill="#445f70"/>
+<circle cx="1032.498046875" cy="261" r="8" fill="#006755"/>
+<rect x="917.19140625" y="255" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="1046.498046875" y="268" fill="#006755" font-size="19" font-weight="700" text-anchor="start">589</text>
+<text x="911.19140625" y="268" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">134</text>
+<text x="46" y="328" fill="#122d3d" font-size="19" font-weight="620" text-anchor="start">Flow · 1 step</text>
+<rect x="283" y="320" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="305.822265625" y="318" width="81.19921875" height="6" rx="3" fill="#445f70"/>
+<circle cx="387.021484375" cy="321" r="8" fill="#006755"/>
+<rect x="299.822265625" y="315" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="401.021484375" y="328" fill="#006755" font-size="19" font-weight="700" text-anchor="start">433</text>
+<text x="293.822265625" y="328" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">95</text>
+<rect x="587" y="320" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="607.1796875" y="318" width="93.69140625" height="6" rx="3" fill="#445f70"/>
+<circle cx="700.87109375" cy="321" r="8" fill="#006755"/>
+<rect x="601.1796875" y="315" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="714.87109375" y="328" fill="#006755" font-size="19" font-weight="700" text-anchor="start">474</text>
+<text x="595.1796875" y="328" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">84</text>
+<rect x="891" y="320" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="905.654296875" y="318" width="105.22265625" height="6" rx="3" fill="#445f70"/>
+<circle cx="1010.876953125" cy="321" r="8" fill="#006755"/>
+<rect x="899.654296875" y="315" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="1024.876953125" y="328" fill="#006755" font-size="19" font-weight="700" text-anchor="start">499</text>
+<text x="893.654296875" y="328" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">61</text>
+<text x="46" y="388" fill="#122d3d" font-size="19" font-weight="620" text-anchor="start">Flow · 16 steps</text>
+<rect x="283" y="380" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="307.263671875" y="378" width="107.14453125" height="6" rx="3" fill="#445f70"/>
+<circle cx="414.408203125" cy="381" r="8" fill="#006755"/>
+<rect x="301.263671875" y="375" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="428.408203125" y="388" fill="#006755" font-size="19" font-weight="700" text-anchor="start">547</text>
+<text x="295.263671875" y="388" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">101</text>
+<rect x="587" y="380" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="609.58203125" y="378" width="107.865234375" height="6" rx="3" fill="#445f70"/>
+<circle cx="717.447265625" cy="381" r="8" fill="#006755"/>
+<rect x="603.58203125" y="375" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="731.447265625" y="388" fill="#006755" font-size="19" font-weight="700" text-anchor="start">543</text>
+<text x="597.58203125" y="388" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">94</text>
+<rect x="891" y="380" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="908.296875" y="378" width="120.1171875" height="6" rx="3" fill="#445f70"/>
+<circle cx="1028.4140625" cy="381" r="8" fill="#006755"/>
+<rect x="902.296875" y="375" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="1042.4140625" y="388" fill="#006755" font-size="19" font-weight="700" text-anchor="start">572</text>
+<text x="896.296875" y="388" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">72</text>
+<text x="46" y="448" fill="#122d3d" font-size="19" font-weight="620" text-anchor="start">MeanFlow</text>
+<rect x="283" y="440" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="302.69921875" y="438" width="103.78125" height="6" rx="3" fill="#445f70"/>
+<circle cx="406.48046875" cy="441" r="8" fill="#006755"/>
+<rect x="296.69921875" y="435" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="420.48046875" y="448" fill="#006755" font-size="19" font-weight="700" text-anchor="start">514</text>
+<text x="290.69921875" y="448" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">82</text>
+<rect x="587" y="440" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="611.0234375" y="438" width="81.6796875" height="6" rx="3" fill="#445f70"/>
+<circle cx="692.703125" cy="441" r="8" fill="#006755"/>
+<rect x="605.0234375" y="435" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="706.703125" y="448" fill="#006755" font-size="19" font-weight="700" text-anchor="start">440</text>
+<text x="599.0234375" y="448" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">100</text>
+<rect x="891" y="440" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="902.53125" y="438" width="93.931640625" height="6" rx="3" fill="#445f70"/>
+<circle cx="996.462890625" cy="441" r="8" fill="#006755"/>
+<rect x="896.53125" y="435" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="1010.462890625" y="448" fill="#006755" font-size="19" font-weight="700" text-anchor="start">439</text>
+<text x="890.53125" y="448" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">48</text>
+<text x="46" y="508" fill="#122d3d" font-size="19" font-weight="620" text-anchor="start">MeanFlow + direction</text>
+<rect x="283" y="500" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="306.0625" y="498" width="62.220703125" height="6" rx="3" fill="#445f70"/>
+<circle cx="368.283203125" cy="501" r="8" fill="#006755"/>
+<rect x="300.0625" y="495" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="382.283203125" y="508" fill="#006755" font-size="19" font-weight="700" text-anchor="start">355</text>
+<text x="294.0625" y="508" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">96</text>
+<rect x="587" y="500" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="602.134765625" y="498" width="71.58984375" height="6" rx="3" fill="#445f70"/>
+<circle cx="673.724609375" cy="501" r="8" fill="#006755"/>
+<rect x="596.134765625" y="495" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="687.724609375" y="508" fill="#006755" font-size="19" font-weight="700" text-anchor="start">361</text>
+<text x="590.134765625" y="508" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">63</text>
+<rect x="891" y="500" width="246" height="2" rx="0" fill="#d3e2ea"/>
+<rect x="917.666015625" y="498" width="83.841796875" height="6" rx="3" fill="#445f70"/>
+<circle cx="1001.5078125" cy="501" r="8" fill="#006755"/>
+<rect x="911.666015625" y="495" width="12" height="12" rx="1" fill="#9f4308"/>
+<text x="1015.5078125" y="508" fill="#006755" font-size="19" font-weight="700" text-anchor="start">460</text>
+<text x="905.666015625" y="508" fill="#9f4308" font-size="19" font-weight="700" text-anchor="end">111</text>
+<text x="34" y="588" fill="#122d3d" font-size="20" font-weight="700" text-anchor="start">Direct regression · seed 1731</text>
+<rect x="35" y="607" width="440.509765625" height="21" rx="2" fill="#006755"/>
+<rect x="36" y="655" width="11" height="18" rx="2" fill="#006755"/>
+<text x="58" y="672" fill="#006755" font-size="24" font-weight="720" text-anchor="start">401</text>
+<text x="117" y="672" fill="#122d3d" font-size="18" font-weight="540" text-anchor="start">lost</text>
+<rect x="477.509765625" y="607" width="10.138671875" height="21" rx="2" fill="#9f4308"/>
+<rect x="318" y="655" width="11" height="18" rx="2" fill="#9f4308"/>
+<text x="340" y="672" fill="#9f4308" font-size="24" font-weight="720" text-anchor="start">11</text>
+<text x="399" y="672" fill="#122d3d" font-size="18" font-weight="540" text-anchor="start">gained</text>
+<rect x="489.6484375" y="607" width="259.533203125" height="21" rx="2" fill="#4850b5"/>
+<rect x="600" y="655" width="11" height="18" rx="2" fill="#4850b5"/>
+<text x="622" y="672" fill="#4850b5" font-size="24" font-weight="720" text-anchor="start">237</text>
+<text x="681" y="672" fill="#122d3d" font-size="18" font-weight="540" text-anchor="start">held in both</text>
+<rect x="751.181640625" y="607" width="411.818359375" height="21" rx="2" fill="#445f70"/>
+<rect x="882" y="655" width="11" height="18" rx="2" fill="#445f70"/>
+<text x="904" y="672" fill="#445f70" font-size="24" font-weight="720" text-anchor="start">375</text>
+<text x="963" y="672" fill="#122d3d" font-size="18" font-weight="540" text-anchor="start">held in neither</text>
+</g></svg>
