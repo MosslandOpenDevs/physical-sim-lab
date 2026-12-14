@@ -6,7 +6,7 @@ const fs=require("node:fs/promises");
 const path=require("node:path");
 const base=new URL(process.argv[2]||"http://127.0.0.1:8995/").href;
 const output=process.argv[3];
-const widths=process.argv.length>4?process.argv.slice(4).map(Number):[390,1440];
+const widths=process.argv.length>4?process.argv.slice(4).map(Number):[320,390,768,1440];
 const tags=["wcag2a","wcag2aa","wcag21a","wcag21aa"];
 const engine=require("axe-core");
 const results=[],errors=[];
@@ -39,6 +39,17 @@ async function keyboard(page){
     assert.equal(await page.inputValue("#scrub"),cursor);
   }else assert.equal(metrics[0],-1);
 }
+async function compactFeedback(page,width){
+  const report=page.locator("#report");
+  const rows=await report.locator("table tr").evaluateAll(list=>list.map(tr=>Array.from(tr.cells,c=>c.textContent)));
+  const [labels,...data]=rows;
+  assert.equal(data.length,4);
+  assert.equal(await report.locator("table").isVisible(),width>540);
+  assert.equal(await report.locator(".compact").isVisible(),width<=540);
+  assert.deepEqual(await report.locator(".compact h3").allTextContents(),data.map(row=>row[0]));
+  assert.deepEqual(await report.locator(".compact dt").allTextContents(),data.flatMap(()=>labels.slice(1)));
+  assert.deepEqual(await report.locator(".compact dd").allTextContents(),data.flatMap(row=>row.slice(1)));
+}
 async function examine(browser,{route,width}){
   const phone=width<600;
   const p=await browser.newPage({viewport:{width,height:phone?844:960},...mobile(phone),reducedMotion:"reduce"});
@@ -68,6 +79,7 @@ async function examine(browser,{route,width}){
         assert.equal(detail.lang,lang);
         assert.equal(detail.theme,theme);
         results.push({route,width,...detail});
+        if(route==="robots/balance/feedback/")await compactFeedback(p,width);
         if(detail.violations.length||detail.overflow>1)
           console.error(width,lang,theme,route,JSON.stringify(detail.violations),detail.overflow);
       }

@@ -48,7 +48,12 @@ html[data-theme] :is(#restore,#open,#preview):enabled {background:var(--tint);bo
 #outcomeBlock {gap:3.6%}
 .measure {min-width:0}
 #path {height:clamp(250px,20vw,340px)}
-#measurements td {padding-block:6px}
+#measurements td {padding-block:6px;white-space:normal;text-wrap:balance}
+#measurements td:first-child {overflow-wrap:anywhere}
+#measurements:lang(ja) td {word-break:keep-all}
+@media(max-width:410px){
+  #measurements :is(th,td) {padding-inline:4px}
+}
 #aim,#classification,#pairedCaption,#activeCase,#mapInfo {font-size:14px;color:var(--muted)}
 #grid {display:block;padding:clamp(14px,1.7vw,28px)}
 #grid .inputs {grid-template-columns:repeat(4,minmax(0,1fr));margin:13px 0}
@@ -75,7 +80,7 @@ html[data-theme] #scores button[aria-pressed=true] {border-color:var(--b);color:
 #contrasts :is(td,th):nth-child(2) {color:var(--a)}
 #contrasts :is(td,th):nth-child(3) {color:var(--danger)}
 #board select {max-width:180px}
-pre {padding:14px;background:var(--field);font-size:14px;border-radius:9px;overflow:auto}
+pre {padding:14px;background:var(--field);font-size:14px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}
 #entry .actions {margin-top:17px}
 #progress {width:100%;accent-color:var(--a);margin-top:20px}
 #fileState[data-state=error],#scoreStatus[data-state=error] {color:var(--danger)}

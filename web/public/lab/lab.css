@@ -53,7 +53,8 @@ dd{margin:3px 0;color:var(--tone);font:clamp(14px,1.55vw,21px) ui-monospace,mono
 
 .stage .phase{left:auto;right:14px;bottom:15px;color:#eaf5ff}
 #figure{font-size:12px;padding:4px 9px}
-pre{color:#a1b2c0;overflow:auto}
+pre{color:#a1b2c0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:380px){pre{font-size:13px}}
 .row button:focus-visible{outline:3px solid white;z-index:3}
 @media(max-width:700px){.stage span{font-size:11px}.row button{height:40px}#figure{margin-top:8px}}
 

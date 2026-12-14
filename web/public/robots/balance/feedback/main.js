@@ -93,7 +93,23 @@ function table(){
     cell.textContent=fallTime===null?t("No fall"):fallTime.toFixed(3)+" s";
     cell.dataset.fall=String(fallTime!==null);
   }
-  $("report").replaceChildren(result);
+  // On phones group each replay's four readouts under its method name.
+  // Read the same translated values so the two layouts always agree.
+  const compact=document.createElement("div");
+  compact.className="compact";
+  for(const row of body.rows){
+    const title=document.createElement("h3"),list=document.createElement("dl");
+    title.textContent=row.cells[0].textContent;
+    for(const cell of Array.from(row.cells).slice(1)){
+      const term=document.createElement("dt"),value=document.createElement("dd");
+      term.textContent=head.cells[cell.cellIndex].textContent;
+      value.textContent=cell.textContent;
+      if(cell.hasAttribute("data-fall"))value.dataset.fall=cell.dataset.fall;
+      list.append(term,value);
+    }
+    compact.append(title,list);
+  }
+  $("report").replaceChildren(result,compact);
 }
 function controls(on){
   for(const id of ["link","window","play","scrub","metric","rate","csv",...Object.keys(presets)])$(id).disabled=!on;

@@ -16,6 +16,16 @@ aside p{font-size:14px}
 #report{margin-top:16px}
 #report :is(td,th){padding:12px 8px}
 #report [data-fall=true]{color:var(--bad)}
+#report .compact{display:none}
+@media(max-width:540px){
+  #report table{display:none}
+  #report .compact{display:block}
+  #report h3{margin:14px 0 0;padding-block:8px;border-top:1px solid var(--line);font-size:16px}
+  #report dl{padding:0;grid-template-columns:1fr 1fr;gap:5px 12px;align-items:baseline}
+  #report:lang(ja) dl{grid-template-columns:42% 1fr}
+  #report dt,#report dd{font:inherit;font-size:14px;overflow-wrap:anywhere;line-height:1.4;text-wrap:balance}
+  #report dd{margin:0;text-align:right;white-space:normal;font-variant-numeric:tabular-nums}
+}
 @media(max-width:1200px){
   header.line{gap:5px}.method{font-size:13px;padding:5px;max-width:68%}
   .badge{font-size:12px}.events button{padding:9px}.events span{font-size:13px}
