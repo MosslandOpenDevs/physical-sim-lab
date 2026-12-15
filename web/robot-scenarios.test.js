@@ -108,3 +108,28 @@ test("G1 can leave the low-grip patch upright and fall 182 ms later",async()=>{
     assert.deepEqual(trialSummary(cases[0],run.metrics()),trial);
   }finally{run.dispose();}
 });
+
+test("G1 pelvis height crosses the fall threshold on the exact step linked from the board",async()=>{
+  const {cases,reference,lateFall,postExitMs}=await import("./public/robots/slip/challenge.js");
+  const {protocol}=await import("./public/robots/g1/challenge.js");
+  const [compressed,raw]=await Promise.all([asset("g1/g1-slip.mjb.gz"),asset("g1/policy.f32")]);
+  const bytes=gunzipSync(compressed),weights=new Float32Array(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength));
+  for(const [id,entry,ms,gap,before,after] of [
+    ["reference",lateFall,4502,182,"3.77","-0.13"],
+    ["slick",reference,4250,30,"1.25","-2.69"],
+    ["fast",reference,4314,194,"1.07","-2.84"],
+  ]){
+    const course=cases.find(c=>c.id===id);
+    const trial=await createSlip(bytes,weights,true,{...course,...entry});
+    const delta=()=>((trial.data.qpos[2]-protocol.fallHeight)*1000).toFixed(2);
+    try{
+      trial.advanceTo(ms/1000-protocol.step);
+      assert.equal(delta(),before);
+      assert.equal(trial.metrics().fallTime,null);
+      trial.advanceTo(ms/1000);
+      assert.equal(delta(),after);
+      assert.equal(trial.metrics().fallTime,ms/1000);
+      assert.equal(postExitMs(trial.metrics()),gap);
+    }finally{trial.dispose();}
+  }
+});

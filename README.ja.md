@@ -44,7 +44,17 @@
 
 [![2 ms刻みの隙間と左後脚の断面。再採点では成功し、再実行では失敗する](docs/landing-grid/go2-margins-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ja)
 
-**G1は区間を抜けた後にも注目してください。** [4.320秒に退出して4.502秒に転倒した例](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&case=after&ms=4320)では、進入・退出・転倒の時刻を選ぶと2台を同時にその場面へ移せます。クリアには8秒間の試行が終わるまで転倒しないことが必要です。
+## G1 · 滑りやすい区間を抜けたら成功？
+
+[4.500秒で止めた画面](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&case=after&ms=4500#replay)で **+2 ms** を押してみてください。右のロボットは4.320秒に区間を抜けています。骨盤の高さが基準の0.50 mを3.77 mm上回る位置から、0.13 mm下回る位置に移り、4.502秒で転倒と判定されます。クリアの条件は、8秒間の試行が終わるまで転倒しないことです。
+
+[公開ランキング](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja#leaderboard)の「歩幅を縮める」は、上の例と速度の倍率が異なります。コース名を選ぶと最初から再生できます。オレンジ色の時間を選ぶと、区間を抜けてから[30 ms後に転倒した場面](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&course=slick&ms=4250#replay)や[194 ms後に転倒した場面](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&course=fast&ms=4314#replay)に移ります。片方の画面をドラッグすると両方の視点が動きます。**衝突形状** に切り替えると、接触判定に使う小さな球が足裏に4個ずつ見えます。
+
+| 摩擦をさらに下げた区間で4.250秒に転倒 | 歩幅を縮めたときの4コースの結果 |
+| --- | --- |
+| [![2台の骨盤の高さと転倒時刻。右は基準を2.69 mm下回った。](docs/landing-grid/g1-run-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&theme=dark&course=slick&ms=4250#replay) | [![2コースをクリア。残りの2コースでは区間を抜けてから30 ms後と194 ms後に転倒。](docs/landing-grid/g1-board-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&theme=dark#leaderboard) |
+
+[制御器の提出方法](web/slip-entries/README.md) · [判定方法と試行条件](README.md#g1-low-grip-recovery) · [スコアの元データ](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/leaderboard.json)
 
 ## Go2 · 45分で学ぶ着地制御
 

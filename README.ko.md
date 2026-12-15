@@ -46,7 +46,17 @@
 
 [![바닥 간격을 2 ms마다 표시한 그래프와 왼쪽 뒷다리 단면. 재채점은 성공하고 재실행은 실패합니다.](docs/landing-grid/go2-margins-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ko)
 
-**G1도 구간을 벗어난 뒤까지 살펴보세요.** [기준 코스를 4.320초에 벗어나 4.502초에 넘어진 사례](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&case=after&ms=4320)에서 진입·이탈·낙상 시각을 누르면 두 장면이 함께 이동합니다. 전체 8초 동안 넘어지지 않아야 통과로 인정합니다.
+## G1 · 미끄럼 구간을 벗어나면 성공일까요?
+
+[4.500초에 멈춘 장면](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&case=after&ms=4500#replay)에서 **+2 ms**를 눌러 보세요. 오른쪽 로봇은 4.320초에 미끄럼 구간을 벗어났습니다. 골반 높이가 기준선인 0.50 m보다 3.77 mm 높은 곳에서 0.13 mm 낮은 곳으로 내려가면서 4.502초에 낙상으로 판정됩니다. 8초가 끝날 때까지 넘어지지 않아야 성공입니다.
+
+[공개 순위표](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko#leaderboard)의 ‘보폭 줄이기’는 위 예시와 속도 배율이 다릅니다. 코스 이름을 누르면 처음부터 재생되고, 주황색 시간을 누르면 구간을 벗어난 뒤 [30 ms 만에 넘어진 장면](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&course=slick&ms=4250#replay)이나 [194 ms 뒤에 넘어진 장면](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&course=fast&ms=4314#replay)으로 이동합니다. 한쪽을 드래그하면 두 시점이 함께 움직입니다. **충돌 형상**을 켜면 발마다 접촉 판정에 쓰는 작은 구 네 개가 보입니다.
+
+| 더 미끄러운 구간에서 4.250초에 낙상 | 보폭을 줄인 제어기의 네 코스 성적 |
+| --- | --- |
+| [![두 로봇의 골반 높이와 낙상 시점. 오른쪽은 기준선보다 2.69 mm 낮습니다.](docs/landing-grid/g1-run-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&theme=light&course=slick&ms=4250#replay) | [![두 코스를 통과하고 나머지 두 코스에서 이탈 후 30 ms와 194 ms에 넘어졌습니다.](docs/landing-grid/g1-board-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&theme=light#leaderboard) |
+
+[제어기 제출 방법](web/slip-entries/README.md) · [판정과 실험 조건](README.md#g1-low-grip-recovery) · [점수 원본](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/leaderboard.json)
 
 ## Go2 · 45분 착지 제어 실습
 

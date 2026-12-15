@@ -36,6 +36,19 @@ The [Issue 01 preview](https://mosslandopendevs.github.io/physical-sim-lab/repor
 
 The [robotics library](study-catalog.md) uses `set`, `file` and `row` to restore an original CSV row. Use `#record` for a source reference. On the [G1 timing example](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=clocks&file=switches.csv&row=1796#record), choose **Recalculate this row**. Each tile opens a common time in both 3D panes. Use arrow keys for the adjacent tile and Home or End for the endpoints. The [fixture comparison](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=probe&join=xy&pair=4609#overlap) restores the matching rule, subset and source position. Selecting either study title opens that source row.
 
+## G1 fall replay
+
+[Open the leaderboard](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/#leaderboard). Choose the name of a course to replay both runs from the start. An orange interval links to the first simulation step below the height threshold. The link keeps the course, controller, language, theme and exact replay time. At phone widths each entry has its own group of four trials and the robots remain side by side.
+
+| [Slick strip at 4.250 s](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?course=slick&ms=4250&lang=ko&theme=light#replay) · 390 px | [Four courses](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&theme=dark#leaderboard) · 320 px |
+| --- | --- |
+| ![Korean replay with a signed height difference for each robot](landing-grid/g1-run-ko.webp) | ![Japanese ranking with 30 ms and 194 ms links beneath the two falls](landing-grid/g1-board-ja.webp) |
+
+- Use **−2 ms** or **+2 ms** to inspect adjacent samples. These buttons update the address bar. The slider also accepts the arrow keys. Scrubbing backward resets the simulation and integrates it again to the selected time.
+- The height comes from the pelvis coordinate `qpos[2]`. The marker is at 0.50 m. The signed value is the current deviation in millimetres. The first sample below the marker sets the fall time, which stays on record even if the pelvis rises again.
+- Drag either pane or focus its canvas and press an arrow key. **Home** or **Reset view** restores both cameras. **Collision shapes** switches from the [joint-driven surface](../web/public/robots/g1/surface.js) to the model geometry. If the surface download fails, both panes use model geometry and the scoring logic stays the same.
+- The floor grid has a 0.25 m pitch. The two cross-track lines mark the ends of the low-friction strip. The evaluator samples horizontal position every 20 ms and checks for falls every 2 ms. The [timing example](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4500#replay) starts one step before the fall.
+
 ## Catalog previews
 
 [Open the FR3 at first contact](https://mosslandopendevs.github.io/physical-sim-lab/explore/?sample=932). The graph, both images and the measured values follow a single time cursor. Drag it, use the arrow keys to step through individual captures or press Home or End. The button below the graph jumps to a named event. **Open in 3D** opens the original experiment at the displayed instant. **Research data** opens the relevant table with the comparison settings applied. The daylight example links to the daily charts.
@@ -93,6 +106,7 @@ node web/run-slip-board.js _site/robots/slip/leaderboard.json
 node web/run-contact-sweeps.js _site
 NODE_PATH="$pw/node_modules" node web/check-catalog.cjs http://127.0.0.1:8995/ "$pw/catalog"
 NODE_PATH="$pw/node_modules" node web/check-display.cjs http://127.0.0.1:8995/ "$pw/display"
+NODE_PATH="$pw/node_modules" node web/check-challenge-links.cjs http://127.0.0.1:8995/ "$pw/challenge-links"
 NODE_PATH="$pw/node_modules" node web/check-reports.cjs http://127.0.0.1:8995/ "$pw/reports"
 NODE_PATH="$pw/node_modules" node web/check-issue02.cjs http://127.0.0.1:8995/ "$pw/report02"
 NODE_PATH="$pw/node_modules" node web/check-workbook.cjs http://127.0.0.1:8995/ "$pw/workbook"
@@ -113,6 +127,8 @@ NODE_PATH="$pw/node_modules" node web/check-transfer.cjs http://127.0.0.1:8995/ 
 
 The check uses desktop Chrome and a 390 CSS pixel touch viewport. It opens 44 routes across 40 pages, changes languages and colors, checks heading scripts and page width, and verifies that select values survive a round trip. It also exercises localized search, Go2 form errors and evaluation, data filters, FR3 playback position and shared settings, the damper cutaway and the vestibule door. It saves three screenshots when given an output folder. These are desktop browser tests with emulated touch input. They do not establish performance on a physical phone.
 
+The [challenge link check](../web/check-challenge-links.cjs) carries a Go2 controller into the grid, then compares the G1 board links with the score JSON. It follows the 30 ms and 194 ms links, checks heights on either side of the 182 ms example, moves both cameras, toggles collision shapes and tests a missing surface. It writes the G1 screenshots used in the three READMEs to the supplied directory.
+
 The study-specific checks also cover a 768 px tablet viewport. The archive test verifies checksums locally, rejects a modified file without sending it to a server, restores a filtered page and follows a record into its 3D replay. The FR3 contact studies verify the controller inputs, plots, trace exports and degraded operation when a model or graphics context is unavailable. The G1 check compares the live walks with the sweep, checks the linked foot load and path displays, moves through the saved feedback recordings and verifies the exported samples.
 
 The [30 source checks](../web/check-rows.cjs) open ten studies at three viewport sizes, download real row references and compare them to the regenerated hashes and URLs. The [fixture comparison](../web/check-overlap.cjs) checks CSV export, URL restoration and selecting a point by touch or keyboard. The [aggregate check](../web/check-aggregates.cjs) reconstructs seven G1 table types, opens selected members in 3D and tests cancellation and corrupted inputs. To regenerate the library screenshots with `cwebp` on the executable path, use the following command.
@@ -123,11 +139,11 @@ NODE_PATH="$pw/node_modules" node web/capture-library.cjs http://127.0.0.1:8995/
 
 ### Check touch behavior in WebKit
 
-The same scripts accept `LAB_BROWSER=webkit`. Install the browser in the temporary Playwright directory, then run the paired-offset and study checks against the same local site.
+The same scripts accept `LAB_BROWSER=webkit`. The challenge links and accessibility checks also support `LAB_BROWSER=firefox` with a Playwright Firefox installation. Firefox uses a touch-enabled viewport without mobile browser emulation. Install the browser in the temporary Playwright directory, then run the paired-offset and study checks against the same local site.
 
 ```bash
 PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" "$pw/node_modules/.bin/playwright" install webkit
-for suite in display reports issue02 workbook catalog lab pairs timeline library probe transfer recovery balance step wrist foothold clocks margins; do
+for suite in display challenge-links reports issue02 workbook catalog lab pairs timeline library probe transfer recovery balance step wrist foothold clocks margins; do
   LAB_BROWSER=webkit PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" NODE_PATH="$pw/node_modules" \
     node "web/check-$suite.cjs" http://127.0.0.1:8995/ "$pw/webkit-$suite" || break
 done

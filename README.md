@@ -442,7 +442,7 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 | [Unitree G1 walking challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/#leaderboard) | Tune and compare walking controllers on the fixed 1.00 m/s trial. | [Protocol](web/public/robots/g1/challenge.js) | [Entry guide](#g1-walking-challenge) |
 | [FR3 obstacle reach](https://mosslandopendevs.github.io/physical-sim-lab/robots/reach/) | Move a column and compare tool poses with joint 3 locked and free. | [Pose solver](web/public/robots/reach/physics.js) | [Methods and results](#fr3-obstacle-reach) |
 | [FR3 column insertion](https://mosslandopendevs.github.io/physical-sim-lab/robots/insertion/) | Compare straight insertion and elbow reconfiguration, then replay ranked routes. | [Protocol](web/public/robots/insertion/challenge.js) | [Entry guide](#fr3-column-insertion) |
-| [G1 low-grip recovery challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/#leaderboard) | Evaluate controllers on four low-grip courses and replay each result. | [Controller](web/public/robots/slip/model.js) | [Results](#g1-low-grip-recovery) |
+| [G1 low-grip recovery challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/#leaderboard) | Replay four courses. Step through [a fall 30 ms after exit](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?course=slick&ms=4250#replay) at 2 ms intervals. | [Controller](web/public/robots/slip/model.js) | [Results](#g1-low-grip-recovery) |
 | [Go2 stair ascent](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs/) | Watch a fixed swing and a lift-first swing approach the same three risers. | [Model](web/public/robots/stairs/model.js) | [Results](#go2-stair-ascent) |
 | [Go2 stair dynamics](https://mosslandopendevs.github.io/physical-sim-lab/robots/stairs-dynamics/) | Compare two foothold schedules with joint torques, gravity and contact at three riser heights. | [Model](web/public/robots/stairs-dynamics/model.js) | [Results](#go2-stair-dynamics) |
 | [FR3 contact insertion](https://mosslandopendevs.github.io/physical-sim-lab/robots/socket/) | Replay a physical plug and socket with four lateral offsets. | [Model](web/public/robots/socket/model.js) | [Results](#fr3-contact-insertion) |
@@ -897,11 +897,13 @@ node web/run-fr3-board.js
 
 **[Run the G1 low-grip course](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/).** Both runs use the public G1 walking policy and start at a 1.00 m/s forward command. The blue patch covers X = 1.50–3.20 m with sliding friction 0.08, between dry surfaces with sliding friction 1.00. The shorter-step controller starts adapting at X = 1.10 m. It requests 0.82 m/s and scales the hip-pitch action to 90% until the base crosses X = 3.20 m.
 
-[![Two G1 runs after the low-grip patch, showing a fall on the left and upright completion on the right.](docs/g1-low-grip-recovery.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/)
+[![G1 at eight seconds. The fixed command led to a fall. The shorter steps completed the trial with the pelvis 264.1 mm above the threshold.](docs/g1-low-grip-recovery.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?ms=8000#replay)
 
 The fixed command falls at **3.408 s** without clearing the patch upright. The shorter-step controller exits upright at **4.58 s** and travels **6.12 m** in 8 s. Base height below 0.50 m records a fall. Entry and exit are sampled every 20 ms using the base X position. The course uses the pinned G1 model and policy from the G1 walking benchmark.
 
-[**Exit at 4.320 s, fall at 4.502 s.**](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4320) Select either time in the four-course comparison to inspect the same two controllers. The test controller stays upright for another 182 ms. A course counts only if it finishes the full eight seconds upright.
+[**Exit at 4.320 s, fall at 4.502 s.**](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4320) This example changes the speed multiplier from 0.82 to 0.84. The robot stays up for another 182 ms after the recorded exit. [Pause at 4.500 s](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4500#replay) and press **+2 ms**. The pelvis moves from 3.77 mm above the 0.50 m threshold to 0.13 mm below it. A course counts only if the robot stays up for the full eight seconds.
+
+Drag either view or focus a canvas and use the arrow keys to rotate both cameras. Choose **Collision shapes** to see the inputs to the contact model, including the four spheres under each foot. The outer shell follows the simulated joints. It does not affect scoring.
 
 [![Four G1 course timelines with the exit-to-fall delays of 182 and 78 ms](docs/landing-grid/g1-exit.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4320#courses)
 
@@ -914,9 +916,11 @@ The fixed command falls at **3.408 s** without clearing the patch upright. The s
 | Short | 0.08 | 1.00 m | 1.00 m/s |
 | Fast | 0.08 | 1.70 m | 1.15 m/s |
 
-[![Low-grip comparison with a fall, an upright crossing and the multi-condition leaderboard.](docs/g1-slip-challenge.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/#leaderboard)
+**[Open the four-course leaderboard](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/#leaderboard).** Select a course to play the trial. The orange intervals jump straight to the fall. With the 0.82 multiplier, the delay is [30 ms on the slick strip](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?course=slick&ms=4250#replay) and [194 ms on the fast approach](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?course=fast&ms=4314#replay). These are differences between recorded events. Position is checked every 20 ms and height every 2 ms.
 
-All runs use the same initial pose, 8 s duration and 2 ms simulation step. Clearance requires an upright exit and no fall by the end of the trial. Entries rank by most completed courses, then fewest falls, then lowest mean crossing time across completed courses. The fixed command cleared **1/4** with **3 falls**. Shorter steps cleared **2/4** with **2 falls**. Each result links to its replay, including the weakest condition.
+[![The two reference controllers on four courses. The shorter-step controller falls 30 and 194 ms after leaving the strip on two courses.](docs/g1-slip-challenge.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/#leaderboard)
+
+All runs use the same initial pose, 8 s duration and 2 ms simulation step. Clearance requires an upright exit and no fall by the end of the trial. Entries rank by most completed courses, then fewest falls, then lowest mean crossing time across completed courses. The fixed command cleared **1/4** with **3 falls**. Shorter steps cleared **2/4** with **2 falls**. The **First fall** label follows the course order in the table. It identifies the first course with a fall. [Mobile replays](docs/display.md#g1-fall-replay) · [Download scores](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/leaderboard.json)
 
 To enter, set the approach-speed multiplier, hip-pitch scale and trigger position in **Try a controller**. Load the controller to preview each condition, then download the JSON and submit it to `web/slip-entries/<github-handle>.json` by pull request. CI scores the entry and publishes merged results. [Entry guide](web/slip-entries/README.md)
 

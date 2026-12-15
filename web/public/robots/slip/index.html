@@ -16,18 +16,43 @@
 <main class="shell">
 <h1>G1 low-grip recovery</h1>
 <p class="intro">Compare a constant speed command with an adaptive controller on the same low-grip course.</p>
-<div class="experiment commands">
-<label>Course <select id="course"></select></label>
+<div class="course-controls" id="replay">
+<div class="course-setup">
+<label><span>Course</span><select id="course" aria-describedby="course-data"></select></label>
+<dl id="course-data" translate="no">
+<div><dt>Friction μ</dt><dd></dd></div>
+<div><dt>Strip length</dt><dd></dd></div>
+<div><dt>Initial command</dt><dd></dd></div>
+</dl>
+</div>
+<div class="commands transport">
 <button type="button" id="play" disabled>Play both</button><button type="button" id="reset" disabled>Reset</button>
-<label>Replay <input id="time" type="range" min="0" max="8" step="0.002" value="0" disabled></label>
+<label>Replay time <input id="time" type="range" min="0" max="8" step="0.002" value="0" disabled></label>
 <output id="clock">0.00 s</output>
 </div>
+<div class="fine-controls">
+<span id="camera-help" translate="no"></span>
+<button id="back-step" type="button" disabled>−2 ms</button>
+<button id="next-step" type="button" disabled>+2 ms</button>
+<label><input id="shapes" type="checkbox" disabled>Collision shapes</label>
+<button id="home-view" type="button" disabled>Reset view</button>
+</div>
+</div>
+<p id="surface-note" class="view-note" hidden>Shell unavailable. Showing model geometry.</p>
 <p id="status" class="view-note" role="status">Loading MuJoCo…</p>
 <section class="compare" aria-label="Strategy comparison">
-<article class="panel"><header><h2>Constant command</h2><span id="left-state" class="state"></span></header><div id="left-view" class="viewport"></div><dl class="readings" id="left-metrics"></dl></article>
-<article class="panel"><header><h2 id="challenger">Shorter steps</h2><span id="right-state" class="state"></span></header><div id="right-view" class="viewport"></div><dl class="readings" id="right-metrics"></dl></article>
+<article class="panel"><header><h2 id="constant-title">Constant command</h2><span id="left-state" class="state"></span></header><div id="left-view" class="viewport"></div>
+<div class="height-meter" id="left-height" hidden>
+<span>Pelvis height</span><strong></strong>
+<div aria-hidden="true"><i></i></div><small>0.50 m</small><b></b>
+</div><dl class="readings" id="left-metrics"></dl></article>
+<article class="panel"><header><h2 id="challenger">Shorter steps</h2><span id="right-state" class="state"></span></header><div id="right-view" class="viewport"></div>
+<div class="height-meter" id="right-height" hidden>
+<span>Pelvis height</span><strong></strong>
+<div aria-hidden="true"><i></i></div><small>0.50 m</small><b></b>
+</div><dl class="readings" id="right-metrics"></dl></article>
 </section>
-<p class="view-note">The blue surface is the selected low-grip strip. The adaptive controller uses the same public G1 policy with a reduced speed command and hip-pitch action scale. A fall is recorded below 0.50 m base height.</p>
+<p class="view-note" id="scene-note" translate="no"></p>
 <section class="panel" id="courses" aria-labelledby="c-title">
 <div class="c-header"><h2 id="c-title">Did the robot stay up after the exit?</h2>
 <a id="after-example" href="?case=after&amp;ms=4320">See a fall 182 ms after exit →</a></div>
@@ -37,8 +62,15 @@
 <p class="c-foot">The position is checked every 20 ms. A fall is checked every 2 ms. The blue segment ends at the exit or at an earlier fall.</p>
 </section>
 <section class="panel controller" id="leaderboard">
-<header><h2>Public leaderboard</h2><a href="./leaderboard.json" download>Download scores</a></header>
-<div class="board-scroll"><table><thead><tr><th>Rank</th><th>Entry</th><th>Clears</th><th>Falls</th><th>Mean transit</th><th>Trials and replay</th></tr></thead><tbody id="board"></tbody></table></div>
+<header><h2 id="ranking-title">Public leaderboard</h2><a href="./leaderboard.json" download>Download scores</a></header>
+<table aria-labelledby="ranking-title" role="table">
+<thead role="rowgroup"><tr role="row">
+<th scope="col" role="columnheader">Rank</th><th scope="col" role="columnheader">Entry</th>
+<th scope="col" role="columnheader">Clears</th><th scope="col" role="columnheader">Falls</th>
+<th scope="col" role="columnheader">Mean transit</th><th scope="col" role="columnheader">Trials and replay</th>
+</tr></thead>
+<tbody role="rowgroup" id="board"></tbody>
+</table>
 <p class="view-note" id="board-note" role="status">Loading scores…</p>
 </section>
 <section class="panel controller"><header><h2>Try a controller</h2><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#g1-low-grip-recovery">Submission instructions ↗</a></header>

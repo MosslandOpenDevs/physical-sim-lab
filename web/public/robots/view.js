@@ -21,7 +21,7 @@ const fixtureColors={
   cargo:"#f2a857",bay:"#34766b",plug:"#ffc36d",
 };
 
-export function createViewer(container,{track=false,focus,landing}={}) {
+export function createViewer(container,{track=false,focus,landing,decorate}={}) {
   const renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.domElement.setAttribute("aria-label","Live MuJoCo scene");
@@ -89,7 +89,7 @@ export function createViewer(container,{track=false,focus,landing}={}) {
     if (type===types.mjGEOM_ELLIPSOID.value) return new THREE.SphereGeometry(1,24,16).scale(a,b,c);
     return null;
   }
-  let syncing=false,rig;
+  let syncing=false,rig,afterPose;
   if (landing) orbit.addEventListener("change",()=>{
     if (!syncing) landing.onOrbit?.(camera.position,orbit.target);
   });
@@ -181,6 +181,7 @@ export function createViewer(container,{track=false,focus,landing}={}) {
         group.add(mesh);
         meshes.push({mesh,index,name,foot,ring});
       }
+      afterPose=decorate?.({container,scene,camera,renderer,orbit,light,floor,grid,meshes,instance,render});
     },
     showGoal(position,blocked) {
       if (!marker) {
@@ -237,6 +238,7 @@ export function createViewer(container,{track=false,focus,landing}={}) {
           matrices[m+6],matrices[m+7],matrices[m+8],0,0,0,0,1);
         mesh.quaternion.setFromRotationMatrix(rotation);
       }
+      afterPose?.();
       render();
     },
   };
