@@ -6,6 +6,10 @@ At 40 cm and +8° roll, two controllers both stabilize in 330 ms. Changing only 
 
 [![A synchronized Go2 landing with the right rear thigh selected and two vertical sections below the robots.](landing-grid/go2-grid-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/)
 
+[Download the fixed study ZIP](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/study/go2-grid.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/study/SHA256SUMS) · [File inventory](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/study/manifest.json)
+
+The archive contains the three frozen profiles and their 2,340 scored poses, 14,040 native trials across six margin settings, and three JSON files with the rules, native results and matched margin summaries. The live board can acquire new entries without changing the archived comparison. The 780 poses share 396 height and absolute-roll groups.
+
 ## A one-minute investigation
 
 1. Both controllers first touch the ground with their feet at **124 ms**. At **1,742 ms** the reference controller has three feet down. Its right rear thigh enters the floor contact margin. The hip-gain example has four feet down.

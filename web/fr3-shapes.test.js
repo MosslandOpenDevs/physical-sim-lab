@@ -166,3 +166,62 @@ test("Same FR3 WebAssembly replay, both signs and matched controls",async()=>{
     }
   }finally{rig.dispose();}
 });
+
+import {peak,fineCSV} from "./public/lab/shapes/substeps.js";
+import {contrast} from "./public/lab/shapes/study.js";
+
+test("Every clickable gain and loss belongs to the requested FR3 stratum",()=>{
+  for(const block of Object.keys(blocks))for(const freeze of freezes){
+    const t=summary.blocks[block][freeze];
+    for(const [subset,expected] of [["all",t],...shapes.map(f=>[f,t.byFamily[f]]),
+      ...seeds.map(s=>["s"+s,t.bySeed[s]]),...clearances.map(c=>["c"+c,t.byClearance[c]])]){
+      const view=contrast(rows,block,freeze,subset);
+      assert.equal(view.net,expected.interaction);
+      assert.equal(view.n,expected.n);
+      for(const [i,g] of view.groups.entries()){
+        const name=i?"probe":"straight";
+        assert.equal(g.gains.length,expected.wrist[name].gains);
+        assert.equal(g.losses.length,expected.wrist[name].losses);
+        for(const [a,b] of [...g.gains,...g.losses]){
+          assert.equal(a.packet,b.packet);assert.equal(a.seed,b.seed);
+          assert.equal(a.demo,name);assert.equal(b.demo,name);
+          assert.equal(a.signals,"joints");assert.equal(b.signals,"both");
+        }
+      }
+    }
+  }
+});
+
+test("FR3 substep audit covers every existing trial and does not modify the inputs",async()=>{
+  const checks=json("data/substeps.json");
+  assert.equal(hash(bytes("data/sampling.csv")),checks.samplingSha256);
+  assert.equal(checks.rows,rows.size);
+  assert.equal(checks.trialsAdded,0);
+  for(const name of Object.keys(blocks)){
+    const t=checks.blocks[name];
+    assert.equal(t.learned.disagreedHolds+t.references.disagreedHolds,0);
+  }
+  const example=checks.blocks.primary.learned.example;
+  assert.equal(example.densePeakUs,3998250);
+  const pair=selectPair(rows,{...preset,x:-3.2,c:.4,family:"square",a:"straight-joints",b:"straight-both"});
+  assert.equal(pair[1].id,example.id);
+  const rig=await createRig(bytes("../../"+spec.model));
+  try{
+    const signal=rig.prepare(pair[0],{save:true});
+    const actual=pair.map(r=>rig.finish(load(r)(signal,0)));
+    const high=peak(actual[1].fine);
+    assert.ok(Math.abs(high.value-example.densePeakN)<1e-5);
+    assert.equal(high.us,example.densePeakUs);
+    for(const result of actual){
+      assert.equal(result.fine.wall.length,16000);
+      for(let i=0;i<2000;i++){
+        assert.equal(result.fine.wall[i*8],result.trace[i].load);
+        assert.equal(result.fine.wrist[i*8],result.trace[i].wrist);
+      }
+    }
+    assert.equal(fineCSV(actual).trim().split("\n").length,16001);
+    const signal2=rig.prepare(pair[0],{save:false});
+    assert.deepEqual(signal2,signal);
+    assert.deepEqual(rig.finish(load(pair[1])(signal2,0)).summary,actual[1].summary);
+  }finally{rig.dispose();}
+});

@@ -1,5 +1,7 @@
 // English source → Korean, Japanese. Keep identifiers and exported data stable.
 window.MossMessages = {
+  "FR3 unseen sockets": ["FR3 미학습 소켓 삽입", "FR3 未学習のソケットに挿入"],
+  "Reverse the offset. See when a wrist sensor helps or hurts on a new socket shape.": ["처음 보는 소켓 형상에서 오차 방향을 바꿔 보고, 손목 센서가 언제 도움이 되는지 확인하세요.", "初めての形状でずれの向きを入れ替え、手首の力覚が成否をどう左右するか確かめます。"],
   "Test controller": ["실험 제어기", "テスト用制御器"],
   "Upright exit": ["서서 이탈", "直立で退出"],
   "Patch entry": ["구간 진입", "区間に進入"],

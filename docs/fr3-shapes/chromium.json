@@ -1,0 +1,72 @@
+{
+  "browser": "chromium",
+  "version": "159.0.8154.59",
+  "runs": 5616,
+  "outcomeMatches": 5616,
+  "changedPacketValues": 47,
+  "maxDepthMm": 0.0009501684467210225,
+  "maxWallLoadN": 0.000006287596193033096,
+  "maxImpulseNs": 0.22859172221293989,
+  "maxDenseWallN": 0.00000617049431639316,
+  "maxDenseWristN": 7.916839308563794e-7,
+  "changedDensePeakTimes": 0,
+  "denseDifferences": [],
+  "warnings": [
+    {
+      "id": "primary-square-400--0800-0-37-probe-joints",
+      "flags": [
+        "contactImpulseNs"
+      ],
+      "impulse": 0.035969874568742455
+    },
+    {
+      "id": "primary-square-400--0800-50-37-probe-joints",
+      "flags": [
+        "contactImpulseNs"
+      ],
+      "impulse": 0.035969874568742455
+    },
+    {
+      "id": "primary-square-400--0800-0-37-probe-both",
+      "flags": [
+        "contactImpulseNs"
+      ],
+      "impulse": 0.0021399671370048168
+    },
+    {
+      "id": "primary-skew-400--0800-0-17-probe-joints",
+      "flags": [
+        "contactImpulseNs"
+      ],
+      "impulse": 0.22859172221293989
+    },
+    {
+      "id": "primary-skew-400--0800-50-17-probe-joints",
+      "flags": [
+        "contactImpulseNs"
+      ],
+      "impulse": 0.22859172221293989
+    },
+    {
+      "id": "primary-skew-400--0800-0-17-probe-both",
+      "flags": [
+        "contactImpulseNs"
+      ],
+      "impulse": 0.01781115134846445
+    },
+    {
+      "id": "medium-diamond-700-+1600-0-37-probe-joints",
+      "flags": [
+        "contactImpulseNs"
+      ],
+      "impulse": 0.010890692255514978
+    },
+    {
+      "id": "medium-diamond-700-+1600-50-37-probe-joints",
+      "flags": [
+        "contactImpulseNs"
+      ],
+      "impulse": 0.010890692255514978
+    }
+  ]
+}

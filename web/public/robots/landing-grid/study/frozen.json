@@ -1,0 +1,208 @@
+{
+  "study": "go2-grid-baselines-v1",
+  "rules": {
+    "id": "go2-grid-v1",
+    "trial": "go2-landing-v1",
+    "heightsCm": [
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80
+    ],
+    "rollsDeg": [
+      -32,
+      -31,
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "durationMs": 3000,
+    "stepMs": 2,
+    "holdMs": 400,
+    "minBaseM": 0.16,
+    "maxTiltDeg": 12,
+    "maxLinearMps": 0.14,
+    "maxAngularRadps": 0.55,
+    "feet": [
+      "FL",
+      "FR",
+      "RL",
+      "RR"
+    ],
+    "invalidAnyNonFootFloorContact": true,
+    "modelSha256": "e043ddc38513dfb1478a79ef77161f75eaa543976dc06439478b7169516766fd",
+    "previewIndices": [
+      66,
+      69,
+      89,
+      105,
+      125,
+      128,
+      196,
+      199,
+      219,
+      235,
+      255,
+      258,
+      456,
+      459,
+      479,
+      495,
+      515,
+      518,
+      716,
+      719,
+      739,
+      755,
+      775,
+      778
+    ],
+    "order": "baseCm ASC, rollDeg ASC",
+    "ranking": "passes DESC, p90Ms ASC (nearest rank among passes), competition ties, zero passes unranked"
+  },
+  "profiles": [
+    {
+      "id": "reference",
+      "entry": {
+        "name": "Reference PD",
+        "kp": [
+          34,
+          34,
+          34
+        ],
+        "kd": [
+          2.4,
+          2.4,
+          2.4
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "source": "reference",
+      "inputSha256": "e0a61bcf9ac6a562b2121169c027783f803d05c45d1cbeb7c379083e31f07a80",
+      "sha256": "7ad1f7a1c11d0e260c485885a79ffdf6a1a77f1db37674ac0f48f3ec2b7005e4",
+      "file": "data/reference.csv"
+    },
+    {
+      "id": "damped",
+      "entry": {
+        "name": "Damped PD",
+        "kp": [
+          42,
+          42,
+          42
+        ],
+        "kd": [
+          3,
+          3,
+          3
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "source": "reference",
+      "inputSha256": "56343bb8b7783d5cae3ded8c4eef20a040fc228e885db348b91511f3091f0ca7",
+      "sha256": "5b278c5a1539e0a2cf6cee1b0cd45f2c4a30553310a5a48d002fe3f180682023",
+      "file": "data/damped.csv"
+    },
+    {
+      "id": "example",
+      "entry": {
+        "name": "Hip 39",
+        "kp": [
+          39,
+          34,
+          34
+        ],
+        "kd": [
+          2.4,
+          2.4,
+          2.4
+        ],
+        "offset": [
+          0,
+          0,
+          0
+        ]
+      },
+      "source": "tutorial",
+      "inputSha256": "4ce861323b6c505ef7094e65f6c6e6803cda76a9d3ee29c01389bfa2f5e3ac42",
+      "sha256": "61b5d23148339d3c47acc8c5c9fbe2be2b3502238366f9db89726cecf30118ba",
+      "file": "data/example.csv"
+    }
+  ]
+}

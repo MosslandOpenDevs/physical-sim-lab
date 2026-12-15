@@ -36,6 +36,7 @@ const live=[
   [industry,"Automotive fixture fit","fixture-fit","Shift a panel by 37 mm and see where its pins catch on the fixture."],
 ];
 export const experiments=[
+  [robot,dynamics,"FR3 unseen sockets","Reverse the offset. See when a wrist sensor helps or hurts on a new socket shape.","lab/shapes/","fr3-shapes"],
   [robot,dynamics,"FR3 wrist signal","Restore one missing wrist reading. Watch both robots try again or score your own predictions.","lab/wrist/","fr3-wrist"],
   [robot,dynamics,"FR3 inference budget","Guide a plug by touch. Compare one prediction with sixteen and replay a sensor freeze.","lab/step/","fr3-step"],
   [robot,dynamics,"G1 ankle support","Try a landing on seven terrains. Shift the height sensor and compare predicted and observed support.","robots/foothold/","g1-foothold"],

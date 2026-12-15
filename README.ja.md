@@ -8,7 +8,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[42件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[43件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -41,6 +41,20 @@
 初期設定の例は基準の制御器より2通り多く成功します。一方、両方が成功した752通りのうち、452通りでは基準の制御器の方が早く安定しました。[接触の基準を0.95 mmに変える](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&cutoff=0.95#margin)と、基準の制御器は元の軌跡を再採点した場合に754通り、物理計算からやり直した場合に753通りで成功します。[データと再現手順](docs/go2-grid.md)
 
 **G1は区間を抜けた後にも注目してください。** [4.320秒に退出して4.502秒に転倒した例](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&case=after&ms=4320)では、進入・退出・転倒の時刻を選ぶと2台を同時にその場面へ移せます。クリアには8秒間の試行が終わるまで転倒しないことが必要です。
+
+## FR3 · 手首の力覚はいつ役立つ？
+
+[−1.6 mmで再生](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja)したら、[ずれを+1.6 mmに反転](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&x=1.6&ms=3146)してみてください。ソケットも2つの制御器も同じです。手首の力覚を使うと挿入に成功したのに、ずれの向きを変えると今度は入口に引っかかります。
+
+[![3.726秒のFR3の断面。関節のみでは深さ0.89 mmで止まり、手首の力覚を加えると25.94 mmまで入ります。](docs/fr3-shapes/pair-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja)
+
+[実験結果](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja#findings)で成功や失敗に転じた件数を選ぶと、各試行を再生できます。探索を伴う実演で学習した場合、力覚を加えると8件が成功に、7件が失敗に転じました。直進のみの実演ではそれぞれ21件と6件でした。比較には同じ54条件と3つの学習シードを使いました。積分刻みを粗くすると、成功数の増減幅の差が逆転する場合があります。
+
+[初回接触](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&ms=1864) · [条件マップ](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja#map) · [手首の入力を50 ms固定](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&freeze=50#inputs) · [実験設計と再現手順](docs/fr3-shapes.md) · [データ ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/data/fr3-shapes.zip)
+
+**[2 msの間に見逃した荷重](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250#sampling)**を確認してみてください。同じ試行で2 msごとに読み取った最大値は167.45 Nでしたが、3.99825秒に264.45 Nを記録しました。最後の16 msを1ステップずつたどり、選んだ時点のリンクをコピーできます。
+
+[![2 msごとの測定点の間に現れた荷重ピークと3.99825秒の測定値](docs/fr3-shapes/sampling-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250#sampling)
 
 ## 研究レポート
 

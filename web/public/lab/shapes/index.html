@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FR3 · When does touch help? | Mossland Physical Simulation Lab</title>
+<meta name="description" content="Compare two FR3 controllers in a socket shape left out of training. Replay the contact, inspect the force trace and recompute the paired results.">
+<meta property="og:title" content="When does touch help? · FR3 insertion">
+<meta property="og:image" content="https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/preview.png">
+<link rel="icon" href="../../explore/mark.svg">
+<script src="../../ui/boot.js"></script>
+<link rel="stylesheet" href="../../ui/theme.css"><link rel="stylesheet" href="shapes.css">
+<link rel="preload" as="script" href="../../ui/messages.js">
+<link rel="modulepreload" href="../../vendor/three.core.js">
+<link rel="modulepreload" href="../../vendor/three.module.js">
+<link rel="preload" href="../../vendor/mujoco.wasm" as="fetch" crossorigin>
+<link rel="preload" href="data/evaluation.json" as="fetch" crossorigin>
+<script defer src="../../ui/messages.js"></script>
+<script defer src="strings.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#replay">Skip to comparison</a>
+<header><nav>
+<a class="brand" data-reports href="../../explore/"><img src="../../explore/mark.svg" width="33" height="33" alt=""><span><strong>MOSSLAND</strong>Physical Simulation Lab</span></a>
+<div><a href="#map">Socket map</a><a href="#sampling">Load peaks</a><a href="#findings">Study results</a><a href="#data">Data &amp; method</a></div>
+</nav></header>
+<main>
+<section class="intro">
+<div><p class="overline"><span>FR3</span><i></i><span>Unseen sockets</span></p>
+<h1>When does touch help?</h1>
+<p>Try both controllers on the same socket. Reverse the offset and watch the result flip.</p></div>
+<div class="flips" role="group" aria-label="Two selected examples">
+<button id="gain" disabled><span><b>−1.6 mm</b><small>Wrist input helps</small></span><svg viewBox="0 0 54 42" aria-hidden="true"><path d="M12 6H49L39 36H2Z"/><path d="M10 21h29m-7-7 7 7-7 7"/></svg></button>
+<button id="loss" disabled><span><b>+1.6 mm</b><small>Wrist input hurts</small></span><svg viewBox="0 0 54 42" aria-hidden="true"><path d="M12 6H49L39 36H2Z"/><path d="M41 21H12m7-7-7 7 7 7"/></svg></button>
+</div>
+</section>
+<p id="notice" class="alert" role="status" hidden></p>
+<section id="replay" class="instrument" aria-label="Paired replay" tabindex="-1">
+<div class="toolbar">
+<a href="#map" id="fixture"><span id="shape-icon"></span><b id="condition">Skew</b><span id="dimensions" translate="no">−1.6 mm</span><span aria-hidden="true">↓</span></a>
+<div class="switch" id="views" role="group" aria-label="Camera">
+<button data-view="section" aria-pressed="true">Cutaway</button><button data-view="front" aria-pressed="false">Front</button><button data-view="arm" aria-pressed="false">Robot arm</button>
+</div>
+<div class="actions">
+<button id="reset" aria-label="Reset camera" title="Reset camera"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 2 9M3 3v6h6"/></svg></button>
+<button id="share" aria-label="Copy scene" title="Copy scene" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6M6 12l-2 2a4.3 4.3 0 0 0 6 6l3-3M18 12l2-2a4.3 4.3 0 0 0-6-6l-3 3"/></svg><span>Copy scene</span></button>
+</div></div>
+<input id="url" type="text" readonly aria-label="Scene link" hidden>
+<div class="context" id="context"></div>
+<div class="pair" id="pair" aria-busy="true"></div>
+<template id="scope"><article>
+<div class="lane"><label><b translate="no"></b><select disabled></select></label><span class="result"></span></div>
+<div class="viewport">
+<div class="reading"><span>Tip depth</span><b class="depth" translate="no">—</b><span>Wall load</span><b class="load" translate="no">—</b></div>
+<div class="plan"><svg viewBox="-13 -13 26 26" aria-hidden="true"></svg><span>Gap now</span><b class="gap" translate="no">—</b></div>
+<div class="waiting"><span></span><small>Solving contact…</small></div>
+</div>
+<dl class="summary">
+<div><dt>Correction x / y</dt><dd class="shift" translate="no">—</dd></div>
+<div><dt>Peak wall load</dt><dd class="peak" translate="no">—</dd></div>
+<div><dt>Final hold</dt><dd class="held" translate="no">—</dd></div>
+</dl></article></template>
+<div class="controls">
+<div class="clock">
+<button id="play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 14 8-14 8z"/></svg><span>Play</span></button>
+<select id="rate" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select>
+<b id="clock" translate="no">3.726 s</b><span id="phase">Retry</span>
+</div>
+<div class="jumps"><button id="first" disabled>First contact</button><button id="withdraw" disabled>Withdraw</button>
+<button id="retry-at" disabled>Retry</button><button id="highest" disabled>Peak load</button><button id="finish" disabled>End</button></div>
+</div>
+<div class="timeplot">
+<div class="chart-key">
+<select id="metric" aria-label="Trace"><option value="load">Wall load</option><option value="wrist">Wrist force</option><option value="depth">Tip depth</option><option value="gap">Signed gap</option></select>
+<span class="key-a" translate="no">A</span><span class="key-b" translate="no">B</span>
+<span class="band-key">Sensor window</span><span class="band-key hold-key">Hold test</span>
+</div>
+<div id="plot">
+<canvas id="traces" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"></div>
+<input id="time" type="range" min="0" max="4000" step="2" value="3726" aria-label="Replay time in milliseconds" disabled>
+</div>
+</div>
+</section>
+<div class="after">
+<p id="status" role="status">Preparing the browser simulation…</p>
+<p id="guide">Drag either view to rotate both. The red ring marks the strongest contact at this instant.</p>
+</div>
+<div id="warning" class="alert" hidden></div>
+<section id="map" class="section">
+<div class="section-title"><div><p class="overline">01 <i></i><span>Choose a trial</span></p>
+<h2>Where do the results flip?</h2></div>
+<a href="#replay">Back to replay ↑</a></div>
+<p>Pick a cell to replay both controllers at that offset. Each row uses models trained on the other two socket shapes.</p>
+<div class="filters">
+<label>Evaluation path &amp; step<select id="block" disabled></select></label>
+<label>Wall clearance<select id="c" disabled></select></label>
+<label>Wrist stream<select id="freeze" disabled></select></label>
+<label>Training seed<select id="seed" disabled></select></label>
+</div>
+<div class="panel">
+<div class="maphead"><div id="map-names" class="keyline"></div>
+<button id="swap" disabled>Swap A and B</button></div>
+<div id="grid" role="group" aria-label="Signed lateral offset in millimetres"></div>
+<div id="map-stats"></div>
+</div>
+<p class="note">Each cell shows which controller held the plug for the final 200 ms. Offsets are in mm. Positive x starts to the right in the front view.</p>
+</section>
+<section class="section" id="inputs">
+<div class="section-title"><div><p class="overline">02 <i></i><span>Sensor history</span></p><h2>What did each controller see?</h2></div>
+<button id="freeze-toggle" disabled>Freeze the last 50 ms</button></div>
+<p>Each learned model receives 25 readings from the same motion. A frozen wrist repeats the reading at 2.070 s for the last five samples. Joint readings continue.</p>
+<div class="panel window">
+<div class="sensor-top"><select id="channel" aria-label="Wrist component"></select><div id="channel-key"></div></div>
+<canvas id="input-plot" aria-hidden="true"></canvas>
+<div id="input-cards"></div>
+</div>
+<p class="note">The raw trace stays intact. Only the model input changes. A joint-only model always receives zeros in the six wrist channels.</p>
+</section>
+<section class="section" id="sampling">
+<div class="section-title"><div><p class="overline">03 <i></i><span>Between measurements</span></p><h2>What did the 2 ms clock miss?</h2></div>
+<button id="missed" disabled>Open the 97 N difference</button></div>
+<p>Read the same run at two rates. The dots show the 2 ms controller clock. The line follows every physics step. Changing the readout leaves the motion and the score intact.</p>
+<div class="panel lens">
+<div id="fast-metrics"></div>
+<div class="scope-title"><span id="fast-scale"></span><span id="fast-clock" translate="no"></span></div>
+<div class="wave">
+<canvas id="fast-chart" aria-hidden="true"></canvas>
+<input type="range" min="0" max="64" step="1" value="32" aria-label="Inspect a physics sample" id="fast-index" disabled>
+</div>
+<div id="fast-readout"></div>
+<div class="files"><button id="focus-a" disabled>Peak A</button><button id="focus-b" disabled>Peak B</button>
+<button id="focus-now" disabled>Center on replay time</button><button id="fast-link" disabled>Copy this instant</button><button id="fine-csv" disabled>All force samples · CSV</button></div>
+<p id="lens-status" role="status"></p><input id="fast-url" aria-label="Link to this instant" readonly hidden>
+</div>
+<p class="note">This follow-up check covers the same runs. In the main block, 52 of 1,296 peaks rose by more than 1 N at the finer readout. All hold decisions stayed the same. The final force sample precedes the 4 s endpoint.</p>
+</section>
+<section class="section" id="findings">
+<div class="section-title"><div><p class="overline">04 <i></i><span>All training seeds</span></p><h2>When does the result change?</h2></div>
+<a href="#data">Recalculate ↓</a></div>
+<p>The full comparison covers 54 fixtures and three training seeds. Open the gains or losses to replay individual trials.</p>
+<div class="panel study">
+<div class="study-top"><strong id="block-title"></strong><select id="stratum" aria-label="Study subset"></select></div>
+<div id="slopes"></div>
+<div id="flips" hidden></div>
+<div id="contrast"></div>
+</div>
+<p class="note">The contrast subtracts the net change after straight demonstrations from the change after probing demonstrations. A negative value means the gain was smaller or the loss greater after probing.</p>
+<div class="resolution panel">
+<table><caption>How the contrast changes with motion and integration step</caption>
+<thead><tr><th scope="col">Evaluation</th><th scope="col">Live wrist</th><th scope="col">50 ms freeze</th></tr></thead>
+<tbody id="robustness"></tbody></table>
+</div>
+<p class="note">The controller updates every 2 ms. Changing the integration step can reverse the contrast. A higher score with frozen readings does not establish a benefit from missing data.</p>
+</section>
+<section class="section" id="data">
+<div class="section-title"><div><p class="overline">05 <i></i><span>Reproduce</span></p><h2>Take the evidence with you</h2></div>
+<a data-reports href="../">Research lab ↗</a></div>
+<div class="evidence">
+<article class="panel"><h3>Current pair</h3><p>Save the browser run with its native reference, policy hashes and shareable settings. Each trace has 2,001 poses and 2,000 force readings.</p>
+<div id="ids"></div>
+<div class="files"><button id="receipt" disabled>Pair JSON</button><button id="csv-a" disabled>Trace A · CSV</button><button id="csv-b" disabled>Trace B · CSV</button></div></article>
+<article class="panel"><h3>Entire study</h3><p>5,184 learned runs and 432 reference runs. The joint-only conditions repeat unchanged under the wrist freeze.</p>
+<div class="files"><a href="data/runs.csv" download>Runs CSV</a><a href="data/references.csv" download>References CSV</a><a href="data/summary.json" download>Tables JSON</a><a href="data/sampling.csv" download>Sampling CSV</a>
+<a href="data/fr3-shapes.zip" download>Data ZIP ↓</a></div>
+<div class="files"><a data-reports href="../data/">Browse datasets ↗</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-shapes.md">Reproduction guide ↗</a></div></article>
+</div>
+<details class="panel" id="method">
+<summary>Protocol, units and limitations</summary>
+<p>One learned correction moves a 10 × 10 mm plug along two axes. All four models use the same three hidden layers and 2,048 demonstrations per fit. The straight and probing demonstrations differ only in lateral exploration.</p>
+<p>At every 2 ms sample from 3.800 to 4.000 s, the tip center must reach 24 mm and the part inside the 30 mm socket must clear every wall. A negative gap means the rigid shapes overlap in the contact model.</p>
+<p>The inset shows the plug footprint clipped to the socket depth. The dashed line marks 24 mm. The housing, markings and support are visual guides.</p>
+<p>Wall load sums normal forces on the plug. Wrist force is the magnitude after subtracting the resting offset. Peaks can occur between samples. The reported loads are simulation readings with no hardware safety rating.</p>
+<p>The examples at the top were selected after scoring. The three seeds repeat the same fixtures. A reference with the known offset uses information unavailable to the learned models.</p>
+<p>The published labels agree across 5,616 native and WebAssembly runs. Eight rows differ in integrated wall load by more than 0.001 N·s.</p>
+<div class="files"><button id="difference" disabled>Inspect the largest difference</button><a href="data/wasm.json" download>Numerical audit</a><a href="protocol.json" download>Design JSON</a></div>
+</details>
+</section>
+</main>
+<footer><a data-reports href="../../explore/">All experiments</a><a data-reports href="../transfer/">Joint sensing</a><a data-reports href="../step/">Inference study</a><a data-reports href="../../robots/landing-grid/">Go2 landing grid</a></footer>
+</body></html>

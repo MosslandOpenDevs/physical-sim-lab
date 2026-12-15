@@ -1,0 +1,14 @@
+{
+  "study": "fr3-heldout-sockets-v1",
+  "protocolSha256": "153e075c12df388c145f719f743e969625c3d1953051cd95b31d28cef81b4bfe",
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "analysis": "Post-hoc time resolution audit",
+  "rows": 5616,
+  "trialsAdded": 0,
+  "commandSource": {
+    "runs.csv": "556844d9933fa90bdf0a763d0bd18645fb12f1221703955c044edb9410315b74",
+    "references.csv": "e68d95fe031a04036b6f9d6c9d8e504d2bde6dbe3d23e984ec93a98a23a3d4d4"
+  },
+  "controlMs": 2,
+  "samplingSha256": "456150ee9830fc8b2b2d7216dfd74403ea282765c35dfc043a9a2e8d15d8c0d4"
+}

@@ -10,7 +10,7 @@
 
 > **Lifecycle: Lab** — 실험적이며 best-effort로 운영되어 변경되거나 중단될 수 있습니다. [Mossland 생태계 레지스트리](https://links.moss.land/ecosystem-registry.json)의 `physical-sim-lab` 항목은 2026-09-02 비준된 [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1)을 따릅니다.
 
-[실험 42개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 43개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -43,6 +43,20 @@
 기본 예시는 기준 제어기보다 두 자세에서 더 성공합니다. 하지만 둘 다 성공한 752개 중 452개에서는 기준 제어기가 빨랐습니다. [접촉 기준을 0.95 mm로 바꿔 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&cutoff=0.95#margin) 저장한 궤적을 재채점하면 기준 제어기는 754개, 물리 계산부터 다시 하면 753개에서 성공합니다. [원자료와 재현 방법](docs/go2-grid.md)
 
 **G1도 구간을 벗어난 뒤까지 살펴보세요.** [기준 코스를 4.320초에 벗어나 4.502초에 넘어진 사례](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&case=after&ms=4320)에서 진입·이탈·낙상 시각을 누르면 두 장면이 함께 이동합니다. 전체 8초 동안 넘어지지 않아야 통과로 인정합니다.
+
+## FR3 · 손목 센서는 언제 도움이 될까?
+
+[−1.6 mm에서 재생](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko)한 뒤 [+1.6 mm로 바꿔 보세요](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&x=1.6&ms=3146). 소켓과 두 제어기는 그대로입니다. 손목 신호 덕분에 입구를 통과한 플러그가 오차 방향을 바꾸면 오히려 걸립니다.
+
+[![3.726초의 FR3 단면. 관절만 쓴 쪽은 0.89 mm에서 걸리고, 손목 신호를 더한 쪽은 25.94 mm까지 들어갑니다.](docs/fr3-shapes/pair-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko)
+
+[실험 결과](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko#findings)에서 **성공으로 전환**과 **실패로 전환**을 펼치면 각 장면을 재생할 수 있습니다. 탐색 시범에서 손목 신호를 더하자 8건이 성공으로, 7건이 실패로 바뀌었습니다. 직선 시범에서는 각각 21건과 6건입니다. 모두 같은 소켓 조건 54개와 학습 시드 3개를 사용했습니다. 물리 계산 간격을 넓히면 두 시범의 순증 차이가 뒤집히기도 합니다.
+
+[첫 접촉](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&ms=1864) · [조건 지도](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko#map) · [센서 50 ms 고정](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&freeze=50#inputs) · [실험 설계와 재현 명령](docs/fr3-shapes.md) · [데이터 ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/data/fr3-shapes.zip)
+
+**[2 ms 사이에 놓친 하중](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250#sampling)**을 확인해 보세요. 같은 실행에서 2 ms 간격의 최댓값은 167.45 N이었지만 3.99825초에 264.45 N이 기록됐습니다. 마지막 16 ms를 한 단계씩 살피고 원하는 시점의 링크를 복사할 수 있습니다.
+
+[![2 ms마다 찍은 점 사이에 나타난 하중 피크와 3.99825초의 측정값](docs/fr3-shapes/sampling-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250#sampling)
 
 ## 연구 보고서
 

@@ -1,0 +1,186 @@
+{
+  "study": "fr3-heldout-sockets-v1",
+  "protocolSha256": "153e075c12df388c145f719f743e969625c3d1953051cd95b31d28cef81b4bfe",
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "analysis": "Post-hoc time resolution audit",
+  "rows": 5616,
+  "trialsAdded": 0,
+  "commandSource": {
+    "runs.csv": "556844d9933fa90bdf0a763d0bd18645fb12f1221703955c044edb9410315b74",
+    "references.csv": "e68d95fe031a04036b6f9d6c9d8e504d2bde6dbe3d23e984ec93a98a23a3d4d4"
+  },
+  "controlMs": 2,
+  "samplingSha256": "456150ee9830fc8b2b2d7216dfd74403ea282765c35dfc043a9a2e8d15d8c0d4",
+  "blocks": {
+    "primary": {
+      "learned": {
+        "records": 1296,
+        "disagreedHolds": 0,
+        "over1N": 52,
+        "over10N": 10,
+        "p95DifferenceN": 0.6059105539621612,
+        "maxDifferenceN": 96.99757114294246,
+        "example": {
+          "id": "primary-square-400--3200-0-17-straight-both",
+          "controlPeakN": 167.45044869261963,
+          "controlPeakMs": 3240,
+          "densePeakN": 264.4480198355621,
+          "densePeakUs": 3998250
+        }
+      },
+      "clean": {
+        "records": 648,
+        "disagreedHolds": 0,
+        "over1N": 27,
+        "over10N": 5,
+        "p95DifferenceN": 0.6059105539621612,
+        "maxDifferenceN": 96.99757114294246,
+        "example": {
+          "id": "primary-square-400--3200-0-17-straight-both",
+          "controlPeakN": 167.45044869261963,
+          "controlPeakMs": 3240,
+          "densePeakN": 264.4480198355621,
+          "densePeakUs": 3998250
+        }
+      },
+      "references": {
+        "records": 108,
+        "disagreedHolds": 0,
+        "over1N": 3,
+        "over10N": 1,
+        "p95DifferenceN": 0.6424248150662777,
+        "maxDifferenceN": 10.907366759151566,
+        "example": {
+          "id": "primary-diamond-700--0800-noShift",
+          "controlPeakN": 13.474568196619645,
+          "controlPeakMs": 2022,
+          "densePeakN": 24.38193495577121,
+          "densePeakUs": 2703000
+        }
+      }
+    },
+    "medium": {
+      "learned": {
+        "records": 1296,
+        "disagreedHolds": 0,
+        "over1N": 54,
+        "over10N": 14,
+        "p95DifferenceN": 0.6188751482972101,
+        "maxDifferenceN": 68.83515071485246,
+        "example": {
+          "id": "medium-skew-400-+0000-0-37-straight-joints",
+          "controlPeakN": 60.21097607393102,
+          "controlPeakMs": 2760,
+          "densePeakN": 129.04612678878348,
+          "densePeakUs": 2711000
+        }
+      },
+      "clean": {
+        "records": 648,
+        "disagreedHolds": 0,
+        "over1N": 27,
+        "over10N": 6,
+        "p95DifferenceN": 0.6340299587513698,
+        "maxDifferenceN": 68.83515071485246,
+        "example": {
+          "id": "medium-skew-400-+0000-0-37-straight-joints",
+          "controlPeakN": 60.21097607393102,
+          "controlPeakMs": 2760,
+          "densePeakN": 129.04612678878348,
+          "densePeakUs": 2711000
+        }
+      },
+      "references": {
+        "records": 108,
+        "disagreedHolds": 0,
+        "over1N": 3,
+        "over10N": 1,
+        "p95DifferenceN": 0.4744490783876181,
+        "maxDifferenceN": 11.549096180220829,
+        "example": {
+          "id": "medium-square-400--0800-noShift",
+          "controlPeakN": 253.86600448512974,
+          "controlPeakMs": 3796,
+          "densePeakN": 265.41510066535056,
+          "densePeakUs": 3794500
+        }
+      }
+    },
+    "coarse": {
+      "learned": {
+        "records": 1296,
+        "disagreedHolds": 0,
+        "over1N": 0,
+        "over10N": 0,
+        "p95DifferenceN": 0.0,
+        "maxDifferenceN": 0.0,
+        "example": null
+      },
+      "clean": {
+        "records": 648,
+        "disagreedHolds": 0,
+        "over1N": 0,
+        "over10N": 0,
+        "p95DifferenceN": 0.0,
+        "maxDifferenceN": 0.0,
+        "example": null
+      },
+      "references": {
+        "records": 108,
+        "disagreedHolds": 0,
+        "over1N": 0,
+        "over10N": 0,
+        "p95DifferenceN": 0.0,
+        "maxDifferenceN": 0.0,
+        "example": null
+      }
+    },
+    "axial": {
+      "learned": {
+        "records": 1296,
+        "disagreedHolds": 0,
+        "over1N": 118,
+        "over10N": 34,
+        "p95DifferenceN": 4.338201933496801,
+        "maxDifferenceN": 99.92955584683075,
+        "example": {
+          "id": "axial-square-400-+0000-50-17-probe-both",
+          "controlPeakN": 115.70869131156762,
+          "controlPeakMs": 2942,
+          "densePeakN": 215.63824715839837,
+          "densePeakUs": 2943250
+        }
+      },
+      "clean": {
+        "records": 648,
+        "disagreedHolds": 0,
+        "over1N": 60,
+        "over10N": 17,
+        "p95DifferenceN": 4.338201933496801,
+        "maxDifferenceN": 99.92953787284334,
+        "example": {
+          "id": "axial-square-400-+0000-0-17-probe-both",
+          "controlPeakN": 115.70869590263668,
+          "controlPeakMs": 2942,
+          "densePeakN": 215.63823377548002,
+          "densePeakUs": 2943250
+        }
+      },
+      "references": {
+        "records": 108,
+        "disagreedHolds": 0,
+        "over1N": 7,
+        "over10N": 3,
+        "p95DifferenceN": 1.453909662327817,
+        "maxDifferenceN": 11.202715795190489,
+        "example": {
+          "id": "axial-diamond-700--0800-noShift",
+          "controlPeakN": 13.181371601925608,
+          "controlPeakMs": 2706,
+          "densePeakN": 24.384087397116097,
+          "densePeakUs": 2703000
+        }
+      }
+    }
+  }
+}

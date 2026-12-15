@@ -31,6 +31,8 @@ STUDIES = {
     "wrist": ("lab/wrist/data", "fr3-wrist", "fr3-wrist", "fr3-probe", 145408, 42),
     "foothold": ("robots/foothold/data", "g1-foothold", "g1-foothold", "g1", 993792, 78),
     "clocks": ("robots/foothold/clocks/data", "g1-clocks", "g1-clocks", "g1", 869568, 40),
+    "landing": ("robots/landing-grid/study", "go2-grid", "go2-grid", "go2", 16380, 7),
+    "shapes": ("lab/shapes/data", "fr3-shapes", "fr3-shapes", "fr3-probe", 5616, 50),
 }
 
 
@@ -92,6 +94,14 @@ def verify(study, fetch):
         data = gzip.decompress(downloaded) if path.endswith(".gz") else downloaded
         require(sha(data) == meta[key], f"{filename} mismatch in {path}")
     source = ROOT / "web/public" / ("lab" if study == "insertion" else folder)
+    if study in ("landing", "shapes"):
+        source = source.parent
+    if study == "landing":
+        require(meta["wasmRuns"] == 2340 and meta["nativeRuns"] == 14040
+                and meta["fixtures"] == 780 and meta["mirrorGroups"] == 396, "Go2 dimensions")
+    if study == "shapes":
+        require(meta["learnedRuns"] == 5184 and meta["referenceRuns"] == 432
+                and meta["fixtures"] == 54 and meta["training"] == 6144, "FR3 dimensions")
     with zipfile.ZipFile(io.BytesIO(archive)) as package:
         require(package.testzip() is None, f"{filename} CRC error")
         expected = {"manifest.json", "LICENSE", "README.md", *(item["path"] for item in entries)}

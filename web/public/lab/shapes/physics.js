@@ -54,7 +54,7 @@ export async function createRig(bytes){
     walls.set(id,{pair,sign,mocap});
   }
   const components=12*model.ngeom;
-  let shape,origin,tare,bias,substeps,packet,trace,poses,stats,saved,record,fixture;
+  let shape,origin,tare,bias,substeps,packet,trace,poses,stats,saved,record,fixture,fine;
   const localPoint=p=>{
     const rel=origin.map((v,k)=>(p[k]-v)*1000);
     return axes.map(a=>dot(a,rel));
@@ -95,7 +95,7 @@ export async function createRig(bytes){
     }
     tare=Array.from(d.sensordata);bias=d.qfrc_bias.slice();
   }
-  function contact(){
+  function contact(withPosition=record){
     let active=false,load=0,best=-1,point=null,wall=null;
     if(d.ncon){
       const list=d.contact;
@@ -108,7 +108,7 @@ export async function createRig(bytes){
             active=true;mj.mj_contactForce(model,d,i,force);
             const n=Math.max(0,force.GetView()[0]);
             load+=n;
-            if(record&&n>best){
+            if(withPosition&&n>best){
               const {pair,sign}=walls.get(id);
               best=n;point=localPoint(item.pos);wall=[pair,sign];
             }
@@ -170,11 +170,24 @@ export async function createRig(bytes){
     stats.contactImpulseNs+=info.load*.002;
     if(reading)packet.set([...wrench,...q.map((v,j)=>1000*(command[j]-v)),...vel],(i-940)*4);
     if(record)trace.push({ms,...pose,q,vel,wrench,wrist,command:Array.from(command),...info});
-    for(let j=1;j<substeps;j++)mj.mj_step(model,d);
+    if(fine){
+      fine.wall[i*substeps]=info.load;fine.wrist[i*substeps]=wrist;
+    }
+    // Post-hoc observation only. The control signal, bias and learned input
+    // are still sampled at their original times.
+    for(let j=1;j<substeps;j++){
+      mj.mj_step(model,d);
+      if(fine){
+        fine.wall[i*substeps+j]=d.ncon?contact(false).load:0;
+        const v=d.sensordata;
+        fine.wrist[i*substeps+j]=Math.hypot(v[0]-tare[0],v[1]-tare[1],v[2]-tare[2]);
+      }
+    }
   }
-  function prepare(setting,{save=false}={}){
+  function prepare(setting,{save=false,dense=save}={}){
     saved=null;fixture={...setting};record=save;configure(fixture);
     packet=new Float32Array(500);trace=[];
+    fine=dense?{wall:new Float64Array(substeps*2000),wrist:new Float64Array(substeps*2000),us:2000/substeps}:null;
     poses=record?new Float32Array(2001*components):null;
     stats={firstContactMs:null,peakContactN:0,peakContactMs:null,peakRetryN:0,peakWristN:0,
       contactImpulseNs:0,seatedSamples:0,holdGapMm:Infinity,lastMiss:1149};
@@ -182,7 +195,7 @@ export async function createRig(bytes){
     for(let i=0;i<1150;i++)sample(i,path[i]);
     if(Math.abs(d.time-2.3)>1e-8||!packet.every(Number.isFinite))throw new Error("Observation clock");
     mj.mj_getState(model,d,buffer,state);
-    saved={state:buffer.GetView().slice(),bias:bias.slice(),stats:{...stats},trace:trace.slice(),poses};
+    saved={state:buffer.GetView().slice(),bias:bias.slice(),stats:{...stats},trace:trace.slice(),poses,fine};
     return packet.slice();
   }
   function finish(shift){
@@ -193,6 +206,7 @@ export async function createRig(bytes){
     mj.mj_setState(model,d,saved.state,state);
     stats={...saved.stats};bias=saved.bias.slice();trace=saved.trace.slice();
     if(record)poses=saved.poses.slice();
+    if(saved.fine)fine={wall:saved.fine.wall.slice(),wrist:saved.fine.wrist.slice(),us:saved.fine.us};
     for(let i=1150;i<2000;i++){
       const cmd=base[42].map((v,j)=>i<1230?v+(path[42][j]-v)*smooth((i-1150)/80):
         interp(path,42+38*clamp((i-1230)/450),j));
@@ -206,7 +220,7 @@ export async function createRig(bytes){
       depthMm:last.depth,gapMm:last.gap,heldMs:Math.max(0,(1999-lastMiss)*2),
       outcome:outcome(last,stats.seatedSamples)};
     if((summary.heldMs>=200)!==(summary.outcome==="held"))throw new Error("Invalid hold count");
-    return record?{summary,trace,poses,focus:origin,tare,axes}: {summary};
+    return record?{summary,trace,poses,focus:origin,tare,axes,fine}:{summary,fine};
   }
   return {prepare,finish,model,mujoco:mj,dispose(){
     buffer.delete();force.delete();quat.delete();d.delete();arm.dispose();
