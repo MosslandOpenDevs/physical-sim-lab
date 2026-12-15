@@ -112,7 +112,7 @@
 
 [Go2の制限時間](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja&case=go2&deadline=500)を動かして780姿勢の着地結果を比べたり、[FR3の記録開始時刻](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja&case=fr3&phase=250)をずらして最大荷重に96.998 Nの差が生じる理由を確かめたりできます。各比較から元のデータに移動できます。
 
-[検証レポート](research/aeb8c50/README.ja.md) · [検証資料ZIP](https://mosslandopendevs.github.io/physical-sim-lab/research/physical-sim-lab-validation-aeb8c50.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/research/SHA256SUMS) · [研究ノート15編](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja#notes) · [研究計画](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja#roadmap)
+[検証レポート](research/aeb8c50/README.ja.md) · [検証資料ZIP](https://mosslandopendevs.github.io/physical-sim-lab/research/physical-sim-lab-validation-aeb8c50.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/research/SHA256SUMS) · [研究ページの公開時の検証](research/publication/e63fb7c/README.md#日本語) · [研究ノート15編](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja#notes) · [研究計画](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja#roadmap)
 
 [GitHubリリース](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/tag/validation-aeb8c50)のZIPには `aeb8c50` で確認した記録を収めています。展開したフォルダで `python3 verify.py` を実行すると、オフラインで検査できます。[検算手順](research/aeb8c50/README.ja.md#オフラインで検算する)に従えば、元ファイルから三つの結果を再計算できます。
 

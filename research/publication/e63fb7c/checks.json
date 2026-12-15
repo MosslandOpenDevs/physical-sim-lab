@@ -1,0 +1,77 @@
+{
+  "checkedOn": "2026-12-15",
+  "publishedRevision": "e63fb7c0dae876f2b2156ccc094714daee2240c3",
+  "gitTree": "38f64b66d8d9173516c5fe4dfecccafe7d14e976",
+  "trackedPaths": 1500,
+  "snapshotRevision": "aeb8c50bc55bc0bd1af185a7aa64adbc94777af4",
+  "build": "https://github.com/MosslandOpenDevs/physical-sim-lab/actions/runs/49525364565",
+  "tests": "https://github.com/MosslandOpenDevs/physical-sim-lab/actions/runs/49525364871",
+  "release": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/tag/validation-aeb8c50",
+  "releaseFiles": [
+    {
+      "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/validation-aeb8c50/physical-sim-lab-validation-aeb8c50.zip",
+      "sha256": "d1b399e4e14f7b47ced88624981219a874d4f9190b1dc4b4f4578dc2341f5279",
+      "size": 2169279
+    },
+    {
+      "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/validation-aeb8c50/SHA256SUMS",
+      "sha256": "6b407aca04f284811f25598ea696258dda3b229bc9785281be505215d59c23f4",
+      "size": 106
+    }
+  ],
+  "pages": "https://mosslandopendevs.github.io/physical-sim-lab/research/",
+  "browsers": {
+    "chromium": "159.0.8154.59",
+    "firefox": "162.0",
+    "webkit": "27.2"
+  },
+  "axeCore": "4.14.1",
+  "ruleTags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "languages": [
+    "en",
+    "ko",
+    "ja"
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "widthsPx": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "localSite": {
+    "routes": 59,
+    "rows": 4248,
+    "file": "local-site.csv",
+    "sha256": "0eef860934c469161802472bd4d184fc9bab8928ad55894a3593475ff91147df",
+    "bytes": 226096
+  },
+  "liveResearch": {
+    "readings": {
+      "g1-default": [
+        "4.500 s",
+        "+3.77 mm"
+      ],
+      "go2-default": [
+        "413 / 780",
+        "405 / 780"
+      ],
+      "fr3-default": [
+        "250 µs",
+        "264.448 N"
+      ]
+    },
+    "rows": 216,
+    "file": "live-research.csv",
+    "sha256": "53b8df40c26c2c98ceb6127a5d01cde8da1b83a56f242212307caae16050b8d8",
+    "bytes": 8729
+  }
+}

@@ -114,7 +114,7 @@
 
 [Go2의 안정화 제한 시간](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko&case=go2&deadline=500)을 바꿔 착지 780건을 비교하거나, [FR3의 기록 시작점](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko&case=fr3&phase=250)을 옮겨 관측한 최대 하중이 96.998 N 달라지는 이유를 확인해 보세요. 각 장면에서 원자료로 이동할 수 있습니다.
 
-[검증 보고서](research/aeb8c50/README.ko.md) · [검증 자료 ZIP](https://mosslandopendevs.github.io/physical-sim-lab/research/physical-sim-lab-validation-aeb8c50.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/research/SHA256SUMS) · [연구 메모 15편](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko#notes) · [연구 로드맵](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko#roadmap)
+[검증 보고서](research/aeb8c50/README.ko.md) · [검증 자료 ZIP](https://mosslandopendevs.github.io/physical-sim-lab/research/physical-sim-lab-validation-aeb8c50.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/research/SHA256SUMS) · [연구 페이지 배포 검증](research/publication/e63fb7c/README.md#한국어) · [연구 메모 15편](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko#notes) · [연구 로드맵](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko#roadmap)
 
 [GitHub 릴리스](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/tag/validation-aeb8c50)의 ZIP에는 `aeb8c50`에서 확인한 기록을 담았습니다. 압축을 푼 폴더에서 `python3 verify.py`를 실행하면 인터넷 없이 검사할 수 있습니다. [보고서의 오프라인 검산 절차](research/aeb8c50/README.ko.md#오프라인-검산)를 따라 원본 파일에서도 세 결과를 다시 계산할 수 있습니다.
 

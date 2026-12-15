@@ -1,6 +1,8 @@
 """Regression checks for the public snapshot, ZIP and trilingual research index."""
 from collections import Counter
+import csv
 import hashlib
+import itertools
 import json
 from pathlib import Path
 import subprocess
@@ -12,6 +14,8 @@ from zipfile import ZipFile
 
 from scripts.build_validation import BUNDLE, ROOT, SNAPSHOT, build_validation, publish_notes
 
+PUBLICATION = ROOT / "research/publication/e63fb7c"
+
 
 class ValidationTest(unittest.TestCase):
     def test_archive_and_offline_checks(self):
@@ -20,6 +24,9 @@ class ValidationTest(unittest.TestCase):
             build_validation(output)
             archive = output / (BUNDLE + ".zip")
             sha = hashlib.sha256(archive.read_bytes()).hexdigest()
+            publication = json.loads((PUBLICATION / "checks.json").read_text(encoding="utf-8"))
+            published = {item["url"].split("/")[-1]: item["sha256"] for item in publication["releaseFiles"]}
+            self.assertEqual(sha, published[archive.name])
             self.assertEqual((output / "SHA256SUMS").read_text(), f"{sha}  {archive.name}\n")
             self.assertEqual(json.loads((output / "archive.json").read_text()), {
                 "file": archive.name, "bytes": archive.stat().st_size, "sha256": sha, "files": 28,
@@ -54,6 +61,32 @@ class ValidationTest(unittest.TestCase):
             changed = verify()
             self.assertNotEqual(changed.returncode, 0)
             self.assertIn("Changed file evidence/readings.json", changed.stderr)
+
+    def test_publication_tables(self):
+        record = json.loads((PUBLICATION / "checks.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(record["browsers"]), {"chromium", "firefox", "webkit"})
+        for key, field, count in (("localSite", "route", 4248), ("liveResearch", "experiment", 216)):
+            table = record[key]
+            path = PUBLICATION / table["file"]
+            self.assertEqual(path.stat().st_size, table["bytes"])
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), table["sha256"])
+            with path.open(encoding="utf-8", newline="") as fp:
+                rows = list(csv.DictReader(fp))
+            self.assertEqual(len(rows), count)
+            self.assertEqual(table["rows"], count)
+            cases = {r[field] for r in rows}
+            target = set(itertools.product(record["browsers"], cases, record["widthsPx"],
+                                           record["languages"], record["themes"]))
+            observed = {(r["engine"], r[field], int(r["widthPx"]), r["language"], r["theme"]) for r in rows}
+            self.assertEqual(observed, target)
+            self.assertEqual(len(observed), count)
+            for row in rows:
+                self.assertEqual((row["violations"], row["overflowPx"]), ("0", "0"))
+                if field == "experiment":
+                    self.assertEqual(row["reading"], row["experiment"] + "-default")
+                    self.assertEqual(len(table["readings"][row["reading"]]), 2)
+                else:
+                    self.assertGreater(int(row["rulesPassed"]), 0)
 
     def test_public_notes_and_roadmap(self):
         with TemporaryDirectory() as tmp:

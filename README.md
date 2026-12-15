@@ -81,7 +81,7 @@ Try the [780-pose Go2 map](https://mosslandopendevs.github.io/physical-sim-lab/r
 
 [Move the Go2 deadline](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en&case=go2&deadline=500) to compare 780 landings, or [shift the FR3 recorder](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en&case=fr3&phase=250) to inspect a 96.998 N difference in sampled peaks. Each comparison links to its source.
 
-[Verification report](research/aeb8c50/README.md) · [Evidence ZIP](https://mosslandopendevs.github.io/physical-sim-lab/research/physical-sim-lab-validation-aeb8c50.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/research/SHA256SUMS) · [15 research notes](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en#notes) · [Research roadmap](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en#roadmap)
+[Verification report](research/aeb8c50/README.md) · [Evidence ZIP](https://mosslandopendevs.github.io/physical-sim-lab/research/physical-sim-lab-validation-aeb8c50.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/research/SHA256SUMS) · [Research page checks](research/publication/e63fb7c/README.md#english) · [15 research notes](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en#notes) · [Research roadmap](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en#roadmap)
 
 The [release archive](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/tag/validation-aeb8c50) preserves the checks for `aeb8c50`. Unpack it and run `python3 verify.py` inside the folder. [The verification guide](research/README.md) explains how to recompute each comparison from the source files.
 
@@ -391,7 +391,7 @@ python3 scripts/verify_lab_downloads.py
 
 [English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/) · [Display settings and link options](docs/display.md)
 
-The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 40 interactive pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 41 interactive pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
 
 | [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 | --- | --- |

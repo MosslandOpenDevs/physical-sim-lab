@@ -10,7 +10,7 @@ Open the [experiment catalog](https://mosslandopendevs.github.io/physical-sim-la
 
 Add `lang=en`, `lang=ko` or `lang=ja` and optionally `theme=dark` or `theme=light` to a page URL. Explicit settings replace the stored preferences. A link without these parameters uses the visitor's own choices. The microscope retains explicit display parameters in **Copy view link**. A [Japanese seed comparison](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1&lang=ja&theme=light) and the [same study in Korean](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1&lang=ko&theme=dark) use identical data.
 
-The controls cover all 40 interactive pages. A change updates labels, charts and accessible descriptions in place. The camera position, heatmap categories, input values and time axis stay fixed. The G1 balance and feedback studios also adapt their floor and guide colors to the selected theme. Search accepts experiment names and descriptions in all three languages. CSV column names, JSON keys, controller identifiers, SI symbols and code stay consistent across languages. The eight links marked ↗ in the experiment grid open an external viewer with its own interface.
+The controls cover all 41 interactive pages. A change updates labels, charts and accessible descriptions in place. The camera position, heatmap categories, input values and time axis stay fixed. The G1 balance and feedback studios also adapt their floor and guide colors to the selected theme. Search accepts experiment names and descriptions in all three languages. CSV column names, JSON keys, controller identifiers, SI symbols and code stay consistent across languages. The eight links marked ↗ in the experiment grid open an external viewer with its own interface.
 
 ## Teach the landing experiment
 
@@ -106,6 +106,7 @@ node web/run-slip-board.js _site/robots/slip/leaderboard.json
 node web/run-contact-sweeps.js _site
 NODE_PATH="$pw/node_modules" node web/check-catalog.cjs http://127.0.0.1:8995/ "$pw/catalog"
 NODE_PATH="$pw/node_modules" node web/check-display.cjs http://127.0.0.1:8995/ "$pw/display"
+NODE_PATH="$pw/node_modules" node web/check-research-links.cjs http://127.0.0.1:8995/
 NODE_PATH="$pw/node_modules" node web/check-challenge-links.cjs http://127.0.0.1:8995/ "$pw/challenge-links"
 NODE_PATH="$pw/node_modules" node web/check-reports.cjs http://127.0.0.1:8995/ "$pw/reports"
 NODE_PATH="$pw/node_modules" node web/check-issue02.cjs http://127.0.0.1:8995/ "$pw/report02"
@@ -125,7 +126,9 @@ NODE_PATH="$pw/node_modules" node web/check-probe.cjs http://127.0.0.1:8995/ "$p
 NODE_PATH="$pw/node_modules" node web/check-transfer.cjs http://127.0.0.1:8995/ "$pw/transfer"
 ```
 
-The check uses desktop Chrome and a 390 CSS pixel touch viewport. It opens 44 routes across 40 pages, changes languages and colors, checks heading scripts and page width, and verifies that select values survive a round trip. It also exercises localized search, Go2 form errors and evaluation, data filters, FR3 playback position and shared settings, the damper cutaway and the vestibule door. It saves three screenshots when given an output folder. These are desktop browser tests with emulated touch input. They do not establish performance on a physical phone.
+The [display check](../web/check-display.cjs) uses desktop Chrome and a 390 CSS pixel touch viewport. It opens 45 routes across 41 pages, changes languages and colors, checks heading scripts and page width, and verifies that select values survive a round trip. It also exercises localized search, Go2 form errors and evaluation, data filters, FR3 playback position and shared settings, the damper cutaway and the vestibule door. It saves three screenshots when given an output folder. These are desktop browser tests with emulated touch input. They do not establish performance on a physical phone.
+
+The [research link check](../web/check-research-links.cjs) opens all 15 research notes’ experiments and dataset selections. It follows three G1 courses to the sample before the fall and advances one step. It also checks four Go2 deadlines and all eight FR3 peaks in the original players. The test reads the controls at the destination, with browser storage disabled.
 
 The [challenge link check](../web/check-challenge-links.cjs) carries a Go2 controller into the grid, then compares the G1 board links with the score JSON. It follows the 30 ms and 194 ms links, checks heights on either side of the 182 ms example, moves both cameras, toggles collision shapes and tests a missing surface. It writes the G1 screenshots used in the three READMEs to the supplied directory.
 
@@ -139,11 +142,11 @@ NODE_PATH="$pw/node_modules" node web/capture-library.cjs http://127.0.0.1:8995/
 
 ### Check touch behavior in WebKit
 
-The same scripts accept `LAB_BROWSER=webkit`. The challenge links and accessibility checks also support `LAB_BROWSER=firefox` with a Playwright Firefox installation. Firefox uses a touch-enabled viewport without mobile browser emulation. Install the browser in the temporary Playwright directory, then run the paired-offset and study checks against the same local site.
+The same scripts accept `LAB_BROWSER=webkit`. The research, challenge link and accessibility checks also support `LAB_BROWSER=firefox` with a Playwright Firefox installation. Firefox uses a touch-enabled viewport without mobile browser emulation. Install the browser in the temporary Playwright directory, then run the paired-offset and study checks against the same local site.
 
 ```bash
 PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" "$pw/node_modules/.bin/playwright" install webkit
-for suite in display challenge-links reports issue02 workbook catalog lab pairs timeline library probe transfer recovery balance step wrist foothold clocks margins; do
+for suite in display research-links challenge-links reports issue02 workbook catalog lab pairs timeline library probe transfer recovery balance step wrist foothold clocks margins; do
   LAB_BROWSER=webkit PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" NODE_PATH="$pw/node_modules" \
     node "web/check-$suite.cjs" http://127.0.0.1:8995/ "$pw/webkit-$suite" || break
 done
@@ -157,7 +160,7 @@ The [G1 support check](../web/check-foothold.cjs) changes terrain, angle and sen
 
 ### Audit labels, keyboard scrolling and contrast
 
-The [optional accessibility check](../web/check-accessibility.cjs) opens the same 44 routes, three additional report views (Issue 01 preview, adjusted Issue 02 parameters and exercise 5 with results open), the [FR3 physics-step replay](fr3-recording/), the four later stages of the [Go2 classroom](classroom.md) and six library states covering a filtered G1 table, four source rows and the FR3 matching tool. At widths of 320, 390, 768 and 1,440 CSS pixels it checks all six language and theme combinations, for **1,392 page states per browser**. It verifies that the G1 feedback readouts on phones have the same labels and values as the wide table. It also checks horizontal overflow and keyboard access to the FR3 results table on narrow screens. Focus the table and use Left, Right, Home or End without moving the replay cursor. It runs axe-core on the built pages using the WCAG 2.0 and 2.1 A and AA rule tags.
+The [optional accessibility check](../web/check-accessibility.cjs) opens the same 45 routes, three additional report views (Issue 01 preview, adjusted Issue 02 parameters and exercise 5 with results open), the [FR3 physics-step replay](fr3-recording/), the four later stages of the [Go2 classroom](classroom.md) and six library states covering a filtered G1 table, four source rows and the FR3 matching tool. At widths of 320, 390, 768 and 1,440 CSS pixels it checks all six language and theme combinations, for **1,416 page states per browser**. It verifies that the G1 feedback readouts on phones have the same labels and values as the wide table. It also checks horizontal overflow and keyboard access to the FR3 results table on narrow screens. Focus the table and use Left, Right, Home or End without moving the replay cursor. It runs axe-core on the built pages using the WCAG 2.0 and 2.1 A and AA rule tags.
 
 Run the commands below after building the site and generating the leaderboards and contact sweeps above. The test loads axe-core from a temporary local directory. The public pages have no dependency on the audit package.
 
@@ -166,7 +169,11 @@ npm install --prefix "$pw" --ignore-scripts axe-core@4.14.1
 for engine in chromium webkit; do
   NODE_PATH="$pw/node_modules" PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" LAB_BROWSER="$engine" \
     node web/check-accessibility.cjs http://127.0.0.1:8995/ "$pw/access-$engine"
+  NODE_PATH="$pw/node_modules" PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" LAB_BROWSER="$engine" \
+    node web/check-research.cjs http://127.0.0.1:8995/ "$pw/research-$engine"
 done
 ```
+
+The [research page check](../web/check-research.cjs) covers 72 views per browser across G1, Go2 and FR3. It also checks shared links, step controls, alternative content without WebGL and the local ZIP checker with original and modified bytes. Use the public site URL in place of the local address for this script to test the deployment. The site-wide accessibility script only accepts a local server. [Published check results](../research/publication/e63fb7c/README.md).
 
 The resulting `accessibility.json` includes the versions, tested routes, issue counts and sample selectors. To test a different width, append one or more widths to the command. Automated checks cover only the sampled states. Reading order, chart interpretation and touch ergonomics still need human review with assistive technology and on physical devices.

@@ -5,6 +5,13 @@
 *.webp binary
 research/aeb8c50/** text eol=lf
 research/aeb8c50/screens/*.png -text binary
+# The publication hashes cover the browser checks and five simulation inputs.
+research/publication/**/*.csv text eol=lf
+docs/fr3-recording/evidence/force.csv text eol=lf
+reports/2026-12-02/evidence/courses.csv text eol=lf
+reports/2026-12-02/evidence/courses.json text eol=lf
+web/public/robots/landing-grid/data/reference.csv text eol=lf
+web/public/robots/landing-grid/data/example.csv text eol=lf
 # The data manifests cover text files too. Keep the hashed bytes on checkout.
 web/public/robots/foothold/data/**/*.xml text eol=lf
 web/public/robots/foothold/data/**/*.json text eol=lf

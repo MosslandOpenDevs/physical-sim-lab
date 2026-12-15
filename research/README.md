@@ -6,6 +6,7 @@
 |---|---|
 | [Verification report](aeb8c50/README.md) · [한국어](aeb8c50/README.ko.md) · [日本語](aeb8c50/README.ja.md) | Replay a G1 fall, change the Go2 deadline or shift the FR3 recorder. Check the measurements against the five input files. |
 | [Evidence ZIP](https://mosslandopendevs.github.io/physical-sim-lab/research/physical-sim-lab-validation-aeb8c50.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/research/SHA256SUMS) | Unpack and run `python3 verify.py` inside the folder. The checks use the Python standard library offline. |
+| [Research page checks](publication/e63fb7c/README.md) · [한국어](publication/e63fb7c/README.md#한국어) · [日本語](publication/e63fb7c/README.md#日本語) | Check the published ZIP against the website and inspect separate records for the local build and the live research page. |
 | [15 research notes](notes/README.md) | Read how the comparison was designed, what changed and which choices followed earlier results. |
 | [Research roadmap](ROADMAP.md) | See what ships today, which questions remain and what evidence would answer them. |
 | [Reports and notebooks](https://mosslandopendevs.github.io/physical-sim-lab/reports/) · [Dataset browser](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) | Go from a reported count to its source study, trial and replay. |
