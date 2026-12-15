@@ -1,5 +1,7 @@
 # G1 walking challenge entries
 
+Your **display name** appears on the public board. You can use English, Korean or Japanese. Your **filename** is your GitHub handle in lowercase plus `.json`, for example `my-lab.json`. Open a pull request with only your parameter file. To update an entry, edit the same file.
+
 [![G1 walking challenge replay and ranked results, including a recorded fall.](../../docs/g1-walking-challenge.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/#leaderboard)
 
 1. Open the [G1 walking challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/g1/#try-controller).

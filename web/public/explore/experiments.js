@@ -3,6 +3,7 @@ const dynamics="Dynamics", pose="Kinematics", rules="Rules", energy="Analytical"
 
 const local=[
   [robot,dynamics,"Go2 landing","How fast can the quadruped recover from a tilted drop?","robots/landing/","go2-landing",true],
+  [robot,dynamics,"Go2 landing grid","Test 780 releases with one controller. Find the first contact that changed a score.","robots/landing-grid/","go2-grid",true],
   [robot,dynamics,"G1 walking","Track 1.00 m/s without falling. Compare speed RMSE on the leaderboard.","robots/g1/#leaderboard","g1-walking-challenge",true],
   [robot,pose,"FR3 column insertion","Plan an elbow detour and measure clearance along the route.","robots/insertion/","fr3-column-insertion",true],
   [robot,dynamics,"G1 low-grip recovery","Cross four slippery courses with different gait parameters.","robots/slip/#leaderboard","g1-low-grip-recovery",true],

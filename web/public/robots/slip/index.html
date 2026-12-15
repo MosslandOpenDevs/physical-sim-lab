@@ -10,6 +10,7 @@
 <script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
 <script type="module" src="./main.js"></script>
 <link rel="stylesheet" href="../../ui/theme.css">
+<link rel="stylesheet" href="timeline.css">
 </head><body>
 <header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="brand" href="../">Open Robot Bench</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#g1-low-grip-recovery">Methods and source ↗</a></nav></header>
 <main class="shell">
@@ -18,7 +19,7 @@
 <div class="experiment commands">
 <label>Course <select id="course"></select></label>
 <button type="button" id="play" disabled>Play both</button><button type="button" id="reset" disabled>Reset</button>
-<label>Replay <input id="time" type="range" min="0" max="1" step="0.01" value="0" disabled></label>
+<label>Replay <input id="time" type="range" min="0" max="8" step="0.002" value="0" disabled></label>
 <output id="clock">0.00 s</output>
 </div>
 <p id="status" class="view-note" role="status">Loading MuJoCo…</p>
@@ -27,6 +28,14 @@
 <article class="panel"><header><h2 id="challenger">Shorter steps</h2><span id="right-state" class="state"></span></header><div id="right-view" class="viewport"></div><dl class="readings" id="right-metrics"></dl></article>
 </section>
 <p class="view-note">The blue surface is the selected low-grip strip. The adaptive controller uses the same public G1 policy with a reduced speed command and hip-pitch action scale. A fall is recorded below 0.50 m base height.</p>
+<section class="panel" id="courses" aria-labelledby="c-title">
+<div class="c-header"><h2 id="c-title">Did the robot stay up after the exit?</h2>
+<a id="after-example" href="?case=after&amp;ms=4320">See a fall 182 ms after exit →</a></div>
+<p>Each line shows eight seconds. Select an entry, exit or fall time to move both replays. To clear a course, the robot must stay upright through the end.</p>
+<div id="progress-courses" role="status">Checking all four courses…</div>
+<div class="course-grid"></div>
+<p class="c-foot">The position is checked every 20 ms. A fall is checked every 2 ms. The blue segment ends at the exit or at an earlier fall.</p>
+</section>
 <section class="panel controller" id="leaderboard">
 <header><h2>Public leaderboard</h2><a href="./leaderboard.json" download>Download scores</a></header>
 <div class="board-scroll"><table><thead><tr><th>Rank</th><th>Entry</th><th>Clears</th><th>Falls</th><th>Mean transit</th><th>Trials and replay</th></tr></thead><tbody id="board"></tbody></table></div>
@@ -39,5 +48,7 @@
 <label>Hip scale <input id="scale" type="number" step="any" min=".65" max="1.15" required></label>
 <label>Trigger (m) <input id="trigger" type="number" step="any" min=".7" max="1.5" required></label>
 </div><div class="commands controller-actions"><button>Load controller</button><button type="button" id="download">Download entry</button></div>
-<p class="view-note" id="entry-note" role="status"></p></form></section>
+<p class="view-note" id="entry-note" role="status"></p></form>
+<p class="view-note">Use a public display name. Korean and Japanese are welcome. Rename the file to your lowercase GitHub handle followed by .json.</p>
+<p class="view-note"><a href="https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/web/slip-entries">Open submission directory</a></p></section>
 </main></body></html>

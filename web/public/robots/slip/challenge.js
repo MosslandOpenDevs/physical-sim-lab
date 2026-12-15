@@ -20,3 +20,12 @@ export function validateEntry(entry) {
 }
 
 export const assetName=course=>course.end===2.5?"g1-slip-short.mjb.gz":"g1-slip.mjb.gz";
+
+export const lateFall={...reference,name:"After the exit",slow:.84};
+export function trialSummary(course,{enter,exit,fallTime,unstable}){
+  return {id:course.id,enter,exit,fallTime,transit:exit===null?null:Number((exit-enter).toFixed(2)),
+    outcome:unstable?"Unstable":fallTime!==null?"Fall":exit===null?"Timeout":"Clear"};
+}
+export function postExitMs({exit,fallTime}){
+  return exit===null||fallTime===null||fallTime<exit?null:Math.round(1000*(fallTime-exit));
+}

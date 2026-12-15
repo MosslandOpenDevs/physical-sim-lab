@@ -1,0 +1,103 @@
+{
+  "python": "3.11.14",
+  "mujoco": "4.1.0",
+  "numpy": "2.4.6",
+  "os": "Darwin",
+  "machine": "arm64",
+  "model": "e043ddc38513dfb1478a79ef77161f75eaa543976dc06439478b7169516766fd",
+  "tested": 14040,
+  "nonFootMarginsM": {
+    "reference": 0.001,
+    "margin0995": 0.000995,
+    "margin099": 0.00099,
+    "margin095": 0.00095,
+    "margin050": 0.0005,
+    "noBodyMargin": 0
+  },
+  "scores": {
+    "reference": {
+      "A": 752,
+      "B": 746,
+      "C": 754
+    },
+    "margin0995": {
+      "A": 752,
+      "B": 746,
+      "C": 754
+    },
+    "margin099": {
+      "A": 752,
+      "B": 746,
+      "C": 754
+    },
+    "margin095": {
+      "A": 753,
+      "B": 746,
+      "C": 754
+    },
+    "margin050": {
+      "A": 754,
+      "B": 746,
+      "C": 754
+    },
+    "noBodyMargin": {
+      "A": 754,
+      "B": 746,
+      "C": 754
+    }
+  },
+  "wasmNativeDifferences": [],
+  "marginChanges": [
+    [
+      "margin050",
+      40,
+      -31,
+      "A",
+      null,
+      "Non-foot floor contact",
+      1968,
+      ""
+    ],
+    [
+      "noBodyMargin",
+      40,
+      -31,
+      "A",
+      null,
+      "Non-foot floor contact",
+      1968,
+      ""
+    ],
+    [
+      "margin050",
+      40,
+      31,
+      "A",
+      null,
+      "Non-foot floor contact",
+      1966,
+      ""
+    ],
+    [
+      "margin095",
+      40,
+      31,
+      "A",
+      null,
+      "Non-foot floor contact",
+      1966,
+      ""
+    ],
+    [
+      "noBodyMargin",
+      40,
+      31,
+      "A",
+      null,
+      "Non-foot floor contact",
+      1966,
+      ""
+    ]
+  ],
+  "csvSha256": "a0e55c22221f047f0496e4bc4b0ae96d690081edad5bb18453846b32655f432a"
+}

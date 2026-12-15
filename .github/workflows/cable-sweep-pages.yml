@@ -8,6 +8,7 @@ on:
       - reports/**
       - docs/display/**
       - scripts/build_cable_site.py
+      - scripts/*go2_margin.py
       - scripts/probe_bundle.py
       - scripts/step_bundle.py
       - scripts/wrist_bundle.py
@@ -42,20 +43,74 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  score-grid:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm --prefix web ci --ignore-scripts
+      - name: Compute evaluator and runtime fingerprint
+        id: engine
+        run: |
+          node --input-type=module -e 'import {environment} from "./web/run-landing-grid.js"; console.log("fingerprint="+(await environment()).fingerprint)' >> "$GITHUB_OUTPUT"
+      - name: Restore trusted Go2 records
+        id: records
+        uses: actions/cache/restore@v6
+        with:
+          path: .go2-cache
+          key: go2-grid-v1-${{ steps.engine.outputs.fingerprint }}-${{ hashFiles('web/landing-grid-entries/*.json') || 'references' }}
+          restore-keys: |
+            go2-grid-v1-${{ steps.engine.outputs.fingerprint }}-
+      - name: Score uncached controllers and verify all 780 rows per result
+        run: |
+          node web/run-landing-grid.js --output _go2 --cache .go2-cache --summary _durations.json
+          (cd _go2 && sha256sum -c SHA256SUMS)
+          node web/summarize-grid.js _go2/board.json _durations.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Store records only for the default branch
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && steps.records.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          key: ${{ steps.records.outputs.cache-primary-key }}
+          path: .go2-cache
+      - uses: actions/upload-artifact@v7
+        with:
+          name: go2-grid-records
+          path: _go2/
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
   build:
+    needs: score-grid
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm --prefix web ci
+      - name: Check 14,040 independent native margin trials
+        run: python3 scripts/verify_go2_margin.py
       - name: Verify browser simulation models
         run: node --test web/*.test.js
       - run: python3 scripts/build_cable_site.py _site
+      - uses: actions/download-artifact@v8
+        with:
+          name: go2-grid-records
+          path: _site/robots/landing-grid/data
+      - name: Verify independently scored records before publication
+        run: cd _site/robots/landing-grid/data && sha256sum -c SHA256SUMS
       - name: Check research archives against the source files
         run: python3 scripts/verify_lab_downloads.py --site _site
       - name: Recompute the report tables and interactive controls

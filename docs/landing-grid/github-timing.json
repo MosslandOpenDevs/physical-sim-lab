@@ -1,0 +1,60 @@
+{
+  "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/actions/runs/49450706927",
+  "runner": "ubuntu-24.04",
+  "node": "24.22.3",
+  "fingerprint": "225fc6a48d1e2edba4c5a79db576f3f4d151d92fea894dd6f71730bf8f83d75e",
+  "stage": "one new entry with three verified baselines",
+  "samples": [
+    {
+      "build": 1,
+      "seconds": 83.071,
+      "csvSha256": "0730442b1e6a026406946e4f2d1b880c8f9aed502798087b8a06ce6426d66086"
+    },
+    {
+      "build": 2,
+      "seconds": 83.301,
+      "csvSha256": "0730442b1e6a026406946e4f2d1b880c8f9aed502798087b8a06ce6426d66086"
+    },
+    {
+      "build": 3,
+      "seconds": 82.83,
+      "csvSha256": "0730442b1e6a026406946e4f2d1b880c8f9aed502798087b8a06ce6426d66086"
+    },
+    {
+      "build": 4,
+      "seconds": 82.981,
+      "csvSha256": "0e9d4f9c50e6ae619936056b0d6b8821aa9105eca8db16986e1ca07180d9b2df"
+    },
+    {
+      "build": 5,
+      "seconds": 83.203,
+      "csvSha256": "b43ab08c12edde58878bb9849824e28d3008e89134045939edbcf28f12b16beb"
+    },
+    {
+      "build": 6,
+      "seconds": 83.959,
+      "csvSha256": "596a1247869355b0ee8e47eba453b569eb512d68eac5a1ce69c18044e293c3a7"
+    },
+    {
+      "build": 7,
+      "seconds": 83.482,
+      "csvSha256": "1990da418b2540fff5edce28f0a10127d99378f411d99a9ebdc278341e1267f4"
+    },
+    {
+      "build": 8,
+      "seconds": 82.911,
+      "csvSha256": "a9c2c8ad3f422c07bf7b51bcebda66380a441b88e8bff2a63c8505ae78501a48"
+    },
+    {
+      "build": 9,
+      "seconds": 83.004,
+      "csvSha256": "3990f1ccf10a278ab67b41684e2402ad2a837744f66add6fac5d948f1c0c36f8"
+    },
+    {
+      "build": 10,
+      "seconds": 83.006,
+      "csvSha256": "2e9420a633d7ac198b04cc4b188fc7548dc76951752e1763f9876d708b928d73"
+    }
+  ],
+  "p95Seconds": 83.959
+}

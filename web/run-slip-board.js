@@ -1,7 +1,7 @@
 import {createHash} from "node:crypto";
 import {lstat,readdir,readFile,writeFile} from "node:fs/promises";
 import {gunzipSync} from "node:zlib";
-import {assetName,baseline,cases,reference,validateEntry} from "./public/robots/slip/challenge.js";
+import {assetName,baseline,cases,reference,validateEntry,trialSummary,lateFall} from "./public/robots/slip/challenge.js";
 import {createSlip,duration} from "./public/robots/slip/model.js";
 
 const directory=new URL("./slip-entries/",import.meta.url);
@@ -22,17 +22,17 @@ for (const file of files) {
   inputs.push({id:file.slice(0,-5),entry:validateEntry(JSON.parse(await readFile(path,"utf8")))});
 }
 const results=[];
-for (const input of inputs) {
+let example;
+for (const input of [...inputs,{id:"example:after",entry:lateFall}]) {
   const trials=[];
   for (const course of cases) {
     const run=await createSlip(models.get(assetName(course)),weights,true,{...course,...input.entry});
     try {
       run.advanceTo(duration);
-      const {enter,exit,fallTime,unstable}=run.metrics();
-      trials.push({id:course.id,fallTime,exit,transit:exit===null?null:Number((exit-enter).toFixed(2)),
-        outcome:unstable?"Unstable":fallTime!==null?"Fall":exit===null?"Timeout":"Clear"});
+      trials.push(trialSummary(course,run.metrics()));
     } finally {run.dispose();}
   }
+  if(input.id==="example:after"){example={...input,trials};continue;}
   const passed=trials.filter(trial=>trial.outcome==="Clear");
   const falls=trials.filter(trial=>trial.fallTime!==null).length;
   const mean=passed.length?Number((passed.reduce((sum,t)=>sum+t.transit,0)/passed.length).toFixed(3)):null;
@@ -44,6 +44,6 @@ const compare=(a,b)=>b.clears-a.clears||a.falls-b.falls||(a.mean??Infinity)-(b.m
 results.sort((a,b)=>compare(a,b)||a.id.localeCompare(b.id));
 for (const [i,row] of results.entries()) row.rank=i&&compare(row,results[i-1])===0?results[i-1].rank:i+1;
 const json=JSON.stringify({cases,modelSha256:Object.fromEntries([...models].map(([name,bytes])=>[name,hash(bytes)])),
-  policySha256:hash(raw),duration,results},null,2)+"\n";
+  policySha256:hash(raw),duration,results,example},null,2)+"\n";
 if (process.argv[2]) await writeFile(process.argv[2],json);
 else process.stdout.write(json);

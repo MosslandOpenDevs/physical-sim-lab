@@ -25,7 +25,8 @@ exports.hostedRoutes=async base=>{
 };
 exports.waitForDemo=async(p,url)=>{
   await p.waitForSelector("#lab-language:enabled");
-  if(url.startsWith("lab/data/"))await p.waitForSelector("#files article");
+  if(url.startsWith("robots/landing-grid/"))await p.waitForSelector("#play:enabled");
+  else if(url.startsWith("lab/data/"))await p.waitForSelector("#files article");
   else if(url.startsWith("lab/")||url.startsWith("robots/balance/")||url.startsWith("robots/foothold/"))
     await p.waitForSelector("#play:enabled");
   else if(url.startsWith("robots/"))await p.waitForSelector(".viewport canvas");

@@ -87,3 +87,24 @@ test("physical FR3 plug seats aligned and jams at five millimetres",async()=>{
   assert.ok(shifted.depth<.003);
   assert.ok(shifted.peak>100);
 });
+
+test("G1 can leave the low-grip patch upright and fall 182 ms later",async()=>{
+  const {cases,lateFall,trialSummary,postExitMs}=await import("./public/robots/slip/challenge.js");
+  const [compressed,raw]=await Promise.all([asset("g1/g1-slip.mjb.gz"),asset("g1/policy.f32")]);
+  const model=gunzipSync(compressed),weights=new Float32Array(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength));
+  const run=await createSlip(model,weights,true,{...cases[0],...lateFall});
+  try{
+    run.advanceTo(4.32);
+    assert.equal(run.metrics().exit,4.32);
+    run.advanceTo(4.500);
+    assert.equal(run.metrics().fallTime,null);
+    run.advanceTo(4.502);
+    assert.equal(run.metrics().fallTime,4.502);
+    run.advanceTo(8);
+    const trial=trialSummary(cases[0],run.metrics());
+    assert.equal(trial.outcome,"Fall");
+    assert.equal(postExitMs(trial),182);
+    run.reset();run.advanceTo(8);
+    assert.deepEqual(trialSummary(cases[0],run.metrics()),trial);
+  }finally{run.dispose();}
+});

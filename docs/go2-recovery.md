@@ -1,5 +1,7 @@
 # Go2 landing recovery across release poses
 
+To bring your own gains to these 780 poses, open the [multi-pose challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/). [Its companion study](go2-grid.md) tests the contact rule and the model’s collision margins separately.
+
 [Open the paired viewer](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/) · [Download the results](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/recovery.csv) · [Challenge rules](../README.md#go2-landing-challenge) · [Generator](../web/run-go2-recovery.js)
 
 The [public challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/) ranks submissions at a single initial pose. Here we ask whether the ordering of its two successful reference controllers persists at other poses. The map has no effect on challenge scores.

@@ -26,6 +26,9 @@ export async function createSlip(bytes,weights,adaptive,{end:patchEnd=3.2,grip=0
         if (distance>=patchEnd&&exit===null) exit=time;
       }
     }
+    // Follow the 2 ms fall clock between the 20 ms course checkpoints.
+    // Patch entry, exit and lateral deviation retain their original sampling.
+    walker.advanceTo(time);
   }
   reset();
   return {...walker,reset,advanceTo,

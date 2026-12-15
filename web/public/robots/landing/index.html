@@ -15,7 +15,7 @@
 <main class="shell">
 <h1>Go2 landing challenge</h1>
 <p class="intro">Recover from the same drop with a 40 cm body height and 8° roll. The fastest valid stabilization wins.</p>
-<p class="view-note"><a href="../recovery/">Go2 landing map →</a></p>
+<p class="view-note"><a data-reports href="../landing-grid/">Go2 challenge · 780 poses</a> · <a href="../recovery/">Go2 landing map →</a></p>
 <section class="workbench">
   <article class="panel">
     <header><h2>Landing replay</h2><span class="state" id="state" role="status">Loading…</span></header>
@@ -28,6 +28,7 @@
       <label for="name">Entry name</label><input id="name" maxlength="40" required>
       <table><thead><tr><th scope="col">Parameter</th><th scope="col">Hip</th><th scope="col">Thigh</th><th scope="col">Calf</th></tr></thead><tbody id="params"></tbody></table>
       <div class="commands controller-actions"><button type="submit" id="evaluate" disabled>Evaluate here</button><a id="download" aria-disabled="true" download="go2-entry.json">Download entry</a></div>
+      <p class="view-note"><a href="../landing-grid/" id="take-grid">Try these gains on 780 poses →</a></p>
       <p class="view-note" id="form-note" role="status"></p>
     </form>
     <dl class="readings"><div><dt>Feet touching</dt><dd id="feet">—</dd></div><div><dt>Body tilt</dt><dd id="tilt">—</dd></div></dl>
@@ -38,6 +39,7 @@
 <div class="board-scroll"><table><thead><tr><th scope="col">Rank</th><th scope="col">Entry</th><th scope="col">Source</th><th scope="col">Stabilization</th><th scope="col">Outcome</th></tr></thead><tbody id="board"></tbody></table></div>
 </section>
 <details class="model-note" open><summary>Submit an entry</summary>
+<p class="view-note">Use a public display name. Korean and Japanese are welcome. Rename the file to your lowercase GitHub handle followed by .json.</p>
 <p>Evaluate your controller, download its JSON, and open a pull request adding it to the entries directory. Merged entries are reevaluated by CI before publication. Local evaluations stay off the public board.</p>
 <a href="https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/web/landing-entries">Open submission directory</a> ·
 <a href="https://github.com/MosslandOpenDevs/physical-sim-lab#go2-landing-challenge">Scoring rules and instructions</a>

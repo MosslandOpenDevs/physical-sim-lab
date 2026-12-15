@@ -90,6 +90,10 @@ def main():
     build_clocks_bundle(output)
     subprocess.run(["node", str(ROOT / "reports/2026-12/build.mjs"), str(output)], check=True)
 
+    # Reference-only copy for offline builds. CI replaces it with the independently scored board.
+    subprocess.run(["node", str(web / "run-landing-grid.js"), "--local", "--output",
+                    str(output / "robots/landing-grid/data")], check=True)
+
     vendor = output / "vendor"
     vendor.mkdir(exist_ok=True)
     for library, files in (

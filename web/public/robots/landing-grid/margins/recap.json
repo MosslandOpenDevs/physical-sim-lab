@@ -1,0 +1,153 @@
+{
+  "model": "e043ddc38513dfb1478a79ef77161f75eaa543976dc06439478b7169516766fd",
+  "recordSha256": {
+    "reference": "7ad1f7a1c11d0e260c485885a79ffdf6a1a77f1db37674ac0f48f3ec2b7005e4",
+    "damped": "5b278c5a1539e0a2cf6cee1b0cd45f2c4a30553310a5a48d002fe3f180682023",
+    "example": "61b5d23148339d3c47acc8c5c9fbe2be2b3502238366f9db89726cecf30118ba"
+  },
+  "rawSha256": "a0e55c22221f047f0496e4bc4b0ae96d690081edad5bb18453846b32655f432a",
+  "profiles": [
+    {
+      "cutoffMm": 1,
+      "mode": "reference",
+      "controllers": {
+        "reference": {
+          "fixed": 752,
+          "rerun": 752,
+          "disagreements": []
+        },
+        "damped": {
+          "fixed": 746,
+          "rerun": 746,
+          "disagreements": []
+        },
+        "example": {
+          "fixed": 754,
+          "rerun": 754,
+          "disagreements": []
+        }
+      }
+    },
+    {
+      "cutoffMm": 0.995,
+      "mode": "margin0995",
+      "controllers": {
+        "reference": {
+          "fixed": 752,
+          "rerun": 752,
+          "disagreements": []
+        },
+        "damped": {
+          "fixed": 746,
+          "rerun": 746,
+          "disagreements": []
+        },
+        "example": {
+          "fixed": 754,
+          "rerun": 754,
+          "disagreements": []
+        }
+      }
+    },
+    {
+      "cutoffMm": 0.99,
+      "mode": "margin099",
+      "controllers": {
+        "reference": {
+          "fixed": 753,
+          "rerun": 752,
+          "disagreements": [
+            {
+              "baseCm": 40,
+              "rollDeg": 31,
+              "beforeMm": 0.99267527,
+              "afterMm": 0.9849799893610761,
+              "flagMs": 1744
+            }
+          ]
+        },
+        "damped": {
+          "fixed": 746,
+          "rerun": 746,
+          "disagreements": []
+        },
+        "example": {
+          "fixed": 754,
+          "rerun": 754,
+          "disagreements": []
+        }
+      }
+    },
+    {
+      "cutoffMm": 0.95,
+      "mode": "margin095",
+      "controllers": {
+        "reference": {
+          "fixed": 754,
+          "rerun": 753,
+          "disagreements": [
+            {
+              "baseCm": 40,
+              "rollDeg": -31,
+              "beforeMm": 0.98834703,
+              "afterMm": 0.9497663074910789,
+              "flagMs": 1750
+            }
+          ]
+        },
+        "damped": {
+          "fixed": 746,
+          "rerun": 746,
+          "disagreements": []
+        },
+        "example": {
+          "fixed": 754,
+          "rerun": 754,
+          "disagreements": []
+        }
+      }
+    },
+    {
+      "cutoffMm": 0.5,
+      "mode": "margin050",
+      "controllers": {
+        "reference": {
+          "fixed": 754,
+          "rerun": 754,
+          "disagreements": []
+        },
+        "damped": {
+          "fixed": 746,
+          "rerun": 746,
+          "disagreements": []
+        },
+        "example": {
+          "fixed": 754,
+          "rerun": 754,
+          "disagreements": []
+        }
+      }
+    },
+    {
+      "cutoffMm": 0,
+      "mode": "noBodyMargin",
+      "controllers": {
+        "reference": {
+          "fixed": 754,
+          "rerun": 754,
+          "disagreements": []
+        },
+        "damped": {
+          "fixed": 746,
+          "rerun": 746,
+          "disagreements": []
+        },
+        "example": {
+          "fixed": 754,
+          "rerun": 754,
+          "disagreements": []
+        }
+      }
+    }
+  ]
+}

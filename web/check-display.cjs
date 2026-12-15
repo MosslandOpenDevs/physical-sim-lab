@@ -21,8 +21,8 @@ function listen(p) {
 }
 async function checkPages(browser) {
   const pages = await hostedRoutes(base);
-  assert.equal(pages.size,38);
-  assert.equal(new Set([...pages].map(u=>u.split(/[?#]/)[0])).size,34);
+  assert.equal(pages.size,39);
+  assert.equal(new Set([...pages].map(u=>u.split(/[?#]/)[0])).size,35);
   const context = await browser.newContext({viewport:{width:390,height:844},...mobile(true)});
   for (const url of pages) {
     const p = await context.newPage();
@@ -60,13 +60,13 @@ async function interactions(browser) {
   await find(".hero img").evaluate(img=>img.decode());
   await shot(p,"catalog-ko");
   await find("#filters button").last().click();
-  assert.equal(await find("#cards article").count(),4);
+  assert.equal(await find("#cards article").count(),5);
   await find("#catalog input").fill("착지");
-  assert.equal(await find("#cards article").count(),1);
+  assert.equal(await find("#cards article").count(),2);
   await choose(p,"ja");
   await find("#catalog input").fill("着地");
   await find("#catalog select").selectOption("Dynamics");
-  assert.equal(await find("#cards article").count(),1);
+  assert.equal(await find("#cards article").count(),2);
   await find("#cards article>a").first().click();
   await find("#evaluate:enabled").waitFor();
   assert.deepEqual((await display(p)).slice(0,2),["ja","light"]);

@@ -178,7 +178,7 @@ async function bookmarks(browser){
   await find("#merge").click();
   assert.deepEqual(await values(),[...marks.slice(1),marks[0]]);
   await find("#saved").click();
-  assert.equal((await values()).length,41);
+  assert.equal((await values()).length,42);
   await p.keyboard.press("Tab");
   await find("#catalog").focus();await p.keyboard.press("/");
   assert.ok(await find("#catalog input").evaluate(node=>node===document.activeElement));
@@ -188,15 +188,15 @@ async function bookmarks(browser){
   }
   await find("#catalog input").fill("invalid-xyz");
   await find("#cards>button").click();
-  assert.equal((await values()).length,41);
+  assert.equal((await values()).length,42);
   await find("#filters button").last().click();
-  assert.equal(await find("#cards dl").count(),4);
+  assert.equal(await find("#cards dl").count(),5);
   await p.selectOption("#lab-language","ja");
   await find("#catalog").evaluate(node=>node.scrollIntoView());
   await screen(p,"explore-challenges-ja");
   await p.goto(root.href+"?feature=__proto__&sample=1e6&list=nonexistent,https://example.org/");
   await ready(p);
-  assert.equal((await values()).length,41);
+  assert.equal((await values()).length,42);
   await position(p,2000);
   await p.close();
   console.log("list order, sharing, filters, multilingual search and invalid IDs");
@@ -220,7 +220,7 @@ async function fallback(browser){
   await p.locator('[data-key="sun"]').tap();
   await p.waitForSelector('#film[data-state="unavailable"]');
   assert.ok((await p.locator("#open").getAttribute("href")).includes("/daylight/"));
-  assert.equal(await p.locator("#cards>article").count(),41);
+  assert.equal(await p.locator("#cards>article").count(),42);
   await p.close();
   console.log("blocked storage, missing clipboard and missing preview assets");
 }

@@ -12,10 +12,18 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 41 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
+**[Explore 42 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
+
+## Go2 · 780 landings
+
+**[Why did one robot fail when both ended on their feet?](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/)** Stop at **1,742 ms**. A’s right rear thigh is 0.994 mm above the floor, inside MuJoCo’s 1 mm contact margin. That event disqualifies A. Both robots later stand on all four feet. Open the foot tracks to see when support returns.
+
+[![Go2 comparison at 1,742 ms with foot counts, measured thigh gaps and editable gains](docs/landing-grid/go2-grid-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/)
+
+**Try it in one minute.** Change B’s hip gain. Run **Preview 24**, then **Continue to 780**. Choose **Only one passes** to find a split decision. Use **Copy view link** or **PNG** to share the pose. [Enter the challenge](#enter-the-780-pose-challenge) · [Leaderboard](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/#leaderboard) · [Raw trials and protocol](docs/go2-grid.md)
 
 ## Research reports
 
@@ -246,6 +254,16 @@ Across **124,224 matched drops**, A leads by 50 at 598 ms. B leads by 84 at 600 
 
 [4,096 pushes](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/) · [Full screen capture](docs/display/g1-balance-en.webp) · [Force detail](docs/display/g1-push-en.webp) · [Four physics steps](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/#repeat) · [Data and reproduction](docs/g1-balance.md)
 
+## Enter the 780-pose challenge
+
+1. [Start with the worked example](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/). The 24-pose preview passes all 24 with hip gain 39. The full run exposes **26 failures**. After all 780, save **Results CSV** and **Run JSON** locally.
+2. Enter a public display name and your GitHub handle. Use **Download entry**, then **Load JSON** to check the file again. Submit only [`web/landing-grid-entries/<lowercase-handle>.json`](web/landing-grid-entries/README.md) in a pull request. Names can include Korean or Japanese.
+3. The pull request gets provisional results. After merge, the [public board](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/#leaderboard) ranks more passes first, then shorter P90 time among passes. Identical scores share a rank. No passes means no rank. The [one-pose track](#go2-landing-challenge) has its own entries.
+
+[![780-cell comparison. Two cells go only to the hip-gain example, but the baseline is quicker on 452 shared passes](docs/landing-grid/go2-map-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/#map)
+
+**Two more passes, at what cost?** The example recovers in 754 poses and Reference PD in 752. On the 752 shared successes, Reference PD is faster in **452**, the example in **36**, with **264** ties. Recounting saved trajectories at 0.95 mm gives Reference PD 754 passes. Repeating the simulation with that margin gives **753**. [Inspect the differing case](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?cutoff=0.95#margin) · [14,040 native trials](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/native.csv)
+
 ## Go2 landing map
 
 [![Two articulated Go2 models at 1.800 s. Four feet are down on the left while the robot on the right has rolled over.](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?height=48&roll=31&frame=900)
@@ -295,7 +313,7 @@ python3 scripts/verify_lab_downloads.py
 
 [English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/) · [Display settings and link options](docs/display.md)
 
-The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 34 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 35 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
 
 | [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 | --- | --- |
@@ -319,11 +337,11 @@ Drag the graph in any of the five previews. Each stop pairs an actual screen cap
 
 [Contact and sensing](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=microscope,probe,transfer,fr3-step,fr3-wrist#catalog) · [Gait and support](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=g1-foothold,g1-clocks,g1-balance,g1-feedback,g1-low-grip-recovery#catalog) · [Handling objects](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=rack-cable-cutaway,cable-retry-compare,parcel-dock,barista-compare#catalog) · [Building models](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=building-self-shadow,overhang-daylight,hvac-smoke-control,vestibule-door#catalog)
 
-Use the bookmark on each experiment. **Saved** keeps your order in this browser. **Copy saved list link** shares just the experiment IDs. A shared list opens separately and leaves each reader’s bookmarks intact. [Saved list screenshot](docs/display/explore-list-ko.webp) · [Four challenge briefs](docs/display/explore-challenges-ja.webp) · [How the previews were recorded](docs/display.md#catalog-previews)
+Use the bookmark on each experiment. **Saved** keeps your order in this browser. **Copy saved list link** shares just the experiment IDs. A shared list opens separately and leaves each reader’s bookmarks intact. [Saved list screenshot](docs/display/explore-list-ko.webp) · [Challenge briefs](docs/display/explore-challenges-ja.webp) · [How the previews were recorded](docs/display.md#catalog-previews)
 
 ### Browser links
 
-Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Robotics#catalog), [industry](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Industry#catalog), [buildings](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Buildings#catalog) or [fundamentals](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Fundamentals#catalog). Filter by dynamics, kinematics, analytical models or rules. For a first contribution, try the [Go2 landing challenge](#go2-landing-challenge) and replay your entry before submitting it.
+Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Robotics#catalog), [industry](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Industry#catalog), [buildings](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Buildings#catalog) or [fundamentals](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Fundamentals#catalog). Filter by dynamics, kinematics, analytical models or rules. Start with [one Go2 drop](#go2-landing-challenge), then [test the same gains across 780 poses](#enter-the-780-pose-challenge).
 
 | Browser demo | What to watch | Source | Browser model or results |
 | --- | --- | --- | --- |
@@ -361,6 +379,7 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 | [FR3 contact insertion](https://mosslandopendevs.github.io/physical-sim-lab/robots/socket/) | Replay a physical plug and socket with four lateral offsets. | [Model](web/public/robots/socket/model.js) | [Results](#fr3-contact-insertion) |
 | [Humanoid cart delivery](https://mosslandopendevs.github.io/physical-sim-lab/robots/cart/) | Compare holding the lane and slowing and centering a loaded cart at a doorway. | [Model](web/public/robots/cart/model.js) | [Results](#humanoid-cart-delivery) |
 | [Go2 landing map](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/) | Compare foot contacts and recovery times across 780 matched release poses. | [Protocol](docs/go2-recovery.md) | [1,560 trials](web/public/robots/landing/recovery.csv) |
+| [Go2 landing grid](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/) | Test the same gains at 780 starting poses. Compare foot contacts at 2 ms intervals and see where two scores diverge. | [Evaluator](web/run-landing-grid.js) | [Protocol, evidence and entry guide](docs/go2-grid.md) |
 | [Go2 landing challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/) | Tune, submit and compare controllers on a fixed drop-and-recovery task. | [Protocol](web/public/robots/landing/challenge.js) | [Entry guide](#go2-landing-challenge) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |
 | [Automotive fixture fit](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/fixture-fit.xml) | The aligned green panel seats. The orange panel stops on the locator lips. | [USD](scenes/fixture-fit.usda) | [MJCF](scenes/fixture-fit.xml) |
@@ -731,7 +750,7 @@ node web/run-robot-bench.js ./controller.mjs ./results.json
 | Unitree G1 | [Track two speed commands with the public walking policy](#g1-speed-tracking). | Speed-tracking error, falls, and finish distance |
 | Franka FR3 | [Reach the same tool pose alongside a column](#fr3-obstacle-reach). | Tool pose error and signed endpoint clearance with joint 3 locked and free |
 
-The [Go2 landing challenge](#go2-landing-challenge) and [G1 walking challenge](#g1-walking-challenge) evaluate public entries under fixed starting conditions.
+[Five open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) cover a single drop, the Go2 grid, two G1 walking tasks and FR3 insertion.
 
 ## G1 speed tracking
 
@@ -812,6 +831,10 @@ node web/run-fr3-board.js
 
 The fixed command falls at **3.408 s** without clearing the patch upright. The shorter-step controller exits upright at **4.58 s** and travels **6.12 m** in 8 s. Base height below 0.50 m records a fall. Entry and exit are sampled every 20 ms using the base X position. The course uses the pinned G1 model and policy from the G1 walking benchmark.
 
+[**Exit at 4.320 s, fall at 4.502 s.**](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4320) Select either time in the four-course comparison to inspect the same two controllers. The test controller stays upright for another 182 ms. A course counts only if it finishes the full eight seconds upright.
+
+[![Four G1 course timelines with the exit-to-fall delays of 182 and 78 ms](docs/landing-grid/g1-exit.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4320#courses)
+
 ### Low-grip challenge
 
 | Condition | Sliding friction | Strip length | Approach command |
@@ -888,6 +911,8 @@ Reproduce the three comparisons with `npm --prefix web ci` and `node --test web/
 **[Open the 3D challenge and public leaderboard](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/).** Click a ranked controller to replay its landing. The browser also lets you tune and evaluate your own controller and download a submission.
 
 [![Go2 standing after a landing, with editable controller gains and a leaderboard showing reference successes and failures.](docs/go2-landing.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/)
+
+Use **Try these gains on 780 poses** to carry the nine numbers to the [grid challenge](#enter-the-780-pose-challenge). The display name stays on this page.
 
 ### Enter the challenge
 

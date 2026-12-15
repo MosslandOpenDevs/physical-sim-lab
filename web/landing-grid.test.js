@@ -193,3 +193,25 @@ test("trusted records are scoped to runtime and gain vector, never an entry name
   const local=await compile({dir,cache,output:join(root,"offline"),local:true,log:()=>{}});
   assert.equal(local.board.results.length,2);
 });
+
+test("holding trajectories fixed and changing a physics margin can give different counts",async()=>{
+  const {rescore,cutoffs,compareMargins,recordedStudy,rerun}=await import("./public/robots/landing-grid/sensitivity.js");
+  const info=JSON.parse(await read("landing-grid/margins/recap.json"));
+  assert.equal(info.rawSha256,await hash(await read("landing-grid/margins/native.csv")));
+  const refs=await Promise.all(Object.keys(presets).map(async id=>({id,source:"reference",sha256:await hash(await fixture(id))})));
+  const profiles=recordedStudy(info,{results:refs.slice(0,2),example:refs[2]});
+  assert.equal(profiles.length,6);
+  for(const [i,profile] of profiles.entries())for(const [id,rows] of Object.entries(stored)){
+    const {fixed,rerun:actual}=profile.controllers[id];
+    assert.equal(rescore(rows,cutoffs[i]),fixed);
+    assert.equal(rerun(profile,presets[id],fixed).rerun,actual);
+  }
+  assert.throws(()=>rescore(stored.reference,1.05));
+  assert.equal(compareMargins(stored.reference,new Map()),null);
+  const {pairs,sensitive}=compareMargins(stored.reference,stored.example);
+  assert.equal(sensitive,true);assert.deepEqual(pairs.map(c=>c[0]),[752,752,753,754,754,754]);
+  assert.deepEqual(profiles.map(p=>p.controllers.reference.rerun),[752,752,752,753,754,754]);
+  assert.equal(profiles[3].controllers.reference.disagreements[0].flagMs,1750);
+  assert.equal(compareMargins(stored.reference,stored.damped).sensitive,false);
+  assert.equal(rerun(profiles[0],references[2],0),null);
+});

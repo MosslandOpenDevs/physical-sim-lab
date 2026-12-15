@@ -22,7 +22,7 @@ test("Catalog routes cover the public demo table and have local assets",async()=
   }
   assert.equal(routes.size,experiments.length);
   assert.deepEqual(routes,new Set(links));
-  assert.equal(experiments.filter(x=>x.challenge).length,4);
+  assert.equal(experiments.filter(x=>x.challenge).length,5);
 });
 
 import {runInNewContext} from "node:vm";
@@ -103,8 +103,8 @@ test("Bookmark links keep selection order and only accept catalog IDs",()=>{
   assert.deepEqual(search("Ｇ１","All",ids),ids.slice(0,1));
   assert.deepEqual(search("반도체 wafer"),["mjcf-wafer-transfer"]);
   assert.deepEqual(search("半導体 wafer"),["mjcf-wafer-transfer"]);
-  assert.deepEqual(search("ユニツリー 着地","Challenges"),["go2-landing"]);
-  assert.deepEqual(search("유니트리 착지","Challenges"),["go2-landing"]);
+  assert.deepEqual(search("ユニツリー 着地","Challenges"),["go2-landing","go2-grid"]);
+  assert.deepEqual(search("유니트리 착지","Challenges"),["go2-landing","go2-grid"]);
   assert.deepEqual(search("go2","Challenges",null,"Kinematics"),[]);
-  assert.equal(search("","Challenges").length,4);
+  assert.equal(search("","Challenges").length,5);
 });

@@ -1,10 +1,11 @@
 import {key,version,modelSha256,presets,withGains,paramsOf,signature,stepMs,lastMs,maxScoreMs} from "./protocol.js";
 
+import {cutoffs} from "./sensitivity.js";
 export const angles=["isometric","side","front","detail"];
 export const layers=["difference","time","contact"];
 export const initial=()=>({
   baseCm:40,rollDeg:31,ms:1742,base:"reference",entry:structuredClone(presets.example),
-  view:"isometric",shapes:false,locked:false,layer:"difference",deadline:500,zoom:false,
+  view:"isometric",shapes:false,locked:false,layer:"difference",deadline:500,cutoff:.95,zoom:false,
 });
 export function parseView(params){
   const next=initial();
@@ -32,6 +33,8 @@ export function parseView(params){
   for(const [param,field] of [["height","baseCm"],["roll","rollDeg"],["ms","ms"],["deadline","deadline"]]){
     if(params.has(param))next[field]=number(owned(param));
   }
+  if(params.has("cutoff"))next.cutoff=number(owned("cutoff"));
+  if(!cutoffs.includes(next.cutoff))throw new Error("Unsupported cutoff");
   key(next);
   if(next.ms<0||next.ms>lastMs||next.ms%stepMs||next.deadline<0||next.deadline>maxScoreMs||next.deadline%stepMs)
     throw new Error("Invalid sample");
@@ -56,7 +59,7 @@ export function permalink(base,state,lang,theme){
   const next=new URL("./",base);
   const {baseCm,rollDeg,ms,view,shapes,layer,deadline,zoom,entry}=state;
   next.search=new URLSearchParams({v:version,model:modelSha256,height:baseCm,roll:rollDeg,ms,
-    base:state.base,g:paramsOf(entry).join(","),view,shapes:+shapes,locked:+state.locked,layer,deadline,zoom:+zoom,lang,theme});
+    base:state.base,g:paramsOf(entry).join(","),view,shapes:+shapes,locked:+state.locked,cutoff:state.cutoff,layer,deadline,zoom:+zoom,lang,theme});
   parseView(next.searchParams);
   return next;
 }

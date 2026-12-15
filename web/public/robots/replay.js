@@ -7,7 +7,7 @@ export async function fetchAsset(url,{gzip=false}={}) {
 }
 export const seconds=value=>value===null?"—":`${value.toFixed(2)} s`;
 
-export async function mountReplay({duration,load,labels,describe,highlight,track=true}) {
+export async function mountReplay({duration,load,labels,describe,highlight,track=true,timeStep,onTime}) {
   const byId=id=>document.getElementById(id);
   const play=byId("play"),reset=byId("reset"),scrub=byId("time"),clock=byId("clock");
   try {
@@ -29,9 +29,11 @@ export async function mountReplay({duration,load,labels,describe,highlight,track
     let time=0,frame=null,previous=null,queued;
     function render(target) {
       if(target<time) for(const run of runs) run.reset();
-      time=target;
+      time=timeStep?Math.round(target/timeStep)*timeStep:target;
       scrub.value=time;
-      clock.textContent=`${time.toFixed(2)} / ${duration.toFixed(2)} s`;
+      const digits=timeStep&&timeStep<.01?3:2;
+      clock.textContent=`${time.toFixed(digits)} / ${duration.toFixed(digits)} s`;
+      onTime?.(time);
       for (const {run,viewer,values,state} of views) {
         run.advanceTo(time);
         const metrics=run.metrics();

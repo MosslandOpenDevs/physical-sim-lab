@@ -59,6 +59,7 @@ export function createViewer(container,{track=false,focus,landing}={}) {
   orbit.minDistance=0.65;
   orbit.maxDistance=8;
   orbit.update();
+  landing?.setup?.({scene,camera,renderer,orbit,light,floor,grid});
   const group=new THREE.Group();
   scene.add(group);
   let marker,guide;
@@ -93,6 +94,17 @@ export function createViewer(container,{track=false,focus,landing}={}) {
     if (!syncing) landing.onOrbit?.(camera.position,orbit.target);
   });
   return {
+    copyFrame(context,x,y,width,height) {
+      const size=renderer.getSize(new THREE.Vector2());
+      const scale=Math.max(1,Math.min(6,width/(size.x*renderer.getPixelRatio())));
+      try{
+        if(scale>1)renderer.setSize(Math.round(size.x*scale),Math.round(size.y*scale),false);
+        render();
+        context.drawImage(renderer.domElement,x,y,width,height);
+      }finally{
+        if(scale>1){renderer.setSize(size.x,size.y,false);render();}
+      }
+    },
     setOrbit(position,target) {
       syncing=true;
       camera.position.copy(position);

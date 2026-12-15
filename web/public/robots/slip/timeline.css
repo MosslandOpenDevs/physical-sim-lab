@@ -1,0 +1,34 @@
+#courses{padding:clamp(12px,2vw,22px);font-variant-numeric:tabular-nums}
+#courses :is(h2,h3,h4,p){margin:0;line-height:1.55}
+#courses :is(.c-header,.lane-head,h3,.fall-gap,#progress-courses){display:flex;gap:6px 14px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#courses h2{font-size:1.15rem}
+#courses p,#progress-courses{font-size:.89rem;color:var(--muted)}
+#courses .c-header{margin-bottom:8px}
+#courses #progress-courses{justify-content:flex-start;padding:16px 0;overflow-wrap:anywhere}
+#progress-courses b{color:var(--ink)}
+#courses .course-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.course-card{border:1px solid var(--line);border-radius:9px;background:var(--page);min-width:0}
+.course-card.current{outline:2px solid var(--shaded);outline-offset:-2px}
+#courses .course-card h3,.course-lane{padding:13px 15px;font-size:.95rem}
+#courses h3 small{color:var(--muted);font-weight:520}
+#courses h4{font-size:.875rem;font-weight:590;display:flex;gap:10px}
+#courses .course-lane h4 b{color:var(--shaded)}
+.course-lane{border-top:1px solid var(--line)}
+#courses a{color:var(--shaded);font-size:.92rem}
+#courses a:hover{text-decoration-thickness:2px}
+#courses .lane-head strong{font-size:.88rem}
+#courses .good{color:var(--shaded)}
+#courses .bad,#courses .fall-gap{color:var(--reference)}
+#courses .fall-gap{margin-top:9px;justify-content:start;gap:8px;font-weight:550}
+#courses .course-track{height:10px;position:relative;margin:13px 1px 10px;width:calc(100% - 2px);background:var(--line);border-radius:2px}
+.course-track>*{position:absolute;top:0;height:100%}
+.course-track .patch{background:#6ba8ff}
+.course-track .after{background:var(--shaded)}
+.course-track i{width:2px;top:-3px;height:16px;background:var(--ink)}
+.course-track .fallTime{width:5px;background:var(--reference);height:21px;top:-6px}
+.course-track .cursor{left:var(--cursor,0%);top:-6px;height:22px;box-shadow:0 0 0 1px var(--page)}
+#courses .course-events{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px}
+#courses .course-events span{display:block;color:var(--muted);font-size:.8rem}
+#courses .course-events a{display:inline-block;font-size:.9rem;padding-top:3px;min-height:25px;font-weight:630}
+@media(max-width:860px){#courses .course-grid{grid-template-columns:1fr}#courses .course-card h3,.course-lane{padding:12px}}
+@media(max-width:390px){#courses .course-card h3,.course-lane{padding:9px}#courses .course-events a{font-size:.8rem}}

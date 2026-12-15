@@ -2,9 +2,15 @@
 
 This separate track keeps the [single-pose challenge](../landing-entries/) unchanged. The evaluator accepts one UTF-8 JSON file per GitHub handle. Only controllers merged into this directory can appear on the public grid. The calibration workflow uses a temporary directory and deletes every test entry.
 
+## Submit
+
+[Open the experiment](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/) · [Public board](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/#leaderboard) · [Scoring and checks](../../docs/go2-grid.md)
+
+Run all 780 before exporting. Choose **Download entry**, then **Load JSON** to review the file. Open a pull request adding just that file here. Edit the same file for a new attempt. Check the provisional Go2 grid scores in the **Publish browser demos** workflow. A review and merge are required for publication. Keep your local CSV, image, traces and run record out of the pull request.
+
 ## File format
 
-Use your GitHub handle in lowercase for the filename, for example `my-lab.json`. Keep the file under 4 KiB. Choose a public display name of 1–40 characters. Start with a letter or a digit. Korean and Japanese names are welcome. Spaces, periods, hyphens and underscores are allowed after the first character. Both filename and display name will be public. Use a lab alias if appropriate.
+Use your GitHub handle in lowercase for the filename, for example `my-lab.json`. Keep the file at or below 4 KiB. Choose a public display name of 1–40 characters. Start with a letter or a digit. Korean and Japanese names are welcome. Spaces, periods, hyphens and underscores are allowed after the first character. Both filename and display name will be public. Use a lab alias if appropriate.
 
 ```json
 {

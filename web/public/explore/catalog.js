@@ -16,6 +16,7 @@ export function listLink(base,list){
 // language change. NFKC also matches full-width Japanese letters and numbers.
 const words=value=>value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const aliases={
+  "go2-grid":"quad landing margin contact PD gains 접촉 착지 고관절 여유값 接触 着地 余裕 ゲイン マージン",
   "mjcf-wafer-transfer":"semiconductor cleanroom 반도체 클린룸 半導体 クリーンルーム",
   "mjcf-fixture-fit":"automotive assembly 조립 車体 組立",
   "mjcf-rack-cable":"AIDC server 서버 データセンター",
@@ -50,6 +51,7 @@ export function choose(index,{domain,method,q,list}){
     (!method||item.method===method)&&terms.every(word=>index.get(item.id).includes(word)));
 }
 export const protocols={
+  "Go2 landing grid":["landing-grid","12 heights × 65 rolls","Hip, thigh and calf PD gains and offsets","Most recoveries, then shortest P90 time"],
   "Go2 landing":["landing","0.40 m drop at 8° roll","Hip, thigh and calf PD gains and offsets","Earliest sustained recovery for at least 0.40 s"],
   "G1 walking":["g1","8 s trial at 1.00 m/s","Six bilateral action scales and target offsets","Lowest speed RMSE among upright runs"],
   "FR3 column insertion":["fr3","121 sampled poses over 4 s","Joint 3 target and preparation fraction","Largest minimum clearance on successful routes"],

@@ -8,7 +8,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[41件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[42件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -23,6 +23,24 @@
 [接触とセンサー](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=microscope,probe,transfer,fr3-step,fr3-wrist#catalog) · [歩行と足場](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=g1-foothold,g1-clocks,g1-balance,g1-feedback,g1-low-grip-recovery#catalog) · [物を扱う動作](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=rack-cable-cutaway,cable-retry-compare,parcel-dock,barista-compare#catalog) · [建物と空調](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=building-self-shadow,overhang-daylight,hvac-smoke-control,vestibule-door#catalog)
 
 カードのしおりを押すと、選んだ順に**保存済み**に並びます。**保存リストのリンクをコピー**で一覧を共有できます。受け取った人の保存リストには影響しません。[タブレットでの表示](docs/display/explore-ja.webp) · [スマートフォンでの表示](docs/display/phone-ja.webp) · [チャレンジの参加条件](docs/display/explore-challenges-ja.webp)
+
+## 2台とも立ち直ったのに、なぜ片方だけ失格なのか
+
+[Go2の着地チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja)を開くと、**1,742 ms**の場面で止まっています。Aの右後脚の上部と床の隙間は0.994 mm。モデルの接触マージンである1 mmを下回り、接触と判定されました。**1,966 ms**からは4本の脚で安定して立っていますが、失格の判定は残ります。
+
+[![同じ時刻のGo2の姿勢と床までの距離、制御器の設定を比較](docs/landing-grid/go2-grid-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&theme=dark)
+
+1. Bの股関節のゲインを変え、**24通りで試す → 残りを評価**の順に進みます。初期設定の例では24通りすべてで成功しますが、780通りに広げると26通りで失敗します。
+2. [着地マップ](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja#map)で**片方だけ成功**を選び、脚ごとの接地の記録を開きます。**この画面のリンクをコピー**または**PNG**で場面を共有できます。名前は含まれません。
+3. 全件の評価後、結果のCSVと実行記録のJSONを手元に保存します。参加する場合は公開用の表示名とGitHubのユーザー名を入力し、**提出ファイルをダウンロード**します。[指定フォルダー](web/landing-grid-entries/README.md)に、小文字のユーザー名をファイル名にしたJSONを1つだけ追加し、プルリクエストを送ります。
+
+[公開ランキング](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja#leaderboard)は成功数の多い順です。同数なら成功した試行の安定化時間の90パーセンタイル（P90）が短い順です。両方が同じ場合は同順位、成功が0件の場合は順位が付きません。操作例と手元での試行は集計対象外です。
+
+[![780通りの判定と、両方が成功した姿勢に絞った時間の比較](docs/landing-grid/go2-map-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&theme=dark#map)
+
+初期設定の例は基準の制御器より2通り多く成功します。一方、両方が成功した752通りのうち、452通りでは基準の制御器の方が早く安定しました。[接触の基準を0.95 mmに変える](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&cutoff=0.95#margin)と、基準の制御器は元の軌跡を再採点した場合に754通り、物理計算からやり直した場合に753通りで成功します。[データと再現手順](docs/go2-grid.md)
+
+**G1は区間を抜けた後にも注目してください。** [4.320秒に退出して4.502秒に転倒した例](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&case=after&ms=4320)では、進入・退出・転倒の時刻を選ぶと2台を同時にその場面へ移せます。クリアには8秒間の試行が終わるまで転倒しないことが必要です。
 
 ## 研究レポート
 

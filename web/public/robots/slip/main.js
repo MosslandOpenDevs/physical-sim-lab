@@ -1,13 +1,25 @@
-import {fetchAsset,mountReplay,seconds} from "../replay.js";
+import {fetchAsset,mountReplay} from "../replay.js";
 import {createSlip,duration} from "./model.js";
-import {assetName,cases,reference,validateEntry} from "./challenge.js";
+import {assetName,cases,reference,validateEntry,lateFall} from "./challenge.js";
 
+import {courseTimeline} from "./timeline.js";
+const seconds=value=>value===null?"—":value.toFixed(3)+" s";
 const byId=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
 const course=cases.find(item=>item.id===query.get("course"))??cases[0];
-let entry=reference;
+let entry=query.get("case")==="after"?lateFall:reference;
 try {if(query.has("entry")) entry=validateEntry(JSON.parse(query.get("entry")));} catch {byId("entry-note").textContent="Invalid controller. Loaded the reference.";}
-const destination=(id,settings)=>`?course=${encodeURIComponent(id)}&entry=${encodeURIComponent(JSON.stringify(settings))}`;
+function destination(id,settings,ms){
+  const {lang,dataset}=document.documentElement;
+  const params=new URLSearchParams({course:id,lang,theme:dataset.theme});
+  if(settings===lateFall)params.set("case","after");
+  else if(settings!==reference)params.set("entry",JSON.stringify(settings));
+  if(ms!==undefined)params.set("ms",ms);
+  return "?"+params;
+}
+function exampleLink(){byId("after-example").href=destination("reference",lateFall,4320);}
+exampleLink();window.addEventListener("moss:display",exampleLink);
+const timelines=courseTimeline(course,entry,destination);
 for(const item of cases) byId("course").add(new Option(`${item.title} · μ ${item.grip} · ${(item.end-1.5).toFixed(1)} m · ${item.speed} m/s`,item.id));
 byId("course").value=course.id;
 byId("course").addEventListener("change",()=>location.assign(destination(byId("course").value,entry)));
@@ -31,7 +43,8 @@ async function board() {
   try {
     const response=await fetch("./leaderboard.json",{cache:"no-cache"});
     if (!response.ok) throw new Error("Unavailable");
-    const {results}=await response.json();
+    const {results,example}=await response.json();
+    timelines.load(results,example);
     for(const result of results){
       const row=byId("board").insertRow();
       for(const value of [result.rank,result.entry.name,`${result.clears}/${cases.length}`,result.falls,result.mean===null?"—":`${result.mean.toFixed(3)} s`]) row.insertCell().textContent=value;
@@ -44,12 +57,12 @@ async function board() {
       }
     }
     byId("board-note").textContent="Select a trial to load its side-by-side 3D replay.";
-  } catch {byId("board-note").textContent="The public results are unavailable.";}
+  } catch {byId("progress-courses").textContent="Four-course comparison unavailable. Reload to try again.";byId("board-note").textContent="The public results are unavailable.";}
 }
 board();
 
 await mountReplay({
-  duration,
+  duration,timeStep:.002,onTime:timelines.mark,
   async load(){
     const [model,policy]=await Promise.all([fetchAsset(`../g1/${assetName(course)}`,{gzip:true}),fetchAsset("../g1/policy.f32")]);
     return Promise.all([false,true].map(adaptive=>createSlip(new Uint8Array(model),new Float32Array(policy),adaptive,{...course,...entry})));
@@ -61,4 +74,7 @@ await mountReplay({
   },
 });
 
-if(query.get("replay")==="1") byId("play").click();
+const ms=Number(query.get("ms"));
+if(query.has("ms")&&Number.isInteger(ms)&&ms>=0&&ms<=1000*duration&&ms%2===0)timelines.jump(ms);
+else if(query.get("replay")==="1")byId("play").click();
+if(["#courses","#leaderboard"].includes(location.hash))byId(location.hash.slice(1)).scrollIntoView({block:"start"});

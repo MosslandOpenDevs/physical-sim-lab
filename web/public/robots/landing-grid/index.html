@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go2 · 780 landings | Mossland Physical Simulation Lab</title>
+<meta name="description" content="Tune a Go2 controller, compare synchronized MuJoCo landings and trace a disqualifying contact at 2 ms intervals across 780 release poses.">
+<script src="../../ui/boot.js"></script>
+<link rel="icon" href="../../explore/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../ui/theme.css">
+<link rel="stylesheet" href="grid.css">
+<link rel="preload" as="image" href="../../explore/art/go2-grid.webp" fetchpriority="high">
+<link rel="preload" as="script" href="../../ui/messages.js">
+<link rel="modulepreload" href="../../vendor/three.core.js">
+<link rel="modulepreload" href="../../vendor/three.module.js">
+<link rel="preload" as="fetch" href="../../vendor/mujoco.wasm" crossorigin>
+<script defer src="../../ui/messages.js"></script>
+<script defer src="strings.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to comparison</a>
+<header class="banner"><nav>
+<a data-reports class="brand" href="../../explore/"><img src="../../explore/mark.svg" alt="" width="33" height="33"><span><b>MOSSLAND</b>Physical Simulation Lab</span></a>
+<div><a href="#controller">Controller</a><a href="#map">Landing map</a><a href="#leaderboard">Leaderboard</a><a href="#rules">Protocol</a></div>
+</nav></header>
+<main>
+<div class="title">
+<div><small class="section-id">Go2　/　12 × 65</small><h1>Go2 landing challenge · 780 poses</h1></div>
+<div class="row"><a data-reports href="../landing/">Single drop ↗</a>
+<button id="snapshot" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4v14H3Z"/><circle cx="12" cy="13" r="4"/></svg>PNG</button>
+<button id="link" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4.8 4.8 0 0 0 7 0l3-3a5 5 0 1 0-7-7l-2 2M14 11a4.8 4.8 0 0 0-7 0l-3 3a5 5 0 1 0 7 7l2-2"/></svg>Copy view link</button></div>
+</div>
+<p id="warning" role="alert" hidden></p>
+<p id="message" role="status"></p>
+<noscript>Enable JavaScript for the simulator. <a href="data/reference.csv">Reference data</a></noscript>
+<section class="work" aria-label="Landing comparison">
+<div class="panel replay" id="compare">
+<div class="bar">
+<div class="row release"><label>Base height <select id="height"></select></label><label>Initial roll <select id="roll"></select></label></div>
+<div class="row modes"><select id="angle" aria-label="Camera view"><option value="isometric">Orbit view</option><option value="side">Side view</option><option value="front">Front view</option><option value="detail">Close-up</option></select>
+<button id="shapes" aria-pressed="false">Collision shapes</button></div>
+</div>
+<div class="stage">
+<div id="still">
+<div><small class="section-id">Go2　/　40 cm　+31°</small><b>1,742 ms</b></div>
+<img src="../../explore/art/go2-grid.webp" alt="Two Go2 landings" elementtiming="grid-preview" fetchpriority="high">
+<p role="status">Example frame · Loading the simulator…</p>
+</div>
+<div class="split" id="pair"></div>
+</div>
+<template id="side">
+<article class="panel-side">
+<div class="readout"><h2><b class="tag"></b><span class="name"></span></h2><strong class="outcome"></strong></div>
+<div class="viewport"><div class="scene"></div>
+<div class="telemetry"><span><span>Tilt</span> <b class="tilt">—</b></span><span><span>Feet</span> <b class="support">—</b></span></div>
+</div>
+<div class="inset"><div class="cut-header"><span class="body-label"></span><strong class="distance">—</strong></div>
+<canvas class="section" role="img" aria-label="Vertical section through the tracked shape"></canvas></div>
+</article>
+</template>
+<div class="transport">
+<div class="row player">
+<button class="primary" id="play" disabled>Play</button>
+<button id="back" aria-label="Previous 2 ms" disabled>−2</button>
+<output id="clock" for="scrub">—</output>
+<button id="next" aria-label="Next 2 ms" disabled>+2</button>
+<select id="speed" aria-label="Playback speed"><option value="0.05">0.05×</option><option value="0.25" selected>0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option></select>
+<div class="rail"><input type="range" id="scrub" aria-label="Shared timeline" min="0" max="3000" step="2" value="1742" disabled><div id="flags"></div></div>
+</div>
+<div id="events" class="row"></div>
+<p id="note" role="status">Loading the two landings…</p>
+</div>
+<details id="diagnostics">
+<summary>Foot contacts and final stability</summary>
+<div class="split" id="tracks"></div>
+<p>Each strip covers three seconds. Select a point to move both robots. Amber marks contact with a part other than a foot.</p>
+<div class="row"><button id="trace" disabled>Download paired traces</button><button id="lock" aria-pressed="false">Match section scales</button></div>
+</details>
+</div>
+
+<section class="panel editor" id="controller">
+<div class="bar"><h2>Test a controller</h2><button class="plain" id="import">Load JSON</button>
+<input type="file" id="file" accept=".json,application/json" hidden></div>
+<div class="inside">
+<label class="wide"><b class="tag">A</b><span>Baseline</span><select id="base"><option value="reference">Reference PD</option><option value="damped">Damped PD</option></select></label>
+<label class="wide"><b class="tag right">B</b><span>Test controller</span><select id="preset"><option value="example">Hip gain 39</option><option value="reference">Reference PD</option><option value="damped">Damped PD</option><option value="custom" disabled>Custom</option></select></label>
+<form id="gains">
+<table class="parameters"><thead><tr><th scope="col">B</th><th scope="col">Hip</th><th scope="col">Thigh</th><th scope="col">Calf</th></tr></thead><tbody id="numbers"></tbody></table>
+<p class="small">Each leg uses these gains. Target offsets are in radians.</p>
+<div class="start">
+<button type="button" id="preview" disabled>Preview 24</button>
+<button type="submit" id="run" class="primary" disabled>Run all 780</button>
+</div>
+</form>
+<p class="invalid" id="problem" role="alert"></p>
+<div class="progress" hidden><progress id="progress" max="780" value="0"></progress><span id="progressText"></span><button id="stop">Stop</button></div>
+<div class="scores">
+<div class="bar"><h3 id="source"></h3><a href="#map">Inspect map ↓</a></div>
+<div class="metrics"><div><span>Passes</span><b id="passes">—</b></div><div><span>Failures</span><b id="failures">—</b></div><div><span>P90</span><b id="p90">—</b></div></div>
+<p id="evaluation" role="status"></p>
+</div>
+<div class="export row"><button id="results" disabled>Results CSV ↓</button><button id="receipt" disabled>Run JSON ↓</button><a href="#submit">Submit an entry ↓</a></div>
+</div>
+</section>
+</section>
+
+<section id="map" class="block">
+<div class="title"><div><small class="section-id">01　/　780</small><h2>Where does the outcome change?</h2></div>
+<div class="row"><select id="layer" aria-label="Map layer"><option value="difference">Compare A and B</option><option value="time">B by deadline</option><option value="contact">B failures</option></select>
+<button id="zoom" aria-pressed="false">Zoom in</button></div></div>
+<div class="panel map-pane">
+<div class="bar"><div class="row jumps">
+<button id="start">Single drop</button><button id="split">Only one passes</button><button id="fault">Non-foot contact</button><button id="slow">Slow recovery</button></div>
+<span id="coverage"></span></div>
+<div class="map-body">
+<div class="dimensions"><span>Height · cm</span><span>Initial roll · °</span></div>
+<div id="grid" role="group" aria-label="Choose a release pose"></div>
+<div id="legend" class="row"></div>
+<div id="cell"><span id="read" aria-live="polite"></span><a href="#compare">Inspect this pose ↑</a></div>
+<p class="small">Choose a cell or use the arrow keys. A dot means B has not been evaluated there yet.</p>
+</div>
+</div>
+<div class="analysis">
+<section class="panel pace">
+<h3>How quickly must it recover?</h3>
+<p>Count valid runs whose final stable interval starts by the chosen time.</p>
+<label class="bar" for="deadline">Deadline <output id="until" for="deadline">500 ms</output></label>
+<input type="range" min="0" max="2600" step="2" value="500" id="deadline">
+<div class="row chips"><button data-ms="330">330 ms</button><button data-ms="500">500 ms</button><button data-ms="800">800 ms</button><button data-ms="2600">All passes</button></div>
+<div id="byTime"></div>
+</section>
+<section class="panel shared">
+<h3>When both recover</h3>
+<p id="common"></p>
+<div class="balance" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="row" id="dist"></div>
+<div id="comparison"></div>
+<p class="small">These comparisons use the same poses for both controllers. Moving the deadline leaves the official ranking unchanged.</p>
+</section>
+</div>
+</section>
+
+<section id="margin" class="panel margin-study">
+<div class="title">
+<div><small class="section-id">1.000　/　0.000 mm</small><h2>Can a fraction of a millimeter change the result?</h2></div>
+<a href="margins/native.csv" download>14,040 native runs ↓</a>
+</div>
+<p>On saved motion, count a non-foot contact only if the recorded gap reaches the selected cutoff. Compare with new runs that changed the model’s non-foot margins. Neither changes the leaderboard.</p>
+<div class="row" id="cutoffs" role="group" aria-label="Contact cutoff in millimeters"></div>
+<p id="marginInfo">Finish 780 poses to test the scoring rule, or choose a recorded controller.</p>
+<p id="nativeError" class="invalid" hidden>The native study could not be verified.</p>
+<div id="sensitivity">
+<div><h3 id="threshold"></h3><div id="effects" aria-live="polite"></div></div>
+<div id="nativeReport"></div>
+</div>
+</section>
+
+<section class="block" id="leaderboard">
+<div class="title"><div><small class="section-id">02　/　GO2</small><h2>780-pose leaderboard</h2></div>
+<div class="row"><a href="data/board.json" download>Scores &amp; hashes ↓</a><a href="data/SHA256SUMS" download>SHA256SUMS ↓</a></div></div>
+<p id="boardText">The most passes wins. Ties go to the lower P90 stabilization time among passes. Choose an entry to test it as B.</p>
+<div class="board panel">
+<table><thead><tr><th scope="col">Rank</th><th scope="col">Controller</th><th scope="col">Passes</th><th scope="col">Non-foot contact</th><th scope="col">No stable finish</th><th scope="col">P90</th><th scope="col">Data</th></tr></thead>
+<tbody id="board"></tbody></table></div>
+<p class="small" id="boardNote"></p>
+</section>
+
+<section id="submit" class="block panel submission">
+<div><h2>Submit your controller</h2>
+<p>Run all 780 poses locally. Download the parameters and add the file to the submission folder in a pull request. Only merged entries appear on the public board.</p>
+<div class="row"><a href="https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/web/landing-grid-entries">Submission folder ↗</a>
+<a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/go2-grid.md">Reproduce the scores ↗</a></div></div>
+<form id="entry">
+<label>Display name <input id="name" required maxlength="40" autocomplete="off" value="My Go2"></label>
+<label>GitHub handle <input id="handle" maxlength="40" spellcheck="false" autocomplete="off" placeholder="octocat" required></label>
+<button id="download" disabled class="primary">Download entry</button>
+<p id="entryNote" role="status"></p>
+</form></section>
+<section id="rules" class="block">
+<h2>How scoring works</h2>
+<div class="rules">
+<div><h3>Same 780 starts</h3><p>The base starts 36–80 cm above the floor in 4 cm steps. Roll varies by 1° from −32° to +32°. The joints start at home with zero velocity. The 24-pose preview has no rank.</p></div>
+<div><h3>Four feet for 400 ms</h3><p>At the end of three seconds the last 400 ms must be continuously stable. All feet must touch, the base must be at least 16 cm high and tilt at most 12°. Speed limits are 0.14 m/s and 0.55 rad/s.</p></div>
+<div><h3>One contact can decide it</h3><p>Any non-foot floor contact invalidates the run, even if the robot later stands up. A 1 mm contact margin can register a positive gap. The section shows collision geometry, not force.</p></div>
+<div><h3>Scoring time</h3><p>Time starts at release and stops at the start of the final stable stretch. P90 is the 90th percentile of successful times, rounded up to the next sample rank. Equal counts and P90 share a place. Zero passes gives no rank.</p></div>
+</div>
+<p class="small">The shell is illustrative. The floor and collision shapes follow MuJoCo at 2 ms intervals. This fixed grid measures simulated recovery only. It cannot estimate reliability on a real robot.</p>
+<div class="row"><a data-reports href="../recovery/">Original landing map ↗</a><a href="../../reports/2026-12/#p8" data-reports>Read the report</a><a href="data/example.csv" download>Hip 39 data ↓</a><a href="../assets/go2-LICENSE.txt">Model license</a></div>
+</section>
+</main>
+<footer><span>MuJoCo 4.1.0 · WASM · go2-grid-v1</span><a href="https://github.com/MosslandOpenDevs/physical-sim-lab">MosslandOpenDevs ↗</a></footer>
+</body></html>

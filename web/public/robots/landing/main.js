@@ -1,3 +1,4 @@
+import { initial, permalink } from "../landing-grid/selection.js";
 import { createViewer } from "../view.js";
 import { createLanding, protocol, references, validateEntry } from "./challenge.js";
 
@@ -29,9 +30,23 @@ for (const [name,min,max] of parameters) {
   }));
 }
 
+function gridLink(){
+  const link=get("take-grid");
+  try{
+    const root=document.documentElement;
+    const entry={name:"Go2"};
+    for(const [key,inputs] of fields)entry[key]=inputs.map(element=>element.valueAsNumber);
+    const state={...initial(),rollDeg:8,ms:166,entry,zoom:innerWidth<850};
+    link.href=permalink(new URL("../landing-grid/",location.href),state,root.lang||"en",root.dataset.theme||"dark");
+    link.hidden=false;
+  }catch{link.hidden=true;}
+}
+get("controller").addEventListener("input",gridLink);
+window.addEventListener("moss:display",gridLink);
 function fill(entry) {
   get("name").value=entry.name;
   for (const [key,inputs] of fields) inputs.forEach((element,i)=>element.value=entry[key][i]);
+  gridLink();
 }
 
 function entryFromForm() {
