@@ -1,5 +1,6 @@
 import {el,t,node,signed,ms} from "./elements.js";
-import {presets} from "./protocol.js";
+import {presets,presetOf} from "./protocol.js";
+import {profiles} from "./margins/conditions.js";
 import {cutoffs,compareMargins,recordedStudy,rerun} from "./sensitivity.js";
 import {checked} from "./integrity.js";
 
@@ -56,7 +57,12 @@ export function marginPanel(state,tables,select,board){
       }
       const control=node("div");
       control.append(node("span","First flag in rerun"),node("b",(slot?"B":"A")+" · "+when));tags.append(control);
-      note.append(tags,node("small","The 3D view always replays the original 1 mm model."));
+      const replay=node("a","Open this rerun and its section →");
+      const controller=Object.keys(profiles).find(key=>profiles[key]===presetOf(pair[slot]));
+      const params=new URLSearchParams({height:x.baseCm,roll:x.rollDeg,controller,ms:x.flagMs,margin:state.cutoff,
+        lang:document.documentElement.lang,theme:document.documentElement.dataset.theme});
+      replay.href="margins/?"+params;
+      note.append(tags,replay);
     }
   }
   checked("margins/recap.json").then(bytes=>{

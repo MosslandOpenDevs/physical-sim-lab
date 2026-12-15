@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go2 contact margins | Mossland Physical Simulation Lab</title>
+<meta name="description" content="Compare a change of contact rule with a fresh MuJoCo landing at the same threshold. Explore 14,040 Go2 records, two live 3D views and a synchronized gap chart.">
+<link rel="icon" href="../../../explore/mark.svg" type="image/svg+xml">
+<script src="../../../ui/boot.js"></script>
+<link rel="stylesheet" href="../../../ui/theme.css">
+<link rel="stylesheet" href="../grid.css"><link rel="stylesheet" href="margins.css">
+<link rel="preload" as="script" href="../../../ui/messages.js">
+<link rel="modulepreload" href="../../../vendor/three.core.js">
+<link rel="modulepreload" href="../../../vendor/three.module.js">
+<link rel="preload" as="fetch" href="../../../vendor/mujoco.wasm" crossorigin>
+<script defer src="../../../ui/messages.js"></script>
+<script defer src="../strings.js"></script>
+<script defer src="strings.js"></script>
+<script defer src="../../../ui/locale.js"></script>
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../../vendor/mujoco.js","three":"../../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to comparison</a>
+<header class="banner"><nav>
+<a data-reports class="brand" href="../../../explore/"><img src="../../../explore/mark.svg" alt="" width="33" height="33"><span><b>MOSSLAND</b>Physical Simulation Lab</span></a>
+<div><a data-reports id="grid-link" href="../#margin">Landing map</a><a href="#evidence">Evidence</a><a data-reports href="../../../lab/data/?set=landing">Data library</a></div>
+</nav></header>
+<main>
+<div class="title">
+<div><small class="section-id">Go2　/　780 × 3 × 6</small><h1>Can a smaller contact margin change a landing?</h1></div>
+<div class="row"><button id="trace" disabled>Trace CSV ↓</button><button id="link" disabled>Copy view link</button></div>
+</div>
+<div class="case-row"><span>Try a case</span><button id="flip">−31° · Split at 0.95</button><button id="opposite">+31° · Split at 0.99</button><button id="twin">+31° · Both pass</button><button id="same">1 mm · Same model</button><button id="foot">8° · Feet only</button></div>
+<p id="warning" role="alert" hidden></p><p id="message" role="status"></p>
+<noscript>Enable JavaScript for the simulator. <a href="native.csv">14,040 native runs ↓</a></noscript>
+<div class="layout" id="compare" aria-busy="true">
+<section class="panel replay" aria-label="Landing comparison">
+<div class="bar">
+<div class="row release">
+<label>Base height <select id="height"></select></label><label>Initial roll <select id="roll"></select></label>
+<label>Controller <select id="controller"></select></label></div>
+<div class="row modes"><select id="angle" aria-label="Camera view"><option value="isometric">Orbit view</option><option value="side">Side view</option><option value="front">Front view</option><option value="detail">Close-up</option></select>
+<button id="shapes" aria-pressed="false">Collision shapes</button></div></div>
+<div class="split" id="pair"></div>
+<template id="side">
+<article class="panel-side">
+<div class="readout"><h2 class="side-title"></h2><strong class="outcome">—</strong></div>
+<div class="viewport"><div class="scene"></div>
+<div class="telemetry"><b class="band"></b><b class="contact"></b></div></div>
+<div class="inset"><div class="cut-header"><span class="body-label"></span><strong class="distance">—</strong></div>
+<canvas class="section" role="img"></canvas></div></article>
+</template>
+<div class="transport">
+<div class="player row">
+<button id="play" class="primary" disabled>Play</button>
+<button id="back" aria-label="Back 2 ms" disabled>−2</button><output id="clock" for="scrub">—</output>
+<button id="next" aria-label="Forward 2 ms" disabled>+2</button>
+<select id="speed" aria-label="Playback speed"><option value=".02">0.02×</option><option value=".1" selected>0.1×</option><option value=".25">0.25×</option><option value="1">1×</option></select>
+<div class="rail"><input id="scrub" type="range" min="0" max="3000" step="2" value="1750" aria-label="Simulation time" disabled></div>
+</div>
+<div id="events" class="row"></div>
+<p class="small" id="section-note"></p>
+</div>
+</section>
+<section class="panel analysis-box">
+<div><small class="section-id">01　/　mm</small><h2>Set the non-foot margin</h2>
+<div class="thresholds" role="group" id="levels" aria-label="Contact cutoff in millimeters"></div></div>
+<p class="small">Left keeps the motion recorded at 1 mm and applies your cutoff to its contact list. Right changes the model before release. Foot margins stay at 1 mm.</p>
+<div class="chart-head"><h3>Gap to the floor</h3><b id="clock2">—</b></div>
+<div class="key"><span>Rescore</span><span>Rerun</span><span>Cutoff</span></div>
+<canvas id="gaps" role="img" aria-label="Geometric gaps for both trajectories"></canvas>
+<div class="deviation"><span>Gap minus cutoff</span><div><b id="delta0">—</b><b id="delta1">—</b></div></div>
+<div class="row scales" role="group" aria-label="Time window"><button data-window="40" aria-pressed="true">40 ms</button><button data-window="200" aria-pressed="false">200 ms</button><button data-window="3000" aria-pressed="false">3 s</button></div>
+<p class="small">Select a point on the chart or move by 2 ms. The dashed line marks the chosen cutoff. A positive gap means the shapes are still apart.</p>
+</section>
+</div>
+<section id="evidence" class="panel">
+<div class="entry"><div><small class="section-id">02　/　MuJoCo 4.1.0</small><h2>What changed?</h2></div>
+<strong id="status" role="status">Checking the published runs…</strong></div>
+<div class="details">
+<div><span>Original model</span><b id="original">—</b><p>First non-foot contact under the 1 mm rule.</p></div>
+<div><span>Rescore only</span><b id="fixed-min">—</b><p>Smallest non-foot gap in the original contact list.</p></div>
+<div><span>New simulation</span><b id="new-min">—</b><p>Smallest non-foot gap after changing the model.</p></div>
+<div><span>First gap difference</span><b id="separation">—</b><p>First gap difference above 0.000001 mm for the marked shape.</p></div>
+</div>
+<p id="insight"></p><p id="verification"></p>
+<div class="row links">
+<a id="source" data-reports href="../../../lab/data/?set=landing&amp;file=margins%2Fnative.csv#viewer">See the source row →</a>
+<a href="native.csv" download>14,040 native runs ↓</a>
+<a href="native.json" download>Run metadata ↓</a><a href="../study/go2-grid.zip" download>Download ZIP ↓</a>
+<a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/go2-grid.md">Protocol ↗</a>
+</div>
+<details><summary>Reading the section and the verdict</summary>
+<p>Both sections track one collision shape at the same scale. The dashed line in the section shows the model margin for that run. The contact list can include other body parts. The plot measures this shape at every step, even outside the contact list.</p>
+<p>A non-foot contact at any time invalidates a landing. Otherwise, all four feet and the height, tilt and speed checks must remain within limits for the last 400 ms. The pass time is the start of that final interval. A dash means the event or measurement is absent.</p>
+<p>The cutoff difference is displayed in micrometers for close calls. It describes numerical sensitivity in this model. It does not establish a tolerance for a physical robot.</p>
+<p>The CSV records the window shown here and the rest of the three-second run. Signed gaps, contact flags, foot bitmasks and stability are sampled every 2 ms. Contact does not measure force. These results describe the simulation and leave the public scores unchanged.</p>
+</details>
+</section>
+</main>
+<footer><a data-reports href="../#margin">Back to the landing study →</a><a data-reports href="../../../reports/">Research reports</a></footer>
+</body></html>

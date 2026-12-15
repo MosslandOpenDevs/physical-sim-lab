@@ -49,7 +49,7 @@ Out of the **752** poses where Reference PD and Hip 39 both pass, Reference PD i
 
 In the first calculation, keep the original motion and four-foot stability flags. Disqualify only when a recorded non-foot floor gap reaches the selected cutoff. Distances outside the original band were never logged. The comparison therefore restricts cutoffs to [0, 1] mm.
 
-In the second calculation, change the margin for 19 non-foot collision geometries **before** integrating. Keep the original margins for the floor and all four feet. Start each of the 14,040 native simulations from rest. The saved comparison covers three controllers at six margins. A custom browser run supports the first calculation. The 3D views and leaderboard always use the original model.
+In the second calculation, change the margin for 19 non-foot collision geometries **before** integrating. Keep the original margins for the floor and all four feet. Start each of the 14,040 native simulations from rest. The saved comparison covers three controllers at six margins. A custom browser run supports the first calculation. The grid’s paired controller view and leaderboard use the original model. The separate [margin experiment](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/) loads a fresh model for every side and changes 19 collision margins only in the right-hand simulation.
 
 | Margin or cutoff | Reference, rescored | Reference, reintegrated | Damped, both methods | Hip 39, both methods |
 | ---: | ---: | ---: | ---: | ---: |
@@ -63,6 +63,32 @@ In the second calculation, change the margin for 19 non-foot collision geometrie
 **One pose explains the 0.950 mm discrepancy.** In the reference run at 40 cm and −31°, the smallest recorded non-foot gap was 0.988347 mm. With the reduced margin, the first disqualifying sample arrived at 1,750 ms and the smallest recorded gap became 0.949766 mm. Changing a margin can also change subsequent motion. The small numerical differences cannot establish a manufacturing tolerance.
 
 [Native CSV](../web/public/robots/landing-grid/margins/native.csv) · [Runtime and changes](../web/public/robots/landing-grid/margins/native.json) · [Recalculated table](../web/public/robots/landing-grid/margins/recap.json)
+
+### Where the paths separate
+
+The reference controller has two disagreements between rescoring and reintegration across the six margin settings. Both start at 40 cm. Their signed rolls belong to one mirror group.
+
+| Launch and margin | First flag at 1 mm | First gap difference | Flag in rerun | Recorded minimum, original → rerun |
+| --- | ---: | ---: | ---: | ---: |
+| [−31° · 0.950 mm](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/) | 1,740 ms | 1,742 ms | 1,750 ms | 0.988347 → 0.949766 mm |
+| [+31° · 0.990 mm](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?roll=31&margin=0.99&ms=1744&view=detail&shapes=1) | 1,742 ms | 1,744 ms | 1,744 ms | 0.992675 → 0.984980 mm |
+
+[![The right rear thigh in both models at 1,744 ms. The closest point is 0.005020 mm inside the new model’s contact margin.](landing-grid/go2-opposite.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?roll=31&margin=0.99&ms=1744&view=detail&shapes=1)
+
+Each graph follows one collision shape at every sample. Its signed distance to the floor comes from the lowest point on the primitive, even when the solver emits no contact. The first gap difference uses an absolute threshold of 0.000001 mm. The score considers **all** non-foot contacts. The left marker and section describe the original model. The label “Flagged now” on that side applies the new cutoff to the original list. The two traces can separate after the solver sees a different set of constraints. The micrometer readout shows sensitivity to a numerical setting.
+
+**Trace CSV.** Each of 1,501 rows covers a single time from 0 to 3,000 ms. The gaps in mm describe the labeled shape. The contact geometry IDs and minimum reported distances cover all non-foot contacts. A blank means that there is no such contact at this sample. Foot masks use bits 0–3 for FL, FR, RL and RR. Stability is the instantaneous four-foot, pose and velocity test. The final score also requires a continuous stable finish and no disqualifying contact.
+
+[Chrome](landing-grid/margin-chromium.json) and [WebKit](landing-grid/margin-webkit.json) independently recalculated all 14,040 rows in the [Python table](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/native.csv). All verdicts, failure reasons, event times and final stable starts agreed. The largest absolute difference between reported minima was less than 0.000001 mm. Repeats on the same hardware check implementation consistency.
+
+```sh
+# With a locally built site running on port 9037 and Playwright in NODE_PATH
+node --test web/go2-margin.test.js
+for browser in chromium webkit; do
+  LAB_BROWSER="$browser" node web/check-margins.cjs http://127.0.0.1:9037/
+  LAB_BROWSER="$browser" node web/check-margin-numerics.cjs http://127.0.0.1:9037/ "margin-$browser.json" 4
+done
+```
 
 ## Data and checks
 

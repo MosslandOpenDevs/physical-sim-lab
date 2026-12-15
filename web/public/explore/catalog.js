@@ -16,6 +16,7 @@ export function listLink(base,list){
 // language change. NFKC also matches full-width Japanese letters and numbers.
 const words=value=>value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const aliases={
+  "go2-margins":"landing sensitivity quadruped margin threshold gap contacts rescore rerun 접촉 거리 실험 착지 재채점 간격 着地 隙間 マージン 再採点 接触",
   "go2-grid":"quad landing margin contact PD gains 접촉 착지 고관절 여유값 接触 着地 余裕 ゲイン マージン",
   "mjcf-wafer-transfer":"semiconductor cleanroom 반도체 클린룸 半導体 クリーンルーム",
   "mjcf-fixture-fit":"automotive assembly 조립 車体 組立",

@@ -69,7 +69,7 @@ export function inspectTarget({model,mujoco},pair){
   return {index:mujoco.mj_name2id(model,mujoco.mjtObj.mjOBJ_GEOM.value,name),name,ms:first,nonFoot:false};
 }
 
-// Match both scales. Position axis at x=0 and show a 1 mm reference band.
+// Match both scales. Position axis at x=0 and show the model’s inclusion band.
 export function drawCut(canvas,section,extent,accent,opts={}){
   const dpr=opts.dpr??Math.min(2,window.devicePixelRatio||1);
   const w=opts.width??Math.round(canvas.clientWidth*dpr),h=opts.height??Math.round(canvas.clientHeight*dpr);
@@ -84,7 +84,8 @@ export function drawCut(canvas,section,extent,accent,opts={}){
   c.fillStyle="#233a4a";c.fillRect(0,floor,w,h-floor);
   c.fillStyle="#405667";
   for(let x=0;x<w;x+=Math.ceil(dpr*10))c.fillRect(x,floor+3*dpr,Math.ceil(dpr),dpr*4);
-  c.fillStyle="#eda84126";c.fillRect(0,y(1),w,Math.max(1,floor-y(1)));
+  const margin=opts.marginMm??1;
+  c.fillStyle="#eda84126";if(margin>0)c.fillRect(0,y(margin),w,Math.max(1,floor-y(margin)));
   c.fillStyle=accent+"77";
   const outline=[];
   for(let x=0;x<w;x+=2){
@@ -99,7 +100,7 @@ export function drawCut(canvas,section,extent,accent,opts={}){
   c.strokeStyle=accent;c.lineWidth=1.25*dpr;c.stroke();
   c.fillStyle="#a0b5c3";c.fillRect(0,floor,w,dpr);
   c.strokeStyle="#ffc475";c.lineWidth=dpr;c.setLineDash([dpr*5,dpr*3]);
-  c.beginPath();c.moveTo(0,y(1));c.lineTo(w,y(1));c.stroke();c.setLineDash([]);
+  c.beginPath();c.moveTo(0,y(margin));c.lineTo(w,y(margin));c.stroke();c.setLineDash([]);
   const top=y(section.gapMm);
   c.strokeStyle="white";c.lineWidth=1.3*dpr;
   c.beginPath();c.moveTo(mid,floor);c.lineTo(mid,top);c.moveTo(mid-6*dpr,floor);c.lineTo(mid+6*dpr,floor);c.stroke();
@@ -109,7 +110,7 @@ export function drawCut(canvas,section,extent,accent,opts={}){
   const length=bar*px;
   c.fillRect(9*dpr,h-10*dpr,length,1.5*dpr);
   c.fillText(bar+" mm",length+17*dpr,h-10*dpr);
-  if(y(1)>15*dpr&&floor-y(1)>10*dpr){
-    c.fillStyle="#ffc475";c.fillText("1 mm",10*dpr,(floor+y(1))*.5);
+  if(y(margin)>15*dpr&&floor-y(margin)>10*dpr){
+    c.fillStyle="#ffc475";c.fillText(margin+" mm",10*dpr,(floor+y(margin))*.5);
   }
 }

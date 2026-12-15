@@ -10,7 +10,7 @@
 
 > **Lifecycle: Lab** — 실험적이며 best-effort로 운영되어 변경되거나 중단될 수 있습니다. [Mossland 생태계 레지스트리](https://links.moss.land/ecosystem-registry.json)의 `physical-sim-lab` 항목은 2026-09-02 비준된 [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1)을 따릅니다.
 
-[실험 43개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 44개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -41,6 +41,10 @@
 [![780개 자세별 판정과 두 제어기가 모두 성공한 경우의 속도 차이](docs/landing-grid/go2-map-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&theme=light#map)
 
 기본 예시는 기준 제어기보다 두 자세에서 더 성공합니다. 하지만 둘 다 성공한 752개 중 452개에서는 기준 제어기가 빨랐습니다. [접촉 기준을 0.95 mm로 바꿔 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&cutoff=0.95#margin) 저장한 궤적을 재채점하면 기준 제어기는 754개, 물리 계산부터 다시 하면 753개에서 성공합니다. [원자료와 재현 방법](docs/go2-grid.md)
+
+**[같은 기준으로 채점하는데 왜 결과가 다를까요?](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ko)** 40 cm·−31°에서 기존 접촉 기록의 최소 간격은 0.988347 mm입니다. 판정 기준만 0.95 mm로 낮추면 성공합니다. 같은 값을 모델에 적용해 다시 떨어뜨리면 왼쪽 뒷다리와 바닥 사이가 **0.949766 mm**까지 좁아져 실패합니다. 1,742 ms에서 두 간격이 달라지기 시작합니다. [반대쪽으로 기울인 사례도 살펴보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ko&roll=31&margin=0.99&ms=1744&view=detail&shapes=1)
+
+[![바닥 간격을 2 ms마다 표시한 그래프와 왼쪽 뒷다리 단면. 재채점은 성공하고 재실행은 실패합니다.](docs/landing-grid/go2-margins-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ko)
 
 **G1도 구간을 벗어난 뒤까지 살펴보세요.** [기준 코스를 4.320초에 벗어나 4.502초에 넘어진 사례](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&case=after&ms=4320)에서 진입·이탈·낙상 시각을 누르면 두 장면이 함께 이동합니다. 전체 8초 동안 넘어지지 않아야 통과로 인정합니다.
 

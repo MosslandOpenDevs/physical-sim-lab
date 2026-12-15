@@ -37,6 +37,7 @@ const live=[
 ];
 export const experiments=[
   [robot,dynamics,"FR3 unseen sockets","Reverse the offset. See when a wrist sensor helps or hurts on a new socket shape.","lab/shapes/","fr3-shapes"],
+  [robot,dynamics,"Go2 contact margins","At a 0.95 mm cutoff, rescoring passes and a new simulation fails. Follow the gap in 2 ms steps.","robots/landing-grid/margins/","go2-margins"],
   [robot,dynamics,"FR3 wrist signal","Restore one missing wrist reading. Watch both robots try again or score your own predictions.","lab/wrist/","fr3-wrist"],
   [robot,dynamics,"FR3 inference budget","Guide a plug by touch. Compare one prediction with sixteen and replay a sensor freeze.","lab/step/","fr3-step"],
   [robot,dynamics,"G1 ankle support","Try a landing on seven terrains. Shift the height sensor and compare predicted and observed support.","robots/foothold/","g1-foothold"],

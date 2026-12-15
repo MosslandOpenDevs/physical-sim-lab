@@ -8,7 +8,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[43件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[44件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -39,6 +39,10 @@
 [![780通りの判定と、両方が成功した姿勢に絞った時間の比較](docs/landing-grid/go2-map-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&theme=dark#map)
 
 初期設定の例は基準の制御器より2通り多く成功します。一方、両方が成功した752通りのうち、452通りでは基準の制御器の方が早く安定しました。[接触の基準を0.95 mmに変える](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&cutoff=0.95#margin)と、基準の制御器は元の軌跡を再採点した場合に754通り、物理計算からやり直した場合に753通りで成功します。[データと再現手順](docs/go2-grid.md)
+
+**[同じしきい値で、なぜ判定が分かれるのでしょうか。](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ja)** 高さ40 cm、傾き−31°で記録された最小の隙間は0.988347 mmです。この記録を0.95 mmで再採点すると成功します。ところがモデルの設定を0.95 mmにして落下させると、左後脚と床の隙間が**0.949766 mm**まで縮まり、失敗します。軌道に差が出るのは1,742 msです。[反対側に傾けた例も確認できます。](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ja&roll=31&margin=0.99&ms=1744&view=detail&shapes=1)
+
+[![2 ms刻みの隙間と左後脚の断面。再採点では成功し、再実行では失敗する](docs/landing-grid/go2-margins-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ja)
 
 **G1は区間を抜けた後にも注目してください。** [4.320秒に退出して4.502秒に転倒した例](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&case=after&ms=4320)では、進入・退出・転倒の時刻を選ぶと2台を同時にその場面へ移せます。クリアには8秒間の試行が終わるまで転倒しないことが必要です。
 

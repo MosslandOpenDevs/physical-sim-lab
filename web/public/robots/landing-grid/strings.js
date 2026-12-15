@@ -1,5 +1,7 @@
 // Landing-specific copy extends the shared display dictionary on this page only.
 Object.assign(window.MossMessages, {
+  "Open this rerun and its section": ["이 조건으로 재실행한 결과와 단면 보기","この条件の再実行と断面を見る"],
+  "Replay the gap in 3D": ["바닥과의 간격을 3D로 보기","床との隙間を3Dで再生"],
   "Go2 · 780 landings | Mossland Physical Simulation Lab": ["Go2 착지 780가지 | Mossland Physical Simulation Lab","Go2の着地780通り | Mossland Physical Simulation Lab"],
   "Skip to comparison": ["비교 화면으로 이동","比較画面へ"],
   "Landing map": ["착지 지도","着地マップ"],

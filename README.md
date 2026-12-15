@@ -12,7 +12,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 43 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
+**[Explore 44 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -278,6 +278,14 @@ Across **124,224 matched drops**, A leads by 50 at 598 ms. B leads by 84 at 600 
 
 **Two more passes, at what cost?** The example recovers in 754 poses and Reference PD in 752. On the 752 shared successes, Reference PD is faster in **452**, the example in **36**, with **264** ties. Recounting saved trajectories at 0.95 mm gives Reference PD 754 passes. Repeating the simulation with that margin gives **753**. [Inspect the differing case](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?cutoff=0.95#margin) · [14,040 native trials](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/native.csv)
 
+### When a new cutoff changes the motion
+
+[Open the two 3D views at 1,750 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/). At 40 cm and −31°, the 1 mm model never records a gap below 0.988347 mm. Applying a 0.95 mm cutoff to its saved contacts gives a pass. Integrating with that smaller margin allows the rear thigh to reach **0.949766 mm**, which fails. Step back 8 ms to see the paths separate.
+
+[![A 40 ms window shows the measured gaps diverging after the first contact. The rerun falls 0.234 µm inside the selected margin.](docs/landing-grid/go2-margins-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/)
+
+[Try the opposite roll at 0.99 mm](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?roll=31&margin=0.99&ms=1744&view=detail&shapes=1) · [Read the two cases and reproduce the checks](docs/go2-grid.md#where-the-paths-separate)
+
 ## Go2 landing map
 
 [![Two articulated Go2 models at 1.800 s. Four feet are down on the left while the robot on the right has rolled over.](docs/display/go2-pair.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/?height=48&roll=31&frame=900)
@@ -396,6 +404,7 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 | [FR3 contact insertion](https://mosslandopendevs.github.io/physical-sim-lab/robots/socket/) | Replay a physical plug and socket with four lateral offsets. | [Model](web/public/robots/socket/model.js) | [Results](#fr3-contact-insertion) |
 | [Humanoid cart delivery](https://mosslandopendevs.github.io/physical-sim-lab/robots/cart/) | Compare holding the lane and slowing and centering a loaded cart at a doorway. | [Model](web/public/robots/cart/model.js) | [Results](#humanoid-cart-delivery) |
 | [Go2 landing map](https://mosslandopendevs.github.io/physical-sim-lab/robots/recovery/) | Compare foot contacts and recovery times across 780 matched release poses. | [Protocol](docs/go2-recovery.md) | [1,560 trials](web/public/robots/landing/recovery.csv) |
+| [Go2 contact margins](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/) | Rescore a saved motion and rerun the same pose. Inspect the floor gap every 2 ms. | [Solver](web/public/robots/landing-grid/margins/experiment.js) | [14,040 checks](docs/go2-grid.md#where-the-paths-separate) |
 | [Go2 landing grid](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/) | Test the same gains at 780 starting poses. Compare foot contacts at 2 ms intervals and see where two scores diverge. | [Evaluator](web/run-landing-grid.js) | [Protocol, evidence and entry guide](docs/go2-grid.md) |
 | [Go2 landing challenge](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing/) | Tune, submit and compare controllers on a fixed drop-and-recovery task. | [Protocol](web/public/robots/landing/challenge.js) | [Entry guide](#go2-landing-challenge) |
 | [Semiconductor wafer transfer](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/wafer-transfer.xml) | A blade carries a wafer and lowers it onto two receiving pads. | [USD](scenes/wafer-transfer.usda) | [MJCF](scenes/wafer-transfer.xml) |

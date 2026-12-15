@@ -1,0 +1,45 @@
+{
+  "browser": "chromium",
+  "version": "159.0.8154.59",
+  "runs": 14040,
+  "gapToleranceMm": 0.000001,
+  "byMode": {
+    "margin050": {
+      "runs": 2340,
+      "passes": 2254,
+      "nonFoot": 86,
+      "maxGapDifferenceMm": 1.4231877898396306e-9
+    },
+    "margin095": {
+      "runs": 2340,
+      "passes": 2253,
+      "nonFoot": 87,
+      "maxGapDifferenceMm": 2.1933566074494593e-9
+    },
+    "margin099": {
+      "runs": 2340,
+      "passes": 2252,
+      "nonFoot": 88,
+      "maxGapDifferenceMm": 1.2821250372496706e-7
+    },
+    "margin0995": {
+      "runs": 2340,
+      "passes": 2252,
+      "nonFoot": 88,
+      "maxGapDifferenceMm": 1.4568275474857728e-9
+    },
+    "noBodyMargin": {
+      "runs": 2340,
+      "passes": 2254,
+      "nonFoot": 86,
+      "maxGapDifferenceMm": 8.146796126595746e-9
+    },
+    "reference": {
+      "runs": 2340,
+      "passes": 2252,
+      "nonFoot": 88,
+      "maxGapDifferenceMm": 1.4523227065410538e-9
+    }
+  },
+  "discrepancies": []
+}
