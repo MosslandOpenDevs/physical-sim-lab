@@ -4,10 +4,20 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 41 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [All demos](#run-the-3d-demos) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
+**[Explore 41 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
+
+## Research reports
+
+**[01 · Same motion, different outcomes](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=en)**　Two pushes of 240 N start 50 ms apart in the gait cycle. Why does only one G1 fall? Pick a frame in the [report preview](https://mosslandopendevs.github.io/physical-sim-lab/reports/) to open the same moment in the 3D experiment.
+
+[![Report 01 in dark mode, two G1 walkers 862 ms after the onset of a push, with the FR3, Go2 and G1 chapter links below](docs/display/reports-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en&theme=dark)
+
+Try the [780-pose Go2 map](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=en&height=48&roll=31#p8) or [omit one of 48 loads](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=en&omit=45#p11) to see the G1 ranking change. The 13-page report covers simulated trials at [cded23c](https://github.com/MosslandOpenDevs/physical-sim-lab/tree/cded23cb43980ef4cd042c6f6eb9b8ddbfa2a54f). The ZIP includes the data and three notebooks for recomputing six comparisons offline.
+
+[English PDF](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results-en.pdf) · [Offline HTML](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results.html) · [Jupyter + data](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-checks-cded23c.zip) · [SHA-256](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/SHA256SUMS) · [Build and cite](reports/2026-12/README.md)
 
 ## Insertion microscope
 
@@ -275,9 +285,9 @@ python3 scripts/verify_lab_downloads.py
 
 ## Run the 3D demos
 
-[English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Display settings and link options](docs/display.md)
+[English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/) · [Display settings and link options](docs/display.md)
 
-The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 32 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 34 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
 
 | [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 | --- | --- |

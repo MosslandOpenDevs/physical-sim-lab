@@ -1,0 +1,148 @@
+{
+  "csv_rows": 86730,
+  "files": 10,
+  "fr3": [
+    [
+      "Outside tolerance",
+      24.796,
+      146.491,
+      2416
+    ],
+    [
+      "Blocked",
+      0.544,
+      160.099,
+      4000
+    ],
+    [
+      "Seated",
+      25.979,
+      66.99,
+      1866
+    ]
+  ],
+  "freeze": {
+    "Aligned": {
+      "A": 355,
+      "B": 96,
+      "gained": 22,
+      "lost": 281,
+      "n": 1024
+    },
+    "Flow1": {
+      "A": 433,
+      "B": 95,
+      "gained": 25,
+      "lost": 363,
+      "n": 1024
+    },
+    "Flow16": {
+      "A": 547,
+      "B": 101,
+      "gained": 16,
+      "lost": 462,
+      "n": 1024
+    },
+    "Mean": {
+      "A": 514,
+      "B": 82,
+      "gained": 19,
+      "lost": 451,
+      "n": 1024
+    },
+    "Regressor": {
+      "A": 638,
+      "B": 248,
+      "gained": 11,
+      "lost": 401,
+      "n": 1024
+    }
+  },
+  "g1": [
+    {
+      "both": 53699,
+      "n": 124224,
+      "neither": 68805,
+      "onlyA": 885,
+      "onlyB": 835,
+      "per_pose_pp": -0.04024987120041216,
+      "per_terrain_pp": 0.06785850068089255
+    },
+    {
+      "both": 53688,
+      "n": 124224,
+      "neither": 68796,
+      "onlyA": 828,
+      "onlyB": 912,
+      "per_pose_pp": 0.06761978361669242,
+      "per_terrain_pp": -0.10170901073246318
+    },
+    {
+      "both": 52577,
+      "n": 121636,
+      "neither": 67345,
+      "onlyA": 819,
+      "onlyB": 895,
+      "per_pose_pp": 0.062481502186852576,
+      "per_terrain_pp": 0.042915250550617776
+    }
+  ],
+  "g1_checked_summaries": 168,
+  "g1_flips": {
+    "per_pose_pp": [],
+    "per_terrain_pp": [
+      45
+    ]
+  },
+  "go2": {
+    "A_faster": 114,
+    "B_faster": 628,
+    "neither": 28,
+    "onlyA": 6,
+    "onlyB": 0,
+    "tie": 4
+  },
+  "opposing_rank_ms": [
+    560,
+    562,
+    564,
+    566,
+    572,
+    576,
+    578,
+    582,
+    598,
+    600
+  ],
+  "release": "cded23c",
+  "transfer": {
+    "Fusion": {
+      "A": 6,
+      "B": 512,
+      "gained": 507,
+      "lost": 1,
+      "n": 1024
+    },
+    "Joints": {
+      "A": 24,
+      "B": 245,
+      "gained": 234,
+      "lost": 13,
+      "n": 1024
+    },
+    "Wrench": {
+      "A": 58,
+      "B": 592,
+      "gained": 535,
+      "lost": 1,
+      "n": 1024
+    }
+  },
+  "wrist": {
+    "A": 178,
+    "B": 336,
+    "gained": 168,
+    "lost": 10,
+    "n": 1024
+  }
+}

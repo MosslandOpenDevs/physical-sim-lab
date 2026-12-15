@@ -17,7 +17,7 @@
 </head><body>
 <nav>
 <a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
-<div><a href="#scope">Wrist signal</a><a href="#duration">Outage length</a><a href="#grid">Offset map</a><a href="#leaderboard">Results</a><a href="#practice">Try your model</a></div>
+<div><a href="#scope">Wrist signal</a><a href="#duration">Outage length</a><a href="#grid">Offset map</a><a href="#leaderboard">Results</a><a href="#practice">Try your model</a><a href="../../reports/2026-12/#p6" data-reports>Read the report</a></div>
 </nav>
 <main>
 <div class="row mast">
@@ -31,7 +31,7 @@
 <div class="actions">
 <button id="opening">Opening pair</button><button id="next">Next split</button>
 <label><span>Seed</span> <select id="seed"></select></label>
-<a class="inline" href="#grid" id="position"></a>
+<a class="inline" href="#grid" id="position">Offset map</a>
 </div>
 <div class="actions"><a class="jump" href="#scope">Restore a reading ↓</a><a href="#repair">Before and after ↓</a><a href="#practice">Score my predictions ↓</a></div>
 </div>
@@ -56,7 +56,7 @@
 </template>
 <div class="transport">
 <div class="row">
-<div class="actions"><button id="play">Replay</button><select aria-label="Playback speed" id="speed"></select>
+<div class="actions"><button id="play" disabled>Replay</button><select aria-label="Playback speed" id="speed"></select>
 <button id="probe">Probe</button><button id="decision">Predict</button><button id="insert">Reinsert</button></div>
 <div class="actions"><button id="zoom">Zoom to signal</button><select aria-label="Graph" id="metric"></select></div>
 </div>
@@ -178,8 +178,8 @@
 <p id="onlyExtended" hidden>The duration scan covers the two networks trained with outages. Choose a main signal above to see the other models.</p>
 <p>Pick a score to put that method on side B. Both sides use the selected signal and training seed. The linear model uses a single fit.</p>
 <div class="overflow"><table id="scores"><thead></thead><tbody></tbody></table></div>
-<div class="row subhead"><h3>New holds and lost holds</h3><b id="pairedCaption"></b></div>
-<div class="overflow"><table id="contrasts"><thead><tr><th>Training comparison</th><th>Gained</th><th>Lost</th><th>Net change</th><th>Both held</th><th>Neither held</th><th>Replay</th></tr></thead><tbody></tbody></table></div>
+<div class="row subhead"><h3 id="contrast-title">New holds and lost holds</h3><b id="pairedCaption"></b></div>
+<div class="overflow" role="region" aria-labelledby="contrast-title" tabindex="0"><table id="contrasts"><thead><tr><th>Training comparison</th><th>Gained</th><th>Lost</th><th>Net change</th><th>Both held</th><th>Neither held</th><th>Replay</th></tr></thead><tbody></tbody></table></div>
 <p>Counts use identical placements on both sides. A gain means only B held. Training with outages replaces a short stretch of measurements with the last good reading. A 70 or 80 ms gap is longer than any simulated training outage.</p>
 </section>
 

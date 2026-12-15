@@ -141,6 +141,13 @@
   const [language, theme] = tools.children;
   function labels() {
     language.value = root.lang;
+    // A shared report link must carry the reader's choices even without storage.
+    for (const a of document.querySelectorAll("a[data-reports]")) {
+      const url = new URL(a.href);
+      url.searchParams.set("lang", root.lang);
+      url.searchParams.set("theme", root.dataset.theme);
+      a.href = url.href;
+    }
     language.setAttribute("aria-label", translate("Language"));
     theme.title = translate(root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
     theme.setAttribute("aria-label", theme.title);

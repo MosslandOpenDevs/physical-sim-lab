@@ -15,7 +15,7 @@ exports.mobile=small=>({isMobile:name!=="firefox"&&small,hasTouch:small});
 // and fragment variants because some controls appear only in those views.
 exports.hostedRoutes=async base=>{
   const {experiments}=await import("./public/explore/experiments.js");
-  const routes=new Set(["explore/","lab/data/","lab/?study=stress&replicas=1"]);
+  const routes=new Set(["explore/","reports/","reports/2026-12/","lab/data/","lab/?study=stress&replicas=1"]);
   for(const item of experiments)if(item.art){
     const url=new URL(item.url,base+"explore/").href;
     if(!url.startsWith(base))throw Error("Expected a locally hosted experiment");

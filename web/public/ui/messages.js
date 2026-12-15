@@ -1,5 +1,8 @@
 // English source → Korean, Japanese. Keep identifiers and exported data stable.
 window.MossMessages = {
+  "Reports": ["보고서", "レポート"],
+  "Research reports": ["연구 보고서", "研究レポート"],
+  "Read the report": ["보고서 보기", "レポートを読む"],
   "02B / SAMPLING": ["02B / 표본 구성", "02B / 標本の構成"],
   "Does the terrain mix change the leader?": ["지형에 주는 비중에 따라 순위가 달라질까?", "地形の重み付けで順位は変わるか"],
   "Weighting CSV ↓": ["지형별 집계 CSV ↓", "地形別の集計 CSV ↓"],

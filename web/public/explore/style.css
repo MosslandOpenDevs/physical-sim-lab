@@ -254,3 +254,12 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;gap:2
   .links{gap:8px}
   .heading input{font-size:14px}
 }
+footer{flex-wrap:wrap}
+nav .short{display:none}
+@media(max-width:515px){
+  nav a:has(.short)>span:first-child{display:none}
+  nav a .short{display:inline}
+  [data-theme] nav>div{gap:6px}
+  nav>div>a{display:inline-flex;align-items:center;min-height:32px}
+  footer{gap:12px 18px}
+}

@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[41件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[41件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -17,6 +17,16 @@
 [接触とセンサー](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=microscope,probe,transfer,fr3-step,fr3-wrist#catalog) · [歩行と足場](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=g1-foothold,g1-clocks,g1-balance,g1-feedback,g1-low-grip-recovery#catalog) · [物を扱う動作](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=rack-cable-cutaway,cable-retry-compare,parcel-dock,barista-compare#catalog) · [建物と空調](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&list=building-self-shadow,overhang-daylight,hvac-smoke-control,vestibule-door#catalog)
 
 カードのしおりを押すと、選んだ順に**保存済み**に並びます。**保存リストのリンクをコピー**で一覧を共有できます。受け取った人の保存リストには影響しません。[タブレットでの表示](docs/display/explore-ja.webp) · [スマートフォンでの表示](docs/display/phone-ja.webp) · [チャレンジの参加条件](docs/display/explore-challenges-ja.webp)
+
+## 研究レポート
+
+**[01 · 同じ動作、異なる結果](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ja)**　歩行中のG1を240 Nの力で押しました。押すタイミングを50 ms遅らせると、なぜ転ばずに済んだのでしょうか。[プレビュー](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja)で時刻を選ぶと、その瞬間を3Dで確認できます。
+
+[![ダークテーマの研究レポート。押し始めてから862 ms後のG1の姿勢と骨盤の高さ、FR3とGo2の実験へのリンク](docs/display/reports-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja&theme=dark)
+
+[Go2の着地姿勢780通り](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ja&height=48&roll=31#p8)を比較したり、[荷重45番を除く](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ja&omit=45#p11)とG1の順位がどう変わるかを確かめたりできます。全13ページに掲載した結果はシミュレーションで得たものです。実習用ZIPのデータと3言語のJupyterノートブックを使えば、6つの比較結果を再計算できます。
+
+[日本語版PDF](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results-ja.pdf) · [オフライン版HTML](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results.html) · [Jupyter実習とデータ](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-checks-cded23c.zip) · [SHA-256](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/SHA256SUMS) · [作成手順と引用方法](reports/2026-12/README.md)
 
 ## 0.1 mmの差で何が変わるか
 

@@ -1,0 +1,20 @@
+{
+  "edition": "2026-12",
+  "date": "2026-12-15",
+  "tag": "reports-2026-12",
+  "site": "https://mosslandopendevs.github.io/physical-sim-lab/",
+  "repository": "https://github.com/MosslandOpenDevs/physical-sim-lab",
+  "commit": "cded23cb43980ef4cd042c6f6eb9b8ddbfa2a54f",
+  "releaseName": "physical-sim-lab-results",
+  "kit": "physical-sim-lab-checks-cded23c.zip",
+  "archives": {
+    "insertion": "lab/data/fr3-research.zip",
+    "probe": "lab/probe/data/fr3-probe.zip",
+    "transfer": "lab/transfer/data/fr3-transfer.zip",
+    "step": "lab/step/data/fr3-step.zip",
+    "wrist": "lab/wrist/data/fr3-wrist.zip",
+    "balance": "robots/balance/g1-balance.zip",
+    "foothold": "robots/foothold/data/g1-foothold.zip",
+    "clocks": "robots/foothold/clocks/data/g1-clocks.zip"
+  }
+}

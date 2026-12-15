@@ -1,0 +1,65 @@
+{
+  "repository": "https://github.com/MosslandOpenDevs/physical-sim-lab",
+  "commit": "cded23cb43980ef4cd042c6f6eb9b8ddbfa2a54f",
+  "files": {
+    "study.csv": {
+      "path": "web/public/lab/study.csv",
+      "sha256": "bc80c4f9610fc1d85135692d399957fbbcdc4123cbba92cb795bcb1ac521bfd5",
+      "bytes": 49910,
+      "rows": 606
+    },
+    "tail.csv": {
+      "path": "web/public/lab/wrist/data/tail.csv",
+      "sha256": "85dfb6d3c287dcc93ef144cb2b1d7ccf354ab92a62152621c1a8547dc21bcbdb",
+      "bytes": 3084675,
+      "rows": 12288
+    },
+    "23.csv": {
+      "path": "web/public/lab/wrist/data/restore/23.csv",
+      "sha256": "891032f4ae0a56cb1cc9efe74ee9ed3724f2c29e48c665a4f1614b43e01a83f9",
+      "bytes": 1561317,
+      "rows": 6144
+    },
+    "clean.csv": {
+      "path": "web/public/lab/step/data/clean.csv",
+      "sha256": "6d8abca9a76f5942f501c527eaa6baf91b4631c1e6c60c20deb1c947ba0ea9ee",
+      "bytes": 4264542,
+      "rows": 17408
+    },
+    "frozen.csv": {
+      "path": "web/public/lab/step/data/frozen.csv",
+      "sha256": "a5e17bdb0503c144c0f679ab082afcfb7a58f434e79325e77af359f1df7bbb87",
+      "bytes": 3788131,
+      "rows": 15360
+    },
+    "dt-250us.csv": {
+      "path": "web/public/lab/transfer/data/dt-250us.csv",
+      "sha256": "d24f57d90371035c13c59acf8d3b050ad1d301c3c85174750a80312e713708da",
+      "bytes": 1800237,
+      "rows": 8192
+    },
+    "recovery.csv": {
+      "path": "web/public/robots/landing/recovery.csv",
+      "sha256": "25ef0e1bbb3a3f1390a229f771de43ca73551771e0310af59de73bd43eb493e9",
+      "bytes": 51486,
+      "rows": 1560
+    },
+    "horizons.csv": {
+      "path": "web/public/robots/foothold/clocks/data/horizons.csv",
+      "sha256": "06e771bc2b9add2a74551c9c6e4623613a632fe3e5f7ce304d9109fe46f1e2bc",
+      "bytes": 347740,
+      "rows": 7056
+    },
+    "placements.csv": {
+      "path": "web/public/robots/foothold/clocks/data/placements.csv",
+      "sha256": "0d1212dbec2a76a468e1b8856d027fc2f44af77b0115680c117c2eac4ab45cc0",
+      "bytes": 1678192,
+      "rows": 18116
+    },
+    "windows.bin.gz": {
+      "path": "web/public/robots/foothold/clocks/data/windows.bin.gz",
+      "sha256": "ab1f8bf2357f8b9216b4cc5649c4a4d42367aa1efdae9bbe8bd34421f24cafc2",
+      "bytes": 841248
+    }
+  }
+}

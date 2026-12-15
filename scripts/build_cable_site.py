@@ -2,6 +2,7 @@ import argparse
 import csv
 import json
 import shutil
+import subprocess
 from pathlib import Path
 
 if __package__:
@@ -87,6 +88,7 @@ def main():
     build_wrist_bundle(output)
     build_foothold_bundle(output)
     build_clocks_bundle(output)
+    subprocess.run(["node", str(ROOT / "reports/2026-12/build.mjs"), str(output)], check=True)
 
     vendor = output / "vendor"
     vendor.mkdir(exist_ok=True)
