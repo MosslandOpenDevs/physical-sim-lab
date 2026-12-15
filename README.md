@@ -12,7 +12,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 44 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [45-minute lab](https://mosslandopendevs.github.io/physical-sim-lab/classroom/) · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
+**[Explore 44 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [45-minute lab](https://mosslandopendevs.github.io/physical-sim-lab/classroom/) · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Report 02](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en#p9) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -55,9 +55,19 @@ Start recording every 2 ms at [0 µs](https://mosslandopendevs.github.io/physica
 
 ## Research reports
 
-**[01 · Same motion, different outcomes](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=en)**　Two pushes of 240 N start 50 ms apart in the gait cycle. Why does only one G1 fall? Pick a frame in the [report preview](https://mosslandopendevs.github.io/physical-sim-lab/reports/) to open the same moment in the 3D experiment.
+**[02 · Between samples](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en)**　At 3.99800 s the FR3 plug exerts 147.527 N on the socket walls. One simulation step later the load is 264.448 N. [Step through the contact in 3D](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling), then [move the first reading by 250 µs](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&every=2000&phase=250#p9). How often does the recording clock change the peak by more than 1 N?
 
-[![Report 01 in dark mode, two G1 walkers 862 ms after the onset of a push, with the FR3, Go2 and G1 chapter links below](docs/display/reports-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en&theme=dark)
+[![Report 02 in dark mode. Select one of three moments on the FR3 load trace, revisit a Go2 landing or rewind the G1 fall.](docs/display/between-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/?issue=2&lang=en&theme=dark)
+
+[Compare 648 trajectories](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&metric=spread&rank=1#p10) · [Move the Go2 deadline](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&deadline=686#p3) · [Replay G1’s last 182 ms](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&slip=4#p5) · [Find 15 reversals on the FR3 map](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&cell=138#p7) · [Check overlapping data](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&key=2&pair=4609#p11)
+
+[Try 10 exercises](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/checks/?lang=en) in the browser. The verification kit includes 19 simulation inputs and three executed notebooks. Recalculate the tables offline with the Python standard library.
+
+[English PDF](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/physical-sim-lab-between-samples-en.pdf) · [Offline HTML](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/physical-sim-lab-between-samples.html) · [Jupyter + data](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/between-samples-checks-f501394.zip) · [SHA-256](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/SHA256SUMS) · [Methods and citation](reports/2026-12-02/README.md)
+
+**[01 · Same motion, different outcomes](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=en)**　Two pushes of 240 N start 50 ms apart in the gait cycle. Why does only one G1 fall? Pick a frame in the [report preview](https://mosslandopendevs.github.io/physical-sim-lab/reports/?issue=1&lang=en) to open the same moment in the 3D experiment.
+
+[![Report 01 in dark mode, two G1 walkers 862 ms after the onset of a push, with the FR3, Go2 and G1 chapter links below](docs/display/reports-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/?issue=1&lang=en&theme=dark)
 
 Try the [780-pose Go2 map](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=en&height=48&roll=31#p8) or [omit one of 48 loads](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=en&omit=45#p11) to see the G1 ranking change. The 13-page report covers simulated trials at [cded23c](https://github.com/MosslandOpenDevs/physical-sim-lab/tree/cded23cb43980ef4cd042c6f6eb9b8ddbfa2a54f). The ZIP includes the data and three notebooks for recomputing six comparisons offline.
 
@@ -364,11 +374,12 @@ python3 scripts/verify_lab_downloads.py
 
 ## Run the 3D demos
 
+**[Step through the FR3 contact at 3.99825 s](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#replay)** · [Compare the peaks of 648 motions](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?every=2000&metric=spread&rank=1#p10) · [Recalculate the measurement](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/checks/#e7)
 **[Run a 45-minute Go2 class](https://mosslandopendevs.github.io/physical-sim-lab/classroom/)** · [Load the 780-pose comparison](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?stage=2&rollDeg=31&ms=1742#grid) · [See how the ranking changes](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?stage=3&criterion=byTime#scores)
 
 [English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/) · [Display settings and link options](docs/display.md)
 
-The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 38 interactive pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 40 interactive pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
 
 | [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 | --- | --- |

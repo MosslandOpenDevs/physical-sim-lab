@@ -8,7 +8,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[44件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [45分実習](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[44件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [45分実習](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [第2号](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja#p9) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -76,9 +76,19 @@
 
 ## 研究レポート
 
-**[01 · 同じ動作、異なる結果](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ja)**　歩行中のG1を240 Nの力で押しました。押すタイミングを50 ms遅らせると、なぜ転ばずに済んだのでしょうか。[プレビュー](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja)で時刻を選ぶと、その瞬間を3Dで確認できます。
+**[02 · 測定の合間に何が起きたか](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja)**　FR3がプラグを挿し込むとき、ソケットの壁面にかかる荷重は3.99800秒の時点で147.527 Nでした。わずか0.25 ms後には264.448 Nに達しています。[接触の瞬間を3Dでコマ送りにし](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling)、[記録の開始を250 µs遅らせてみましょう。](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&every=2000&phase=250#p9)同じ動きでも、記録するタイミングだけで最大荷重に1 Nを超える差が出るのは何件でしょうか。
 
-[![ダークテーマの研究レポート。押し始めてから862 ms後のG1の姿勢と骨盤の高さ、FR3とGo2の実験へのリンク](docs/display/reports-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja&theme=dark)
+[![ダークテーマの研究レポート第2号。FR3の荷重波形と3つの記録時刻、Go2の着地、G1の転倒、プラグのずれの向きを比べる実験](docs/display/between-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/?issue=2&lang=ja&theme=dark)
+
+[648本の軌道を比較](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&metric=spread&rank=1#p10) · [Go2の制限時間を変更](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&deadline=686#p3) · [G1が転倒する直前の182 ms](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&slip=4#p5) · [FR3の判定が入れ替わった15件](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&cell=138#p7) · [データの重複を確認](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&key=2&pair=4609#p11)
+
+ブラウザーで[10問の実習](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/checks/?lang=ja)に取り組めます。検証用のZIPには、シミュレーションの元データ19ファイルと3言語の実行済みノートブックが入っています。オフラインでもPythonの標準ライブラリだけで表の数値を再計算できます。
+
+[日本語版PDF](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/physical-sim-lab-between-samples-ja.pdf) · [オフライン版HTML](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/physical-sim-lab-between-samples.html) · [Jupyter実習とデータ](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/between-samples-checks-f501394.zip) · [SHA-256](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/SHA256SUMS) · [実験方法と引用情報](reports/2026-12-02/README.md)
+
+**[01 · 同じ動作、異なる結果](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ja)**　歩行中のG1を240 Nの力で押しました。押すタイミングを50 ms遅らせると、なぜ転ばずに済んだのでしょうか。[プレビュー](https://mosslandopendevs.github.io/physical-sim-lab/reports/?issue=1&lang=ja)で時刻を選ぶと、その瞬間を3Dで確認できます。
+
+[![ダークテーマの研究レポート。押し始めてから862 ms後のG1の姿勢と骨盤の高さ、FR3とGo2の実験へのリンク](docs/display/reports-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/?issue=1&lang=ja&theme=dark)
 
 [Go2の着地姿勢780通り](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ja&height=48&roll=31#p8)を比較したり、[荷重45番を除く](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ja&omit=45#p11)とG1の順位がどう変わるかを確かめたりできます。全13ページに掲載した結果はシミュレーションで得たものです。実習用ZIPのデータと3言語のJupyterノートブックを使えば、6つの比較結果を再計算できます。
 

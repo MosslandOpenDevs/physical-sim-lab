@@ -121,3 +121,42 @@ small{color:var(--shaded);font-size:13px;font-weight:650}
   #files>div>div{grid-column:1/-1}
   .intro p{font-size:15px}
 }
+
+/* A dated issue switch keeps the original publication addressable. */
+.shelf,.bonus{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.shelf{padding-top:24px}
+.shelf a{display:flex;align-items:baseline;gap:9px;color:var(--muted);font-size:14px;padding:6px 0;border-bottom:2px solid transparent}
+.shelf b{font:650 13px ui-monospace,monospace;flex:none}
+.shelf a[aria-current=page]{color:var(--shaded);border-color:currentColor;font-weight:660}
+.bonus{margin-top:19px;justify-content:space-between;font-size:15px}
+.bonus #also{color:var(--muted)}
+[data-issue="02"] .screen img{aspect-ratio:2.3;object-fit:cover;object-position:50% 42%}
+[data-issue="02"] .screen #later{left:auto;right:2.8%}
+[data-issue="02"] #frames{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+[data-issue="02"] #frames button{line-height:1.3;padding:5px;word-break:normal;text-wrap:balance}
+[data-issue="02"] #picks img{object-position:50% 49%}
+[data-issue="02"] .lead{padding-top:clamp(29px,3vw,46px);padding-bottom:clamp(30px,3.2vw,55px)}
+[data-issue="02"] h1:lang(en){max-width:8em;letter-spacing:-.044em}
+#signal{margin-top:2px}
+#signal svg{display:block;width:100%;height:auto;max-height:100px}
+@media(max-width:790px){
+  .shelf{gap:8px 16px;padding-top:14px}
+  .shelf a{font-size:13px;line-height:1.35;gap:6px}
+  .bonus{font-size:14px;gap:14px}
+  [data-issue="02"] h1:lang(en){max-width:100%}
+}
+@media(max-width:540px){
+  .shelf{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:14px}
+  .shelf a{font-size:12px}
+  [data-issue="02"] .lead{padding-top:19px;gap:18px}
+  [data-issue="02"] .screen img{aspect-ratio:2.07}
+  [data-issue="02"] .intro h1{margin:5px 0 11px}
+  [data-issue="02"] #frames button{font-size:12.5px}
+  [data-issue="02"] .actions{margin:14px 0 3px}
+  [data-issue="02"] #results strong{font-size:15px}
+  #signal svg{min-height:42px}
+}
+@media(max-width:356px){
+  [data-issue="02"] #results strong{font-size:13px}
+  [data-issue="02"] #frames button{font-size:11.5px}
+}

@@ -37,6 +37,10 @@ async function hub(browser) {
   await p.waitForSelector("#frames button");
   assert.equal(await p.getAttribute("html","lang"),"ja");
   assert.equal(await p.getAttribute("html","data-theme"),"light");
+  assert.equal(await p.getAttribute("html","data-issue"),"02");
+  await p.click("#firstIssue");
+  await p.waitForSelector("#frames button");
+  assert.equal(await p.getAttribute("html","data-issue"),"01");
   await p.click("#all");
   await p.waitForSelector("#chapters a");
   assert.equal(await p.locator("#chapters a").count(),13);

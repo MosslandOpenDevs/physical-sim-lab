@@ -10,7 +10,7 @@
 
 > **Lifecycle: Lab** — 실험적이며 best-effort로 운영되어 변경되거나 중단될 수 있습니다. [Mossland 생태계 레지스트리](https://links.moss.land/ecosystem-registry.json)의 `physical-sim-lab` 항목은 2026-09-02 비준된 [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1)을 따릅니다.
 
-[실험 44개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [45분 실습](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 44개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [45분 실습](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [보고서 2호](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko#p9) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -78,9 +78,19 @@
 
 ## 연구 보고서
 
-**[01 · 같은 동작, 다른 결말](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ko)**　걸어가는 G1을 240 N의 힘으로 밀었습니다. 50 ms 늦게 밀었을 때만 넘어지지 않은 이유는 무엇일까요? [보고서 미리보기](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko)에서 한 장면을 골라 같은 시점의 3D 실험을 여세요.
+**[02 · 측정 사이에 놓친 것들](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko)**　FR3가 플러그를 끼울 때 소켓 벽면에 걸린 하중은 3.99800초에 147.527 N이었습니다. 불과 0.25 ms 뒤에는 264.448 N이 됐습니다. [3D로 한 단계씩 재생하고](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling) [기록 시작 시각을 250 µs 늦춰 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&every=2000&phase=250#p9) 같은 동작인데도 기록한 최대 하중이 1 N 넘게 달라지는 경우는 얼마나 될까요?
 
-[![밝은 테마의 연구 보고서. 밀기 시작한 지 862 ms 뒤 두 G1의 자세와 골반 높이, FR3와 Go2 실험으로 가는 링크](docs/display/reports-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko&theme=light)
+[![밝은 테마의 연구 보고서 2호. FR3 하중 그래프의 세 시점과 Go2 착지, G1 낙상, 플러그 오차 방향 비교 화면](docs/display/between-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/?issue=2&lang=ko&theme=light)
+
+[648개 동작 비교](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&metric=spread&rank=1#p10) · [Go2 안정화 제한 시간 바꾸기](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&deadline=686#p3) · [G1이 넘어지기 전 182 ms](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&slip=4#p5) · [FR3 안착 판정이 바뀐 15건](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&cell=138#p7) · [두 데이터셋에서 겹치는 조건 찾기](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&key=2&pair=4609#p11)
+
+브라우저에서 [실습 10개](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/checks/?lang=ko)를 따라 해 보세요. 검산 자료에는 시뮬레이션 원본 파일 19개와 세 언어로 실행해 둔 노트북이 들어 있습니다. 인터넷 연결 없이 파이썬 표준 라이브러리만으로도 표의 값을 다시 계산할 수 있습니다.
+
+[한국어 PDF](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/physical-sim-lab-between-samples-ko.pdf) · [오프라인 HTML](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/physical-sim-lab-between-samples.html) · [주피터 실습과 데이터](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/between-samples-checks-f501394.zip) · [SHA-256](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/SHA256SUMS) · [실험 방법과 인용 정보](reports/2026-12-02/README.md)
+
+**[01 · 같은 동작, 다른 결말](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ko)**　걸어가는 G1을 240 N의 힘으로 밀었습니다. 50 ms 늦게 밀었을 때만 넘어지지 않은 이유는 무엇일까요? [보고서 미리보기](https://mosslandopendevs.github.io/physical-sim-lab/reports/?issue=1&lang=ko)에서 한 장면을 골라 같은 시점의 3D 실험을 여세요.
+
+[![밝은 테마의 연구 보고서. 밀기 시작한 지 862 ms 뒤 두 G1의 자세와 골반 높이, FR3와 Go2 실험으로 가는 링크](docs/display/reports-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/?issue=1&lang=ko&theme=light)
 
 [Go2의 780개 착지 자세](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ko&height=48&roll=31#p8)를 비교해 보세요. G1 실험에서는 [하중 45번을 제외했을 때](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ko&omit=45#p11) 지형별 순위가 뒤바뀌는 이유를 살펴볼 수 있습니다. 13쪽에 담긴 결과는 모두 시뮬레이션에서 얻었습니다. 실습 ZIP에 포함된 데이터와 세 언어의 주피터 노트북으로 여섯 가지 비교 결과를 다시 계산할 수 있습니다.
 

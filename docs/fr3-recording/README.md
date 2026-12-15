@@ -6,6 +6,8 @@ The FR3 plug catches on the lip of a square socket. At **3.99800 s** the summed 
 
 [![Two FR3 plug poses at 3.99825 s with normal loads of 155.496 and 264.448 N](contact-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#replay)
 
+[Shift the clock in Report 02](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?every=2000&phase=250#p9) · [Reopen both peaks for any of the 648 commands](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?rank=1#p10) · [Run the Python comparison](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/checks/#e8)
+
 ### Inspect one change
 
 1. Use the **−** button under the two cutaways, then **+**. Watch the live force on side B. Both poses come from the same run. The **167.5 N** under B is the largest reading on the separate 2 ms control trace. The gap and force in the 3D view refresh at each physics step.

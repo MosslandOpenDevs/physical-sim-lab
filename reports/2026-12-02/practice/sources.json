@@ -1,0 +1,139 @@
+{
+  "study": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+  "report": "reports-2026-12-02",
+  "inputs": [
+    {
+      "name": "go2-A.csv",
+      "path": "web/public/robots/landing-grid/data/reference.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 46052,
+      "sha256": "7ad1f7a1c11d0e260c485885a79ffdf6a1a77f1db37674ac0f48f3ec2b7005e4"
+    },
+    {
+      "name": "go2-B.csv",
+      "path": "web/public/robots/landing-grid/data/damped.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 46256,
+      "sha256": "5b278c5a1539e0a2cf6cee1b0cd45f2c4a30553310a5a48d002fe3f180682023"
+    },
+    {
+      "name": "go2-C.csv",
+      "path": "web/public/robots/landing-grid/data/example.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 45934,
+      "sha256": "61b5d23148339d3c47acc8c5c9fbe2be2b3502238366f9db89726cecf30118ba"
+    },
+    {
+      "name": "grid.json",
+      "path": "web/public/robots/landing-grid/study/frozen.json",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 3355,
+      "sha256": "9522115930acf3378c122b8798bfbaac58f65deb8013783a7e38f5dde97196b6"
+    },
+    {
+      "name": "native.csv",
+      "path": "web/public/robots/landing-grid/margins/native.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 439493,
+      "sha256": "a0e55c22221f047f0496e4bc4b0ae96d690081edad5bb18453846b32655f432a"
+    },
+    {
+      "name": "shapes.json",
+      "path": "web/public/lab/shapes/protocol.json",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 2060,
+      "sha256": "153e075c12df388c145f719f743e969625c3d1953051cd95b31d28cef81b4bfe"
+    },
+    {
+      "name": "teachers.csv",
+      "path": "web/public/lab/shapes/teachers/demonstrations.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 1393978,
+      "sha256": "fa4c3d944f64a4f8bbbcf08bbcf8e0e41e49a23d01fc2d06451430fff7f10366"
+    },
+    {
+      "name": "fits.json",
+      "path": "web/public/lab/shapes/fits/fits.json",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 30527,
+      "sha256": "fc44ba86b68e921ebea416924e112512c676c28ecae03604c3e15f2ead7079b1"
+    },
+    {
+      "name": "runs.csv",
+      "path": "web/public/lab/shapes/data/runs.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 1720084,
+      "sha256": "556844d9933fa90bdf0a763d0bd18645fb12f1221703955c044edb9410315b74"
+    },
+    {
+      "name": "references.csv",
+      "path": "web/public/lab/shapes/data/references.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 103436,
+      "sha256": "e68d95fe031a04036b6f9d6c9d8e504d2bde6dbe3d23e984ec93a98a23a3d4d4"
+    },
+    {
+      "name": "sampling.csv",
+      "path": "web/public/lab/shapes/data/sampling.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 1162280,
+      "sha256": "456150ee9830fc8b2b2d7216dfd74403ea282765c35dfc043a9a2e8d15d8c0d4"
+    },
+    {
+      "name": "probe.csv",
+      "path": "web/public/lab/probe/data/fixtures.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 279824,
+      "sha256": "74b473a75f3e5cf7fc2c3b759014fda7a7fbcc36bf17df526a1af94ee71321af"
+    },
+    {
+      "name": "transfer.csv",
+      "path": "web/public/lab/transfer/data/fixtures.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 275093,
+      "sha256": "0bdae8b0ce1538d0da7a5512e187e5d414c7202837ddb3d5b2995b73d1a1e99b"
+    },
+    {
+      "name": "left.csv",
+      "path": "reports/2026-12-02/evidence/left.csv",
+      "revision": "reports-2026-12-02",
+      "bytes": 123858,
+      "sha256": "55446c1fb53a7ff1b4db4b5cfde857bbfb1dd45239e1030f32539a6ce81bce73"
+    },
+    {
+      "name": "right.csv",
+      "path": "reports/2026-12-02/evidence/right.csv",
+      "revision": "reports-2026-12-02",
+      "bytes": 123838,
+      "sha256": "c477b2881e76f645bb98c702a2c18b4e2d7933cf4b96d2c91da727c02bea21d3"
+    },
+    {
+      "name": "courses.json",
+      "path": "reports/2026-12-02/evidence/courses.json",
+      "revision": "reports-2026-12-02",
+      "bytes": 3635,
+      "sha256": "4e18da20100b00a98c2f15b0f064d177ce69161fe3670853d2bb9eebbc79b3f0"
+    },
+    {
+      "name": "courses.csv",
+      "path": "reports/2026-12-02/evidence/courses.csv",
+      "revision": "reports-2026-12-02",
+      "bytes": 1909034,
+      "sha256": "19bb38a01625a3295a4bbc249dd54a312a3ddc5f54e23142a3a661d8cbd51070"
+    },
+    {
+      "name": "phases.csv",
+      "path": "docs/fr3-recording/evidence/phases.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 461712,
+      "sha256": "24491cfa8fe03890b61cbe468412013e913a7d85472cabea51550d51a257a31f"
+    },
+    {
+      "name": "force.csv",
+      "path": "docs/fr3-recording/evidence/force.csv",
+      "revision": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+      "bytes": 282799,
+      "sha256": "631eccb7692176eeb7e03efb2fee0811d90560861487593f9313710332343bab"
+    }
+  ]
+}

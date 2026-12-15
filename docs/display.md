@@ -10,7 +10,7 @@ Open the [experiment catalog](https://mosslandopendevs.github.io/physical-sim-la
 
 Add `lang=en`, `lang=ko` or `lang=ja` and optionally `theme=dark` or `theme=light` to a page URL. Explicit settings replace the stored preferences. A link without these parameters uses the visitor's own choices. The microscope retains explicit display parameters in **Copy view link**. A [Japanese seed comparison](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1&lang=ja&theme=light) and the [same study in Korean](https://mosslandopendevs.github.io/physical-sim-lab/lab/?study=stress&replicas=1&lang=ko&theme=dark) use identical data.
 
-The controls cover all 38 interactive pages. A change updates labels, charts and accessible descriptions in place. The camera position, heatmap categories, input values and time axis stay fixed. The G1 balance and feedback studios also adapt their floor and guide colors to the selected theme. Search accepts experiment names and descriptions in all three languages. CSV column names, JSON keys, controller identifiers, SI symbols and code stay consistent across languages. The eight links marked ↗ in the experiment grid open an external viewer with its own interface.
+The controls cover all 40 interactive pages. A change updates labels, charts and accessible descriptions in place. The camera position, heatmap categories, input values and time axis stay fixed. The G1 balance and feedback studios also adapt their floor and guide colors to the selected theme. Search accepts experiment names and descriptions in all three languages. CSV column names, JSON keys, controller identifiers, SI symbols and code stay consistent across languages. The eight links marked ↗ in the experiment grid open an external viewer with its own interface.
 
 ## Teach the landing experiment
 
@@ -26,7 +26,13 @@ The [Go2 grid](https://mosslandopendevs.github.io/physical-sim-lab/robots/landin
 
 ## Read a study and reopen the same trial
 
-The [report index](https://mosslandopendevs.github.io/physical-sim-lab/reports/) pairs four captured G1 poses with measured pelvis heights. Choose a time and open that instant in 3D. The [interactive reader](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/) has a page selector and previous and next buttons. On page 8 pick a height and roll, then use pages 10 and 11 to change the G1 scoring time and omit one load. **Copy link** preserves the page, display settings and these selections. The [downloadable HTML](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results.html) also works offline. Its copied links point to the public report.
+On the [report index](https://mosslandopendevs.github.io/physical-sim-lab/reports/), switch between issues or choose one of three contact frames in **Between samples**. Each frame opens at the displayed simulation step. In the [second report](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?deadline=686&pose=129#p3), pick a landing with the arrow keys and adjust the time limit. On [page 7](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?test=primary&cell=138#p7) the selected cell follows the socket, seed, clearance and error controls. On [page 9](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?every=2000&phase=250#p9), move the first reading. On [page 10](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?metric=miss&rank=1#p10), use the chart or slider to select a trajectory. Both peak times link to 3D. **Copy link** saves the report settings and page. **Reset** restores the published conditions.
+
+[![Choose the recording interval, window and first reading in the FR3 section of Issue 02](display/between-page9-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?every=2000&phase=250&lang=en&theme=dark#p9)
+
+The [code companion](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/checks/#e5) shows the saved Jupyter outputs for ten exercises. The downloaded kit opens locally through `index.html`. Its chapter links reopen `report.html` in the same language and theme. See the [reproduction guide](../reports/2026-12-02/README.md) for browser checks with the downloaded files and fresh Python runs.
+
+The [Issue 01 preview](https://mosslandopendevs.github.io/physical-sim-lab/reports/?issue=1) pairs four captured G1 poses with measured pelvis heights. Choose a time and open that instant in 3D. The [interactive reader](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/) has a page selector and previous and next buttons. On page 8 pick a height and roll, then use pages 10 and 11 to change the G1 scoring time and omit one load. **Copy link** preserves the page, display settings and these selections. The [downloadable HTML](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results.html) also works offline. Its copied links point to the public report.
 
 The [robotics library](study-catalog.md) uses `set`, `file` and `row` to restore an original CSV row. Use `#record` for a source reference. On the [G1 timing example](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=clocks&file=switches.csv&row=1796#record), choose **Recalculate this row**. Each tile opens a common time in both 3D panes. Use arrow keys for the adjacent tile and Home or End for the endpoints. The [fixture comparison](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=probe&join=xy&pair=4609#overlap) restores the matching rule, subset and source position. Selecting either study title opens that source row.
 
@@ -88,6 +94,8 @@ node web/run-contact-sweeps.js _site
 NODE_PATH="$pw/node_modules" node web/check-catalog.cjs http://127.0.0.1:8995/ "$pw/catalog"
 NODE_PATH="$pw/node_modules" node web/check-display.cjs http://127.0.0.1:8995/ "$pw/display"
 NODE_PATH="$pw/node_modules" node web/check-reports.cjs http://127.0.0.1:8995/ "$pw/reports"
+NODE_PATH="$pw/node_modules" node web/check-issue02.cjs http://127.0.0.1:8995/ "$pw/report02"
+NODE_PATH="$pw/node_modules" node web/check-workbook.cjs http://127.0.0.1:8995/ "$pw/workbook"
 NODE_PATH="$pw/node_modules" node web/check-clocks.cjs http://127.0.0.1:8995/ "$pw/clocks"
 NODE_PATH="$pw/node_modules" node web/check-foothold.cjs http://127.0.0.1:8995/ "$pw/foothold"
 NODE_PATH="$pw/node_modules" node web/check-wrist.cjs http://127.0.0.1:8995/ "$pw/wrist"
@@ -103,7 +111,7 @@ NODE_PATH="$pw/node_modules" node web/check-probe.cjs http://127.0.0.1:8995/ "$p
 NODE_PATH="$pw/node_modules" node web/check-transfer.cjs http://127.0.0.1:8995/ "$pw/transfer"
 ```
 
-The check uses desktop Chrome and a 390 CSS pixel touch viewport. It opens 42 routes across 38 pages, changes languages and colors, checks heading scripts and page width, and verifies that select values survive a round trip. It also exercises localized search, Go2 form errors and evaluation, data filters, FR3 playback position and shared settings, the damper cutaway and the vestibule door. It saves three screenshots when given an output folder. These are desktop browser tests with emulated touch input. They do not establish performance on a physical phone.
+The check uses desktop Chrome and a 390 CSS pixel touch viewport. It opens 44 routes across 40 pages, changes languages and colors, checks heading scripts and page width, and verifies that select values survive a round trip. It also exercises localized search, Go2 form errors and evaluation, data filters, FR3 playback position and shared settings, the damper cutaway and the vestibule door. It saves three screenshots when given an output folder. These are desktop browser tests with emulated touch input. They do not establish performance on a physical phone.
 
 The study-specific checks also cover a 768 px tablet viewport. The archive test verifies checksums locally, rejects a modified file without sending it to a server, restores a filtered page and follows a record into its 3D replay. The FR3 contact studies verify the controller inputs, plots, trace exports and degraded operation when a model or graphics context is unavailable. The G1 check compares the live walks with the sweep, checks the linked foot load and path displays, moves through the saved feedback recordings and verifies the exported samples.
 
@@ -119,7 +127,7 @@ The same scripts accept `LAB_BROWSER=webkit`. Install the browser in the tempora
 
 ```bash
 PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" "$pw/node_modules/.bin/playwright" install webkit
-for suite in display reports catalog lab pairs timeline library probe transfer recovery balance step wrist foothold clocks margins; do
+for suite in display reports issue02 workbook catalog lab pairs timeline library probe transfer recovery balance step wrist foothold clocks margins; do
   LAB_BROWSER=webkit PLAYWRIGHT_BROWSERS_PATH="$pw/browsers" NODE_PATH="$pw/node_modules" \
     node "web/check-$suite.cjs" http://127.0.0.1:8995/ "$pw/webkit-$suite" || break
 done
@@ -133,7 +141,7 @@ The [G1 support check](../web/check-foothold.cjs) changes terrain, angle and sen
 
 ### Audit labels, keyboard scrolling and contrast
 
-The [optional accessibility check](../web/check-accessibility.cjs) opens the same 42 routes, the [FR3 physics-step replay](fr3-recording/), the four later stages of the [Go2 classroom](classroom.md) and six library states covering a filtered G1 table, four source rows and the FR3 matching tool. At widths of 320, 390, 768 and 1,440 CSS pixels it checks all six language and theme combinations, for **1,272 page states per browser**. It verifies that the G1 feedback readouts on phones have the same labels and values as the wide table. It also checks horizontal overflow and keyboard access to the FR3 results table on narrow screens. Focus the table and use Left, Right, Home or End without moving the replay cursor. It runs axe-core on the built pages using the WCAG 2.0 and 2.1 A and AA rule tags.
+The [optional accessibility check](../web/check-accessibility.cjs) opens the same 44 routes, three additional report views (Issue 01 preview, adjusted Issue 02 parameters and exercise 5 with results open), the [FR3 physics-step replay](fr3-recording/), the four later stages of the [Go2 classroom](classroom.md) and six library states covering a filtered G1 table, four source rows and the FR3 matching tool. At widths of 320, 390, 768 and 1,440 CSS pixels it checks all six language and theme combinations, for **1,392 page states per browser**. It verifies that the G1 feedback readouts on phones have the same labels and values as the wide table. It also checks horizontal overflow and keyboard access to the FR3 results table on narrow screens. Focus the table and use Left, Right, Home or End without moving the replay cursor. It runs axe-core on the built pages using the WCAG 2.0 and 2.1 A and AA rule tags.
 
 Run the commands below after building the site and generating the leaderboards and contact sweeps above. The test loads axe-core from a temporary local directory. The public pages have no dependency on the audit package.
 

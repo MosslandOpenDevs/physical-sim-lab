@@ -6,6 +6,8 @@
 
 [![Two Go2 robots at 90 ms. The prediction panel shows the two sets of gains before the answer appears.](classroom/predict-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/classroom/)
 
+[Read the 45-minute outline in Report 02](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/#p12) · [Check a prediction against every deadline](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/checks/#e2) · [Download the class kit pinned to this issue](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/go2-workshop.zip)
+
 ### Bring this to class
 
 | Time | Task | Evidence to keep |

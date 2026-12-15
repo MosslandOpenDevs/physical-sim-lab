@@ -6,6 +6,8 @@ Start with the three bars for one question. Open a bar and inspect the original 
 
 [![Three FR3 peak measurements in the browser, with all ten studies in the selector](study-catalog/overview-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=shapes)
 
+[Compare two placements in Report 02](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?pair=4609&key=2#p11) · [Reproduce the three matching rules in Python](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/checks/#e9)
+
 ## What the numbers mean
 
 The ten archives contain **323 files listed in their manifests**. Their 71 CSV tables have 198 distinct column names and **547,951 data rows**. Of those, **424,425** link to a simulation or a representative member of a group. Counts include calibration and training data, repeated settings, different sensor readings of the same motion, engine comparisons and aggregate rows. A confidence interval using the full row count as independent observations would be misleading.

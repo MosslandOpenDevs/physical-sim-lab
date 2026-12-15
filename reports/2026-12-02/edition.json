@@ -1,0 +1,14 @@
+{
+  "issue": 2,
+  "edition": "2026-12-02",
+  "date": "2026-12-15",
+  "tag": "reports-2026-12-02",
+  "site": "https://mosslandopendevs.github.io/physical-sim-lab/",
+  "repository": "https://github.com/MosslandOpenDevs/physical-sim-lab",
+  "commit": "f5013942ddaa99d4bba05d752968d9a30a84f690",
+  "releaseName": "physical-sim-lab-between-samples",
+  "kit": "between-samples-checks-f501394.zip",
+  "course": "go2-workshop.zip",
+  "courseSha256": "b0e47055c7d314eb31de550d6bfd60cb74ad6f2e5c3b656dcdc650113851335c",
+  "pages": 13
+}

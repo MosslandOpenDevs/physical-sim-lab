@@ -98,6 +98,7 @@ def main():
     build_study_catalog(output)
     subprocess.run(["node", str(web / "verify-rows.js"), str(output), "--write"], check=True)
     subprocess.run(["node", str(ROOT / "reports/2026-12/build.mjs"), str(output)], check=True)
+    subprocess.run(["node", str(ROOT / "reports/2026-12-02/build.mjs"), str(output)], check=True)
 
     # Reference-only copy for offline builds. CI replaces it with the independently scored board.
     subprocess.run(["node", str(web / "run-landing-grid.js"), "--local", "--output",

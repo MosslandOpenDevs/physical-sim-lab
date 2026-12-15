@@ -1,0 +1,802 @@
+{
+  "go2": {
+    "A": {
+      "passes": 752,
+      "p90Ms": 680,
+      "by500": 413,
+      "by700": 696
+    },
+    "B": {
+      "passes": 746,
+      "p90Ms": 668,
+      "by500": 450,
+      "by700": 682
+    },
+    "C": {
+      "passes": 754,
+      "p90Ms": 690,
+      "by500": 405,
+      "by700": 696
+    },
+    "paired": {
+      "fasterA": 452,
+      "fasterC": 36,
+      "same": 264,
+      "onlyA": 0,
+      "onlyC": 2,
+      "bothFail": 26
+    },
+    "deadlines": {
+      "n": 1301,
+      "min": -16,
+      "firstMinMs": 686,
+      "max": 4,
+      "firstMaxMs": 672,
+      "aLeads": 189,
+      "cLeads": 473
+    }
+  },
+  "margins": {
+    "runs": 14040,
+    "totals": [
+      [
+        "A",
+        1,
+        752,
+        752
+      ],
+      [
+        "B",
+        1,
+        746,
+        746
+      ],
+      [
+        "C",
+        1,
+        754,
+        754
+      ],
+      [
+        "A",
+        0.995,
+        752,
+        752
+      ],
+      [
+        "B",
+        0.995,
+        746,
+        746
+      ],
+      [
+        "C",
+        0.995,
+        754,
+        754
+      ],
+      [
+        "A",
+        0.99,
+        753,
+        752
+      ],
+      [
+        "B",
+        0.99,
+        746,
+        746
+      ],
+      [
+        "C",
+        0.99,
+        754,
+        754
+      ],
+      [
+        "A",
+        0.95,
+        754,
+        753
+      ],
+      [
+        "B",
+        0.95,
+        746,
+        746
+      ],
+      [
+        "C",
+        0.95,
+        754,
+        754
+      ],
+      [
+        "A",
+        0.5,
+        754,
+        754
+      ],
+      [
+        "B",
+        0.5,
+        746,
+        746
+      ],
+      [
+        "C",
+        0.5,
+        754,
+        754
+      ],
+      [
+        "A",
+        0,
+        754,
+        754
+      ],
+      [
+        "B",
+        0,
+        746,
+        746
+      ],
+      [
+        "C",
+        0,
+        754,
+        754
+      ]
+    ],
+    "changes": [
+      [
+        "A",
+        40,
+        31,
+        0.99,
+        1966,
+        null
+      ],
+      [
+        "A",
+        40,
+        -31,
+        0.95,
+        1968,
+        null
+      ]
+    ],
+    "events": [
+      [
+        -31,
+        0.95,
+        1740,
+        1742,
+        1750,
+        0.98834703,
+        0.94976631
+      ],
+      [
+        31,
+        0.99,
+        1742,
+        1744,
+        1744,
+        0.99267527,
+        0.98497999
+      ]
+    ]
+  },
+  "courses": [
+    [
+      "fixed",
+      "reference",
+      2080,
+      null,
+      3408,
+      null,
+      "Fall"
+    ],
+    [
+      "fixed",
+      "slick",
+      2080,
+      null,
+      3292,
+      null,
+      "Fall"
+    ],
+    [
+      "fixed",
+      "short",
+      2080,
+      null,
+      4360,
+      null,
+      "Fall"
+    ],
+    [
+      "fixed",
+      "fast",
+      1940,
+      4060,
+      null,
+      null,
+      "Clear"
+    ],
+    [
+      "shorter",
+      "reference",
+      2100,
+      4580,
+      null,
+      null,
+      "Clear"
+    ],
+    [
+      "shorter",
+      "slick",
+      2100,
+      4220,
+      4250,
+      30,
+      "Fall"
+    ],
+    [
+      "shorter",
+      "short",
+      2100,
+      3440,
+      null,
+      null,
+      "Clear"
+    ],
+    [
+      "shorter",
+      "fast",
+      1940,
+      4120,
+      4314,
+      194,
+      "Fall"
+    ],
+    [
+      "after",
+      "reference",
+      2100,
+      4320,
+      4502,
+      182,
+      "Fall"
+    ],
+    [
+      "after",
+      "slick",
+      2100,
+      4200,
+      4278,
+      78,
+      "Fall"
+    ],
+    [
+      "after",
+      "short",
+      2100,
+      3440,
+      null,
+      null,
+      "Clear"
+    ],
+    [
+      "after",
+      "fast",
+      1940,
+      3960,
+      null,
+      null,
+      "Clear"
+    ]
+  ],
+  "design": {
+    "teachers": 6144,
+    "models": 36,
+    "perFit": 2048
+  },
+  "primary": {
+    "straight-joints": {
+      "outcomes": {
+        "shallow": 118,
+        "interference": 22,
+        "held": 21,
+        "late": 1
+      },
+      "wall95": 163.679,
+      "wrist95": 159.484
+    },
+    "straight-both": {
+      "outcomes": {
+        "shallow": 106,
+        "held": 36,
+        "interference": 20
+      },
+      "wall95": 167.599,
+      "wrist95": 157.364
+    },
+    "probe-joints": {
+      "outcomes": {
+        "shallow": 94,
+        "interference": 28,
+        "held": 40
+      },
+      "wall95": 170.513,
+      "wrist95": 158.347
+    },
+    "probe-both": {
+      "outcomes": {
+        "shallow": 70,
+        "interference": 51,
+        "held": 41
+      },
+      "wall95": 166.609,
+      "wrist95": 159.838
+    },
+    "references": {
+      "noShift": 8,
+      "knownOffset": 54
+    }
+  },
+  "effects": {
+    "primary-0": {
+      "straight": {
+        "joints": 21,
+        "wrist": 36,
+        "gained": 21,
+        "lost": 6,
+        "both": 15,
+        "neither": 120,
+        "net": 15
+      },
+      "pairs": 162,
+      "probe": {
+        "joints": 40,
+        "wrist": 41,
+        "gained": 8,
+        "lost": 7,
+        "both": 33,
+        "neither": 114,
+        "net": 1
+      },
+      "delta": -14,
+      "points": -8.642
+    },
+    "primary-50": {
+      "straight": {
+        "joints": 21,
+        "wrist": 33,
+        "gained": 19,
+        "lost": 7,
+        "both": 14,
+        "neither": 122,
+        "net": 12
+      },
+      "pairs": 162,
+      "probe": {
+        "joints": 40,
+        "wrist": 49,
+        "gained": 14,
+        "lost": 5,
+        "both": 35,
+        "neither": 108,
+        "net": 9
+      },
+      "delta": -3,
+      "points": -1.8519
+    },
+    "medium-0": {
+      "straight": {
+        "joints": 21,
+        "wrist": 39,
+        "gained": 22,
+        "lost": 4,
+        "both": 17,
+        "neither": 119,
+        "net": 18
+      },
+      "pairs": 162,
+      "probe": {
+        "joints": 42,
+        "wrist": 40,
+        "gained": 5,
+        "lost": 7,
+        "both": 35,
+        "neither": 115,
+        "net": -2
+      },
+      "delta": -20,
+      "points": -12.3457
+    },
+    "medium-50": {
+      "straight": {
+        "joints": 21,
+        "wrist": 37,
+        "gained": 21,
+        "lost": 5,
+        "both": 16,
+        "neither": 120,
+        "net": 16
+      },
+      "pairs": 162,
+      "probe": {
+        "joints": 42,
+        "wrist": 47,
+        "gained": 12,
+        "lost": 7,
+        "both": 35,
+        "neither": 108,
+        "net": 5
+      },
+      "delta": -11,
+      "points": -6.7901
+    },
+    "coarse-0": {
+      "straight": {
+        "joints": 28,
+        "wrist": 31,
+        "gained": 11,
+        "lost": 8,
+        "both": 20,
+        "neither": 123,
+        "net": 3
+      },
+      "pairs": 162,
+      "probe": {
+        "joints": 33,
+        "wrist": 39,
+        "gained": 10,
+        "lost": 4,
+        "both": 29,
+        "neither": 119,
+        "net": 6
+      },
+      "delta": 3,
+      "points": 1.8519
+    },
+    "coarse-50": {
+      "straight": {
+        "joints": 28,
+        "wrist": 36,
+        "gained": 16,
+        "lost": 8,
+        "both": 20,
+        "neither": 118,
+        "net": 8
+      },
+      "pairs": 162,
+      "probe": {
+        "joints": 33,
+        "wrist": 40,
+        "gained": 11,
+        "lost": 4,
+        "both": 29,
+        "neither": 118,
+        "net": 7
+      },
+      "delta": -1,
+      "points": -0.6173
+    },
+    "axial-0": {
+      "straight": {
+        "joints": 56,
+        "wrist": 46,
+        "gained": 6,
+        "lost": 16,
+        "both": 40,
+        "neither": 100,
+        "net": -10
+      },
+      "pairs": 162,
+      "probe": {
+        "joints": 18,
+        "wrist": 24,
+        "gained": 14,
+        "lost": 8,
+        "both": 10,
+        "neither": 130,
+        "net": 6
+      },
+      "delta": 16,
+      "points": 9.8765
+    },
+    "axial-50": {
+      "straight": {
+        "joints": 56,
+        "wrist": 48,
+        "gained": 7,
+        "lost": 15,
+        "both": 41,
+        "neither": 99,
+        "net": -8
+      },
+      "pairs": 162,
+      "probe": {
+        "joints": 18,
+        "wrist": 24,
+        "gained": 14,
+        "lost": 8,
+        "both": 10,
+        "neither": 130,
+        "net": 6
+      },
+      "delta": 14,
+      "points": 8.642
+    }
+  },
+  "shapes": {
+    "square": {
+      "straight": {
+        "joints": 4,
+        "wrist": 11,
+        "gained": 10,
+        "lost": 3,
+        "both": 1,
+        "neither": 40,
+        "net": 7
+      },
+      "pairs": 54,
+      "probe": {
+        "joints": 12,
+        "wrist": 12,
+        "gained": 0,
+        "lost": 0,
+        "both": 12,
+        "neither": 42,
+        "net": 0
+      },
+      "delta": -7,
+      "points": -12.963
+    },
+    "diamond": {
+      "straight": {
+        "joints": 10,
+        "wrist": 10,
+        "gained": 3,
+        "lost": 3,
+        "both": 7,
+        "neither": 41,
+        "net": 0
+      },
+      "pairs": 54,
+      "probe": {
+        "joints": 11,
+        "wrist": 13,
+        "gained": 5,
+        "lost": 3,
+        "both": 8,
+        "neither": 38,
+        "net": 2
+      },
+      "delta": 2,
+      "points": 3.7037
+    },
+    "skew": {
+      "straight": {
+        "joints": 7,
+        "wrist": 15,
+        "gained": 8,
+        "lost": 0,
+        "both": 7,
+        "neither": 39,
+        "net": 8
+      },
+      "pairs": 54,
+      "probe": {
+        "joints": 17,
+        "wrist": 16,
+        "gained": 3,
+        "lost": 4,
+        "both": 13,
+        "neither": 34,
+        "net": -1
+      },
+      "delta": -9,
+      "points": -16.6667
+    }
+  },
+  "seeds": {
+    "1731": {
+      "straight": {
+        "joints": 6,
+        "wrist": 11,
+        "gained": 7,
+        "lost": 2,
+        "both": 4,
+        "neither": 41,
+        "net": 5
+      },
+      "pairs": 54,
+      "probe": {
+        "joints": 13,
+        "wrist": 12,
+        "gained": 1,
+        "lost": 2,
+        "both": 11,
+        "neither": 40,
+        "net": -1
+      },
+      "delta": -6,
+      "points": -11.1111
+    },
+    "17": {
+      "straight": {
+        "joints": 9,
+        "wrist": 16,
+        "gained": 8,
+        "lost": 1,
+        "both": 8,
+        "neither": 37,
+        "net": 7
+      },
+      "pairs": 54,
+      "probe": {
+        "joints": 13,
+        "wrist": 15,
+        "gained": 4,
+        "lost": 2,
+        "both": 11,
+        "neither": 37,
+        "net": 2
+      },
+      "delta": -5,
+      "points": -9.2593
+    },
+    "37": {
+      "straight": {
+        "joints": 6,
+        "wrist": 9,
+        "gained": 6,
+        "lost": 3,
+        "both": 3,
+        "neither": 42,
+        "net": 3
+      },
+      "pairs": 54,
+      "probe": {
+        "joints": 14,
+        "wrist": 14,
+        "gained": 3,
+        "lost": 3,
+        "both": 11,
+        "neither": 37,
+        "net": 0
+      },
+      "delta": -3,
+      "points": -5.5556
+    }
+  },
+  "clocks": {
+    "2000": {
+      "n": 648,
+      "over1": 81,
+      "over10": 9,
+      "alignedOver1": 27,
+      "alignedOver10": 5,
+      "p95": 3.336376,
+      "alignedP95": 0.605911,
+      "alignedMax": 96.997571,
+      "max": 96.997571,
+      "id": "primary-square-400--3200-0-17-straight-both",
+      "example": 96.997571
+    },
+    "2000-trim": {
+      "n": 648,
+      "over1": 80,
+      "over10": 8,
+      "alignedOver1": 26,
+      "alignedOver10": 4,
+      "p95": 3.126867,
+      "alignedP95": 0.59656,
+      "alignedMax": 46.651523,
+      "max": 80.96674,
+      "id": "primary-skew-400-+0000-0-37-straight-joints",
+      "example": 0.377969
+    },
+    "1000": {
+      "n": 648,
+      "over1": 46,
+      "over10": 3,
+      "alignedOver1": 15,
+      "alignedOver10": 2,
+      "p95": 1.570941,
+      "alignedP95": 0.298496,
+      "alignedMax": 46.651523,
+      "max": 47.824117,
+      "id": "primary-square-400--1600-0-17-straight-both",
+      "example": 6.896378
+    },
+    "1000-trim": {
+      "n": 648,
+      "over1": 45,
+      "over10": 3,
+      "alignedOver1": 14,
+      "alignedOver10": 2,
+      "p95": 1.570851,
+      "alignedP95": 0.298496,
+      "alignedMax": 46.651523,
+      "max": 47.824117,
+      "id": "primary-square-400--1600-0-17-straight-both",
+      "example": 0.206869
+    },
+    "500": {
+      "n": 648,
+      "over1": 20,
+      "over10": 2,
+      "alignedOver1": 8,
+      "alignedOver10": 1,
+      "p95": 0.507165,
+      "alignedP95": 0.102856,
+      "alignedMax": 20.550441,
+      "max": 47.147313,
+      "id": "primary-square-400--1600-0-17-straight-both",
+      "example": 2.927102
+    },
+    "500-trim": {
+      "n": 648,
+      "over1": 19,
+      "over10": 2,
+      "alignedOver1": 7,
+      "alignedOver10": 1,
+      "p95": 0.507165,
+      "alignedP95": 0.102856,
+      "alignedMax": 20.550441,
+      "max": 47.147313,
+      "id": "primary-square-400--1600-0-17-straight-both",
+      "example": 0.076323
+    },
+    "250": {
+      "n": 648,
+      "over1": 0,
+      "over10": 0,
+      "alignedOver1": 0,
+      "alignedOver10": 0,
+      "p95": 0.0,
+      "alignedP95": 0.0,
+      "alignedMax": 0.0,
+      "max": 0.0,
+      "id": null,
+      "example": 0.0
+    },
+    "250-trim": {
+      "n": 648,
+      "over1": 0,
+      "over10": 0,
+      "alignedOver1": 0,
+      "alignedOver10": 0,
+      "p95": 0.0,
+      "alignedP95": 0.0,
+      "alignedMax": 0.0,
+      "max": 0.0,
+      "id": null,
+      "example": 0.0
+    }
+  },
+  "joins": {
+    "2": {
+      "matches": 5156,
+      "different": 236,
+      "crossSplit": 17,
+      "bothWindows": 5049
+    },
+    "3": {
+      "matches": 5086,
+      "different": 166,
+      "crossSplit": 0,
+      "bothWindows": 4981
+    },
+    "4": {
+      "matches": 4920,
+      "different": 0,
+      "crossSplit": 0,
+      "bothWindows": 4821
+    }
+  }
+}
