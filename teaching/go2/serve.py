@@ -1,9 +1,13 @@
 """Run the Go2 lesson on loopback. Only verified in-memory public assets are served."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 from urllib.parse import urlsplit
 
-from check import checked_files, study
+if __package__:
+    from .check import checked_files, study
+else:
+    from check import checked_files, study
 
 TYPES = {
     "html": "text/html; charset=utf-8", "css": "text/css; charset=utf-8",
@@ -14,6 +18,17 @@ TYPES = {
 }
 
 
+class WorkshopServer(ThreadingHTTPServer):
+    # A browser requests many modules, models and tables at once.
+    request_queue_size = 128
+
+    def server_bind(self):
+        # HTTPServer asks the resolver for a hostname here. The offline
+        # workshop uses its numeric loopback address, including for port 0.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8740)
@@ -22,10 +37,6 @@ def main():
     study(files)
     allowed = {k: v for k, v in files.items() if k.startswith(
         ("classroom/", "vendor/", "explore/", "robots/", "ui/")) or k in ("LICENSE", "NOTICE.md")}
-
-    # The browser imports the scene, workers and tables in parallel.
-    class Server(ThreadingHTTPServer):
-        request_queue_size = 128
 
     class Page(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -58,7 +69,7 @@ def main():
         def log_message(self, *args):
             pass
 
-    with Server(("127.0.0.1", args.port), Page) as server:
+    with WorkshopServer(("127.0.0.1", args.port), Page) as server:
         print("http://127.0.0.1:" + str(server.server_port) + "/classroom/", flush=True)
         try:
             server.serve_forever()

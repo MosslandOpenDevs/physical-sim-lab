@@ -7,16 +7,27 @@ import subprocess
 import sys
 import unittest
 import zipfile
+from http.server import BaseHTTPRequestHandler
+from unittest.mock import patch
 
 from scripts.build_classroom import archive, manifest, offline_index
 from scripts.classroom_handouts import LANGS, NAMES, guide, notebook
 from scripts.lab_archive import ROOT
+from teaching.go2.serve import WorkshopServer
 
 PUBLIC = ROOT / "web/public"
 TABLES = {name: (PUBLIC/"robots/landing-grid/data"/(name+".csv")).read_bytes() for name in NAMES}
 
 
 class ClassroomTest(unittest.TestCase):
+    def test_workshop_binds_without_hostname_lookup(self):
+        # The real HTTPServer would wait for the resolver on some offline hosts.
+        offline = patch("socket.getfqdn", side_effect=AssertionError("unexpected name lookup"))
+        with offline, WorkshopServer(("127.0.0.1", 0), BaseHTTPRequestHandler) as server:
+            self.assertEqual(server.server_name, "127.0.0.1")
+            self.assertGreater(server.server_port, 0)
+            self.assertEqual(server.socket.getsockname(), (server.server_name, server.server_port))
+
     def test_generated_notebooks(self):
         expected = None
         for language in LANGS:

@@ -85,7 +85,9 @@ python3 check.py
 python3 serve.py
 ```
 
-Open `http://127.0.0.1:8740/classroom/`. The server binds to loopback and serves the verified lab files from memory. Leave the browser open to keep unsaved answers. The [portable kit notes](../teaching/go2/README.md) describe the network-free Node verifier, localized notebooks and file checks.
+Open `http://127.0.0.1:8740/classroom/`. If that port is busy, run `python3 serve.py --port 0` and open the address it prints. The [current kit](https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2-workshop.zip) uses the numeric address directly at startup. This avoids waiting for a hostname lookup when disconnected. The [Report 02 archive](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/tag/reports-2026-12-02) preserves the original launcher and its checksums. Both versions use the same simulator, lesson and scores.
+
+The server binds to loopback and serves the verified lab files from memory. Leave the browser open to keep unsaved answers. The [portable kit notes](../teaching/go2/README.md) describe the network-free Node verifier, localized notebooks and file checks.
 
 ### Rebuild in a source checkout
 
