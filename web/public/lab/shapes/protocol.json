@@ -32,6 +32,7 @@
   "training": {
     "integrationUs": 250,
     "directions": 256,
+    "skipMirrors": [6, 7],
     "radiusMm": 3.8,
     "hiddenWidths": [128, 96, 64],
     "epochs": 64,
