@@ -2322,7 +2322,7 @@ window.MossMessages = {
   "Leaderboard unavailable. You can still compare routes locally.": ["순위표를 불러올 수 없습니다. 이 기기에서 경로를 비교할 수 있습니다.", "ランキングを読み込めません。この端末で経路を比較できます。"],
   "The insertion simulation could not load. Try a WebGL 2 browser.": ["삽입 시뮬레이션을 불러오지 못했습니다. WebGL 2 지원 브라우저에서 열어 주세요.", "挿入シミュレーションを読み込めませんでした。WebGL 2対応のブラウザで開いてください。"],
   "Expected name, kp, kd and offset": ["name, kp, kd, offset을 입력하세요.", "name、kp、kd、offsetを入力してください。"],
-  "Name must contain 1–40 letters, digits, spaces or ._-": ["이름은 영문이나 숫자로 시작해야 합니다. 영문, 숫자, 공백, 마침표, 밑줄, 하이픈으로 1~40자까지 입력할 수 있습니다.", "名前の先頭は英数字にします。英数字、空白、ピリオド、アンダースコア、ハイフンで1〜40文字にしてください。"],
+  "Start with a letter or digit. Use up to 40 letters, digits, spaces or ._-": ["이름은 문자나 숫자로 시작해 40자까지 입력하세요. 한글과 숫자 외에 공백, 마침표, 밑줄, 하이픈도 쓸 수 있습니다.", "名前は文字か数字で始め、40文字以内で入力してください。日本語のほか、空白、ピリオド、アンダースコア、ハイフンも使えます。"],
   "No stable finish": ["종료 시점까지 안정화되지 않음", "終了までに安定せず"],
   "Local run · download the entry to submit via GitHub": ["이 기기에서 평가한 기록입니다. 제출하려면 파일을 내려받아 GitHub에 올리세요.", "この端末での評価結果です。参加するにはファイルをダウンロードし、GitHubから提出してください。"],
   "Replaying": ["다시 재생 중", "再生中"],

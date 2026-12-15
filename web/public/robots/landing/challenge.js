@@ -26,8 +26,8 @@ export function validateEntry(entry) {
   if (!entry || typeof entry !== "object" || Object.keys(entry).sort().join() !== expected.join()) {
     throw new Error("Expected name, kp, kd and offset");
   }
-  if (typeof entry.name !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,39}$/.test(entry.name)) {
-    throw new Error("Name must contain 1–40 letters, digits, spaces or ._-");
+  if (typeof entry.name !== "string" || !/^[\p{L}\p{N}][\p{L}\p{N}\p{M} ._-]{0,39}$/u.test(entry.name)) {
+    throw new Error("Start with a letter or digit. Use up to 40 letters, digits, spaces or ._-");
   }
   for (const [key, low, high] of [["kp",0,100],["kd",0,10],["offset",-0.30,0.30]]) {
     const value=entry[key];
@@ -77,6 +77,7 @@ export async function createLandingProbe(bytes, entry, {height,rollDeg}) {
     const complete=index===Math.round(protocol.duration/protocol.step);
     const valid=complete && !fallen && held+1e-9>=protocol.hold;
     metrics={time:index*protocol.step,support:observation.support,feet:observation.feet,tilt,held,fallen,complete,
+      stable,stableStart,nonFoot:observation.bodyOnFloor,
       score:valid?stableStart*protocol.step:null,
       failure: complete&&!valid ? (fallen?"Non-foot floor contact":"No stable finish") : null};
   }

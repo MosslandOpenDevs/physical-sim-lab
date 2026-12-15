@@ -1,0 +1,24 @@
+name: Calibrate Go2 grid scoring
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm --prefix web ci --ignore-scripts
+      - run: node --test web/landing-grid.test.js
+      - name: Measure ten separate builds with one new controller
+        run: node web/calibrate-landing-grid.js

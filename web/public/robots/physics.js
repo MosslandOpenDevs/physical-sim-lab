@@ -1,4 +1,9 @@
-import loadMujoco from "@mujoco/mujoco";
+// A module worker does not inherit a page's import map.
+async function loadMujoco() {
+  const {default:load}=await import(typeof WorkerGlobalScope==="undefined"
+    ? "@mujoco/mujoco" : "../vendor/mujoco.js");
+  return load();
+}
 
 const stepSeconds = 0.002;
 const smooth = x => { const t = Math.min(1,Math.max(0,x)); return t*t*(3-2*t); };
