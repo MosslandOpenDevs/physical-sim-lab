@@ -1,6 +1,14 @@
 # 모스랜드 물리 시뮬레이션 연구실
 
+<!-- opendevs-badges:start -->
+[![Lifecycle: Lab](https://img.shields.io/badge/Lifecycle-Lab-eab308?style=flat)](https://links.moss.land/ecosystem-registry.json)
+[![Website: physical-sim-lab](https://img.shields.io/badge/Website-physical--sim--lab-2563eb?style=flat)](https://mosslandopendevs.github.io/physical-sim-lab/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/LICENSE)
+<!-- opendevs-badges:end -->
+
 [English](README.md) · **한국어** · [日本語](README.ja.md)
+
+> **Lifecycle: Lab** — 실험적이며 best-effort로 운영되어 변경되거나 중단될 수 있습니다. [Mossland 생태계 레지스트리](https://links.moss.land/ecosystem-registry.json)의 `physical-sim-lab` 항목은 2026-09-02 비준된 [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1)을 따릅니다.
 
 [실험 41개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
@@ -197,3 +205,7 @@
 [FR3 데이터 묶음](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip)에는 CSV 12개와 학습 가중치 파일 5개가 있습니다. 16,605행에는 같은 조건에서 반복한 시행이 포함됩니다. 실물 로봇으로 보정하지 않은 결과입니다. 건물 모형은 교육용 예시이며 설비 설계나 안전 판정에 사용할 수 없습니다. 외부 뷰어로 열리는 실험에는 해당 사이트의 화면 설정이 적용됩니다.
 
 [실험 재현 방법](docs/insertion.md#reproduce) · [데이터 구조](docs/fr3-data.md) · [전체 실험 안내와 소스](README.md#run-the-3d-demos)
+
+## 라이선스
+
+이 저장소의 소스코드는 [Apache License 2.0](LICENSE)으로 제공합니다. 외부 로봇 모델과 정책은 각 원본 라이선스([Go2](web/public/robots/assets/go2-LICENSE.txt), [FR3](web/public/robots/assets/fr3-LICENSE.txt), [G1](web/public/robots/g1/UNITREE-LICENSE.txt))를 따릅니다.
