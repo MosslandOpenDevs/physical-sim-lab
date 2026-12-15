@@ -28,6 +28,14 @@ class WorkshopServer(ThreadingHTTPServer):
         TCPServer.server_bind(self)
         self.server_name, self.server_port = self.server_address[:2]
 
+    def finish_request(self, request, client_address):
+        try:
+            super().finish_request(request, client_address)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # Changing pages can cancel a large model or WebAssembly download.
+            # This request is over. Other clients can still use the workshop.
+            return
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

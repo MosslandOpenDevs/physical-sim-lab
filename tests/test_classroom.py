@@ -8,7 +8,7 @@ import sys
 import unittest
 import zipfile
 from http.server import BaseHTTPRequestHandler
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from scripts.build_classroom import archive, manifest, offline_index
 from scripts.classroom_handouts import LANGS, NAMES, guide, notebook
@@ -27,6 +27,16 @@ class ClassroomTest(unittest.TestCase):
             self.assertEqual(server.server_name, "127.0.0.1")
             self.assertGreater(server.server_port, 0)
             self.assertEqual(server.socket.getsockname(), (server.server_name, server.server_port))
+
+    def test_only_disconnected_clients_are_ignored(self):
+        handler = Mock(side_effect=[BrokenPipeError, ConnectionResetError, ConnectionAbortedError,
+                                    None, ValueError("unexpected")])
+        with WorkshopServer(("127.0.0.1", 0), handler) as server:
+            for _ in range(4):
+                server.finish_request(None, ("127.0.0.1", 12345))
+            with self.assertRaisesRegex(ValueError, "unexpected"):
+                server.finish_request(None, ("127.0.0.1", 12345))
+        self.assertEqual(handler.call_count, 5)
 
     def test_generated_notebooks(self):
         expected = None
