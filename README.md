@@ -12,7 +12,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 44 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
+**[Explore 44 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [45-minute lab](https://mosslandopendevs.github.io/physical-sim-lab/classroom/) · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -24,6 +24,16 @@ Run robot control experiments, inspect contact failures and download simulation 
 [![Go2 comparison at 1,742 ms with foot counts, measured thigh gaps and editable gains](docs/landing-grid/go2-grid-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/)
 
 **Try it in one minute.** Change B’s hip gain. Run **Preview 24**, then **Continue to 780**. Choose **Only one passes** to find a split decision. Use **Copy view link** or **PNG** to share the pose. [Enter the challenge](#enter-the-780-pose-challenge) · [Leaderboard](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/#leaderboard) · [Raw trials and protocol](docs/go2-grid.md)
+
+## Go2 · A 45-minute control lab
+
+[**Predict the first landing**](https://mosslandopendevs.github.io/physical-sim-lab/classroom/) before looking at the results. Change just one hip gain. Can a controller pass more poses but recover less often by 500 ms? [Test the deadline](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?stage=3&criterion=byTime&rollDeg=31&ms=1742#scores) and [replay the evidence](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?stage=2&rollDeg=31&ms=1742).
+
+[![The Go2 workshop before the first drop. Two robots share a clock and a camera, with a prediction exercise on the right.](docs/classroom/predict-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/classroom/)
+
+[Student notebook](https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2.ipynb) · [Instructor guide](https://mosslandopendevs.github.io/physical-sim-lab/classroom/guide.html) · [Check worksheets](https://mosslandopendevs.github.io/physical-sim-lab/classroom/#compare) · [Offline kit](https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2-workshop.zip) · [Results and verification](docs/classroom.md)
+
+Students can export a private worksheet with a replay link, two source rows, their rule and one limitation. Instructors can compare up to 12 files locally and rerun all 780 poses for a custom gain.
 
 ## FR3 · When does touch help?
 
@@ -350,9 +360,11 @@ python3 scripts/verify_lab_downloads.py
 
 ## Run the 3D demos
 
+**[Run a 45-minute Go2 class](https://mosslandopendevs.github.io/physical-sim-lab/classroom/)** · [Load the 780-pose comparison](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?stage=2&rollDeg=31&ms=1742#grid) · [See how the ranking changes](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?stage=3&criterion=byTime#scores)
+
 [English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/) · [Display settings and link options](docs/display.md)
 
-The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 37 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 38 interactive pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
 
 | [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 | --- | --- |

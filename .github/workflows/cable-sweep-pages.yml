@@ -8,6 +8,9 @@ on:
       - reports/**
       - docs/display/**
       - scripts/build_cable_site.py
+      - scripts/build_classroom.py
+      - scripts/classroom_handouts.py
+      - teaching/go2/**
       - scripts/*go2_margin.py
       - scripts/probe_bundle.py
       - scripts/step_bundle.py

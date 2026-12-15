@@ -10,7 +10,7 @@
 
 > **Lifecycle: Lab** — 실험적이며 best-effort로 운영되어 변경되거나 중단될 수 있습니다. [Mossland 생태계 레지스트리](https://links.moss.land/ecosystem-registry.json)의 `physical-sim-lab` 항목은 2026-09-02 비준된 [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1)을 따릅니다.
 
-[실험 44개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 44개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [45분 실습](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -47,6 +47,16 @@
 [![바닥 간격을 2 ms마다 표시한 그래프와 왼쪽 뒷다리 단면. 재채점은 성공하고 재실행은 실패합니다.](docs/landing-grid/go2-margins-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ko)
 
 **G1도 구간을 벗어난 뒤까지 살펴보세요.** [기준 코스를 4.320초에 벗어나 4.502초에 넘어진 사례](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&case=after&ms=4320)에서 진입·이탈·낙상 시각을 누르면 두 장면이 함께 이동합니다. 전체 8초 동안 넘어지지 않아야 통과로 인정합니다.
+
+## Go2 · 45분 착지 제어 실습
+
+**[두 로봇 중 어느 쪽이 먼저 안정될지 예측해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko)** 이번에는 고관절 이득 하나만 바꿉니다. 전체 자세에서 더 많이 성공한 제어기가 500 ms 이내에는 오히려 덜 성공할 수 있을까요? [제한 시간을 바꾸고](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko&stage=3&criterion=byTime&rollDeg=31&ms=1742#scores) [결과가 갈린 자세를 재생해 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko&stage=2&rollDeg=31&ms=1742)
+
+[![같은 높이와 기울기에서 낙하하는 로봇 두 대와 착지 순서를 예측하는 실습 화면](docs/classroom/predict-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko)
+
+[학생용 노트북](https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2.ko.ipynb) · [수업 진행 안내서](https://mosslandopendevs.github.io/physical-sim-lab/classroom/guide.ko.html) · [실습지 검토](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko#compare) · [오프라인 수업 자료](https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2-workshop.zip) · [점수 검증 방법](docs/classroom.md)
+
+학생은 재생 링크, 원본 행 두 개, 채점 기준과 한계를 실습지에 저장할 수 있습니다. 강사는 한 번에 최대 12개의 파일을 기기에서 비교하고, 학생이 직접 고른 이득으로 780개 자세를 다시 계산해 볼 수 있습니다.
 
 ## FR3 · 손목 센서는 언제 도움이 될까?
 

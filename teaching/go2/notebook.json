@@ -1,0 +1,102 @@
+{
+  "title": [
+    "Which landing controller would you choose?",
+    "어떤 착지 제어기를 고르시겠어요?",
+    "どの着地制御器を選びますか？"
+  ],
+  "lead": [
+    "A 45-minute Go2 lab · Predict a result, change one control gain and test whether the conclusion survives a change in the scoring rule.",
+    "45분 Go2 실습 · 결과를 먼저 예측한 뒤 제어 이득 하나를 바꿔 봅니다. 채점 기준을 바꿔도 결론이 유지되는지 확인하세요.",
+    "45分で試すGo2の着地制御。結果を予想してからゲインを一つ変え、採点方法を変えても結論が同じか確かめましょう。"
+  ],
+  "copy": [
+    "All 2,340 recorded trials are embedded below. Run cells in order with Python 3.9 or newer. No package install or network is needed for these calculations. The notebook recomputes scores from saved measurements. To run new dynamics, use the paired browser simulator in the kit.",
+    "아래에 실험 기록 2,340건이 모두 들어 있습니다. Python 3.9 이상에서 셀을 순서대로 실행하세요. 계산에는 추가 패키지나 인터넷 연결이 필요 없습니다. 노트북은 저장된 측정값으로 점수를 다시 계산합니다. 새로운 물리 시뮬레이션은 수업 자료의 브라우저 실습에서 실행하세요.",
+    "全2,340試行の記録がこのノートブックに入っています。Python 3.9以上でセルを順に実行してください。集計に追加パッケージやネット接続は不要です。保存された測定値から得点を計算し直します。新しい条件での物理シミュレーションには、教材のブラウザ版を使ってください。"
+  ],
+  "open": [
+    "Open the browser lab",
+    "브라우저 실습 열기",
+    "ブラウザで実習を開く"
+  ],
+  "source": [
+    "Protocol and measurements",
+    "실험 규칙과 측정값",
+    "実験手順と測定値"
+  ],
+  "q1": [
+    "Predict · 0–5 min",
+    "예측 · 0–5분",
+    "予想 · 0〜5分"
+  ],
+  "first": [
+    "Both robots start 40 cm above the floor, rolled 8° to one side. A has Kp 34 and Kd 2.4 at all joints. B has Kp 42 and Kd 3.0. Choose A, B or a tie before you run the first comparison. Does the first footfall tell you which robot will settle first?",
+    "두 로봇을 높이 40 cm에서 옆으로 8° 기울인 채 놓습니다. A는 모든 관절의 Kp가 34, Kd가 2.4이고 B는 각각 42와 3.0입니다. 첫 비교를 실행하기 전에 A, B, 동률 중 하나를 고르세요. 발이 처음 닿는 시각만 보고 어느 쪽이 먼저 안정될지 알 수 있을까요?",
+    "2台とも横に8°傾けて高さ40 cmから落とします。Aは全関節でKpが34、Kdが2.4、Bはそれぞれ42と3.0です。比較する前にA、B、同時のどれかを選んでください。最初の接地時刻だけで、どちらが先に安定するかはわかりますか。"
+  ],
+  "data": [
+    "The next folded cell contains three literal CSV tables with SHA-256 digests. Run it once. The header is separate from the one-based data row numbers.",
+    "다음 접힌 셀에는 CSV 원본 표 3개와 SHA-256 해시가 있습니다. 한 번 실행하세요. 첫 데이터 행을 1번으로 세며 머리글은 제외합니다.",
+    "次の折りたたんだセルには元のCSV表3点とSHA-256ハッシュが入っています。一度実行してください。見出し行を除き、最初のデータ行を1行目と数えます。"
+  ],
+  "q2": [
+    "Change one gain · 5–15 min",
+    "이득 하나 바꾸기 · 5–15분",
+    "ゲインを一つ変える · 5〜15分"
+  ],
+  "control": [
+    "A and B differ in both proportional gain and damping. Now compare A with C. In C, only the hip Kp on each of the four legs changes from 34 to 39. A blank stableMs is a failure. The score is the start of the final stable interval of at least 400 ms, provided that no non-foot floor contact occurred anywhere in the 3 s run.",
+    "A와 B는 비례 이득과 감쇠 이득이 모두 다릅니다. 이제 A와 C를 비교하세요. C는 A에서 네 다리의 고관절 Kp만 34에서 39로 바꿨습니다. stableMs가 비어 있으면 실패입니다. 3초 동안 발 이외의 부위가 바닥에 닿지 않았고 마지막까지 400 ms 이상 안정적이었다면 그 안정 구간의 시작 시각이 점수입니다.",
+    "AとBは比例ゲインも減衰ゲインも異なります。今度はAとCを比べます。CではAから4本の脚の股関節のKpだけを34から39に変更しました。stableMsが空欄なら失敗です。3秒間に足先以外が床に接触せず、終了時まで400 ms以上安定していれば、その安定区間の開始時刻を記録します。"
+  ],
+  "reading": [
+    "Read the height and signed roll from the same row in each file. Which change is invisible at 8°? What happens at 28° and 31°? Inspect firstGapMm before calling a non-foot contact a collision.",
+    "각 파일에서 높이와 기울기의 부호까지 같은 행을 대조하세요. 8°에서는 어떤 차이가 드러나지 않나요? 28°와 31°에서는 어떻게 달라지나요? 발 이외 부위의 접촉을 충돌로 해석하기 전에 firstGapMm를 확인하세요.",
+    "各ファイルで高さとロール角の符号まで一致する行を比べてください。8°ではどの差が見えませんか。28°と31°ではどうでしょうか。足先以外の接触を衝突と解釈する前にfirstGapMmを確認します。"
+  ],
+  "q3": [
+    "Find a counterexample · 15–30 min",
+    "반례 찾기 · 15–30분",
+    "反例を探す · 15〜30分"
+  ],
+  "grid": [
+    "Compare 24 selected poses with all 780. Each square is one paired condition. List a pose where A settles earlier and another where C succeeds alone. Change the sign of the roll. Did the result change? Opposite signs are separate conditions in a fixed grid, not random repetitions.",
+    "선별한 24개 자세와 전체 780개 자세를 비교합니다. 한 칸은 두 제어기에 공통으로 적용한 한 조건입니다. A가 더 빨랐던 자세와 C만 성공한 자세를 하나씩 찾으세요. 각도의 부호를 바꾸면 결과도 바뀌나요? 부호가 다른 두 자세는 정해진 격자의 별개 조건이므로 무작위 반복 실험으로 셀 수 없습니다.",
+    "選んだ24姿勢と全780姿勢を比べます。1マスは2台で同じ条件を試した結果です。Aが早く安定する姿勢と、Cだけが成功する姿勢を一つずつ探してください。角度の符号を逆にするとどうなりますか。符号の違いは格子上の別条件であり、無作為な反復試行ではありません。"
+  ],
+  "key": [
+    "A or C marks a one-sided pass. Among joint successes, ╱ means A settles earlier, ╲ means C settles earlier and · means a tie. × marks two failures. Height increases downward. Roll increases to the right.",
+    "A와 C는 해당 제어기만 성공한 칸입니다. 둘 다 성공했다면 ╱는 A가, ╲는 C가 먼저 안정된 경우이고 ·는 동률입니다. ×는 둘 다 실패한 경우입니다. 아래로 갈수록 높이가, 오른쪽으로 갈수록 각도가 커집니다.",
+    "AとCは、その制御器だけが成功したマスです。両方が成功した場合、╱はAが早く、╲はCが早く、·は同時に安定したことを示します。×は両方の失敗です。下ほど高さが増し、右ほど角度が大きくなります。"
+  ],
+  "q4": [
+    "Choose a scoring rule · 30–40 min",
+    "채점 기준 선택 · 30–40분",
+    "採点方法を選ぶ · 30〜40分"
+  ],
+  "rules": [
+    "Count all passes first. Break a tie with the lower P90 among successes, using the nearest rank. Then count successful onsets at or before a time limit. Finally, restrict P90 to the intersection of successful poses. State which failures each comparison excludes.",
+    "먼저 성공 수를 세고, 동률이면 성공한 실험에서 P90이 낮은 쪽을 고릅니다. P90은 시간순으로 정렬한 뒤 성공 수의 90%를 올림한 순번의 값입니다. 다음으로 지정한 시각까지 안정 구간이 시작된 성공 수를 셉니다. 마지막으로 둘 다 성공한 자세에서만 P90을 비교합니다. 각 기준에서 어떤 실패가 제외되는지 설명하세요.",
+    "まず成功数を比べ、同数なら成功した試行を時間順に並べ、件数の90%を切り上げた順位の値（P90）が低いほうを選びます。次に、指定時刻までに安定区間が始まった成功数を数えます。最後に両方が成功した姿勢だけでP90を比べます。各比較でどの失敗が除かれるか説明しましょう。"
+  ],
+  "timing": [
+    "Try 500, 700 and 2,600 ms. Find the earliest deadline at which each controller has its largest lead. A time limit refers to the start of the stable interval. Confirming the full interval requires later samples.",
+    "500, 700, 2,600 ms를 차례로 적용해 보세요. 각 제어기가 가장 크게 앞서는 최초 시각은 언제인가요? 제한 시간은 안정 구간이 시작되는 시각을 뜻합니다. 안정이 유지되는지는 이후 표본까지 확인해야 합니다.",
+    "500、700、2,600 msを順に試し、それぞれの制御器で差が最大になる最初の時刻を求めてください。制限時間の対象は安定区間の開始時刻です。安定の継続を確かめるにはその後のサンプルも必要です。"
+  ],
+  "q5": [
+    "Explain · 40–45 min",
+    "결론 작성 · 40–45분",
+    "説明 · 40〜45分"
+  ],
+  "finish": [
+    "Write three sentences. Which rule did you choose and why? Which exact pose, source line and measurement support your claim? What cannot be inferred about real robots? Use the browser to save the worksheet and an anonymous replay link. Submit through your course channel only if requested.",
+    "세 문장으로 정리하세요. 어떤 채점 기준을 왜 골랐나요? 근거가 되는 자세와 원본 행, 측정값은 무엇인가요? 실제 로봇에 관해 어떤 결론까지는 내릴 수 없나요? 브라우저에서 실습지와 익명 재생 링크를 저장하세요. 수업에서 제출을 요청하면 지정된 경로를 이용하세요.",
+    "3文でまとめます。どの採点方法を、なぜ選びましたか。どの姿勢、元データの行、測定値が根拠ですか。実機についてどんな結論までは出せませんか。ブラウザで実習シートと匿名の再生リンクを保存します。提出を求められた場合は授業で指定された方法を使ってください。"
+  ],
+  "limit": [
+    "The grid has one deterministic rollout per pose and controller. It cannot estimate the probability of success in a deployment. A reported contact can occur across a small positive gap within this model’s 1 mm margin.",
+    "각 자세와 제어기 조합에서 결정론적 실험을 한 번씩 수행했습니다. 이 결과만으로 실제 운용 시 성공 확률을 추정할 수 없습니다. 이 모델에서는 간격이 양수여도 1 mm 미만이면 접촉이 기록될 수 있습니다.",
+    "姿勢と制御器の組ごとに決定論的な試行を1回ずつ行いました。実運用での成功確率は推定できません。このモデルでは正の隙間があっても、1 mm未満なら接触が記録されることがあります。"
+  ]
+}

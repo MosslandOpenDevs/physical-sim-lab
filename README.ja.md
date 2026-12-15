@@ -8,7 +8,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[44件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[44件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [45分実習](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -45,6 +45,16 @@
 [![2 ms刻みの隙間と左後脚の断面。再採点では成功し、再実行では失敗する](docs/landing-grid/go2-margins-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ja)
 
 **G1は区間を抜けた後にも注目してください。** [4.320秒に退出して4.502秒に転倒した例](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&case=after&ms=4320)では、進入・退出・転倒の時刻を選ぶと2台を同時にその場面へ移せます。クリアには8秒間の試行が終わるまで転倒しないことが必要です。
+
+## Go2 · 45分で学ぶ着地制御
+
+**[どちらが先に安定するか予想してみましょう。](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja)** 次に股関節のゲインだけを変えます。成功した姿勢の数が多い制御器でも、500 ms以内に限ると逆転するでしょうか。[制限時間を変え](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja&stage=3&criterion=byTime&rollDeg=31&ms=1742#scores)、[結果が分かれた姿勢を再生できます。](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja&stage=2&rollDeg=31&ms=1742)
+
+[![同じ高さと角度から落下する2台のGo2と、どちらが先に安定するかを予想する実習画面](docs/classroom/predict-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja)
+
+[受講者用ノートブック](https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2.ja.ipynb) · [指導ガイド](https://mosslandopendevs.github.io/physical-sim-lab/classroom/guide.ja.html) · [提出物の確認](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja#compare) · [オフライン教材](https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2-workshop.zip) · [得点の検証方法](docs/classroom.md)
+
+受講者は再生リンク、元データの2行、採点方法、結論の限界を実習シートに保存できます。教員は一度に12件まで端末上で比較し、受講者が選んだゲインで全780姿勢を再計算できます。
 
 ## FR3 · 手首の力覚はいつ役立つ？
 

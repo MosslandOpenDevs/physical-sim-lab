@@ -1,0 +1,287 @@
+{
+  "title": [
+    "Teaching Go2 landing control",
+    "Go2 착지 제어 수업 안내",
+    "Go2の着地制御"
+  ],
+  "kicker": [
+    "INSTRUCTOR GUIDE",
+    "수업 진행 안내서",
+    "指導ガイド"
+  ],
+  "lead": [
+    "Can the same controller win on reliability and lose on speed? Use two synchronized landings to turn this into a testable question.",
+    "더 자주 성공하는 제어기가 속도에서는 뒤질 수 있을까요? 두 착지 장면을 같은 시각에 재생하며 검증할 질문을 구체화합니다.",
+    "成功回数の多い制御器が速さでは負けることもあるでしょうか。2台の着地を同時に再生して、実験で確かめられる問いにします。"
+  ],
+  "duration": [
+    "45 minutes",
+    "45분",
+    "45分"
+  ],
+  "launch": [
+    "Start the lesson ↗",
+    "실습 시작 ↗",
+    "実習を始める ↗"
+  ],
+  "kit": [
+    "Download class kit ↓",
+    "수업 자료 전체 ↓",
+    "教材一式をダウンロード ↓"
+  ],
+  "notebook": [
+    "Student notebook ↓",
+    "학생용 노트북 ↓",
+    "受講者用ノートブック ↓"
+  ],
+  "example": [
+    "Sample worksheet ↓",
+    "예시 실습지 ↓",
+    "実習シートの例 ↓"
+  ],
+  "print": [
+    "Print with answers",
+    "해설 포함 인쇄",
+    "解説付きで印刷"
+  ],
+  "prep": [
+    "Before class",
+    "수업 전 준비",
+    "授業の準備"
+  ],
+  "setup": [
+    "Use a recent browser with WebGL 2 and WebAssembly. Test one 24-pose run. Keep the checked example at Kp 39 ready for slower devices. Students can still read the measurements without 3D.",
+    "WebGL 2와 WebAssembly를 지원하는 최신 브라우저에서 24개 자세를 먼저 시험하세요. 느린 기기에서는 검증된 Kp 39 예시를 활용하세요. 3D 없이도 측정값을 볼 수 있습니다.",
+    "WebGL 2とWebAssemblyに対応したブラウザで、まず24姿勢を試してください。時間がかかる端末では検証済みのKp 39の例を使えます。3Dが表示できなくても測定値は読めます。"
+  ],
+  "offline": [
+    "For offline use, extract the class kit, run the two commands below in its folder, then visit the local address. The notebook includes all three tables and needs only a Python kernel. It recomputes scores. The browser runs MuJoCo.",
+    "오프라인에서는 수업 자료의 압축을 풀고 그 폴더에서 아래 두 명령을 실행한 뒤 로컬 주소를 여세요. 원본 표 3개가 들어 있는 노트북은 Python 커널만으로 점수를 다시 계산합니다. MuJoCo 실험은 브라우저에서 실행합니다.",
+    "オフラインでは教材を展開し、そのフォルダーで下の2つのコマンドを実行してローカルアドレスを開きます。3つの表を収録したノートブックはPythonカーネルだけで得点を再計算できます。MuJoCoの実験はブラウザで行います。"
+  ],
+  "plan": [
+    "Run the session",
+    "45분 수업 진행",
+    "授業の進め方"
+  ],
+  "hint": [
+    "Project this section. Open the answer key after students commit to a prediction.",
+    "이 부분을 먼저 화면에 띄우세요. 학생들이 예측을 정한 뒤에 해설을 여세요.",
+    "まずこの部分を投影します。受講者が予想を決めてから解説を開いてください。"
+  ],
+  "s1": [
+    "Predict",
+    "예측",
+    "予想"
+  ],
+  "s2": [
+    "Change one gain",
+    "이득 하나 바꾸기",
+    "ゲインを一つ変える"
+  ],
+  "s3": [
+    "Find a counterexample",
+    "반례 찾기",
+    "反例を探す"
+  ],
+  "s4": [
+    "Change the rule",
+    "기준 바꾸기",
+    "採点方法を変える"
+  ],
+  "s5": [
+    "Defend the choice",
+    "근거 설명",
+    "選んだ理由を説明する"
+  ],
+  "p1": [
+    "Start at 40 cm and +8°. Ask each pair to predict which robot settles first. Have them separate first footfall from lasting stability.",
+    "40 cm·+8°에서 시작합니다. 두 명씩 짝을 지어 먼저 안정될 로봇을 예측하고, 발이 처음 닿는 순간과 안정된 상태가 유지되는 시점을 구분하게 하세요.",
+    "40 cm、+8°で始めます。2人組でどちらが先に安定するかを予想し、最初の接地と安定が続き始める時刻を区別してもらいます。"
+  ],
+  "p2": [
+    "Why can’t A versus B isolate the effect of damping? Build C from A by changing hip Kp alone. Compare +8°, +28° and +31° at 40 cm.",
+    "A와 B의 비교만으로 감쇠 효과를 분리할 수 없는 이유를 물어보세요. A에서 고관절 Kp만 바꾼 C를 만들어 40 cm에서 +8°, +28°, +31°를 시험합니다.",
+    "AとBの比較だけでは減衰の効果を切り分けられない理由を考えます。Aから股関節のKpだけを変えたCを作り、40 cmで+8°、+28°、+31°を試します。"
+  ],
+  "p3": [
+    "Run 24 poses and then 780. Find a one-sided failure and a pose where the other controller is faster. Read the raw row before interpreting the red marker.",
+    "24개 자세를 먼저 시험하고 780개로 넓힙니다. 한쪽만 실패한 자세와 다른 쪽이 더 빠른 자세를 찾으세요. 빨간 표시를 해석하기 전에 원본 행을 읽습니다.",
+    "24姿勢を試してから780姿勢に広げます。片方だけ失敗する姿勢と、もう片方が早く安定する姿勢を探します。赤い印を解釈する前に元の行を読みます。"
+  ],
+  "p4": [
+    "Before moving the slider, agree on a rule. Compare all passes, passes by 500 ms and P90 on shared successes. Try 700 ms. Ask which failures disappear from each denominator.",
+    "슬라이더를 움직이기 전에 기준부터 정합니다. 전체 성공 수, 500 ms 이내 성공 수, 공통 성공 P90을 비교하고 700 ms도 시험하세요. 각 분모에서 어떤 실패가 빠졌는지 묻습니다.",
+    "スライダーを動かす前に採点方法を決めます。全成功数、500 ms以内の成功数、共通成功のP90を比べ、700 msでも試します。各分母からどんな失敗が外れるか尋ねます。"
+  ],
+  "p5": [
+    "Save one worksheet. Ask for three sentences that identify the rule, cite a measured pose and state one limitation. Compare two files locally and rerun any custom gain.",
+    "실습지를 한 개 저장합니다. 선택한 기준, 측정한 자세와 근거, 해석의 한계를 세 문장으로 설명하게 하세요. 두 파일을 기기에서 비교하고 직접 고른 이득은 재검증합니다.",
+    "シートを1件保存します。採点方法、根拠になる姿勢と測定値、解釈の限界を3文で説明してもらいます。端末上で2件を比べ、独自に設定したゲインは再計算します。"
+  ],
+  "answers": [
+    "Worked example and discussion",
+    "예시 풀이와 토론",
+    "実習例と議論のポイント"
+  ],
+  "show": [
+    "Reveal the answer key",
+    "해설 열기",
+    "解説を開く"
+  ],
+  "hide": [
+    "Hide the answer key",
+    "해설 닫기",
+    "解説を閉じる"
+  ],
+  "a1": [
+    "Three drops at 40 cm",
+    "높이 40 cm에서 세 번의 낙하",
+    "高さ40 cmでの3回の落下"
+  ],
+  "caption": [
+    "Times below are the start of the final stable interval. Failure has no score.",
+    "아래 시각은 마지막 안정 구간이 시작된 때입니다. 실패한 실험에는 점수가 없습니다.",
+    "表の時刻は最後の安定区間が始まった時点です。失敗した試行に得点は付きません。"
+  ],
+  "angle": [
+    "Roll",
+    "좌우 기울기",
+    "ロール角"
+  ],
+  "failed": [
+    "Failed",
+    "실패",
+    "失敗"
+  ],
+  "interpret": [
+    "At +8°, A and B both touch down at 138 ms. B settles 20 ms sooner, but Kp and Kd both changed. C changes only hip Kp from 34 to 39. C ties A at +8°, trails by 8 ms at +28° and succeeds alone against A at +31°.",
+    "+8°에서 A와 B 모두 138 ms에 처음 발이 닿습니다. B가 20 ms 빨랐지만 Kp와 Kd가 함께 바뀌었습니다. C는 A의 고관절 Kp만 34에서 39로 바꾼 설정입니다. C는 +8°에서 A와 동률, +28°에서 8 ms 뒤지고 +31°에서는 A와 달리 성공합니다.",
+    "+8°ではAもBも138 msに初めて接地します。Bが20 ms早く安定しますが、KpとKdを両方変えています。CはAの股関節のKpだけを34から39に変えた設定です。Cは+8°ではAと同時、+28°では8 ms遅れ、+31°ではAと比べてCだけが成功します。"
+  ],
+  "contact": [
+    "Data row 129 · The right rear thigh on A first triggers the non-foot rule at 1,742 ms with a +0.993661 mm gap. The 1 mm model margin can flag a separation. The trial fails even though A later settles. C settles at 1,786 ms.",
+    "데이터 129행 · A의 오른쪽 뒷다리 허벅지는 1,742 ms에 바닥과의 간격이 +0.993661 mm였습니다. 모델의 접촉 여유값이 1 mm여서 이때 처음 발 이외 접촉으로 판정됩니다. A는 나중에 안정돼도 실패입니다. C는 1,786 ms에 안정됩니다.",
+    "データ129行目。Aの右後肢の大腿部と床の隙間は1,742 msで+0.993661 mmです。モデルの接触マージンが1 mmのため、ここで初めて足先以外の接触と判定されます。Aはその後安定しても失敗です。Cは1,786 msで安定します。"
+  ],
+  "a2": [
+    "The answer depends on what counts",
+    "채점 기준에 따라 달라지는 결론",
+    "採点方法で変わる結論"
+  ],
+  "compare": [
+    "The preview covers 24 hand-picked poses. A passes 22, C passes 24. On the full grid, C gains just two poses, both at 40 cm and ±31°. Among the 752 common passes, A is faster in 452, C in 36, with 264 ties.",
+    "선별한 자세 24개에서 A는 22개, C는 24개에 성공합니다. 전체 격자에서 C만 성공한 자세는 40 cm·±31° 두 개뿐입니다. 공통 성공 752개 중 A가 앞선 경우는 452개, C가 앞선 경우는 36개, 동률은 264개입니다.",
+    "選んだ24姿勢ではAが22件、Cが24件成功します。全姿勢でCだけが成功するのは40 cm、±31°の2件だけです。共通成功752件ではAが早いのが452件、Cが早いのが36件、同時が264件です。"
+  ],
+  "full": [
+    "All passes",
+    "전체 성공 수",
+    "全成功数"
+  ],
+  "shared": [
+    "P90 for 752 shared passes",
+    "공통 성공 752개의 P90",
+    "共通成功752件のP90"
+  ],
+  "deadline": [
+    "By",
+    "이내",
+    "以内"
+  ],
+  "time": [
+    "A time limit applies to the onset of the last stable interval. The robot must stay stable to the end for at least 400 ms. You cannot confirm the win in real time at the deadline.",
+    "제한 시간은 마지막 안정 구간의 시작에 적용합니다. 로봇은 실험 종료까지 최소 400 ms 동안 안정을 유지해야 합니다. 제한 시각이 되는 순간에는 성공 여부를 확정할 수 없습니다.",
+    "制限時間の対象は最後の安定区間の開始時刻です。終了時まで400 ms以上安定が続く必要があり、制限時刻の時点では成功を確定できません。"
+  ],
+  "rubric": [
+    "Four checks for a good answer",
+    "답안을 검토할 네 가지 기준",
+    "回答を確認する4つの観点"
+  ],
+  "point1": [
+    "One parameter changes. State the gain and which joints keep their settings.",
+    "바꾼 이득의 값과 그대로 둔 관절의 설정을 구분했는가?",
+    "変えたゲインの値とそのままにした関節の設定を示したか。"
+  ],
+  "point2": [
+    "Cite a specific row, event and unit. Distinguish a contact flag from physical overlap.",
+    "원본 행, 사건과 단위를 명시하고 접촉 판정과 물리적 겹침을 구분했는가?",
+    "元の行、事象、単位を挙げ、接触判定と物理的な重なりを区別したか。"
+  ],
+  "point3": [
+    "Give the denominator, treatment of failure and a rule that changes the conclusion.",
+    "분모, 실패 처리 방법, 결론을 바꾸는 다른 기준을 설명했는가?",
+    "分母、失敗の扱い、結論が変わる別の採点方法を説明したか。"
+  ],
+  "point4": [
+    "Name a limitation. These fixed poses do not estimate a real robot’s success probability.",
+    "한계를 밝혔는가? 고정된 자세의 결과로 실물 로봇의 성공 확률을 추정할 수는 없습니다.",
+    "限界を述べたか。固定した姿勢での結果から実機の成功確率を推定することはできません。"
+  ],
+  "review": [
+    "Review worksheets ↗",
+    "실습지 검토 ↗",
+    "提出物を確認 ↗"
+  ],
+  "reviewNote": [
+    "Review up to 12 files in the browser. Hashes and score consistency alone cannot verify new trajectories. Recompute 780 poses before accepting a custom result. No files are uploaded and no identity is collected.",
+    "브라우저에서 한 번에 실습지 12개까지 확인합니다. 해시와 점수의 일치만으로는 새로운 궤적을 검증할 수 없습니다. 직접 조정한 결과는 780개 자세를 다시 계산해 확인하세요. 파일은 업로드되지 않으며 신원을 수집하지 않습니다.",
+    "ブラウザで一度に12件まで確認できます。ハッシュと得点の整合性だけでは新しい軌道は検証できません。独自設定の結果は780姿勢を再実行して確かめます。ファイルのアップロードや個人情報の収集はありません。"
+  ],
+  "alt": [
+    "Go2 at +8° in two synchronized views before first ground contact.",
+    "낙하 후 처음 발이 닿기 전, +8° 자세의 두 Go2를 같은 시점에 본 화면입니다.",
+    "最初に接地する前の+8°のGo2を同時刻に左右で表示しています。"
+  ],
+  "time500": [
+    "By 500 ms",
+    "500 ms 이내",
+    "500 ms以内"
+  ],
+  "time700": [
+    "By 700 ms",
+    "700 ms 이내",
+    "700 ms以内"
+  ],
+  "pretitle": [
+    "Time plan",
+    "시간 배분",
+    "時間配分"
+  ],
+  "tie": [
+    "Tie",
+    "동률",
+    "同数"
+  ],
+  "rule": [
+    "Rule",
+    "채점 기준",
+    "採点方法"
+  ],
+  "winner": [
+    "Lead",
+    "우위",
+    "上位"
+  ],
+  "openCase": [
+    "Replay data row 129 ↗",
+    "129행 재생 ↗",
+    "129行目を再生 ↗"
+  ],
+  "openRules": [
+    "Try a different deadline ↗",
+    "제한 시간 변경 ↗",
+    "制限時間を変える ↗"
+  ],
+  "offlineInfo": [
+    "Running the local class kit",
+    "오프라인 수업 자료 사용 중",
+    "オフライン教材を使用中"
+  ],
+  "note": [
+    "The links in the table open the paired A and C replays. B is included in the table as a second reference.",
+    "표의 각도를 선택하면 A와 C가 함께 재생됩니다. B는 표에 참고용으로 함께 표시했습니다.",
+    "表の角度を選ぶとAとCの動きを同時に再生できます。Bはもう一つの基準として表に添えています。"
+  ]
+}

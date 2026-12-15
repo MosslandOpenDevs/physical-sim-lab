@@ -89,6 +89,7 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--a)}
 .read{text-align:right;width:100px;line-height:1.1}
 .read span{font-size:12px;color:var(--muted)}
 #readTime{display:block;font:600 16px var(--numeric);margin-top:5px}
+#hint{text-wrap:balance}
 figcaption{justify-content:space-between;gap:14px;margin-top:5px;font-size:13px;color:var(--muted);min-height:34px}
 #mark,#copy,#copied a{padding:6px 0;border:none;color:var(--a);font-size:13px;font-weight:570}
 #mark,#copy{background:transparent}
@@ -256,6 +257,24 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;gap:2
 }
 footer{flex-wrap:wrap}
 nav .short{display:none}
+nav .workshop{color:var(--a);font-weight:640}
+@media(min-width:731px) and (max-width:1230px){
+  [data-theme] nav{column-gap:15px}
+  [data-theme] nav>div{gap:14px;font-size:13px}
+  nav a:has(.short)>span:first-child{display:none}
+  nav a .short{display:inline}
+}
+@media(min-width:731px) and (max-width:930px){
+  [data-theme] nav>div{order:2;width:100%;justify-content:space-between}
+}
+@media(max-width:655px){
+  nav>div>a:last-child{display:none}
+  nav a:has(.short)>span:first-child{display:none}
+  nav a .short{display:inline}
+}
+@media(max-width:360px){
+  [data-theme] nav>div a{font-size:11.5px}
+}
 @media(max-width:515px){
   nav a:has(.short)>span:first-child{display:none}
   nav a .short{display:inline}

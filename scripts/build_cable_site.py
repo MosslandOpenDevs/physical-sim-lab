@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 if __package__:
+    from .build_classroom import build_classroom
     from .foothold_bundle import build_foothold_bundle
     from .clocks_bundle import build_clocks_bundle
     from .g1_bundle import build_g1_bundle
@@ -16,6 +17,7 @@ if __package__:
     from .study_catalog import build as build_study_catalog
     from .wrist_bundle import build_wrist_bundle
 else:
+    from build_classroom import build_classroom
     from foothold_bundle import build_foothold_bundle
     from clocks_bundle import build_clocks_bundle
     from g1_bundle import build_g1_bundle
@@ -114,6 +116,7 @@ def main():
             shutil.copyfile(web / "node_modules" / library / file, vendor / name)
 
     shutil.copyfile(ROOT / "LICENSE", output / "LICENSE")
+    build_classroom(output)
     shutil.copyfile(ROOT / "scenes/rack-cable-cases/interactive.xml", output / "rack-cable.xml")
     csv_path = ROOT / "results/rack-cable-sweep.csv"
     shutil.copyfile(csv_path, output / csv_path.name)

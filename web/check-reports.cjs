@@ -33,7 +33,7 @@ async function fits(p) {
 async function hub(browser) {
   const p=await tab(browser,1440);
   await p.goto(base+"explore/?lang=ja&theme=light");
-  await p.click("nav a[data-reports]");
+  await p.click('nav a[data-reports][href*="/reports/"]');
   await p.waitForSelector("#frames button");
   assert.equal(await p.getAttribute("html","lang"),"ja");
   assert.equal(await p.getAttribute("html","data-theme"),"light");

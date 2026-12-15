@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 45-minute Go2 laboratory. Predict a landing, change one gain, test 780 release poses and check the result from original measurements.">
+<title>Go2 landing workshop · Mossland Lab</title>
+<script src="../ui/boot.js"></script>
+<link rel="icon" href="../explore/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../ui/theme.css">
+<link rel="stylesheet" href="classroom.css">
+<link rel="preload" as="fetch" href="../vendor/mujoco.wasm" crossorigin>
+<link rel="modulepreload" href="../vendor/three.module.js">
+<link rel="modulepreload" href="../vendor/three.core.js">
+<script defer src="../ui/messages.js"></script>
+<script defer src="strings.js"></script>
+<script defer src="../ui/locale.js"></script>
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../vendor/mujoco.js","three":"../vendor/three.module.js"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#task">Skip to the exercise</a>
+<nav>
+  <a class="brand" data-reports href="../explore/"><img src="../explore/mark.svg" alt="" width="25" height="25"><b translate="no">MOSSLAND</b><span>Physical Simulation Lab</span></a>
+  <div class="links"><a data-reports target="_blank" rel="noopener" href="../robots/landing-grid/"><span>Go2 challenge ↗</span><span class="brief">Go2 ↗</span></a><a href="#teaching">Teaching materials</a><a href="#compare">Check a worksheet</a></div>
+</nav>
+<main>
+  <div class="kit-banner" id="offline" hidden>Offline kit · Links marked ↗ open the public site.</div>
+  <header class="lead">
+    <div><p class="eyebrow"><b>ROBOTICS WORKSHOP</b><span>45 min</span><span translate="no">MuJoCo 4.1.0</span></p>
+      <h1>Go2 landing control</h1></div>
+    <div class="secondary"><button id="restart">Start over</button><button id="copy" disabled>Copy experiment link</button></div>
+  </header>
+  <div id="steps" role="group" aria-label="Workshop stages"></div>
+  <div id="notice" role="status"></div>
+  <div class="bench">
+    <div class="lab">
+      <div class="rail">
+        <div><b id="condition" translate="no">40 cm · +8°</b><span>Release height and roll</span></div>
+        <div class="camera">
+          <button title="Zoom out" aria-label="Zoom out" id="out">−</button>
+          <button title="Zoom in" aria-label="Zoom in" id="in">+</button>
+          <button id="reset-camera" title="Reset camera" aria-label="Reset camera">⟲</button>
+        </div>
+      </div>
+      <div class="scene" id="scene">
+        <canvas id="robots" role="img" tabindex="0" aria-label="Two Go2 landings at a shared scale. Drag or use the arrow keys to rotate."></canvas>
+        <div class="division"></div>
+        <div class="legends" id="labels"></div>
+        <div class="readings" id="live"></div>
+        <div id="loading" role="status">Checking the model and source tables…</div>
+      </div>
+      <div class="playback" id="transport">
+        <button id="play" disabled>Play</button><output id="clock" translate="no" for="time">90 ms</output>
+        <input type="range" id="time" aria-label="Time in milliseconds" step="2" min="0" max="3000" value="90" disabled>
+        <select id="rate" aria-label="Playback speed">
+          <option value=".1">0.1×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option>
+        </select>
+        <button aria-label="Previous 2 ms sample" id="back" disabled>−2</button>
+        <button aria-label="Next 2 ms sample" id="forward" disabled>+2</button>
+      </div>
+      <div id="predict-hint">
+        <div class="schematic" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <a href="#task">Choose a prediction to unlock the synchronized replay.</a>
+      </div>
+      <div id="history" hidden>
+        <div class="chart-head"><label for="signal">Inspect</label>
+          <select id="signal"><option value="height">Body height · cm</option><option value="tilt">Tilt · °</option><option value="feet">Feet in contact</option></select>
+          <button id="range" aria-pressed="false">First 800 ms</button>
+        </div>
+        <canvas id="curve" role="img" aria-label="Two traces with a common cursor. Select a time or use the time slider."></canvas>
+        <div class="event-list" id="events"></div>
+      </div>
+      <div class="legend" id="result" hidden></div>
+      <div id="margin-callout" hidden></div>
+    </div>
+    <section id="task" aria-labelledby="prompt" tabindex="-1">
+      <div class="task-meta"><b id="step-number" translate="no">01 / 05</b><span id="duration"></span></div>
+      <h2 id="prompt">Which robot settles first?</h2>
+      <div id="stage-0">
+        <p>Both start at 40 cm with an 8° roll. B uses higher stiffness and damping. Predict which robot will settle sooner.</p>
+        <div class="gains"><div><b>A</b><span translate="no">Kp 34 · Kd 2.4</span></div><div><b>B</b><span translate="no">Kp 42 · Kd 3.0</span></div></div>
+        <fieldset id="hypothesis"><legend>My prediction</legend>
+          <label><input type="radio" name="guess" value="A"><span>A settles first</span></label>
+          <label><input type="radio" name="guess" value="B"><span>B settles first</span></label>
+          <label><input type="radio" name="guess" value="tie"><span>Both settle at the same time</span></label>
+        </fieldset>
+        <button class="action" id="reveal" disabled>Test my prediction</button>
+        <div class="finding" id="answer" hidden><b id="prediction-result"></b><p>Both touch the floor at 138 ms. B settles 20 ms earlier. Two gains changed together, so this pair cannot tell us which one caused the difference.</p></div>
+      </div>
+      <div id="stage-1" hidden>
+        <p>Start from A. Change only the proportional gain on the four hip joints. Keep the thigh, calf and damping gains fixed.</p>
+        <div class="control-label"><label for="gain">C · Hip gain</label><output id="gain-value" for="gain" translate="no">39</output></div>
+        <input aria-describedby="vector" id="gain" type="range" min="0" max="100" step="1" value="39">
+        <div class="options"><button id="reset-gain">Match A · 34</button><button id="worked">Example · 39</button></div>
+        <div id="vector" class="mono" translate="no"></div>
+        <span class="tiny">Joint order from left to right is hip, thigh, calf.</span>
+        <div class="options"><button id="gentle">+8°</button><button id="steep">+28°</button><button id="edge">+31°</button></div>
+        <div class="finding"><b id="delta"></b><p>Try the three angles at 40 cm. Does changing the hip gain help at every angle?</p></div>
+      </div>
+      <div id="stage-2" hidden>
+        <p>Start with 24 poses, then expand to all 780. Look for a case where one robot fails or the slower controller wins.</p>
+        <div class="gain-echo"></div>
+        <div class="options evaluate">
+          <button id="preview">Run 24</button><button class="action" id="sweep">Run 780</button><button id="cancel" hidden>Pause sweep</button>
+        </div>
+        <progress id="progress" max="780" value="0" aria-label="Computed poses"></progress>
+        <div class="status-line"><span id="run-status" role="status"></span><b id="finished" translate="no"></b></div>
+        <button class="link-button" id="use-archive">Load the checked example · 39</button>
+        <p class="tiny">The example opens saved results. Run 780 to recompute them here.</p>
+        <p id="preview-totals" hidden></p>
+        <div id="shortcuts" class="options"></div>
+        <a class="jump" href="#grid">Find a pose on the map ↓</a>
+      </div>
+      <div id="stage-3" hidden>
+        <p>Does the ranking change when the allowed time gets shorter? Choose a rule and see which controller it favors.</p>
+        <label for="criterion">What counts most?</label>
+        <select id="criterion">
+          <option value="coverage" data-source="Most passes, then fastest P90">Most passes, then fastest P90</option>
+          <option value="byTime" data-source="Most recoveries by a deadline">Most recoveries by a deadline</option>
+          <option value="shared" data-source="Fastest P90 on shared successes">Fastest P90 on shared successes</option>
+        </select>
+        <div class="control-label"><label for="deadline">Stability onset deadline</label><output id="deadline-value" for="deadline" translate="no">500 ms</output></div>
+        <input type="range" id="deadline" min="0" max="2600" step="2" value="500">
+        <div class="options"><button data-time="500">500 ms</button><button data-time="700">700 ms</button><button data-time="2600">2,600 ms</button></div>
+        <div class="finding"><b id="who" role="status"></b><p id="explain-rule"></p></div>
+        <div id="duel" aria-live="polite"></div>
+        <a class="jump" href="#scores">See how the lead changes ↓</a>
+      </div>
+      <div id="stage-4" hidden>
+        <p>Keep one pose as evidence. Include the selected rule and one limitation with the measured results.</p>
+        <div id="witness"></div>
+        <a class="jump" href="#grid">Select a different pose ↓</a>
+        <label for="limit">What limits your conclusion?</label>
+        <select id="limit">
+          <option value="">Choose a limitation</option>
+          <option value="grid" data-source="The grid covers only these release poses.">The grid covers only these release poses.</option>
+          <option value="contact" data-source="A contact flag depends on the model margin.">A contact flag depends on the model margin.</option>
+          <option value="simulation" data-source="This model has no physical hardware validation.">This model has no physical hardware validation.</option>
+          <option value="sample" data-source="A 2 ms step limits the timing resolution.">A 2 ms step limits the timing resolution.</option>
+        </select>
+        <p id="needs" role="status" class="tiny"></p>
+        <button class="action" id="export" disabled>Save worksheet · JSON</button>
+        <button id="export-csv" disabled>Download 780 rows · CSV</button>
+        <p class="tiny" id="saved" role="status"></p>
+        <p class="tiny">The worksheet includes your prediction and selected answers. No name is requested. Nothing is uploaded.</p>
+      </div>
+      <div id="pending" hidden>
+        <p>Complete the 780 poses to compare scores and save a worksheet.</p>
+        <button data-stage="2">Return to the grid</button>
+        <button class="link-button" id="pending-example">Load the checked example · 39</button>
+      </div>
+      <div class="task-end"><button id="previous">Back</button><button id="next">Continue →</button></div>
+    </section>
+  </div>
+  <div class="evidence-links" id="pointers">
+    <a id="inspect" target="_blank" rel="noopener" data-reports href="../robots/landing-grid/">Open the full 3D analysis ↗</a>
+    <a id="raw-a" target="_blank" rel="noopener" data-reports href="../lab/data/">A · Source row ↗</a>
+    <a id="raw-c" target="_blank" rel="noopener" data-reports href="../lab/data/">C · Source row ↗</a>
+  </div>
+  <section id="grid" class="page-block" hidden>
+    <div class="section-head"><div><p class="eyebrow">EVIDENCE MAP</p><h2>One square per release</h2></div>
+      <div class="coordinates"><label for="height">Height</label><select id="height"></select><label for="roll">Roll</label><select id="roll"></select></div>
+    </div>
+    <p id="grid-instructions">Choose a square, or use the arrow keys to move by 1° or 4 cm. Empty squares have no computed result yet.</p>
+    <div id="tiles" tabindex="0" role="group" aria-label="Recovery comparison map" aria-describedby="grid-instructions">
+      <canvas id="map" aria-hidden="true"></canvas>
+    </div>
+    <div id="key"></div>
+    <div id="case-note" aria-live="polite"></div>
+    <div class="return"><button id="to-scene">View in 3D ↑</button><button id="to-task">Return to the exercise ↑</button></div>
+  </section>
+  <section id="scores" class="page-block" hidden>
+    <div class="section-head"><div><p class="eyebrow">SCORING RULES</p><h2>Speed or coverage?</h2></div>
+      <b id="scope" translate="no"></b>
+    </div>
+    <div class="score-grid">
+      <div><table><thead><tr><th scope="col">Measure</th><th scope="col">A</th><th scope="col">C</th></tr></thead><tbody id="numbers"></tbody></table>
+        <p class="tiny">P90 is the time by which 90% of the successful trials have settled. A failed trial has no time. The shared set includes only poses that both controllers pass.</p></div>
+      <div>
+        <div class="section-head chart-title"><h3>Recoveries by time</h3>
+          <div class="options"><button id="show-gap" aria-pressed="true">Difference · C − A</button><button id="show-total" aria-pressed="false">Total</button></div>
+        </div>
+        <canvas id="slope" role="img" aria-label="Recovery counts by time. Use the deadline slider or select a point on the chart."></canvas>
+        <div id="time-summary"></div>
+        <div class="options" id="gaps"></div>
+        <p id="gap-explanation" class="tiny">The horizontal axis shows the deadline in ms. Above zero, C has recovered in more poses. Below zero, A leads.</p>
+        <p id="total-explanation" class="tiny" hidden>At each deadline in ms, the solid line shows A’s total and the dashed line shows C’s.</p>
+      </div>
+    </div>
+    <div class="return"><button id="to-rules">Return to the scoring rules ↑</button></div>
+  </section>
+  <div class="page-block" id="teaching">
+    <div class="section-head"><div><p class="eyebrow">CLASS MATERIALS</p><h2>Take the experiment with you</h2></div>
+      <div class="secondary"><a href="go2-workshop.zip" download class="pill">Class kit ↓ ZIP</a><a href="SHA256SUMS" download>SHA-256</a></div>
+    </div>
+    <div class="warmup">
+      <p>Use the worksheet in a browser or run the notebook with Python. The class kit includes the three source tables, a local copy of the workshop and a teaching guide.</p>
+      <div class="options" id="handouts"><a id="student" href="go2.ipynb" download>Student notebook ↓</a><a id="teaching-guide" target="_blank" rel="noopener" href="guide.html">Instructor guide</a></div>
+    </div>
+    <details><summary>How does a landing pass?</summary>
+      <p>A trial lasts 3 s and uses a 2 ms step. The final stable interval must last at least 400 ms. The score is the start of that interval. A non-foot floor contact at any time invalidates the trial.</p>
+      <p>Stability requires all four feet on the floor, base height at least 16 cm, tilt at most 12°, linear speed at most 0.14 m/s and angular speed at most 0.55 rad/s. The model can report non-foot contact with a positive gap inside the 1 mm contact margin.</p>
+      <p>Only the first rule matches the grid challenge. This workshop has no public ranking. The simplified visual shell follows the simulated bodies.</p>
+      <p>The readings below each robot show base height, tilt and the number of feet on the floor. Rings mark foot contacts. A red dot marks non-foot contact.</p>
+      <p><a data-reports href="../robots/landing-grid/margins/">Explore the contact margin ↗</a> · <a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/go2-grid.md">Rules and source data ↗</a></p>
+    </details>
+    <details id="compare"><summary>Check and compare worksheets</summary>
+      <p>Choose up to twelve JSON worksheets at once. The check verifies the input settings, 780 rows, scores, links and hashes. For a custom gain, rerun the physics to confirm its values. Files stay on this device.</p>
+      <p><a href="example.json" download>Sample worksheet ↓</a></p>
+      <label for="papers">Choose worksheet files</label><input id="papers" type="file" accept=".json,application/json" multiple>
+      <p id="review-note" role="status"></p>
+      <div id="reviews"></div>
+    </details>
+  </div>
+  <footer><a href="../lab/data/?set=landing" data-reports>Data library ↗</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab">GitHub ↗</a>
+    <span translate="no">go2-class-v1 · go2-grid-v1</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="$lang" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title · Mossland Lab</title>
+  <script src="../ui/boot.js"></script>
+  <script>document.documentElement.lang="$lang";</script>
+  <link rel="icon" type="image/svg+xml" href="../explore/mark.svg">
+  <link rel="stylesheet" href="../ui/theme.css">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="../ui/messages.js"></script>
+  <script defer src="../ui/locale.js"></script>
+</head>
+<body>
+<nav>
+  <a data-reports href="./"><img width="24" height="24" alt="" src="../explore/mark.svg"><b translate="no">MOSSLAND</b><span>Physical Simulation Lab</span></a>
+  <a data-reports href="./">$launch</a>
+</nav>
+<main translate="no">
+  <section class="paper">
+    <header>
+      <div>
+        <p class="eyebrow">$kicker <i>·</i> $duration</p>
+        <h1>$title</h1>
+        <p class="lead">$lead</p>
+      </div>
+      <img src="pair-$lang.webp" alt="$alt" width="948" height="395">
+    </header>
+    <div class="actions">
+      $package
+      <a href="go2$suffix.ipynb" download>$notebook</a>
+      <a href="example.json" download>$example</a>
+      <button id="print">$print</button>
+    </div>
+    <section class="before">
+      <div><h2>$prep</h2><p>$setup</p></div>
+      <div><p>$offline</p><pre><code>python3 check.py
+python3 serve.py</code></pre><span class="address">http://127.0.0.1:8740/classroom/</span></div>
+    </section>
+    <h2>$plan</h2>
+    <p class="hint">$hint</p>
+    <div class="bar" role="img" aria-label="$pretitle">
+      <span>5</span><span>10</span><span>15</span><span>10</span><span>5</span>
+    </div>
+    <ol>
+      <li><time>00–05</time><b>$s1</b><p>$p1</p></li>
+      <li><time>05–15</time><b>$s2</b><p>$p2</p></li>
+      <li><time>15–30</time><b>$s3</b><p>$p3</p></li>
+      <li><time>30–40</time><b>$s4</b><p>$p4</p></li>
+      <li><time>40–45</time><b>$s5</b><p>$p5</p></li>
+    </ol>
+    <button class="primary" id="solutions" aria-expanded="false" aria-controls="answers">$show</button>
+  </section>
+  <section class="paper" id="answers" hidden>
+    <p class="eyebrow">$kicker <i>·</i> Go2</p>
+    <h2 class="big">$answers</h2>
+    <section class="row">
+      <div>
+        <h3>$a1</h3>
+        <p>$caption</p>
+        <table>
+          <thead><tr><th scope="col">$angle</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+          <tbody>$poseRows</tbody>
+        </table>
+        <p class="note">$note</p>
+      </div>
+      <div><p>$interpret</p><p class="callout">$contact</p>
+        <a data-reports href="./?stage=2&amp;rollDeg=31&amp;ms=1742">$openCase</a>
+      </div>
+    </section>
+    <section class="row">
+      <div>
+        <h3>$a2</h3>
+        <table>
+          <thead><tr><th scope="col">$rule</th><th scope="col">A</th><th scope="col">C</th><th scope="col">$winner</th></tr></thead>
+          <tbody>$scoreRows</tbody>
+        </table>
+        <a data-reports href="./?stage=3&amp;rollDeg=31&amp;ms=1742&amp;criterion=byTime#scores">$openRules</a>
+      </div>
+      <div><p>$compare</p><p class="callout">$time</p></div>
+    </section>
+    <section class="grade">
+      <h3>$rubric</h3>
+      <ul><li>$point1</li><li>$point2</li><li>$point3</li><li>$point4</li></ul>
+    </section>
+    <p>$reviewNote</p>
+    <div class="actions">
+      <a data-reports href="./#compare" class="primary">$review</a>
+      <a href="example.json" download>$example</a>
+      <a data-reports href="./">$launch</a>
+    </div>
+  </section>
+  <footer>Mossland · Physical Simulation Lab &nbsp; / &nbsp; go2-class-v1</footer>
+</main>
+<script>
+  const root=document.documentElement;
+  const answers=document.getElementById("answers");
+  const solutions=document.getElementById("solutions");
+  function openKey(open){
+    answers.hidden=!open;
+    solutions.setAttribute("aria-expanded",String(open));
+    solutions.textContent=open?"$hide":"$show";
+    history.replaceState(null,"",location.pathname+location.search+(open?"#answers":""));
+  }
+  if(location.hash==="#answers")openKey(true);
+  solutions.addEventListener("click",()=>openKey(answers.hidden));
+  document.getElementById("print").onclick=()=>window.print();
+  window.addEventListener("moss:display",()=>{
+    if(root.lang!=="$lang"){
+      const file="guide"+(root.lang==="en"?"":"."+root.lang)+".html";
+      const url=new URL(file,location.href);
+      url.search=new URLSearchParams({lang:root.lang,theme:root.dataset.theme});
+      url.hash=location.hash;
+      location.replace(url);
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Sources in the Go2 classroom kit
+
+- The lesson, visual housings and scoring interface are part of [Mossland Physical Simulation Lab](https://github.com/MosslandOpenDevs/physical-sim-lab). The distribution includes the Apache License, Version 2.0 in `LICENSE`.
+- The compiled Go2 model uses [MuJoCo Menagerie, unitree_go2 at 526cc497](https://github.com/google-deepmind/mujoco_menagerie/tree/526cc497b73413ecd990200b926be9357c6e6b26/unitree_go2). The [build script](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/scripts/build_open_robots.py) removes visual meshes, keeps the collision model and prepares the floor and simulator settings. The original model notice is in `robots/assets/go2-LICENSE.txt`.
+- The JavaScript and WebAssembly runtime is [@mujoco/mujoco 4.1.0](https://www.npmjs.com/package/@mujoco/mujoco/v/4.1.0), distributed under Apache-2.0. See `LICENSE`. The accompanying `vendor/mujoco-third-party.txt` reproduces the upstream notice collection from the version 4.1.0 Python distribution. It covers components across prebuilt packages. Individual builds can contain a subset.
+- The renderer uses [Three.js 0.187.0](https://www.npmjs.com/package/three/v/0.187.0). Its license is in `vendor/three-LICENSE`.
+- The kit rewrites public navigation links, replaces the ZIP download with a notice link and points the optional Node verifier at the bundled MuJoCo runtime. It preserves the solver logic and checks the same model and source CSV digests as the website. The external links point to the public project and its source material.

@@ -12,6 +12,10 @@ const engine=require("axe-core");
 const results=[],errors=[];
 const extra="lab/data/?set=clocks&file=switches.csv#viewer";
 const dataViews=[extra,
+  "classroom/?stage=1&baseCm=40&rollDeg=28&ms=618",
+  "classroom/?stage=2&baseCm=40&rollDeg=31&ms=1742",
+  "classroom/?stage=3&baseCm=40&rollDeg=31&ms=1742&criterion=byTime",
+  "classroom/?stage=4&baseCm=40&rollDeg=31&ms=1742#compare",
   "lab/data/?set=shapes&file=data/sampling.csv&row=11#record",
   "lab/data/?set=landing&file=margins/native.csv&row=1190#record",
   "lab/data/?set=foothold&file=support.csv&row=3719#record",
@@ -66,6 +70,9 @@ async function examine(browser,{route,width}){
     await p.goto(base+route);
     await waitForDemo(p,route);
     if(route===extra)await p.waitForSelector("#rows a");
+    if(route.startsWith("classroom/")&&route.endsWith("#compare")){
+      await p.locator("#teaching details:first-of-type summary").click();
+    }
     if(route.endsWith("#overlap"))await p.waitForSelector("#pair-cards a");
     if(route.startsWith("lab/data/")&&route.endsWith("#record")){
       await p.waitForSelector("#receipt:enabled");

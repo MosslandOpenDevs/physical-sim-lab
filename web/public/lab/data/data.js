@@ -171,6 +171,7 @@ async function choose(source,initial=false){
   id("card").href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/"+source.card+".md";
   id("open").href=displayLink(studyURL(source));id("open").dataset.reports="";
   id("study-name").textContent=source.title;
+  id("workshop").hidden=source.key!=="landing";
   id("example").hidden=true;id("provenance").hidden=true;
   id("number-label").textContent=String(collections.indexOf(source)+1).padStart(2,"0")+"   /   "+source.archive;
   const current=id("studies").querySelector('[aria-pressed="true"]');

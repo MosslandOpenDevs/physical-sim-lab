@@ -1,5 +1,7 @@
 // English source → Korean, Japanese. Keep identifiers and exported data stable.
 window.MossMessages = {
+  "Go2 workshop · 45 min": ["Go2 실습 · 45분", "Go2実習 · 45分"],
+  "45 min lab": ["45분 실습", "45分実習"],
   "Go2 contact margins": ["Go2 접촉 판정 거리", "Go2の接触マージン"],
   "At a 0.95 mm cutoff, rescoring passes and a new simulation fails. Follow the gap in 2 ms steps.": ["기준을 0.95 mm로 바꾸면 재채점에서는 성공하지만 다시 실험하면 실패합니다. 바닥과의 간격을 2 ms씩 따라가 보세요.", "0.95 mmの設定で、再採点は成功、再実行は失敗。床との隙間を2 ms刻みで追います。"],
   "FR3 unseen sockets": ["FR3 미학습 소켓 삽입", "FR3 未学習のソケットに挿入"],
