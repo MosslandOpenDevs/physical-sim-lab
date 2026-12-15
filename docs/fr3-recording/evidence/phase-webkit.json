@@ -1,0 +1,13 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "recoveredFrames": 10368,
+  "maxCheckpointBytes": 2464000,
+  "replayWallErrorN": 0,
+  "replayWristErrorN": 0,
+  "commands": 648,
+  "phases": 5184,
+  "peakTimeChanges": 0,
+  "peakErrorN": 2.0455956928344676e-9,
+  "terminalErrorN": 3.0968294595368207e-10
+}

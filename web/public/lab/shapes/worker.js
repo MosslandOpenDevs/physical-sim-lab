@@ -5,7 +5,7 @@ import {read,json} from "./source.js";
 import {crosscheck} from "./records.js";
 
 const models=new Map();
-let engine,latest=0;
+let engine,latest=0,checkpoints;
 async function initialize(meta){
   const [arm,fits]=await Promise.all([read("../../robots/assets/fr3-probe.mjb",meta.modelSha256),
     json("fits/fits.json",meta.fitsSha256)]);
@@ -26,17 +26,29 @@ async function controller(r,fits){
   return models.get(r.policy);
 }
 
-self.onmessage=async({data:{id,pair,meta}})=>{
-  latest=id;
+self.onmessage=async({data:{id,pair,meta,instant}})=>{
+  if(instant!==undefined){
+    if(!checkpoints||latest!==id)return;
+    try{
+      const {rig}=await engine;
+      if(!checkpoints||latest!==id)return;
+      const frames=checkpoints.map(cp=>rig.inspect(cp,instant));
+      self.postMessage({id,instant,frames},frames.map(f=>f.poses.buffer));
+    }catch(e){self.postMessage({id,instant,error:e.message});}
+    return;
+  }
+  latest=id;checkpoints=null;
   try{
     engine??=initialize(meta);
     const {rig,fits,geometry}=await engine;
     const loaded=await Promise.all(pair.map(r=>controller(r,fits)));
     if(id!==latest)return;
-    const packet=rig.prepare(pair[0],{save:true});
+    const packet=rig.prepare(pair[0],{save:true,inspectable:true});
+    checkpoints=[];
     const runs=pair.map((row,i)=>{
       const shift=loaded[i](packet,row.freezeMs);
-      const run=rig.finish(shift);
+      const {checkpoint,...run}=rig.finish(shift);
+      checkpoints.push(checkpoint);
       return {...run,flagged:crosscheck(run.summary,row),weight:fits.policies[row.policy]?.sha256??null};
     });
     self.postMessage({id,runs,geometry,packet},runs.flatMap(r=>[r.poses.buffer,r.fine.wall.buffer,r.fine.wrist.buffer]));

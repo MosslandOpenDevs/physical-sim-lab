@@ -66,9 +66,13 @@
 
 [初回接触](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&ms=1864) · [条件マップ](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja#map) · [手首の入力を50 ms固定](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&freeze=50#inputs) · [実験設計と再現手順](docs/fr3-shapes.md) · [データ ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/data/fr3-shapes.zip)
 
-**[2 msの間に見逃した荷重](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250#sampling)**を確認してみてください。同じ試行で2 msごとに読み取った最大値は167.45 Nでしたが、3.99825秒に264.45 Nを記録しました。最後の16 msを1ステップずつたどり、選んだ時点のリンクをコピーできます。
+**[接触の瞬間を3Dで1ステップずつ見る](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998000&phase=0&frame=3998000&magnify=2#replay)**。3.99800秒の時点で、Bの壁面荷重は147.527 Nです。**＋** を押して250 µs進めると、**264.448 N** に跳ね上がります。接触点を拡大し、両方の姿勢と力をJSONで保存できます。
 
-[![2 msごとの測定点の間に現れた荷重ピークと3.99825秒の測定値](docs/fr3-shapes/sampling-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250#sampling)
+| [接触点を拡大](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#replay) | [記録の開始時刻をずらす](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling) |
+| --- | --- |
+| [![3.99825秒のFR3の接触状態](docs/fr3-recording/contact-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#replay) | [![2 msの記録間隔はそのままに、開始時刻を8通りに変えた結果](docs/fr3-recording/clocks-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling) |
+
+同じ動きを2 ms間隔で記録しても、[0 µsから始める場合](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3240&us=3240000&phase=0&frame=3240000&magnify=2#sampling)と[250 µsから始める場合](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling)では、最大荷重に **96.998 N** の差が出ます。最後の2 msを除くと、8通りの開始時刻で得たピークの最大値と最小値の差は **0.378 N** に縮まります。[全648試行の結果と検証方法](docs/fr3-recording/)
 
 ## 研究レポート
 

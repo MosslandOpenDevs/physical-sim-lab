@@ -38,7 +38,8 @@ export async function createRig(bytes){
     throw new Error("Instrumented FR3 required");
   const d=new mj.MjData(model),force=new mj.DoubleBuffer(6),quat=new mj.DoubleBuffer(4);
   const state=mj.mjtState.mjSTATE_INTEGRATION.value;
-  const buffer=new mj.DoubleBuffer(mj.mj_stateSize(model,state));
+  const stateWidth=mj.mj_stateSize(model,state),buffer=new mj.DoubleBuffer(stateWidth);
+  let checkpoints,scratch,epoch;
   const goal=arm.planSocket(0),axes=[goal.side,goal.across,goal.axis];
   const base=goal.positions,paths=[base,
     arm.planSocket(.0012).positions,arm.planSocket(0,0,.0012).positions,
@@ -95,17 +96,17 @@ export async function createRig(bytes){
     }
     tare=Array.from(d.sensordata);bias=d.qfrc_bias.slice();
   }
-  function contact(withPosition=record){
+  function contact(withPosition=record,source=d){
     let active=false,load=0,best=-1,point=null,wall=null;
-    if(d.ncon){
-      const list=d.contact;
+    if(source.ncon){
+      const list=source.contact;
       try{
         for(let i=0;i<list.size();i++){
           const item=list.get(i);
           try{
             const [a,b]=item.geom,id=a===plug?b:b===plug?a:-1;
             if(!walls.has(id)||item.efc_address<0)continue;
-            active=true;mj.mj_contactForce(model,d,i,force);
+            active=true;mj.mj_contactForce(model,source,i,force);
             const n=Math.max(0,force.GetView()[0]);
             load+=n;
             if(withPosition&&n>best){
@@ -127,8 +128,8 @@ export async function createRig(bytes){
     for(let j=0;j<3;j++)for(const [k,v] of localAxis(plug,j).entries())basis[k*3+j]=v;
     return measure(center,basis,shape);
   }
-  function measureFast(){
-    const p=3*plug,r=9*plug,x=d.geom_xpos,m=d.geom_xmat;
+  function measureFast(source=d){
+    const p=3*plug,r=9*plug,x=source.geom_xpos,m=source.geom_xmat;
     const a=1000*(x[p]-origin[0]),b=1000*(x[p+1]-origin[1]),c=1000*(x[p+2]-origin[2]);
     const center=[],basis=[];
     for(const axis of axes){
@@ -142,6 +143,12 @@ export async function createRig(bytes){
     let q,vel;
     if(i<2000){
       d.ctrl.set(command);d.qfrc_applied.set(bias);
+      // Keep exactly one integration state per control tick, after holding
+      // commands and bias. Intermediate poses can be reconstructed on demand.
+      if(checkpoints){
+        mj.mj_getState(model,d,buffer,state);
+        checkpoints.set(buffer.GetView(),i*stateWidth);
+      }
       if(record||reading){q=Array.from(d.qpos);vel=Array.from(d.qvel);}
       mj.mj_step(model,d);bias.set(d.qfrc_bias);
     }else mj.mj_fwdPosition(model,d);
@@ -184,7 +191,9 @@ export async function createRig(bytes){
       }
     }
   }
-  function prepare(setting,{save=false,dense=save}={}){
+  function prepare(setting,{save=false,dense=save,inspectable=false}={}){
+    epoch=Symbol("prepared fixture");
+    checkpoints=inspectable?new Float64Array(stateWidth*2000):null;
     saved=null;fixture={...setting};record=save;configure(fixture);
     packet=new Float32Array(500);trace=[];
     fine=dense?{wall:new Float64Array(substeps*2000),wrist:new Float64Array(substeps*2000),us:2000/substeps}:null;
@@ -220,9 +229,31 @@ export async function createRig(bytes){
       depthMm:last.depth,gapMm:last.gap,heldMs:Math.max(0,(1999-lastMiss)*2),
       outcome:outcome(last,stats.seatedSamples)};
     if((summary.heldMs>=200)!==(summary.outcome==="held"))throw new Error("Invalid hold count");
-    return record?{summary,trace,poses,focus:origin,tare,axes,fine}:{summary,fine};
+    const result=record?{summary,trace,poses,focus:origin,tare,axes,fine}:{summary,fine};
+    if(checkpoints)result.checkpoint={epoch,states:checkpoints.slice()};
+    return result;
   }
-  return {prepare,finish,model,mujoco:mj,dispose(){
-    buffer.delete();force.delete();quat.delete();d.delete();arm.dispose();
+  function inspect(checkpoint,us){
+    if(!checkpoints||!checkpoint||checkpoint.epoch!==epoch||!Number.isInteger(us)||us<0||
+      us>=4000000||us%(2000/substeps)!==0)throw Error("Invalid physics instant");
+    const tick=Math.floor(us/2000),start=tick*stateWidth;
+    scratch??=new mj.MjData(model);
+    mj.mj_setState(model,scratch,checkpoint.states.subarray(start,start+stateWidth),state);
+    // The same integrator, warm start and held inputs as the scored run.
+    // Work on a separate MjData. Never interpolate a force or contact.
+    const extra=(us%2000)/(2000/substeps);
+    for(let j=0;j<extra;j++)mj.mj_step(model,scratch);
+    if(Math.abs(scratch.time-us/1e6)>1e-8)throw Error("Checkpoint time mismatch");
+    const q=Array.from(scratch.qpos),vel=Array.from(scratch.qvel),command=Array.from(scratch.ctrl);
+    mj.mj_step(model,scratch);
+    const pose=measureFast(scratch),info=contact(true,scratch);
+    const wrench=tare.map((v,j)=>(scratch.sensordata[j]-v)*(j<3?1:1000));
+    const joints=new Float32Array(components);
+    joints.set(scratch.geom_xpos);joints.set(scratch.geom_xmat,3*model.ngeom);
+    return {sample:{us,ms:us/1000,...pose,...info,q,vel,command,wrench,wrist:Math.hypot(...wrench.slice(0,3))},
+      poses:joints};
+  }
+  return {prepare,finish,inspect,model,mujoco:mj,dispose(){
+    scratch?.delete();buffer.delete();force.delete();quat.delete();d.delete();arm.dispose();
   }};
 }

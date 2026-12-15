@@ -12,6 +12,7 @@ const engine=require("axe-core");
 const results=[],errors=[];
 const extra="lab/data/?set=clocks&file=switches.csv#viewer";
 const dataViews=[extra,
+  "lab/shapes/?family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling",
   "classroom/?stage=1&baseCm=40&rollDeg=28&ms=618",
   "classroom/?stage=2&baseCm=40&rollDeg=31&ms=1742",
   "classroom/?stage=3&baseCm=40&rollDeg=31&ms=1742&criterion=byTime",
@@ -69,6 +70,7 @@ async function examine(browser,{route,width}){
   try{
     await p.goto(base+route);
     await waitForDemo(p,route);
+    if(route.startsWith("lab/shapes/")&&route.includes("frame="))await p.waitForSelector("#exact:visible");
     if(route===extra)await p.waitForSelector("#rows a");
     if(route.startsWith("classroom/")&&route.endsWith("#compare")){
       await p.locator("#teaching details:first-of-type summary").click();

@@ -10,7 +10,12 @@ import {bindLens} from "./substeps.js";
 const {state,repaired}=selection(location.search);
 const controls=["a","b","c","freeze","block","seed"];
 const dependent=["play","time","first","withdraw","retry-at","highest","finish","csv-a","csv-b","receipt"];
-const panel=$("pair"),time=$("time"),lens=bindLens(()=>state.ms,()=>currentURL());
+const panel=$("pair"),time=$("time"),lens=bindLens(()=>frame?frame.us/1000:state.ms,()=>currentURL(),(us,jump=true)=>requestFrame(us,jump));
+let frame=null,pendingUs=null;
+const selectedParams=new URL(location.href).searchParams;
+const preferredKey=location.hash==="#sampling"&&!selectedParams.has("frame")?"us":"frame";
+const frameQuery=selectedParams.getAll(preferredKey);
+let restoreFrame=frameQuery.length===1&&/^\d{1,7}$/.test(frameQuery[0])?+frameQuery[0]:null;
 let restoredInstant=new URL(location.href).searchParams.get("us");
 let dataset,pair=[],shape,runs,packet,worker,sequence=0,stages=[],flat=false,orbit=resetView(state.view);
 let playing=false,fromApproach=state.ms>=3000,startTime,startMs,frameId;
@@ -31,9 +36,11 @@ function notice(s){
 const currentURL=()=>{
   const url=sceneURL(location.href,state);
   url.searchParams.delete("us");
+  if(frame)url.searchParams.set("frame",frame.us);else url.searchParams.delete("frame");
   url.searchParams.set("lang",document.documentElement.lang);
   url.searchParams.set("theme",document.documentElement.dataset.theme);
-  return url;
+  if(orbit.zoom===1)url.searchParams.delete("magnify");else url.searchParams.set("magnify",orbit.zoom);
+  return lens.write(url);
 };
 function persist(){
   const u=currentURL();u.hash=location.hash;
@@ -43,7 +50,7 @@ function persist(){
 }
 function stageFallback(){
   if(flat)return;
-  flat=true;
+  flat=true;$("magnify").hidden=true;
   for(const s of stages)s?.dispose();
   stages=[];panel.classList.add("flat");
   $("guide").textContent="3D is unavailable. The top views, readings and controls still follow the simulation.";
@@ -66,7 +73,7 @@ function setupStages(){
 function drawStages(){
   if(!runs||flat)return;
   try{
-    for(let i=0;i<2;i++)stages[i].draw(runs[i],state.ms/2,shape,state.view,orbit);
+    for(let i=0;i<2;i++)stages[i].draw(frame?frame.views[i]:runs[i],frame?0:state.ms/2,shape,state.view,orbit);
   }catch(e){
     console.warn("Falling back to plan view",e);
     stageFallback();
@@ -80,20 +87,86 @@ function result(d,s){
   d.peak.textContent=fmt(s.peakContactN,1)+" N";
 }
 const set=(el,s)=>{if(el.textContent!==s)el.textContent=s;};
-function render(ms){
+// Keep the 2 ms slider and score intact. Only the two viewports and their
+// live readouts switch to integration steps. Worker replies may arrive after a seek.
+function requestFrame(us,jump=false){
+  if(!runs||!worker||!Number.isInteger(us)||us<0||us>=4000000||us%runs[0].fine.us!==0)return;
+  if(playing)setPlaying(false);
+  pendingUs=us;fromApproach=false;
+  worker.postMessage({id:sequence,instant:us});
+  if(jump){
+    const u=new URL(location.href);u.hash="replay";history.replaceState(null,"",u);
+    $("replay").focus({preventScroll:true});$("replay").scrollIntoView();
+  }
+}
+function stepWindow(us){
+  const dt=runs[0].fine.us,n=16000/dt,index=us/dt;
+  const start=Math.max(0,Math.min(runs[0].fine.wall.length-1-n,index-n/2));
+  const segments=runs.map(r=>r.fine.wall.subarray(start,start+1+n));
+  const high=Math.max(1,...segments[0],...segments[1]);
+  const x=k=>2+k*156/n;
+  const paths=$("step-wave").querySelectorAll("path");
+  for(const [lane,values] of segments.entries()){
+    paths[lane].setAttribute("d",Array.from(values,(v,j)=>
+      (j?"L":"M")+x(j)+" "+(34-30*v/high).toFixed(2)).join(""));
+  }
+  paths[2].setAttribute("d","M"+x(index-start)+" 0V38");
+}
+function receiveFrame({instant,frames,error}){
+  if(pendingUs!==instant||!runs)return;
+  pendingUs=null;
+  if(error||frames?.length!==2||frames.some(({sample:s},i)=>{
+    const fine=runs[i].fine;
+    return s.us!==instant||!(Math.abs(s.load-fine.wall[instant/fine.us])<1e-6)
+      ||!(Math.abs(s.wrist-fine.wrist[instant/fine.us])<1e-6);
+  })){
+    notice("The force did not match the saved sample. The replay stays at the last verified pose.");
+    persist();return;
+  }
+  frame={us:instant,views:frames.map(({sample,poses},i)=>({...runs[i],poses,trace:[sample]}))};
+  stepWindow(instant);
+  $("tick-size").textContent=runs[0].fine.us+" µs";
+  $("tick-us").textContent=(instant/1e6).toFixed(5)+" s";
+  $("step-back").disabled=instant===0;
+  $("step-forward").disabled=instant+runs[0].fine.us===4000000;
+  render(2*Math.floor(instant/2000),true);
+  lens.focus(instant);persist();
+}
+function nudge(sign){
+  if(!frame)return;
+  requestFrame((pendingUs??frame.us)+sign*runs[0].fine.us);
+}
+$("step-back").onclick=()=>nudge(-1);
+$("step-forward").onclick=()=>nudge(1);
+$("exit-step").onclick=()=>seek(state.ms);
+$("frame-json").onclick=()=>{
+  if(!frame)return;
+  const url=currentURL();url.hash="replay";
+  const report={study:dataset.meta.study,modelSha256:dataset.meta.modelSha256,scene:url.href,
+    integrationUs:runs[0].fine.us,controlUs:2000,instantUs:frame.us,
+    coordinates:"Socket frame, mm. Wall is [face pair, sign]. Point identifies the strongest contact.",
+    units:{q:"rad",vel:"rad/s",command:"rad",center:"mm",point:"mm",depth:"mm",gap:"mm",
+      load:"N",wrist:"N",wrench:["N","N","N","N mm","N mm","N mm"]},
+    pair:frame.views.map((r,i)=>({id:pair[i].id,weightSha256:r.weight,sample:r.trace[0]}))};
+  save("fr3-"+frame.us+"us.json","application/json",JSON.stringify(report,null,2)+"\n");
+};
+
+function render(ms,keepFrame=false){
+  if(!keepFrame)frame=pendingUs=null;
+  $("exact").hidden=!frame;
   state.ms=Math.max(0,Math.min(4000,2*Math.round(ms/2)));
   time.value=state.ms;
-  $("clock").textContent=(state.ms/1000).toFixed(3)+" s";
-  time.setAttribute("aria-valuetext",$("clock").textContent);
-  document.querySelector(".cursor").style.left=(state.ms/40)+"%";
+  $("clock").textContent=frame?(frame.us/1e6).toFixed(5)+" s":(state.ms/1000).toFixed(3)+" s";
+  time.setAttribute("aria-valuetext",(state.ms/1000).toFixed(3)+" s");
+  document.querySelector(".cursor").style.left=((frame?frame.us/1000:state.ms)/40)+"%";
   const phase=state.ms<1880?"Approach":state.ms<2120?(state.block==="axial"?"Dwell":"Explore"):
     state.ms<2300?"Withdraw":state.ms<2460?"Shift":state.ms<3800?"Retry":"Hold test";
   set($("phase"),tr(phase));
   if(!runs)return;
   for(const [i,d] of displays.entries()){
-    const s=runs[i].trace[state.ms/2];
+    const s=frame?frame.views[i].trace[0]:runs[i].trace[state.ms/2];
     d.depth.textContent=fmt(s.depth,2)+" mm";
-    d.load.textContent=s.load==null?"—":fmt(s.load,1)+" N";
+    d.load.textContent=s.load==null?"—":fmt(s.load,frame?3:1)+" N";
     d.gap.textContent=s.gap==null?"—":Math.abs(s.gap)<.0005&&s.gap!==0?
       signed(s.gap*1000,2)+" µm":signed(s.gap,3)+" mm";
     d.gap.classList.toggle("negative",s.gap!==null&&s.gap<0);d.inset(s);
@@ -119,8 +192,9 @@ function setPlaying(active){
   }else persist();
 }
 function seek(ms){if(!runs)return;fromApproach=false;if(playing)setPlaying(false);render(ms);persist();}
-function changeView(view){
+function changeView(view,zoom=1){
   state.view=view;orbit=resetView(view);
+  orbit.zoom=zoom;$("magnify").value=String(zoom);
   for(const b of document.querySelectorAll("[data-view]"))b.setAttribute("aria-pressed",String(b.dataset.view===view));
   drawStages();persist();
 }
@@ -177,6 +251,7 @@ function fail(message){
 }
 function received({data}){
   if(data.id!==sequence)return;
+  if(data.instant!==undefined){receiveFrame(data);return;}
   if(data.error){fail("Replay failed. The published results and downloads are still available.");return;}
   runs=data.runs;packet=data.packet;
   for(const [i,run] of runs.entries()){
@@ -188,9 +263,10 @@ function received({data}){
   $("first").disabled=a.firstContactMs==null&&b.firstContactMs==null;
   $("highest").disabled=a.peakContactMs==null&&b.peakContactMs==null;
   $("status").textContent=verified?"Computed here with MuJoCo 4.1.0 · 2 ms controls":"Browser replay · File hashes unavailable on this connection";
-  warnDifferences();lens.load(runs,restoredInstant);restoredInstant=null;persist();
+  warnDifferences();lens.load(runs,restoredInstant,pair);restoredInstant=null;persist();
   explainInputs(pair,packet,state);
   render(state.ms);charts();
+  if(restoreFrame!==null){requestFrame(restoreFrame);restoreFrame=null;}
 }
 function apply(change={},focus=false){
   if(!dataset)return;
@@ -201,9 +277,9 @@ function apply(change={},focus=false){
     if("a" in change)state.b=last.a;else state.a=last.b;
   }
   if(change.view)changeView(state.view);
-  runs=null;packet=null;busy(true);lens.clear();
+  frame=pendingUs=null;runs=null;packet=null;busy(true);lens.clear();
   $("warning").hidden=true;
-  if(Object.keys(change).length){notice("");restoredInstant=null;}
+  if(Object.keys(change).length){notice("");restoredInstant=null;restoreFrame=null;}
   for(const k of controls)$(k).value=String(state[k]);
   pair=selectPair(dataset.rows,state);
   shape=aperture(state.family,state.c);
@@ -251,8 +327,10 @@ $("gain").onclick=()=>apply(preset);
 $("loss").onclick=()=>apply({...preset,x:1.6,ms:3146});
 $("freeze-toggle").onclick=()=>apply({freeze:state.freeze?0:50});
 $("missed").onclick=()=>{
+  lens.resetClock();
   const url=new URL(location.href);url.hash="sampling";history.replaceState(null,"",url);
   apply({...preset,family:"square",x:-3.2,c:.4,a:"straight-joints",b:"straight-both",ms:3998});
+  restoreFrame=3998250;
 };
 $("difference").onclick=()=>{
   const id=dataset.audit.maxAbs.contactImpulseNs.id;
@@ -267,9 +345,11 @@ for(const [i,id] of ["csv-a","csv-b"].entries())$(id).onclick=()=>
   save(pair[i].id+".csv","text/csv",traceCSV(pair[i],runs[i].trace));
 for(const button of document.querySelectorAll("[data-view]"))button.onclick=()=>changeView(button.dataset.view);
 $("reset").onclick=()=>changeView(state.view);
+$("magnify").onchange=()=>{orbit.zoom=Number($("magnify").value);drawStages();persist();};
 $("share").onclick=async()=>{
   if(playing)setPlaying(false);
-  const url=currentURL().href;
+  const target=currentURL();if(frame)target.hash="replay";
+  const url=target.href;
   try{
     await navigator.clipboard.writeText(url);
     $("status").textContent="Scene link copied";
@@ -278,7 +358,7 @@ $("share").onclick=async()=>{
     $("status").textContent="Copy the selected link";
   }
 };
-window.addEventListener("moss:display",()=>{persist();study();render(state.ms);charts();lens.draw();});
+window.addEventListener("moss:display",()=>{persist();study();render(state.ms,true);charts();lens.draw();});
 window.addEventListener("pagehide",()=>{if(playing)setPlaying(false);});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)setPlaying(false);});
 const resize=new ResizeObserver(charts);
@@ -298,7 +378,9 @@ setupStages();
 try{
   dataset=await source;
   for(const key of [...controls,"gain","loss","swap","freeze-toggle","share","difference","missed"])$(key).disabled=false;
-  changeView(state.view);apply();
+  const scales=new URLSearchParams(location.search).getAll("magnify");
+  const zoom=scales.length===1&&["1.5","2","2.5"].includes(scales[0])?Number(scales[0]):1;
+  changeView(state.view,zoom);apply();
 }catch(e){
   console.error(e);
   fail("The study files could not be loaded. Reload the page or use the data links below.");

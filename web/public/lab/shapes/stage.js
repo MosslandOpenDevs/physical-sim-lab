@@ -297,7 +297,9 @@ export function createStage(host,slot,onDrag,onLost){
       // Hold the same framing for both sides throughout contact and retry.
       const approach=Math.max(-sample.depth-17,0);
       height=Math.max(78+approach,55/aspect);
-      target.set(0,0,9.5-approach*.45);
+      // Keep both cameras on the socket axis. Zoom moves the common
+      // target toward the lip instead of cropping the initial contact.
+      target.set(0,0,9.5-Math.min(1,zoom-1)*6-approach*.45);
       dot.visible=sample.point!==null;
       if(dot.visible)dot.position.set(...sample.point);
     }

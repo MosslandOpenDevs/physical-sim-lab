@@ -44,6 +44,8 @@
 <button data-view="section" aria-pressed="true">Cutaway</button><button data-view="front" aria-pressed="false">Front</button><button data-view="arm" aria-pressed="false">Robot arm</button>
 </div>
 <div class="actions">
+<select id="magnify" aria-label="Paired camera zoom" title="Paired camera zoom">
+<option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="2.5">2.5×</option></select>
 <button id="reset" aria-label="Reset camera" title="Reset camera"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 2 9M3 3v6h6"/></svg></button>
 <button id="share" aria-label="Copy scene" title="Copy scene" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6M6 12l-2 2a4.3 4.3 0 0 0 6 6l3-3M18 12l2-2a4.3 4.3 0 0 0-6-6l-3 3"/></svg><span>Copy scene</span></button>
 </div></div>
@@ -59,7 +61,7 @@
 </div>
 <dl class="summary">
 <div><dt>Correction x / y</dt><dd class="shift" translate="no">—</dd></div>
-<div><dt>Peak wall load</dt><dd class="peak" translate="no">—</dd></div>
+<div><dt>Peak sampled every 2 ms</dt><dd class="peak" translate="no">—</dd></div>
 <div><dt>Final hold</dt><dd class="held" translate="no">—</dd></div>
 </dl></article></template>
 <div class="controls">
@@ -70,6 +72,19 @@
 </div>
 <div class="jumps"><button id="first" disabled>First contact</button><button id="withdraw" disabled>Withdraw</button>
 <button id="retry-at" disabled>Retry</button><button id="highest" disabled>Peak load</button><button id="finish" disabled>End</button></div>
+</div>
+<div id="exact" hidden>
+<div><span>Physics step</span><b id="tick-size" translate="no"></b></div>
+<div role="group" aria-label="Inspect adjacent physics steps">
+<button id="step-back" aria-label="Previous physics step" title="Previous physics step">−</button>
+<output id="tick-us" translate="no"></output>
+<button id="step-forward" aria-label="Next physics step" title="Next physics step">+</button>
+</div>
+<a id="step-wave" href="#sampling" aria-label="Open the 16 ms force graph"><svg viewBox="0 0 160 38" aria-hidden="true">
+<path class="trace-a"/><path class="trace-b"/><path class="at"/></svg><span translate="no">16 ms ↓</span></a>
+<span>Plot and scores use 2 ms samples.</span>
+<button id="frame-json">Pose and forces · JSON</button>
+<button id="exit-step">Back to 2 ms</button>
 </div>
 <div class="timeplot">
 <div class="chart-key">
@@ -131,8 +146,36 @@
 <input type="range" min="0" max="64" step="1" value="32" aria-label="Inspect a physics sample" id="fast-index" disabled>
 </div>
 <div id="fast-readout"></div>
+<section id="recorder" aria-labelledby="record-title" hidden>
+<div class="record-top">
+<div><h3 id="record-title">Shift the recording clock</h3>
+<p>Keep the motion fixed. Choose how often to record a force, then move the first reading. Diamonds mark the recorded samples.</p></div>
+<div class="rec-choices">
+<div class="record-side" role="group" aria-label="Trace to sample">
+<button id="log-a" aria-pressed="false" translate="no">A</button><button id="log-b" aria-pressed="true" translate="no">B</button></div>
+<label><span>Record every</span><select id="period"></select></label>
+<label class="omit"><input type="checkbox" id="trim"><span>Omit the final 2 ms</span></label>
+</div></div>
+<div class="record-fields">
+<div class="record-last">
+<div class="phase-line"><span>First reading</span><b id="record-phase" translate="no"></b></div>
+<strong id="record-picked" translate="no"></strong>
+<div id="record-when" translate="no"></div>
+<div id="difference-n"><span>Below full trace</span> <b id="miss-n" translate="no"></b></div>
+</div>
+<div class="record-bank">
+<div class="phase-line"><span><span>Peak at each starting time</span> (N)</span><span class="record-span"><span>Peak spread</span> <b id="record-range" translate="no"></b></span></div>
+<div id="phase-bars" role="group" aria-label="Choose the first sample in microseconds"></div>
+</div></div>
+<div class="record-controls">
+<div class="record-n"><span>Readings per run</span><b id="record-n" translate="no"></b><span id="single" hidden>One possible start at this physics step.</span></div>
+<button id="logged">Locate this peak</button><button id="pose-at">View in 3D</button><button id="log-csv">All starting times · CSV</button>
+</div>
+<p class="record-note">Bars start at zero. Spread is the highest peak minus the lowest. Open the exact physics step in 3D to inspect the contact.</p>
+<div class="sr-record" id="record-a11y" role="status"></div>
+</section>
 <div class="files"><button id="focus-a" disabled>Peak A</button><button id="focus-b" disabled>Peak B</button>
-<button id="focus-now" disabled>Center on replay time</button><button id="fast-link" disabled>Copy this instant</button><button id="fine-csv" disabled>All force samples · CSV</button></div>
+<button id="focus-now" disabled>Center on replay time</button><button id="show-instant" disabled>Inspect cursor in 3D</button><button id="fast-link" disabled>Copy this instant</button><button id="fine-csv" disabled>All force samples · CSV</button></div>
 <p id="lens-status" role="status"></p><input id="fast-url" aria-label="Link to this instant" readonly hidden>
 </div>
 <p class="note">This follow-up check covers the same runs. In the main block, 52 of 1,296 peaks rose by more than 1 N at the finer readout. All hold decisions stayed the same. The final force sample precedes the 4 s endpoint.</p>

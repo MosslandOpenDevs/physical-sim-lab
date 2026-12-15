@@ -1,6 +1,7 @@
 // A second clock over the SAME run. It has no write path to the controller.
 import {$,fmt,node} from "./study.js";
 import {save} from "./download.js";
+import {bindRecorder} from "./recorder.js";
 
 export function peak(fine){
   const value=Math.max(...fine.wall),index=fine.wall.indexOf(value);
@@ -19,7 +20,8 @@ export function fineCSV(runs){
 
 const seconds=us=>(us/1e6).toFixed(5)+" s";
 const css=key=>getComputedStyle(document.documentElement).getPropertyValue("--"+key).trim();
-export function bindLens(time,link){
+export function bindLens(time,link,pose){
+  const recorder=bindRecorder({show,draw,instant,pose,link});
   const slider=$("fast-index"),canvas=$("fast-chart"),metrics=$("fast-metrics"),readout=$("fast-readout");
   let runs,peaks,us,start,span;
   const letters=["A","B"],slot=i=>i===0?"key-a":"key-b";
@@ -35,13 +37,15 @@ export function bindLens(time,link){
     draw();
   }
   function clear(){
+    recorder.clear();
     runs=null;$("lens-status").textContent="";$("fast-url").hidden=true;
     metrics.replaceChildren();readout.replaceChildren();
     $("fast-clock").textContent=$("fast-scale").textContent="";
     canvas.getContext("2d").clearRect(0,0,canvas.width,canvas.height);
-    for(const id of ["fast-index","focus-a","focus-b","focus-now","fine-csv","fast-link"])$(id).disabled=true;
+    for(const id of ["fast-index","focus-a","focus-b","focus-now","fine-csv","fast-link","show-instant"])$(id).disabled=true;
   }
-  function load(next,requested){
+  function load(next,requested,rows){
+    recorder.load(next,rows);
     runs=next;
     peaks=runs.map(r=>peak(r.fine));us=next[0].fine.us;
     const label=us===2000?"2 ms":us+" µs";
@@ -54,7 +58,7 @@ export function bindLens(time,link){
       p.append(title,low,high);return p;
     }));
     $("fast-scale").textContent=us===2000?"The two clocks coincide at 2 ms.":"16 ms · 2 ms / "+label;
-    for(const id of ["fast-index","focus-a","focus-b","focus-now","fine-csv","fast-link"])$(id).disabled=false;
+    for(const id of ["fast-index","focus-a","focus-b","focus-now","fine-csv","fast-link","show-instant"])$(id).disabled=false;
     const miss=peaks.map((p,i)=>p.value-runs[i].summary.peakContactN);
     const restored=/^\d{1,7}$/.test(requested)&&Number(requested)<4000000&&Number(requested)%us===0;
     show(restored?Number(requested)/us:peaks[miss[1]>=miss[0]?1:0].index);
@@ -91,6 +95,12 @@ export function bindLens(time,link){
         }
       }
     }
+    const log=recorder.selection();
+    if(log?.trim&&log.end<=(start+span)*us){
+      g.fillStyle=css("muted");g.globalAlpha=.16;
+      const from=X(Math.max(0,log.end/us-start));
+      g.fillRect(from,top,right-from,bottom-top);g.globalAlpha=1;
+    }
     for(const j of [1,0]){
       const color=css(j?"b":"a"),series=values[j];
       g.strokeStyle=color;g.lineWidth=2;g.setLineDash(j?[]:[5,3]);
@@ -102,6 +112,19 @@ export function bindLens(time,link){
         g.beginPath();g.arc(X(k),Y(v),k===choice?6:4,0,Math.PI*2);g.fill();g.stroke();
       });
     }
+    // Hollow diamonds mark retained observations, independent of the
+    // controller's 2 ms circles. A trimmed interval stays visible in grey.
+    if(log){
+      g.strokeStyle=css(log.side?"b":"a");g.lineWidth=1.8;
+      const size=Math.min(6,Math.max(2,(right-left)/span*log.every/us*.36));
+      values[log.side].forEach((v,k)=>{
+        const t=(start+k)*us;
+        if(t>=log.end||t%log.every!==log.phase)return;
+        const x=X(k),y=Y(v);
+        g.beginPath();g.moveTo(x,y-size);g.lineTo(x+size,y);g.lineTo(x,y+size);
+        g.lineTo(x-size,y);g.closePath();g.fillStyle=css("panel");g.fill();g.stroke();
+      });
+    }
     g.strokeStyle=css("ink");g.lineWidth=1;
     g.beginPath();g.moveTo(X(choice),5);g.lineTo(X(choice),bottom);g.stroke();
   }
@@ -110,8 +133,9 @@ export function bindLens(time,link){
   $("focus-now").onclick=()=>show(Math.round(time()*1000/us));
   $("fine-csv").onclick=()=>save("fr3-substeps.csv","text/csv",fineCSV(runs));
   function instant(){return runs?(start+Number(slider.value))*us:null;}
+  $("show-instant").onclick=()=>pose(instant());
   $("fast-link").onclick=async()=>{
-    const url=link();url.searchParams.set("us",instant());url.hash="sampling";
+    const url=link();url.searchParams.set("us",instant());url.searchParams.set("frame",instant());url.searchParams.set("ms",Math.floor(instant()/2000)*2);url.hash="sampling";
     history.replaceState(null,"",url);
     try{
       await navigator.clipboard.writeText(url.href);$("lens-status").textContent="Scene link copied";
@@ -122,5 +146,5 @@ export function bindLens(time,link){
   };
   slider.oninput=draw;
   new ResizeObserver(draw).observe(canvas);
-  return {load,clear,draw,instant};
+  return {load,clear,draw,instant,focus:at=>show(at/us),write:recorder.write,resetClock:recorder.resetClock};
 }

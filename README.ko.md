@@ -68,9 +68,13 @@
 
 [첫 접촉](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&ms=1864) · [조건 지도](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko#map) · [센서 50 ms 고정](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&freeze=50#inputs) · [실험 설계와 재현 명령](docs/fr3-shapes.md) · [데이터 ZIP](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/data/fr3-shapes.zip)
 
-**[2 ms 사이에 놓친 하중](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250#sampling)**을 확인해 보세요. 같은 실행에서 2 ms 간격의 최댓값은 167.45 N이었지만 3.99825초에 264.45 N이 기록됐습니다. 마지막 16 ms를 한 단계씩 살피고 원하는 시점의 링크를 복사할 수 있습니다.
+**[3D로 접촉 순간을 한 단계씩 살펴보세요.](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998000&phase=0&frame=3998000&magnify=2#replay)** 3.99800초에 B의 벽면 하중은 147.527 N입니다. **+**를 눌러 250 µs만 진행하면 **264.448 N**으로 뜁니다. 접촉점을 확대하고 두 로봇의 자세와 힘을 JSON으로 내려받을 수 있습니다.
 
-[![2 ms마다 찍은 점 사이에 나타난 하중 피크와 3.99825초의 측정값](docs/fr3-shapes/sampling-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250#sampling)
+| [접촉 순간 확대](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#replay) | [첫 측정 시점 바꾸기](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling) |
+| --- | --- |
+| [![3.99825초에 복원한 FR3의 두 접촉점](docs/fr3-recording/contact-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#replay) | [![같은 실행에서 2 ms마다 하중을 기록하되 시작 시점만 바꾼 8개 결과](docs/fr3-recording/clocks-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling) |
+
+같은 동작을 2 ms마다 기록해도 [0 µs부터 측정할 때](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3240&us=3240000&phase=0&frame=3240000&magnify=2#sampling)와 [250 µs부터 측정할 때](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling)의 최대 하중은 **96.998 N** 차이가 납니다. 마지막 2 ms를 제외하면 여덟 시작 시점에서 얻은 피크의 최댓값과 최솟값 차이가 **0.378 N**으로 줄어듭니다. [648건 전체 결과와 검증 방법](docs/fr3-recording/)
 
 ## 연구 보고서
 
