@@ -46,7 +46,7 @@
 
 ## G1 · 滑りやすい区間を抜けたら成功？
 
-[4.500秒で止めた画面](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&case=after&ms=4500#replay)で **+2 ms** を押してみてください。右のロボットは4.320秒に区間を抜けています。骨盤の高さが基準の0.50 mを3.77 mm上回る位置から、0.13 mm下回る位置に移り、4.502秒で転倒と判定されます。クリアの条件は、8秒間の試行が終わるまで転倒しないことです。
+[4.500秒で止めた画面](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&case=after&ms=4500#replay)で **+2 ms** を押してみてください。右のロボットは4.320秒に区間を抜けています。骨盤の高さが基準の0.50 mを3.77 mm上回る位置から、0.13 mm下回る位置に移り、4.502秒で転倒と判定されます。体が傾いていても、骨盤が基準より高ければ、その時点では「転倒なし」と表示されます。区間を抜けて、8秒間の試行が終わるまで転倒しなければクリアです。
 
 [公開ランキング](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja#leaderboard)の「歩幅を縮める」は、上の例と速度の倍率が異なります。コース名を選ぶと最初から再生できます。オレンジ色の時間を選ぶと、区間を抜けてから[30 ms後に転倒した場面](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&course=slick&ms=4250#replay)や[194 ms後に転倒した場面](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&course=fast&ms=4314#replay)に移ります。片方の画面をドラッグすると両方の視点が動きます。**衝突形状** に切り替えると、接触判定に使う小さな球が足裏に4個ずつ見えます。
 

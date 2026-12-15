@@ -48,7 +48,7 @@
 
 ## G1 · 미끄럼 구간을 벗어나면 성공일까요?
 
-[4.500초에 멈춘 장면](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&case=after&ms=4500#replay)에서 **+2 ms**를 눌러 보세요. 오른쪽 로봇은 4.320초에 미끄럼 구간을 벗어났습니다. 골반 높이가 기준선인 0.50 m보다 3.77 mm 높은 곳에서 0.13 mm 낮은 곳으로 내려가면서 4.502초에 낙상으로 판정됩니다. 8초가 끝날 때까지 넘어지지 않아야 성공입니다.
+[4.500초에 멈춘 장면](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&case=after&ms=4500#replay)에서 **+2 ms**를 눌러 보세요. 오른쪽 로봇은 4.320초에 미끄럼 구간을 벗어났습니다. 골반 높이가 기준선인 0.50 m보다 3.77 mm 높은 곳에서 0.13 mm 낮은 곳으로 내려가면서 4.502초에 낙상으로 판정됩니다. 기울어진 자세라도 골반이 기준선 위에 있으면 이 시점까지는 ‘낙상 없음’으로 표시됩니다. 구간을 벗어나고 8초가 끝날 때까지 낙상이 없어야 성공입니다.
 
 [공개 순위표](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko#leaderboard)의 ‘보폭 줄이기’는 위 예시와 속도 배율이 다릅니다. 코스 이름을 누르면 처음부터 재생되고, 주황색 시간을 누르면 구간을 벗어난 뒤 [30 ms 만에 넘어진 장면](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&course=slick&ms=4250#replay)이나 [194 ms 뒤에 넘어진 장면](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&course=fast&ms=4314#replay)으로 이동합니다. 한쪽을 드래그하면 두 시점이 함께 움직입니다. **충돌 형상**을 켜면 발마다 접촉 판정에 쓰는 작은 구 네 개가 보입니다.
 

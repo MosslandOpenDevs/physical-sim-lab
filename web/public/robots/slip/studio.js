@@ -6,9 +6,9 @@ import {protocol} from "../g1/challenge.js";
 const get=id=>document.getElementById(id);
 const eye=new T.Vector3(1.61,-2.37,.78);
 const text={
-  en:"The blue strip has less friction. The outer shell follows the joints. Select Collision shapes to inspect the model. Both robots use the same walking policy. The test controller can change the speed command and hip pitch. The signed distance shows how far the pelvis is above or below 0.50 m. The first reading below that height counts as a fall.",
-  ko:"파란색은 마찰이 작은 구간입니다. ‘충돌 형상’을 선택하면 외장 안쪽의 접촉 판정용 형상을 볼 수 있습니다. 두 로봇은 같은 보행 정책을 쓰고, 시험 제어기는 속도 명령과 고관절의 앞뒤 회전 폭을 조절합니다. 부호가 붙은 값은 골반 높이와 기준선의 차이입니다. 처음으로 0.50 m 아래로 내려간 순간을 낙상으로 기록합니다.",
-  ja:"青い部分は摩擦の小さい区間です。「衝突形状」を選ぶと、外装から接触判定用の形状に切り替わります。2台とも同じ歩行方策を使い、比較対象の制御器では速度指令と股関節の前後の振れ幅を調整できます。符号付きの値は骨盤の高さと基準線との差です。初めて0.50 mを下回った時点で転倒と判定します。",
+  en:"The blue strip has less friction. The outer shell follows the joints. Select Collision shapes to inspect the model. Both robots use the same walking policy. The test controller can change the speed command and hip pitch. The signed distance shows how far the pelvis is above or below 0.50 m. The fall rule uses pelvis height alone. The first reading below that threshold counts as a fall.",
+  ko:"파란색은 마찰이 작은 구간입니다. ‘충돌 형상’을 선택하면 외장 안쪽의 접촉 판정용 형상을 볼 수 있습니다. 두 로봇은 같은 보행 정책을 쓰고, 시험 제어기는 속도 명령과 고관절의 앞뒤 회전 폭을 조절합니다. 부호가 붙은 값은 골반 높이와 기준선의 차이입니다. 낙상은 골반 높이만으로 판정하며, 0.50 m 아래로 처음 내려간 시각을 기록합니다.",
+  ja:"青い部分は摩擦の小さい区間です。「衝突形状」を選ぶと、外装から接触判定用の形状に切り替わります。2台とも同じ歩行方策を使い、比較対象の制御器では速度指令と股関節の前後の振れ幅を調整できます。符号付きの値は骨盤の高さと基準線との差です。転倒の判定には骨盤の高さだけを使い、初めて0.50 mを下回った時刻を記録します。",
 };
 
 function heightMeter(node,z){

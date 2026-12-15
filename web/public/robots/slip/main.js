@@ -68,7 +68,10 @@ await mountReplay({
   },
   labels:["Low-grip entry","Low-grip exit while upright","Max lateral deviation","Fall time","Forward distance"],
   describe({enter,exit,maxDrift,fallTime,distance,unstable},done){
-    return {state:unstable?"Unstable":fallTime!==null?"Fell":exit!==null?(done?"Cleared upright":"Upright"):enter!==null?"On patch":done?"Did not reach patch":"Approach",
+    // A tipping body can still be above the height threshold. We do not score its angle.
+    const state=unstable?"Unstable":fallTime!==null?"Fell":exit!==null?(done?"Clear":"No fall"):
+      enter!==null?"On patch":done?"Did not reach patch":"Approach";
+    return {state,
       values:[seconds(enter),seconds(exit),`${maxDrift.toFixed(2)} m`,seconds(fallTime),`${distance.toFixed(2)} m`]};
   },
 });
@@ -77,8 +80,14 @@ function step(delta){
   const target=Math.round(1000*Number(byId("time").value))+delta;
   if(target<0||target>duration*1000||byId("time").disabled)return;
   timelines.jump(target);
-  history.replaceState(null,"",destination(course.id,entry,target));
+  rememberSample(target);
 }
+function rememberSample(ms){
+  history.replaceState(null,"",destination(course.id,entry,ms)+"#replay");
+}
+// Commit a slider selection on release, avoiding a history update for every pointer move.
+byId("time").addEventListener("change",()=>rememberSample(Math.round(1000*byId("time").valueAsNumber)));
+byId("reset").addEventListener("click",()=>rememberSample(0));
 byId("back-step").onclick=()=>step(-2);
 byId("next-step").onclick=()=>step(2);
 const ms=Number(query.get("ms"));

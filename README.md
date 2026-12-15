@@ -899,7 +899,7 @@ node web/run-fr3-board.js
 
 [![G1 at eight seconds. The fixed command led to a fall. The shorter steps completed the trial with the pelvis 264.1 mm above the threshold.](docs/g1-low-grip-recovery.png)](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?ms=8000#replay)
 
-The fixed command falls at **3.408 s** without clearing the patch upright. The shorter-step controller exits upright at **4.58 s** and travels **6.12 m** in 8 s. Base height below 0.50 m records a fall. Entry and exit are sampled every 20 ms using the base X position. The course uses the pinned G1 model and policy from the G1 walking benchmark.
+The fixed command falls at **3.408 s** without clearing the patch upright. The shorter-step controller exits upright at **4.58 s** and travels **6.12 m** in 8 s. The first pelvis height below 0.50 m records a fall. A robot can already be tipping while its latest reading is above that threshold. **No fall** describes the trial so far. **Clear** requires a full eight seconds. Entry and exit are sampled every 20 ms using the base X position. The course uses the pinned G1 model and policy from the G1 walking benchmark.
 
 [**Exit at 4.320 s, fall at 4.502 s.**](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4320) This example changes the speed multiplier from 0.82 to 0.84. The robot stays up for another 182 ms after the recorded exit. [Pause at 4.500 s](https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4500#replay) and press **+2 ms**. The pelvis moves from 3.77 mm above the 0.50 m threshold to 0.13 mm below it. A course counts only if the robot stays up for the full eight seconds.
 

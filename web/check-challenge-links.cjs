@@ -101,7 +101,8 @@ async function check(browser,width,lang,theme){
   }
   await p.click("#after-example");
   await wait("4.320");await p.waitForSelector(".course-card");
-  assert.equal(await p.innerText("#right-state"),({en:"Upright",ko:"서 있는 자세 유지",ja:"立位を維持"})[lang]);
+  const noFall=({en:"No fall",ko:"낙상 없음",ja:"転倒なし"})[lang];
+  assert.equal(await p.innerText("#right-state"),noFall);
   const ref='.course-card[data-course="reference"] .course-lane:last-of-type';
   assert.equal(await p.innerText(ref+" .fall-gap b"),"182 ms");
   assert.equal(await p.innerText("#right-metrics dd:nth-of-type(2)"),"4.320 s");
@@ -118,11 +119,15 @@ async function check(browser,width,lang,theme){
   await p.click("#back-step");await wait("4.500");
   assert.equal(await p.innerText("#right-height strong"),"0.5038 m");
   assert.equal(await p.innerText("#right-height b"),"+3.77 mm");
+  assert.equal(await p.innerText("#right-state"),noFall);
   assert.equal(await p.locator(".height-meter.below").count(),1);
   assert.equal(new URL(p.url()).searchParams.get("ms"),"4500");
   await p.click("#next-step");await wait("4.502");
   assert.equal(new URL(p.url()).searchParams.get("ms"),"4502");
+  assert.equal(new URL(p.url()).hash,"#replay");
+  assert.equal(await p.innerText("#right-state"),({en:"Fell",ko:"낙상",ja:"転倒"})[lang]);
   await p.locator("#time").focus();await p.keyboard.press("ArrowLeft");await wait("4.500");
+  assert.equal(new URL(p.url()).searchParams.get("ms"),"4500");
   assert.equal(await p.innerText("#right-metrics dd:nth-of-type(4)"),"—");
   await p.keyboard.press("ArrowRight");await wait("4.502");
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
