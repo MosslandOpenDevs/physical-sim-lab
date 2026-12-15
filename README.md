@@ -972,4 +972,4 @@ Repository source code is licensed under the [Apache License 2.0](LICENSE). Thir
 
 ---
 
-Authoring: **AI-assisted · human review pending before publication** (the December 2026 badges, lifecycle and license notes) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+Authoring: **AI-assisted · human-reviewed** (the December 2026 badges, lifecycle and license notes) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
