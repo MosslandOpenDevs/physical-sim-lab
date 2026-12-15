@@ -1,6 +1,14 @@
 # Mossland Physical Simulation Lab
 
+<!-- opendevs-badges:start -->
+[![Lifecycle: Lab](https://img.shields.io/badge/Lifecycle-Lab-eab308?style=flat)](https://links.moss.land/ecosystem-registry.json)
+[![Website: physical-sim-lab](https://img.shields.io/badge/Website-physical--sim--lab-2563eb?style=flat)](https://mosslandopendevs.github.io/physical-sim-lab/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/LICENSE)
+<!-- opendevs-badges:end -->
+
 **English** · [한국어 빠른 시작](README.ko.md) · [日本語クイックガイド](README.ja.md)
+
+> **Lifecycle: Lab** — experimental, best-effort, and subject to change or retirement. The `physical-sim-lab` entry in the [Mossland ecosystem registry](https://links.moss.land/ecosystem-registry.json) follows [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1), ratified on 2026-09-02.
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
@@ -957,3 +965,11 @@ trace_dir=$(mktemp -d)
   --trace "$trace_dir/stiffer.csv" "0.5 ms step / 10 ms contact" \
   --output docs/drop-contact.svg
 ```
+
+## License
+
+Repository source code is licensed under the [Apache License 2.0](LICENSE). Third-party robot models and policies keep their respective licenses ([Go2](web/public/robots/assets/go2-LICENSE.txt), [FR3](web/public/robots/assets/fr3-LICENSE.txt), [G1](web/public/robots/g1/UNITREE-LICENSE.txt)).
+
+---
+
+Authoring: **AI-assisted · human-reviewed** (the December 2026 badges, lifecycle and license notes) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

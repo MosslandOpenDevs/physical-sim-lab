@@ -1,5 +1,11 @@
 # Mossland 物理シミュレーション研究室
 
+<!-- opendevs-badges:start -->
+[![Lifecycle: Lab](https://img.shields.io/badge/Lifecycle-Lab-eab308?style=flat)](https://links.moss.land/ecosystem-registry.json)
+[![Website: physical-sim-lab](https://img.shields.io/badge/Website-physical--sim--lab-2563eb?style=flat)](https://mosslandopendevs.github.io/physical-sim-lab/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/LICENSE)
+<!-- opendevs-badges:end -->
+
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
 [41件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
@@ -197,3 +203,7 @@
 [FR3データの一括ダウンロード](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip)にはCSVファイル12個と学習済みの重みファイル5個が含まれます。全16,605行には同じ条件での反復試行が含まれます。実機での校正は行っていません。建物モデルは教育用の例であり、設備設計や安全性の判定には使用できません。外部ビューアで開く実験には、リンク先の表示設定が適用されます。
 
 [再現手順](docs/insertion.md#reproduce) · [データの構成](docs/fr3-data.md) · [全実験の解説とソース](README.md#run-the-3d-demos)
+
+---
+
+Authoring: **AI-assisted · human-reviewed** (the December 2026 header badges) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
