@@ -1,0 +1,49 @@
+{
+  "study": "fr3-heldout-sockets-v1",
+  "protocolSha256": "153e075c12df388c145f719f743e969625c3d1953051cd95b31d28cef81b4bfe",
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "mode": "train",
+  "rows": 6144,
+  "knownShiftHeld": 6144,
+  "files": {
+    "demonstrations.csv": {
+      "sha256": "fa4c3d944f64a4f8bbbcf08bbcf8e0e41e49a23d01fc2d06451430fff7f10366",
+      "bytes": 1393978
+    },
+    "sensors.f32": {
+      "sha256": "9e10dc9bd0080aeb75192904d95646ffcf39990d29a11f9c04bee1ccf6d4c38f",
+      "bytes": 12288000
+    }
+  },
+  "dimensions": [
+    6144,
+    25,
+    20
+  ],
+  "units": [
+    "fxN",
+    "fyN",
+    "fzN",
+    "txNmm",
+    "tyNmm",
+    "tzNmm",
+    "error1Mrad",
+    "error2Mrad",
+    "error3Mrad",
+    "error4Mrad",
+    "error5Mrad",
+    "error6Mrad",
+    "error7Mrad",
+    "velocity1RadS",
+    "velocity2RadS",
+    "velocity3RadS",
+    "velocity4RadS",
+    "velocity5RadS",
+    "velocity6RadS",
+    "velocity7RadS"
+  ],
+  "dtype": "float32-le",
+  "python": "3.11.14",
+  "numpy": "2.4.6",
+  "mujoco": "4.1.0"
+}

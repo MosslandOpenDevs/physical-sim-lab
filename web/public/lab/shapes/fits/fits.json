@@ -1,0 +1,756 @@
+{
+  "study": "fr3-heldout-sockets-v1",
+  "protocolSha256": "153e075c12df388c145f719f743e969625c3d1953051cd95b31d28cef81b4bfe",
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "python": "3.11.14",
+  "numpy": "2.4.6",
+  "torch": "2.9.1",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "inputFiles": {
+    "demonstrations.csv": {
+      "sha256": "fa4c3d944f64a4f8bbbcf08bbcf8e0e41e49a23d01fc2d06451430fff7f10366",
+      "bytes": 1393978
+    },
+    "sensors.f32": {
+      "sha256": "9e10dc9bd0080aeb75192904d95646ffcf39990d29a11f9c04bee1ccf6d4c38f",
+      "bytes": 12288000
+    }
+  },
+  "dtype": "float32-le",
+  "elements": 83850,
+  "widths": [
+    500,
+    128,
+    96,
+    64,
+    2
+  ],
+  "format": [
+    "mean[500]",
+    "scale[500]",
+    "repeat: weights[out,in], bias[out]"
+  ],
+  "policies": {
+    "square-straight-joints-1731": {
+      "reserved": "square",
+      "demo": "straight",
+      "signals": "joints",
+      "seed": 1731,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "4ec86a20e2177887ac551f573d38163e7c4a370c39f19126e8e266c2976bc4c4",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.126622456557243,
+      "firstEpochBatchMseMm2": 4.102709010243416,
+      "finalEpochBatchMseMm2": 0.1307110507041216,
+      "maxExportDifferenceMm": 3.957002499443973e-06,
+      "sha256": "98e17870639df5e15e44017a1b8fc693186b7c0373135c4c1c210c7b5ae6e0f0"
+    },
+    "square-straight-joints-17": {
+      "reserved": "square",
+      "demo": "straight",
+      "signals": "joints",
+      "seed": 17,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "4ec86a20e2177887ac551f573d38163e7c4a370c39f19126e8e266c2976bc4c4",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.1438542035286391,
+      "firstEpochBatchMseMm2": 4.0824034959077835,
+      "finalEpochBatchMseMm2": 0.14607896795496345,
+      "maxExportDifferenceMm": 4.376767595015707e-06,
+      "sha256": "9d5e50c9af7a7a6f727eba2b2530d5a41c5e16793326b27e9d72910b3b59d6db"
+    },
+    "square-straight-joints-37": {
+      "reserved": "square",
+      "demo": "straight",
+      "signals": "joints",
+      "seed": 37,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "4ec86a20e2177887ac551f573d38163e7c4a370c39f19126e8e266c2976bc4c4",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.11089920026160756,
+      "firstEpochBatchMseMm2": 4.0508779883384705,
+      "finalEpochBatchMseMm2": 0.11171523807570338,
+      "maxExportDifferenceMm": 4.876135818010496e-06,
+      "sha256": "6aa785f623c278cb6a9ac222bdea340d9dfc80e70943295af48a7568f4792802"
+    },
+    "square-straight-both-1731": {
+      "reserved": "square",
+      "demo": "straight",
+      "signals": "both",
+      "seed": 1731,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "4ec86a20e2177887ac551f573d38163e7c4a370c39f19126e8e266c2976bc4c4",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.06858140940286206,
+      "firstEpochBatchMseMm2": 3.6936217546463013,
+      "finalEpochBatchMseMm2": 0.0685923642013222,
+      "maxExportDifferenceMm": 3.4401292516861304e-06,
+      "sha256": "3e2815f58aeb6210551c112f5d70805b2936f530c3225578b5c3562fca9ef79d"
+    },
+    "square-straight-both-17": {
+      "reserved": "square",
+      "demo": "straight",
+      "signals": "both",
+      "seed": 17,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "4ec86a20e2177887ac551f573d38163e7c4a370c39f19126e8e266c2976bc4c4",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.07637491279162804,
+      "firstEpochBatchMseMm2": 3.6690219193696976,
+      "finalEpochBatchMseMm2": 0.07732507307082415,
+      "maxExportDifferenceMm": 4.882248951010304e-06,
+      "sha256": "8b16d4a58f79d05e831af39c4ee6745c0dbb977867516dd5357f864ffcfd9ef7"
+    },
+    "square-straight-both-37": {
+      "reserved": "square",
+      "demo": "straight",
+      "signals": "both",
+      "seed": 37,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "4ec86a20e2177887ac551f573d38163e7c4a370c39f19126e8e266c2976bc4c4",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.06623455434317765,
+      "firstEpochBatchMseMm2": 3.596338078379631,
+      "finalEpochBatchMseMm2": 0.06470174505375326,
+      "maxExportDifferenceMm": 3.849074821760112e-06,
+      "sha256": "dcffe88f4b1f408e6a3e2ad932d62338d36c04601dee146b90dc9a2ceec0c9d3"
+    },
+    "square-probe-joints-1731": {
+      "reserved": "square",
+      "demo": "probe",
+      "signals": "joints",
+      "seed": 1731,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "a95211f1ba025689c2d451d50f9f0dcef318e03a4663c65e4caed3e8b34766bf",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.08714668437804363,
+      "firstEpochBatchMseMm2": 4.076356500387192,
+      "finalEpochBatchMseMm2": 0.08852752111852169,
+      "maxExportDifferenceMm": 4.671241696008188e-06,
+      "sha256": "a46cdbdbc77618a8726c39424a381a6b04d33fa6d3187dfd955d0c3b6de40778"
+    },
+    "square-probe-joints-17": {
+      "reserved": "square",
+      "demo": "probe",
+      "signals": "joints",
+      "seed": 17,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "a95211f1ba025689c2d451d50f9f0dcef318e03a4663c65e4caed3e8b34766bf",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.08171909094408006,
+      "firstEpochBatchMseMm2": 4.013237744569778,
+      "finalEpochBatchMseMm2": 0.08316841488704085,
+      "maxExportDifferenceMm": 3.5218158980221403e-06,
+      "sha256": "bed3c3e83b9a88bb1a062c45e0e45eab09f5da56a40c8d210584ef4eb5cb1dc7"
+    },
+    "square-probe-joints-37": {
+      "reserved": "square",
+      "demo": "probe",
+      "signals": "joints",
+      "seed": 37,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "a95211f1ba025689c2d451d50f9f0dcef318e03a4663c65e4caed3e8b34766bf",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.08466370284887367,
+      "firstEpochBatchMseMm2": 4.078064814209938,
+      "finalEpochBatchMseMm2": 0.08569914801046252,
+      "maxExportDifferenceMm": 3.1938643217377383e-06,
+      "sha256": "771d673ede378f85ba8aabae1c058040782a7aa769c0f76287022c6c1459620c"
+    },
+    "square-probe-both-1731": {
+      "reserved": "square",
+      "demo": "probe",
+      "signals": "both",
+      "seed": 1731,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "a95211f1ba025689c2d451d50f9f0dcef318e03a4663c65e4caed3e8b34766bf",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.05351279941675408,
+      "firstEpochBatchMseMm2": 3.7167905271053314,
+      "finalEpochBatchMseMm2": 0.05405032727867365,
+      "maxExportDifferenceMm": 4.137846254081978e-06,
+      "sha256": "9c4810c405c9282e1d7d0d84d739a747d2c31f6792ebf259878796d57170a1f9"
+    },
+    "square-probe-both-17": {
+      "reserved": "square",
+      "demo": "probe",
+      "signals": "both",
+      "seed": 17,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "a95211f1ba025689c2d451d50f9f0dcef318e03a4663c65e4caed3e8b34766bf",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.0581078240752273,
+      "firstEpochBatchMseMm2": 3.650579869747162,
+      "finalEpochBatchMseMm2": 0.0592755323741585,
+      "maxExportDifferenceMm": 3.7607817464646587e-06,
+      "sha256": "abec621febbe484a2183cccd68e848eaa9d8a20604814a814603be0ea6fe0bcb"
+    },
+    "square-probe-both-37": {
+      "reserved": "square",
+      "demo": "probe",
+      "signals": "both",
+      "seed": 37,
+      "trainFamilies": [
+        "diamond",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "a95211f1ba025689c2d451d50f9f0dcef318e03a4663c65e4caed3e8b34766bf",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.06296034694689057,
+      "firstEpochBatchMseMm2": 3.7042240649461746,
+      "finalEpochBatchMseMm2": 0.06154928938485682,
+      "maxExportDifferenceMm": 3.639113887454748e-06,
+      "sha256": "239cfbf3c5dc31156813fde5343b8dbd2c05b81044f726e97e1d36ee6d320ce1"
+    },
+    "diamond-straight-joints-1731": {
+      "reserved": "diamond",
+      "demo": "straight",
+      "signals": "joints",
+      "seed": 1731,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "0e3fcb0d92f21587cb0500933b052cf0b56471b19b445f187d4f3a62ae170e82",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.22313711656872898,
+      "firstEpochBatchMseMm2": 4.090222209692001,
+      "finalEpochBatchMseMm2": 0.22494252398610115,
+      "maxExportDifferenceMm": 3.5888430955921535e-06,
+      "sha256": "ff215fa41644683b8d308fb370cf36272491aade4467e9fa9e5f8329565feaab"
+    },
+    "diamond-straight-joints-17": {
+      "reserved": "diamond",
+      "demo": "straight",
+      "signals": "joints",
+      "seed": 17,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "0e3fcb0d92f21587cb0500933b052cf0b56471b19b445f187d4f3a62ae170e82",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.24504688880239017,
+      "firstEpochBatchMseMm2": 4.088970020413399,
+      "finalEpochBatchMseMm2": 0.2480503311380744,
+      "maxExportDifferenceMm": 3.1860894127433426e-06,
+      "sha256": "1e00b3599d48e632f773c76d1ed54c433d7ce8c420a2e1fb3f85279905250873"
+    },
+    "diamond-straight-joints-37": {
+      "reserved": "diamond",
+      "demo": "straight",
+      "signals": "joints",
+      "seed": 37,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "0e3fcb0d92f21587cb0500933b052cf0b56471b19b445f187d4f3a62ae170e82",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.2720414244106135,
+      "firstEpochBatchMseMm2": 4.09368509054184,
+      "finalEpochBatchMseMm2": 0.27429514564573765,
+      "maxExportDifferenceMm": 3.152766833824927e-06,
+      "sha256": "f55cd631cb3d6211b2589bb7b05fc1aa75192d42b087af3e19ca0390ce88d33c"
+    },
+    "diamond-straight-both-1731": {
+      "reserved": "diamond",
+      "demo": "straight",
+      "signals": "both",
+      "seed": 1731,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "0e3fcb0d92f21587cb0500933b052cf0b56471b19b445f187d4f3a62ae170e82",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.12457850473998233,
+      "firstEpochBatchMseMm2": 3.670613706111908,
+      "finalEpochBatchMseMm2": 0.12559455912560225,
+      "maxExportDifferenceMm": 4.530725251861156e-06,
+      "sha256": "be60e72004c8a1f100471293ff239180831d506a1105386317eab7e46ddf7ab2"
+    },
+    "diamond-straight-both-17": {
+      "reserved": "diamond",
+      "demo": "straight",
+      "signals": "both",
+      "seed": 17,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "0e3fcb0d92f21587cb0500933b052cf0b56471b19b445f187d4f3a62ae170e82",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.11453882772208657,
+      "firstEpochBatchMseMm2": 3.677047625184059,
+      "finalEpochBatchMseMm2": 0.11629306431859732,
+      "maxExportDifferenceMm": 4.964416681296768e-06,
+      "sha256": "bf3c8b9de2b738980446b115af121640655798cd5d649e151d2ca805e5dad8d3"
+    },
+    "diamond-straight-both-37": {
+      "reserved": "diamond",
+      "demo": "straight",
+      "signals": "both",
+      "seed": 37,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "0e3fcb0d92f21587cb0500933b052cf0b56471b19b445f187d4f3a62ae170e82",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.12455697375326155,
+      "firstEpochBatchMseMm2": 3.6100949347019196,
+      "finalEpochBatchMseMm2": 0.12617344735190272,
+      "maxExportDifferenceMm": 4.5513883519809895e-06,
+      "sha256": "8cad2ba79e108369ea03a6104672b89798032341f595528e6d4336e9d011df95"
+    },
+    "diamond-probe-joints-1731": {
+      "reserved": "diamond",
+      "demo": "probe",
+      "signals": "joints",
+      "seed": 1731,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "c1ce622681be7df29b651daa6dae577115203eae2573b1ec37bfb55151e8d78b",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.10796441413616148,
+      "firstEpochBatchMseMm2": 4.048500686883926,
+      "finalEpochBatchMseMm2": 0.10917783668264747,
+      "maxExportDifferenceMm": 4.225398223312027e-06,
+      "sha256": "a04b6719963b6efcd482f58ff3c109aa8926efecd2650628bae84128f407ad54"
+    },
+    "diamond-probe-joints-17": {
+      "reserved": "diamond",
+      "demo": "probe",
+      "signals": "joints",
+      "seed": 17,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "c1ce622681be7df29b651daa6dae577115203eae2573b1ec37bfb55151e8d78b",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.11039002860709524,
+      "firstEpochBatchMseMm2": 3.9840595424175262,
+      "finalEpochBatchMseMm2": 0.11237478442490101,
+      "maxExportDifferenceMm": 4.074200323334054e-06,
+      "sha256": "7c673598a8a5d79dbd5d8d68829afe7d1b6e648916b7e6bb2711ae0cdb19eb03"
+    },
+    "diamond-probe-joints-37": {
+      "reserved": "diamond",
+      "demo": "probe",
+      "signals": "joints",
+      "seed": 37,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "c1ce622681be7df29b651daa6dae577115203eae2573b1ec37bfb55151e8d78b",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.11930337170261668,
+      "firstEpochBatchMseMm2": 4.069935709238052,
+      "finalEpochBatchMseMm2": 0.12162320269271731,
+      "maxExportDifferenceMm": 3.2531580056449627e-06,
+      "sha256": "50a94510254597b5ab8d2acdf62492330dddd522ba6068b35a30da46c097d6ea"
+    },
+    "diamond-probe-both-1731": {
+      "reserved": "diamond",
+      "demo": "probe",
+      "signals": "both",
+      "seed": 1731,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "c1ce622681be7df29b651daa6dae577115203eae2573b1ec37bfb55151e8d78b",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.08160152989444855,
+      "firstEpochBatchMseMm2": 3.656948044896126,
+      "finalEpochBatchMseMm2": 0.08246250124648213,
+      "maxExportDifferenceMm": 4.553242696658799e-06,
+      "sha256": "fd1e1fea522fa23f2c913a660975fc939bbe7bfb099dcaf7e148ce7542ba8573"
+    },
+    "diamond-probe-both-17": {
+      "reserved": "diamond",
+      "demo": "probe",
+      "signals": "both",
+      "seed": 17,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "c1ce622681be7df29b651daa6dae577115203eae2573b1ec37bfb55151e8d78b",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.08149518174053522,
+      "firstEpochBatchMseMm2": 3.621460571885109,
+      "finalEpochBatchMseMm2": 0.08241027756594121,
+      "maxExportDifferenceMm": 3.6632530360236615e-06,
+      "sha256": "9c7da5bc77915a69d2cfbbea90fb6c178db4081d4aaa47e01d7aa5fa45813d8c"
+    },
+    "diamond-probe-both-37": {
+      "reserved": "diamond",
+      "demo": "probe",
+      "signals": "both",
+      "seed": 37,
+      "trainFamilies": [
+        "square",
+        "skew"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "c1ce622681be7df29b651daa6dae577115203eae2573b1ec37bfb55151e8d78b",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.08103723421993633,
+      "firstEpochBatchMseMm2": 3.6875101178884506,
+      "finalEpochBatchMseMm2": 0.08248176239430904,
+      "maxExportDifferenceMm": 4.033450441198738e-06,
+      "sha256": "8c77878f30070f1bbd5bd64fa88d742889a10c13efb8d869cf6328e3a4c1b51d"
+    },
+    "skew-straight-joints-1731": {
+      "reserved": "skew",
+      "demo": "straight",
+      "signals": "joints",
+      "seed": 1731,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "b52d6e2c9b508ae63c63aa0bae53ba294f1d50b8fee00c92420ff290f1d83b9e",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.186002966857094,
+      "firstEpochBatchMseMm2": 4.038025692105293,
+      "finalEpochBatchMseMm2": 0.1870239032432437,
+      "maxExportDifferenceMm": 4.457183975459245e-06,
+      "sha256": "8b7b738eeaa74c9d140070afc28fbdf422633095a6675df63b88bcbf5f409266"
+    },
+    "skew-straight-joints-17": {
+      "reserved": "skew",
+      "demo": "straight",
+      "signals": "joints",
+      "seed": 17,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "b52d6e2c9b508ae63c63aa0bae53ba294f1d50b8fee00c92420ff290f1d83b9e",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.20090464508971356,
+      "firstEpochBatchMseMm2": 4.0139967650175095,
+      "finalEpochBatchMseMm2": 0.19783696439117193,
+      "maxExportDifferenceMm": 4.7626432171377076e-06,
+      "sha256": "9345371c2a3fe141ad7b1c188104d0667e7e5c9f2ecd5814643aa4e9225d9b6a"
+    },
+    "skew-straight-joints-37": {
+      "reserved": "skew",
+      "demo": "straight",
+      "signals": "joints",
+      "seed": 37,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "b52d6e2c9b508ae63c63aa0bae53ba294f1d50b8fee00c92420ff290f1d83b9e",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.17637372310503552,
+      "firstEpochBatchMseMm2": 4.017749041318893,
+      "finalEpochBatchMseMm2": 0.17763673048466444,
+      "maxExportDifferenceMm": 5.172757981952714e-06,
+      "sha256": "4aec16afac4fa7a2be7a2e8df2c3b9eaeb9ac6fab4b9c214f95db20e550e010f"
+    },
+    "skew-straight-both-1731": {
+      "reserved": "skew",
+      "demo": "straight",
+      "signals": "both",
+      "seed": 1731,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "b52d6e2c9b508ae63c63aa0bae53ba294f1d50b8fee00c92420ff290f1d83b9e",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.10448079265485193,
+      "firstEpochBatchMseMm2": 3.649632528424263,
+      "finalEpochBatchMseMm2": 0.1060983226634562,
+      "maxExportDifferenceMm": 3.7806319905797636e-06,
+      "sha256": "81f73e546de4a8a3ffe67ccfde9800b8f20573c5ebc9b6a5dd3603f1dad89710"
+    },
+    "skew-straight-both-17": {
+      "reserved": "skew",
+      "demo": "straight",
+      "signals": "both",
+      "seed": 17,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "b52d6e2c9b508ae63c63aa0bae53ba294f1d50b8fee00c92420ff290f1d83b9e",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.11739375026724833,
+      "firstEpochBatchMseMm2": 3.6700939536094666,
+      "finalEpochBatchMseMm2": 0.1180334547534585,
+      "maxExportDifferenceMm": 4.047865478362667e-06,
+      "sha256": "f0c126fc2b72dbb67a7e0193c37f34299ef629381c60926ac3342d1cdc005e68"
+    },
+    "skew-straight-both-37": {
+      "reserved": "skew",
+      "demo": "straight",
+      "signals": "both",
+      "seed": 37,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "b52d6e2c9b508ae63c63aa0bae53ba294f1d50b8fee00c92420ff290f1d83b9e",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.12823612383821265,
+      "firstEpochBatchMseMm2": 3.6210875511169434,
+      "finalEpochBatchMseMm2": 0.12690653186291456,
+      "maxExportDifferenceMm": 4.1190647803723834e-06,
+      "sha256": "e5027ecb6b96f0e25619231eb0ba9cc7e1550a6985c25231142cbf4db785e93c"
+    },
+    "skew-probe-joints-1731": {
+      "reserved": "skew",
+      "demo": "probe",
+      "signals": "joints",
+      "seed": 1731,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "1625e4ea4be37b43f0b0ee29f8bdcfb571864a3b41a05aadf5200a548cfbb231",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.10198124462616484,
+      "firstEpochBatchMseMm2": 4.044503897428513,
+      "finalEpochBatchMseMm2": 0.10280256252735853,
+      "maxExportDifferenceMm": 3.2342623565995154e-06,
+      "sha256": "f7c9c44be93ee85a812312d20463eda9d9a255de94f0d5afd5afb49a04fb87fa"
+    },
+    "skew-probe-joints-17": {
+      "reserved": "skew",
+      "demo": "probe",
+      "signals": "joints",
+      "seed": 17,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "1625e4ea4be37b43f0b0ee29f8bdcfb571864a3b41a05aadf5200a548cfbb231",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.09950985009401445,
+      "firstEpochBatchMseMm2": 4.000568300485611,
+      "finalEpochBatchMseMm2": 0.10111600998789072,
+      "maxExportDifferenceMm": 3.2906334148652405e-06,
+      "sha256": "b9c02e207c816e2e3ce6205439df4821cd522dfb90f65fa3a507fc7eed624139"
+    },
+    "skew-probe-joints-37": {
+      "reserved": "skew",
+      "demo": "probe",
+      "signals": "joints",
+      "seed": 37,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "1625e4ea4be37b43f0b0ee29f8bdcfb571864a3b41a05aadf5200a548cfbb231",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.11967943576217262,
+      "firstEpochBatchMseMm2": 4.051859021186829,
+      "finalEpochBatchMseMm2": 0.12105995882302523,
+      "maxExportDifferenceMm": 4.392933240282559e-06,
+      "sha256": "ee5194cd2dda7a902b1548e4faf62a8faec758d40caaad1aa912852a531df4ca"
+    },
+    "skew-probe-both-1731": {
+      "reserved": "skew",
+      "demo": "probe",
+      "signals": "both",
+      "seed": 1731,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "1625e4ea4be37b43f0b0ee29f8bdcfb571864a3b41a05aadf5200a548cfbb231",
+      "initialSha256": "1e91ea9737d0b240a732db240f0a81535e34600b20ebed7927ede9e3ba31519a",
+      "shuffleSha256": "2606188113a5abf81a0c90c1462ef547f14640d103d46661c5f4c092fc831773",
+      "trainingMseMm2": 0.055730666816987906,
+      "firstEpochBatchMseMm2": 3.685757413506508,
+      "finalEpochBatchMseMm2": 0.05618666368536651,
+      "maxExportDifferenceMm": 3.7844829197108965e-06,
+      "sha256": "c698d6d63e65e56943c39d99edacc8e877b806171fbd699b94297f2eb5753d5b"
+    },
+    "skew-probe-both-17": {
+      "reserved": "skew",
+      "demo": "probe",
+      "signals": "both",
+      "seed": 17,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "1625e4ea4be37b43f0b0ee29f8bdcfb571864a3b41a05aadf5200a548cfbb231",
+      "initialSha256": "13e68eac69a072c78381ed23494fbfe80aeec78619e2dbef2f06cd5be381d83e",
+      "shuffleSha256": "a37a584be743681cd9590126459d2f152fa0bb5a647b3c4499992f8a66e52897",
+      "trainingMseMm2": 0.057814465465549615,
+      "firstEpochBatchMseMm2": 3.661648452281952,
+      "finalEpochBatchMseMm2": 0.05888637085445225,
+      "maxExportDifferenceMm": 3.3890429866900718e-06,
+      "sha256": "8532f2108a2f8d9f050fa126b67632689ce5bfda78f915a30bbe43b93aa7087a"
+    },
+    "skew-probe-both-37": {
+      "reserved": "skew",
+      "demo": "probe",
+      "signals": "both",
+      "seed": 37,
+      "trainFamilies": [
+        "square",
+        "diamond"
+      ],
+      "demonstrations": 2048,
+      "uniqueMirrorGroups": 1024,
+      "indexSha256": "1625e4ea4be37b43f0b0ee29f8bdcfb571864a3b41a05aadf5200a548cfbb231",
+      "initialSha256": "6c2d0a94dbbf1f7c563aad7d0fb9cb888f1f51aec016b3e1f2f180ca6aad253c",
+      "shuffleSha256": "5b01822195a6bf49847485a65af965b27b04a4ad0fe11d3699b5100047a934ad",
+      "trainingMseMm2": 0.0657397317220277,
+      "firstEpochBatchMseMm2": 3.7133664041757584,
+      "finalEpochBatchMseMm2": 0.06588449003174901,
+      "maxExportDifferenceMm": 3.7490949029717058e-06,
+      "sha256": "2093cf73c955a1cf039b60301e38af6553f6ce3a26441e0eb8cfba1ce2405a1a"
+    }
+  }
+}

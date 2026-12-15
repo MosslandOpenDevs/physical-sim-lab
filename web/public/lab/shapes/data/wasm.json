@@ -1,0 +1,180 @@
+{
+  "study": "fr3-heldout-sockets-v1",
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "protocolSha256": "153e075c12df388c145f719f743e969625c3d1953051cd95b31d28cef81b4bfe",
+  "fitsSha256": "fc44ba86b68e921ebea416924e112512c676c28ecae03604c3e15f2ead7079b1",
+  "files": {
+    "runs.csv": {
+      "sha256": "556844d9933fa90bdf0a763d0bd18645fb12f1221703955c044edb9410315b74",
+      "bytes": 1720084
+    },
+    "references.csv": {
+      "sha256": "e68d95fe031a04036b6f9d6c9d8e504d2bde6dbe3d23e984ec93a98a23a3d4d4",
+      "bytes": 103436
+    },
+    "packets.f32": {
+      "sha256": "f849c95bc5d66171012e5fd5ae53903165b47f83394142050d631837a67c04ac",
+      "bytes": 432000
+    }
+  },
+  "engine": "MuJoCo 4.1.0 WASM",
+  "node": "v25.4.0",
+  "os": "darwin",
+  "arch": "arm64",
+  "evaluations": 5184,
+  "references": 432,
+  "matchingOutcomes": 5616,
+  "flaggedRows": 8,
+  "packetAudit": {
+    "values": 108000,
+    "changed": 47,
+    "packetsWithDifferences": 41,
+    "maxAbs": 0.00000762939453125
+  },
+  "byBlock": {
+    "primary": {
+      "evaluated": 1404,
+      "matchingOutcomes": 1404,
+      "flagged": 6
+    },
+    "medium": {
+      "evaluated": 1404,
+      "matchingOutcomes": 1404,
+      "flagged": 2
+    },
+    "coarse": {
+      "evaluated": 1404,
+      "matchingOutcomes": 1404,
+      "flagged": 0
+    },
+    "axial": {
+      "evaluated": 1404,
+      "matchingOutcomes": 1404,
+      "flagged": 0
+    }
+  },
+  "maxAbs": {
+    "peakContactN": {
+      "value": 0.000006287596193033096,
+      "id": "medium-diamond-700-+1600-0-37-probe-both"
+    },
+    "peakRetryN": {
+      "value": 0.000006287596193033096,
+      "id": "medium-diamond-700-+1600-0-37-probe-both"
+    },
+    "peakWristN": {
+      "value": 7.916839308563794e-7,
+      "id": "medium-diamond-700-+1600-0-37-straight-both"
+    },
+    "contactImpulseNs": {
+      "value": 0.22859172221293989,
+      "id": "primary-skew-400--0800-0-17-probe-joints"
+    },
+    "holdGapMm": {
+      "value": 0.000039007325545625804,
+      "id": "medium-diamond-700-+1600-0-37-probe-joints"
+    },
+    "shiftXmm": {
+      "value": 3.1638246467124986e-7,
+      "id": "medium-diamond-700-+1600-0-17-straight-joints"
+    },
+    "shiftYmm": {
+      "value": 8.178904398192799e-8,
+      "id": "medium-diamond-700-+1600-0-1731-straight-joints"
+    },
+    "errorMm": {
+      "value": 1.640274005509923e-7,
+      "id": "medium-diamond-700-+1600-0-1731-straight-joints"
+    },
+    "depthMm": {
+      "value": 0.0009501684467210225,
+      "id": "medium-diamond-700-+1600-0-37-probe-joints"
+    },
+    "gapMm": {
+      "value": 0.000039007325545625804,
+      "id": "medium-diamond-700-+1600-0-37-probe-joints"
+    }
+  },
+  "changes": [
+    {
+      "id": "primary-square-400--0800-0-37-probe-joints",
+      "changed": {},
+      "warning": [
+        "contactImpulseNs"
+      ],
+      "deltas": [
+        0.035969874568742455
+      ]
+    },
+    {
+      "id": "primary-square-400--0800-50-37-probe-joints",
+      "changed": {},
+      "warning": [
+        "contactImpulseNs"
+      ],
+      "deltas": [
+        0.035969874568742455
+      ]
+    },
+    {
+      "id": "primary-square-400--0800-0-37-probe-both",
+      "changed": {},
+      "warning": [
+        "contactImpulseNs"
+      ],
+      "deltas": [
+        0.0021399671370048168
+      ]
+    },
+    {
+      "id": "primary-skew-400--0800-0-17-probe-joints",
+      "changed": {},
+      "warning": [
+        "contactImpulseNs"
+      ],
+      "deltas": [
+        0.22859172221293989
+      ]
+    },
+    {
+      "id": "primary-skew-400--0800-50-17-probe-joints",
+      "changed": {},
+      "warning": [
+        "contactImpulseNs"
+      ],
+      "deltas": [
+        0.22859172221293989
+      ]
+    },
+    {
+      "id": "primary-skew-400--0800-0-17-probe-both",
+      "changed": {},
+      "warning": [
+        "contactImpulseNs"
+      ],
+      "deltas": [
+        0.01781115134846445
+      ]
+    },
+    {
+      "id": "medium-diamond-700-+1600-0-37-probe-joints",
+      "changed": {},
+      "warning": [
+        "contactImpulseNs"
+      ],
+      "deltas": [
+        0.010890692255514978
+      ]
+    },
+    {
+      "id": "medium-diamond-700-+1600-50-37-probe-joints",
+      "changed": {},
+      "warning": [
+        "contactImpulseNs"
+      ],
+      "deltas": [
+        0.010890692255514978
+      ]
+    }
+  ]
+}

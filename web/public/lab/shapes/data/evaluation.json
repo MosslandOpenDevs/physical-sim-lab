@@ -1,0 +1,56 @@
+{
+  "study": "fr3-heldout-sockets-v1",
+  "protocolSha256": "153e075c12df388c145f719f743e969625c3d1953051cd95b31d28cef81b4bfe",
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "python": "3.11.14",
+  "numpy": "2.4.6",
+  "mujoco": "4.1.0",
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "fitsSha256": "fc44ba86b68e921ebea416924e112512c676c28ecae03604c3e15f2ead7079b1",
+  "evaluations": 5184,
+  "referenceRuns": 432,
+  "files": {
+    "runs.csv": {
+      "sha256": "556844d9933fa90bdf0a763d0bd18645fb12f1221703955c044edb9410315b74",
+      "bytes": 1720084
+    },
+    "references.csv": {
+      "sha256": "e68d95fe031a04036b6f9d6c9d8e504d2bde6dbe3d23e984ec93a98a23a3d4d4",
+      "bytes": 103436
+    },
+    "packets.f32": {
+      "sha256": "f849c95bc5d66171012e5fd5ae53903165b47f83394142050d631837a67c04ac",
+      "bytes": 432000
+    }
+  },
+  "jointOnlyReintegrationPairs": 1296,
+  "dimensions": [
+    216,
+    25,
+    20
+  ],
+  "dtype": "float32-le",
+  "units": [
+    "fxN",
+    "fyN",
+    "fzN",
+    "txNmm",
+    "tyNmm",
+    "tzNmm",
+    "error1Mrad",
+    "error2Mrad",
+    "error3Mrad",
+    "error4Mrad",
+    "error5Mrad",
+    "error6Mrad",
+    "error7Mrad",
+    "velocity1RadS",
+    "velocity2RadS",
+    "velocity3RadS",
+    "velocity4RadS",
+    "velocity5RadS",
+    "velocity6RadS",
+    "velocity7RadS"
+  ]
+}
