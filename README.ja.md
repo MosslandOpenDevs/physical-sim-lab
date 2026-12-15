@@ -8,7 +8,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[44件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [45分実習](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [第2号](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja#p9) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[44件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [研究と再現性](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja) · [45分実習](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [第2号](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja#p9) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -103,6 +103,18 @@
 [Go2の着地姿勢780通り](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ja&height=48&roll=31#p8)を比較したり、[荷重45番を除く](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ja&omit=45#p11)とG1の順位がどう変わるかを確かめたりできます。全13ページに掲載した結果はシミュレーションで得たものです。実習用ZIPのデータと3言語のJupyterノートブックを使えば、6つの比較結果を再計算できます。
 
 [日本語版PDF](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results-ja.pdf) · [オフライン版HTML](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results.html) · [Jupyter実習とデータ](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-checks-cded23c.zip) · [SHA-256](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/SHA256SUMS) · [作成手順と引用方法](reports/2026-12/README.md)
+
+## 研究と再現性
+
+[**G1の転倒判定前後の2 msを調べる**](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja&case=g1&ms=4500)。骨盤の高さは基準より3.77 mm上から、次のステップで0.13 mm下に移ります。視点を回し、選んだ時点をリンクで共有できます。
+
+[![4.500秒のG1、0.50 mの基準面、骨盤の高さのグラフ、2 msずつ送るボタン](docs/research/research-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja&case=g1&ms=4500&theme=dark)
+
+[Go2の制限時間](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja&case=go2&deadline=500)を動かして780姿勢の着地結果を比べたり、[FR3の記録開始時刻](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja&case=fr3&phase=250)をずらして最大荷重に96.998 Nの差が生じる理由を確かめたりできます。各比較から元のデータに移動できます。
+
+[検証レポート](research/aeb8c50/README.ja.md) · [検証資料ZIP](https://mosslandopendevs.github.io/physical-sim-lab/research/physical-sim-lab-validation-aeb8c50.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/research/SHA256SUMS) · [研究ノート15編](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja#notes) · [研究計画](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja#roadmap)
+
+[GitHubリリース](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/tag/validation-aeb8c50)のZIPには `aeb8c50` で確認した記録を収めています。展開したフォルダで `python3 verify.py` を実行すると、オフラインで検査できます。[検算手順](research/aeb8c50/README.ja.md#オフラインで検算する)に従えば、元ファイルから三つの結果を再計算できます。
 
 ## 0.1 mmの差で何が変わるか
 

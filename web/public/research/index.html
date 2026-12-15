@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research &amp; reproducibility · Mossland Physical Simulation Lab</title>
+<meta name="description" content="Inspect a fall, a landing deadline and a contact force peak. Follow the measurements to the recorded trials, research notes and offline checks.">
+<script src="../ui/boot.js"></script>
+<script defer src="../ui/messages.js"></script>
+<script defer src="../ui/locale.js"></script>
+<link rel="icon" href="../explore/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../ui/theme.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<nav>
+  <a class="brand" data-reports href="../explore/"><img width="36" height="36" src="../explore/mark.svg" alt=""><span><b>MOSSLAND</b>Physical Simulation Lab</span></a>
+  <div><a href="../explore/#catalog" data-reports>Experiments</a><a href="../reports/" data-reports>Research reports</a><a href="../lab/data/" data-reports>Data library</a></div>
+</nav>
+<main translate="no">
+  <header id="top">
+    <h1 data-t="title">Research &amp; reproducibility</h1>
+    <div class="jump"><a href="#verify" data-t="checks">Verification</a><a href="#notes" data-t="notes">Research notes</a><a href="#roadmap" data-t="roadmap">Roadmap</a></div>
+  </header>
+  <p id="problem" role="alert" hidden></p>
+  <section id="compare" aria-labelledby="question" hidden>
+    <div id="experiments" class="selector" role="group">
+      <button type="button" data-case="g1"><b>01</b> G1 <span data-t="g1Label">After the exit</span></button>
+      <button type="button" data-case="go2"><b>02</b> Go2 <span data-t="go2Label">Time to settle</span></button>
+      <button type="button" data-case="fr3"><b>03</b> FR3 <span data-t="fr3Label">Peak load</span></button>
+    </div>
+    <div class="workbench">
+      <div class="reading">
+        <div class="kicker"><span id="measure"></span><a class="hash" id="revision" href="https://github.com/MosslandOpenDevs/physical-sim-lab/tree/aeb8c50bc55bc0bd1af185a7aa64adbc94777af4">aeb8c50 ↗</a></div>
+        <h2 id="question"></h2>
+        <p id="setup"></p>
+        <div id="metrics" aria-live="off"><div><span id="labelA"></span><strong id="valueA"></strong></div><div><span id="labelB"></span><strong id="valueB"></strong></div></div>
+        <p id="chartKey" hidden></p>
+        <div class="chart">
+          <svg id="plot" viewBox="0 0 500 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <input type="range" id="scrub" min="0" max="91" step="1" aria-label="Time">
+        </div>
+        <div class="bounds"><span id="lo"></span><span id="cursor"></span><span id="hi"></span></div>
+        <div class="step"><button id="back" type="button"></button><button id="highlight" type="button"></button><button id="next" type="button"></button></div>
+      </div>
+      <figure>
+        <div id="stage">
+          <img id="still" alt="" width="900" height="540">
+          <div id="viewport" hidden></div>
+          <div id="meter" hidden><strong></strong><div><i></i></div><span>0.50 m</span></div>
+          <div class="tag" id="tag"></div>
+          <div id="orbit" hidden><button type="button" id="rotateL">↶</button><button type="button" id="rotateR">↷</button><button type="button" id="home" data-t="reset">Reset view</button></div>
+          <span class="stamp" id="stamp"></span>
+        </div>
+        <figcaption><div id="presets" role="group"></div><p id="caption"></p></figcaption>
+      </figure>
+    </div>
+    <div class="actionbar">
+      <div><a id="replay" class="primary" href="../robots/slip/">Open full replay →</a><a id="source" href="readings.json"></a></div>
+      <div><span role="status" id="copied"></span><button id="copy" type="button" data-t="copy">Copy link</button></div>
+      <input id="link" type="text" readonly hidden aria-label="Link">
+    </div>
+  </section>
+  <section id="verify" class="section" aria-labelledby="verification">
+    <div class="section-head">
+      <div><div class="overline"><time datetime="2026-12-15">2026.12.15</time> <span> / </span> aeb8c50</div><h2 id="verification" data-t="evidence">Check the record</h2></div>
+      <a id="report" href="https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/research/aeb8c50" data-t="report">Verification report ↗</a>
+    </div>
+    <div class="counts">
+      <a data-reports href="../lab/data/"><b>547,951</b><span data-t="rows">Rows in 71 tables ↗</span></a>
+      <a href="views.csv" download><b>4,176</b><span data-t="views">Browser checks · CSV ↓</span></a>
+      <a href="datasets.json" download><b>10</b><span data-t="data">Data archives · JSON ↓</span></a>
+      <a href="readings.json" download><b>3</b><span data-t="comparisons">Comparisons · JSON ↓</span></a>
+    </div>
+    <p class="scope" data-t="limits"></p>
+    <div class="kit">
+      <div><h3 data-t="offline">Offline verification</h3>
+        <p data-t="unzip"></p><code>python3 verify.py</code>
+        <div class="kitlinks"><a id="zip" class="primary" download href="physical-sim-lab-validation-aeb8c50.zip">ZIP ↓</a><a href="SHA256SUMS" download>SHA-256 ↓</a><a id="release" href="https://github.com/MosslandOpenDevs/physical-sim-lab/releases/tag/validation-aeb8c50" data-t="release">GitHub release ↗</a></div>
+      </div>
+      <div id="checker" hidden><h3 data-t="hash">Check your download</h3>
+        <p data-t="local"></p>
+        <label id="choose"><span data-t="choose"></span><input id="file" type="file" accept=".zip,application/zip"></label>
+        <output id="checked" for="file" role="status"></output>
+        <details><summary data-t="expected"></summary><code id="digest"></code></details>
+      </div>
+    </div>
+    <noscript><p>Open the <a href="https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/research">research index</a> for the report, data, notes and roadmap.</p></noscript>
+  </section>
+  <section id="notes" class="section" aria-labelledby="notebook" hidden>
+    <div class="section-head">
+      <div><span class="overline">FR3 / G1</span><h2 id="notebook" data-t="notes">Research notes</h2></div>
+      <div class="filters">
+        <select id="model"><option value="all" data-t="robots">All robots</option><option value="G1">G1</option><option value="FR3">FR3</option></select>
+        <select id="kind"><option value="all" data-t="types">All stages</option><option value="design" data-t="design"></option><option value="follow" data-t="follow"></option><option value="explore" data-t="explore"></option></select>
+        <output id="count" for="model kind"></output>
+      </div>
+    </div>
+    <p class="scope" data-t="order"></p>
+    <div id="entries"></div>
+  </section>
+  <section id="roadmap" class="section" aria-labelledby="future" hidden>
+    <div class="section-head"><h2 id="future" data-t="roadmap">Roadmap</h2><a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/research/ROADMAP.md" id="roadmap-link" data-t="readplan">Full roadmap ↗</a></div>
+    <p class="scope" id="intro"></p><div id="proposals"></div>
+  </section>
+</main>
+<footer><a href="#top" data-t="top" translate="no">Back to top ↑</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/research">GitHub ↗</a></footer>
+</body>
+</html>

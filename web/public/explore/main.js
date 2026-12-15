@@ -144,7 +144,12 @@ copy.onclick=async()=>{
     status.replaceChildren(manual);
   }
 };
+function researchLink(){
+  get("#research").textContent=({en:"Research & reproducibility",ko:"연구와 재현성",ja:"研究と再現性"})[document.documentElement.lang]+" →";
+}
+researchLink();
 window.addEventListener("moss:display",()=>{
+  researchLink();
   for(const group of cards.querySelectorAll("article"))
     labelBookmark(group.querySelector(".pin"),experiments.find(x=>x.id===group.dataset.id));
 });

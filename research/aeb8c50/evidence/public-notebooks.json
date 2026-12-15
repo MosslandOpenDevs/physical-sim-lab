@@ -1,0 +1,80 @@
+{
+  "Between.ipynb": {
+    "cells": 33,
+    "code": 11,
+    "svg": [
+      "5299e9cb183a612f33705cf416229b227617aea03c43cb62f85adf85cafbc918",
+      "a2fd23ba4b04cf2401a34d014681cc7acde6c4bbf9cca03e9541b3dba33380eb",
+      "1316cd197a877c31069f148cd69c4d766bd7550c60271ca4a75e38218127a082",
+      "e53b43e1d86b59421f9579f2a2ec74d1a5646261a79e71cf550ed4160d351487",
+      "a6d311734a7802a333250d49bd58745b4d1fdc734902e9bcaed96d69d62d255f"
+    ],
+    "log": [
+      "f5013942ddaa99d4bba05d752968d9a30a84f690\n19 SHA-256 OK\n",
+      "A RR_thigh 0.99366101 1742 1966 -\nC OK - - 1786 1786\n",
+      "ms      A     C   C-A\n 500   413   405    -8\n 672   664   668    +4\n 686   688   672   -16\n 700   696   696    +0\n2600   752   754    +2\n686 ms -16\n672 ms 4\n",
+      "ms   mm (1.000)   mm (rerun)\n1742  0.98834703   0.97968565\n1750  1.03191315   0.94976631\nFalse True\n",
+      "[['A', 40, 31, 0.99, 1966, None], ['A', 40, -31, 0.95, 1968, None]]\n",
+      "4320 4502 182\n[['reference', 2100, 4320, 4502, 182, 'Fall'], ['slick', 2100, 4200, 4278, 78, 'Fall'], ['short', 2100, 3440, None, None, 'Clear'], ['fast', 1940, 3960, None, None, 'Clear']]\n",
+      "{'teachers': 6144, 'models': 36, 'perFit': 2048}\n162 15 [(557, 559), (773, 775), (517, 519), (733, 735)]\n{'joints': 40, 'wrist': 41, 'gained': 8, 'lost': 7, 'both': 33, 'neither': 114, 'net': 1}\n",
+      "-1.6 1141 shallow 1143 held\n1.6 1237 held 1239 shallow\n            0 ms  50 ms\nprimary      -14    -3\nmedium       -20   -11\ncoarse        +3    -1\naxial        +16   +14\n[-6, -5, -3]\n",
+      "us, N (3998250, 264.4480198355621)\nmax - min 96.997571 N\n",
+      "Δ > 1 N\nmax - min 81\nmax - t0 27\n",
+      "2",
+      " {'matches': 5156, 'different': 236, 'crossSplit': 17, 'bothWindows': 5049}\n3 {'matches': 5086, 'different': 166, 'crossSplit': 0, 'bothWindows': 4981}\n4 {'matches': 4920, 'different': 0, 'crossSplit': 0, 'bothWindows': 4821}\n0.291 3.515 0.25 10 validation\n0.291 3.515 1 30 train\n",
+      "OK reports-2026-12-02 19 SHA-256\n"
+    ]
+  },
+  "Between.ja.ipynb": {
+    "cells": 33,
+    "code": 11,
+    "svg": [
+      "8c21465ae0fc58d250ffe9a8b217a79c257721895fe882c715051b5347d39e0f",
+      "7a5c1c8fac2a530692a0b6a82f21313e66cd5aa6d91bd36787a81b8833d78119",
+      "a43c1ff8c950ae1a4c1803f47d7956a8ebb7b2d94c3567a90c9bb9cc0c95d33d",
+      "95bdeb748450469d3c99c923fa09c13db48c3a5288d4b12808cfb296a6bb2e27",
+      "1b52fd8e6a1d1f8273acbb242cf99abde9669444db1ecdf687b12c2cb143cf6a"
+    ],
+    "log": [
+      "f5013942ddaa99d4bba05d752968d9a30a84f690\n19 SHA-256 OK\n",
+      "A RR_thigh 0.99366101 1742 1966 -\nC OK - - 1786 1786\n",
+      "ms      A     C   C-A\n 500   413   405    -8\n 672   664   668    +4\n 686   688   672   -16\n 700   696   696    +0\n2600   752   754    +2\n686 ms -16\n672 ms 4\n",
+      "ms   mm (1.000)   mm (rerun)\n1742  0.98834703   0.97968565\n1750  1.03191315   0.94976631\nFalse True\n",
+      "[['A', 40, 31, 0.99, 1966, None], ['A', 40, -31, 0.95, 1968, None]]\n",
+      "4320 4502 182\n[['reference', 2100, 4320, 4502, 182, 'Fall'], ['slick', 2100, 4200, 4278, 78, 'Fall'], ['short', 2100, 3440, None, None, 'Clear'], ['fast', 1940, 3960, None, None, 'Clear']]\n",
+      "{'teachers': 6144, 'models': 36, 'perFit': 2048}\n162 15 [(557, 559), (773, 775), (517, 519), (733, 735)]\n{'joints': 40, 'wrist': 41, 'gained': 8, 'lost': 7, 'both': 33, 'neither': 114, 'net': 1}\n",
+      "-1.6 1141 shallow 1143 held\n1.6 1237 held 1239 shallow\n            0 ms  50 ms\nprimary      -14    -3\nmedium       -20   -11\ncoarse        +3    -1\naxial        +16   +14\n[-6, -5, -3]\n",
+      "us, N (3998250, 264.4480198355621)\nmax - min 96.997571 N\n",
+      "Δ > 1 N\nmax - min 81\nmax - t0 27\n",
+      "2",
+      " {'matches': 5156, 'different': 236, 'crossSplit': 17, 'bothWindows': 5049}\n3 {'matches': 5086, 'different': 166, 'crossSplit': 0, 'bothWindows': 4981}\n4 {'matches': 4920, 'different': 0, 'crossSplit': 0, 'bothWindows': 4821}\n0.291 3.515 0.25 10 validation\n0.291 3.515 1 30 train\n",
+      "OK reports-2026-12-02 19 SHA-256\n"
+    ]
+  },
+  "Between.ko.ipynb": {
+    "cells": 33,
+    "code": 11,
+    "svg": [
+      "eef1f19f1e2708069519d9daefce654b9943b7d98a26128dcc433abd13579d5d",
+      "ba1bb61b19e4ba582df7efd7d1de67c2e000e81a59093558b03527976c968e2b",
+      "82ea0cbd8884665d12a9c011f24e67035469f1fe4ff706c5df1f23cd731abd55",
+      "6cd71bca6226e097ea8992141d768876fd4be964b2b601a25f30c68a08adba67",
+      "8b10fab4d632eb86437eac0ca11aa997c8aa275533351e1e4088c67249721b64"
+    ],
+    "log": [
+      "f5013942ddaa99d4bba05d752968d9a30a84f690\n19 SHA-256 OK\n",
+      "A RR_thigh 0.99366101 1742 1966 -\nC OK - - 1786 1786\n",
+      "ms      A     C   C-A\n 500   413   405    -8\n 672   664   668    +4\n 686   688   672   -16\n 700   696   696    +0\n2600   752   754    +2\n686 ms -16\n672 ms 4\n",
+      "ms   mm (1.000)   mm (rerun)\n1742  0.98834703   0.97968565\n1750  1.03191315   0.94976631\nFalse True\n",
+      "[['A', 40, 31, 0.99, 1966, None], ['A', 40, -31, 0.95, 1968, None]]\n",
+      "4320 4502 182\n[['reference', 2100, 4320, 4502, 182, 'Fall'], ['slick', 2100, 4200, 4278, 78, 'Fall'], ['short', 2100, 3440, None, None, 'Clear'], ['fast', 1940, 3960, None, None, 'Clear']]\n",
+      "{'teachers': 6144, 'models': 36, 'perFit': 2048}\n162 15 [(557, 559), (773, 775), (517, 519), (733, 735)]\n{'joints': 40, 'wrist': 41, 'gained': 8, 'lost': 7, 'both': 33, 'neither': 114, 'net': 1}\n",
+      "-1.6 1141 shallow 1143 held\n1.6 1237 held 1239 shallow\n            0 ms  50 ms\nprimary      -14    -3\nmedium       -20   -11\ncoarse        +3    -1\naxial        +16   +14\n[-6, -5, -3]\n",
+      "us, N (3998250, 264.4480198355621)\nmax - min 96.997571 N\n",
+      "Δ > 1 N\nmax - min 81\nmax - t0 27\n",
+      "2",
+      " {'matches': 5156, 'different': 236, 'crossSplit': 17, 'bothWindows': 5049}\n3 {'matches': 5086, 'different': 166, 'crossSplit': 0, 'bothWindows': 4981}\n4 {'matches': 4920, 'different': 0, 'crossSplit': 0, 'bothWindows': 4821}\n0.291 3.515 0.25 10 validation\n0.291 3.515 1 30 train\n",
+      "OK reports-2026-12-02 19 SHA-256\n"
+    ]
+  }
+}

@@ -10,7 +10,7 @@
 
 > **Lifecycle: Lab** — 실험적이며 best-effort로 운영되어 변경되거나 중단될 수 있습니다. [Mossland 생태계 레지스트리](https://links.moss.land/ecosystem-registry.json)의 `physical-sim-lab` 항목은 2026-09-02 비준된 [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1)을 따릅니다.
 
-[실험 44개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [45분 실습](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [보고서 2호](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko#p9) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 44개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [연구와 재현성](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko) · [45분 실습](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [보고서 2호](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko#p9) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -105,6 +105,18 @@
 [Go2의 780개 착지 자세](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ko&height=48&roll=31#p8)를 비교해 보세요. G1 실험에서는 [하중 45번을 제외했을 때](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ko&omit=45#p11) 지형별 순위가 뒤바뀌는 이유를 살펴볼 수 있습니다. 13쪽에 담긴 결과는 모두 시뮬레이션에서 얻었습니다. 실습 ZIP에 포함된 데이터와 세 언어의 주피터 노트북으로 여섯 가지 비교 결과를 다시 계산할 수 있습니다.
 
 [한국어 PDF](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results-ko.pdf) · [오프라인 HTML](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results.html) · [주피터 실습과 데이터](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-checks-cded23c.zip) · [SHA-256](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/SHA256SUMS) · [제작 방법과 인용 정보](reports/2026-12/README.md)
+
+## 연구와 재현성
+
+[**G1 낙상 판정 직전의 2 ms를 확인해 보세요.**](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko&case=g1&ms=4500) 골반 높이가 기준선보다 3.77 mm 위에 있다가 한 단계 뒤 0.13 mm 아래로 내려갑니다. 3D 시점을 돌려 보고 원하는 순간을 링크로 공유할 수 있습니다.
+
+[![4.500초의 G1과 0.50 m 기준면, 골반 높이 그래프와 2 ms 이동 버튼](docs/research/research-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko&case=g1&ms=4500&theme=light)
+
+[Go2의 안정화 제한 시간](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko&case=go2&deadline=500)을 바꿔 착지 780건을 비교하거나, [FR3의 기록 시작점](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko&case=fr3&phase=250)을 옮겨 관측한 최대 하중이 96.998 N 달라지는 이유를 확인해 보세요. 각 장면에서 원자료로 이동할 수 있습니다.
+
+[검증 보고서](research/aeb8c50/README.ko.md) · [검증 자료 ZIP](https://mosslandopendevs.github.io/physical-sim-lab/research/physical-sim-lab-validation-aeb8c50.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/research/SHA256SUMS) · [연구 메모 15편](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko#notes) · [연구 로드맵](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko#roadmap)
+
+[GitHub 릴리스](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/tag/validation-aeb8c50)의 ZIP에는 `aeb8c50`에서 확인한 기록을 담았습니다. 압축을 푼 폴더에서 `python3 verify.py`를 실행하면 인터넷 없이 검사할 수 있습니다. [보고서의 오프라인 검산 절차](research/aeb8c50/README.ko.md#오프라인-검산)를 따라 원본 파일에서도 세 결과를 다시 계산할 수 있습니다.
 
 ## 0.1 mm 차이가 결과를 바꿀까요?
 

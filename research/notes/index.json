@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "01-transfer",
+    "stage": "design",
+    "robot": "FR3",
+    "method": "fr3-transfer",
+    "dataset": "transfer",
+    "route": "lab/transfer/?a=Fusion&b=FusionMix"
+  },
+  {
+    "slug": "02-inference",
+    "stage": "design",
+    "robot": "FR3",
+    "method": "fr3-step",
+    "dataset": "step",
+    "route": "lab/step/?a=Flow1&b=Flow16&x=2.64&y=0.24&c=0.4&t=14"
+  },
+  {
+    "slug": "03-two-runtimes",
+    "stage": "follow",
+    "robot": "FR3",
+    "method": "fr3-step",
+    "dataset": "step",
+    "route": "lab/step/#boundary"
+  },
+  {
+    "slug": "04-gap",
+    "stage": "explore",
+    "robot": "FR3",
+    "method": "fr3-step",
+    "dataset": "step",
+    "route": "lab/step/?um=50#sensitivity"
+  },
+  {
+    "slug": "05-outage",
+    "stage": "follow",
+    "robot": "FR3",
+    "method": "fr3-wrist",
+    "dataset": "wrist",
+    "route": "lab/wrist/?i=206"
+  },
+  {
+    "slug": "06-duration",
+    "stage": "explore",
+    "robot": "FR3",
+    "method": "fr3-wrist",
+    "dataset": "wrist",
+    "route": "lab/wrist/?scanMs=80#duration"
+  },
+  {
+    "slug": "07-restore",
+    "stage": "explore",
+    "robot": "FR3",
+    "method": "fr3-wrist",
+    "dataset": "wrist",
+    "route": "lab/wrist/?i=206&a=Attention&b=Attention&s=tail&restore=23&pair=1"
+  },
+  {
+    "slug": "08-balance",
+    "stage": "design",
+    "robot": "G1",
+    "method": "g1-balance",
+    "dataset": "balance",
+    "route": "robots/balance/?mode=duration&a=0&ms=862"
+  },
+  {
+    "slug": "09-foot-support",
+    "stage": "follow",
+    "robot": "G1",
+    "method": "g1-foothold",
+    "dataset": "foothold",
+    "route": "robots/foothold/?mode=ankle&a=2584&d=2&metric=pitch&ms=600"
+  },
+  {
+    "slug": "10-height-grid",
+    "stage": "explore",
+    "robot": "G1",
+    "method": "g1-foothold",
+    "dataset": "foothold",
+    "route": "robots/foothold/?pitch=10#scan"
+  },
+  {
+    "slug": "11-scan-offset",
+    "stage": "explore",
+    "robot": "G1",
+    "method": "g1-foothold",
+    "dataset": "foothold",
+    "route": "robots/foothold/?pitch=10&dx=20&dy=20#alignment"
+  },
+  {
+    "slug": "12-weighting",
+    "stage": "explore",
+    "robot": "G1",
+    "method": "g1-foothold",
+    "dataset": "foothold",
+    "route": "robots/foothold/?center=0&outer=100&region=terrains#mix"
+  },
+  {
+    "slug": "13-feedback",
+    "stage": "follow",
+    "robot": "G1",
+    "method": "g1-clocks",
+    "dataset": "clocks",
+    "route": "robots/foothold/clocks/?a=6&b=5#grid"
+  },
+  {
+    "slug": "14-observation",
+    "stage": "explore",
+    "robot": "G1",
+    "method": "g1-clocks",
+    "dataset": "clocks",
+    "route": "robots/foothold/clocks/?value=598#grid"
+  },
+  {
+    "slug": "15-rounding",
+    "stage": "explore",
+    "robot": "G1",
+    "method": "g1-clocks",
+    "dataset": "clocks",
+    "route": "robots/foothold/clocks/?probeMs=34&neighbour=-1#precision"
+  }
+]

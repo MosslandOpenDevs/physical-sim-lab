@@ -3,6 +3,8 @@
 *.mjb binary
 *.f32 binary
 *.webp binary
+research/aeb8c50/** text eol=lf
+research/aeb8c50/screens/*.png -text binary
 # The data manifests cover text files too. Keep the hashed bytes on checkout.
 web/public/robots/foothold/data/**/*.xml text eol=lf
 web/public/robots/foothold/data/**/*.json text eol=lf

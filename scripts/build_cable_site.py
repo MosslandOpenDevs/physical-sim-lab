@@ -7,6 +7,7 @@ from pathlib import Path
 
 if __package__:
     from .build_classroom import build_classroom
+    from .build_validation import build_validation
     from .foothold_bundle import build_foothold_bundle
     from .clocks_bundle import build_clocks_bundle
     from .g1_bundle import build_g1_bundle
@@ -18,6 +19,7 @@ if __package__:
     from .wrist_bundle import build_wrist_bundle
 else:
     from build_classroom import build_classroom
+    from build_validation import build_validation
     from foothold_bundle import build_foothold_bundle
     from clocks_bundle import build_clocks_bundle
     from g1_bundle import build_g1_bundle
@@ -99,6 +101,8 @@ def main():
     subprocess.run(["node", str(web / "verify-rows.js"), str(output), "--write"], check=True)
     subprocess.run(["node", str(ROOT / "reports/2026-12/build.mjs"), str(output)], check=True)
     subprocess.run(["node", str(ROOT / "reports/2026-12-02/build.mjs"), str(output)], check=True)
+    build_validation(output / "research")
+    subprocess.run(["node", str(web / "build-research.js"), str(output / "research")], check=True)
 
     # Reference-only copy for offline builds. CI replaces it with the independently scored board.
     subprocess.run(["node", str(web / "run-landing-grid.js"), "--local", "--output",

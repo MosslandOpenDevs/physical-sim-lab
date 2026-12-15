@@ -1,0 +1,20 @@
+test_generated_notebooks (test_classroom.ClassroomTest.test_generated_notebooks) ... ok
+test_guides_have_matching_rows_and_portable_navigation (test_classroom.ClassroomTest.test_guides_have_matching_rows_and_portable_navigation) ... ok
+test_only_disconnected_clients_are_ignored (test_classroom.ClassroomTest.test_only_disconnected_clients_are_ignored) ... ok
+test_packaging_only_modifies_navigation (test_classroom.ClassroomTest.test_packaging_only_modifies_navigation) ... ok
+test_workshop_binds_without_hostname_lookup (test_classroom.ClassroomTest.test_workshop_binds_without_hostname_lookup) ... ok
+test_archive_replay_and_corruption (test_clocks_bundle.TimingStudyTest.test_archive_replay_and_corruption) ... ok
+test_native_feedback_holds_and_prefixes (test_clocks_bundle.TimingStudyTest.test_native_feedback_holds_and_prefixes) ... ok
+test_contact_and_pose_are_sampled_at_the_same_time (test_drop_trace.DropTraceTest.test_contact_and_pose_are_sampled_at_the_same_time) ... ok
+test_deterministic_bundle_and_corruption (test_foothold_bundle.FootholdArchiveTest.test_deterministic_bundle_and_corruption) ... ok
+test_bundle_contents_and_determinism (test_fr3_bundle.ResearchBundleTest.test_bundle_contents_and_determinism) ... ok
+test_walking_data_and_native_checks (test_g1_bundle.G1BundleTest.test_walking_data_and_native_checks) ... ok
+test_hashes_and_browser_slices (test_probe_bundle.ProbeBundleTest.test_hashes_and_browser_slices) ... ok
+test_scheduled_probe_archive_and_slices (test_probe_bundle.ProbeBundleTest.test_scheduled_probe_archive_and_slices) ... ok
+test_paired_study_and_replay_slices (test_step_bundle.StepBundleTest.test_paired_study_and_replay_slices) ... ok
+test_packaged_protocol_and_exercise (test_wrist_bundle.WristBundleTest.test_packaged_protocol_and_exercise) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 73.329s
+
+OK

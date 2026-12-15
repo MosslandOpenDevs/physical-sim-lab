@@ -1,0 +1,107 @@
+[
+  {
+    "tag": "reports-2026-12-02",
+    "name": "between-samples-checks-f501394.zip",
+    "size": 3495849,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/between-samples-checks-f501394.zip",
+    "sha256": "f17bdd2a633ca6192c199c57af0a81f99666e945072b590aa58e21783760b4b9"
+  },
+  {
+    "tag": "reports-2026-12-02",
+    "name": "go2-workshop.zip",
+    "size": 2710458,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/go2-workshop.zip",
+    "sha256": "b0e47055c7d314eb31de550d6bfd60cb74ad6f2e5c3b656dcdc650113851335c"
+  },
+  {
+    "tag": "reports-2026-12-02",
+    "name": "physical-sim-lab-between-samples-en.pdf",
+    "size": 4173648,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/physical-sim-lab-between-samples-en.pdf",
+    "sha256": "8b971b28c1a2951ae9b61d7406cf33f31bf3a80321a42bcbbc90c94385495436"
+  },
+  {
+    "tag": "reports-2026-12-02",
+    "name": "physical-sim-lab-between-samples-ja.pdf",
+    "size": 4292715,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/physical-sim-lab-between-samples-ja.pdf",
+    "sha256": "dab0fad161fadf9f594428a55767095212509715c7c3e0ec94db8e5e1420b75b"
+  },
+  {
+    "tag": "reports-2026-12-02",
+    "name": "physical-sim-lab-between-samples-ko.pdf",
+    "size": 4240545,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/physical-sim-lab-between-samples-ko.pdf",
+    "sha256": "61527c0d73f50735214e0c91a6f016bd8036d4f19be31ca9ca001cd98a4a3f5c"
+  },
+  {
+    "tag": "reports-2026-12-02",
+    "name": "physical-sim-lab-between-samples.bib",
+    "size": 385,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/physical-sim-lab-between-samples.bib",
+    "sha256": "fdb9102692ebbf6a9d10d2236741b3c61d1f94918b9b880ba56866b26943a538"
+  },
+  {
+    "tag": "reports-2026-12-02",
+    "name": "physical-sim-lab-between-samples.html",
+    "size": 2031356,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/physical-sim-lab-between-samples.html",
+    "sha256": "7e2de6135c61ed5baa6c068f1b8dfbef8204279976606c8ff1651534d53ed73f"
+  },
+  {
+    "tag": "reports-2026-12-02",
+    "name": "SHA256SUMS",
+    "size": 709,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12-02/SHA256SUMS",
+    "sha256": "a0fb89b0151998c045803cef859579af8173fb3546340a4e72653feeed5f1745"
+  },
+  {
+    "tag": "reports-2026-12",
+    "name": "physical-sim-lab-checks-cded23c.zip",
+    "size": 8705971,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-checks-cded23c.zip",
+    "sha256": "f0c830ac27feb231ca1b90ca566bd833fc90b807de2f3ee0940a70d9f7192e4e"
+  },
+  {
+    "tag": "reports-2026-12",
+    "name": "physical-sim-lab-results-en.pdf",
+    "size": 6886700,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results-en.pdf",
+    "sha256": "bb52abeecf9c3d83d911bba8742bed1d4f1853a624cadc1f6b425c81cb71e104"
+  },
+  {
+    "tag": "reports-2026-12",
+    "name": "physical-sim-lab-results-ja.pdf",
+    "size": 7058094,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results-ja.pdf",
+    "sha256": "f1b3cb11e50cdf22fc07e945679b8af6139c476733fbc39d27bf4e78c5e9c351"
+  },
+  {
+    "tag": "reports-2026-12",
+    "name": "physical-sim-lab-results-ko.pdf",
+    "size": 6898135,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results-ko.pdf",
+    "sha256": "4b8705e9ae131c1c3ef849a9f54df831599aa466147792233053d5433af547fc"
+  },
+  {
+    "tag": "reports-2026-12",
+    "name": "physical-sim-lab-results.bib",
+    "size": 388,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results.bib",
+    "sha256": "b467eac9ac2c9657f331d1dba9f8cb15a23516c544423742143403d417190aa9"
+  },
+  {
+    "tag": "reports-2026-12",
+    "name": "physical-sim-lab-results.html",
+    "size": 3731965,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results.html",
+    "sha256": "0732b3b4f0918c19a1808dd03247b5ccc259a7328adcad54eedaa45c1f198335"
+  },
+  {
+    "tag": "reports-2026-12",
+    "name": "SHA256SUMS",
+    "size": 587,
+    "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/SHA256SUMS",
+    "sha256": "073604ec7f07179a7594470e3cc5d98c7ccb33a21be469b0a554dde163c3922a"
+  }
+]

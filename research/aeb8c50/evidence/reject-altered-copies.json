@@ -1,0 +1,22 @@
+{
+  "go2-A.csv": "ValueError: Check failed: go2-A.csv",
+  "go2-B.csv": "ValueError: Check failed: go2-B.csv",
+  "go2-C.csv": "ValueError: Check failed: go2-C.csv",
+  "grid.json": "ValueError: Check failed: grid.json",
+  "native.csv": "ValueError: Check failed: native.csv",
+  "shapes.json": "ValueError: Check failed: shapes.json",
+  "teachers.csv": "ValueError: Check failed: teachers.csv",
+  "fits.json": "ValueError: Check failed: fits.json",
+  "runs.csv": "ValueError: Check failed: runs.csv",
+  "references.csv": "ValueError: Check failed: references.csv",
+  "sampling.csv": "ValueError: Check failed: sampling.csv",
+  "probe.csv": "ValueError: Check failed: probe.csv",
+  "transfer.csv": "ValueError: Check failed: transfer.csv",
+  "left.csv": "ValueError: Check failed: left.csv",
+  "right.csv": "ValueError: Check failed: right.csv",
+  "courses.json": "ValueError: Check failed: courses.json",
+  "courses.csv": "ValueError: Check failed: courses.csv",
+  "phases.csv": "ValueError: Check failed: phases.csv",
+  "force.csv": "ValueError: Check failed: force.csv",
+  "expected.json": "ValueError: Check failed: report totals"
+}

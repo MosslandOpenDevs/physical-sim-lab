@@ -1,0 +1,66 @@
+{
+  "commit": "aeb8c50bc55bc0bd1af185a7aa64adbc94777af4",
+  "issue02": "2e82cbcb6cfd3d617234c753e8ae01094f179ea5",
+  "sourceArchive": "All 1426 repository files match the public source archive and verified release tree",
+  "catalog": {
+    "studies": 10,
+    "payloads": 323,
+    "tables": 71,
+    "rows": 547951,
+    "linkedRows": 424425,
+    "examples": 30
+  },
+  "classroom": "Pages 23 / 23",
+  "web": "Pages 89 / 89",
+  "lastPaths": [
+    "robots/view.js ok",
+    "robots/replay.js ok",
+    "robots/g1/surface.js ok",
+    "robots/g1/surface.json ok",
+    "robots/g1/surface.bin.gz ok",
+    "robots/slip/index.html ok",
+    "robots/slip/main.js ok",
+    "robots/slip/results.js ok",
+    "robots/slip/studio.js ok",
+    "robots/slip/timeline.css ok",
+    "robots/slip/leaderboard.json ok",
+    "classroom/go2-workshop.zip ok",
+    "classroom/SHA256SUMS ok"
+  ],
+  "paths": "checked 1447 paths, missing 0",
+  "readmes": {
+    "README.md": {
+      "images": 64,
+      "slip": 8
+    },
+    "README.ko.md": {
+      "images": 29,
+      "slip": 6
+    },
+    "README.ja.md": {
+      "images": 29,
+      "slip": 6
+    }
+  },
+  "uniqueBadges": 5,
+  "checkpoints": {
+    "chromium": [
+      "chromium 159.0.8154.59",
+      "Go2 transfer and G1 checkpoints en 1440",
+      "Go2 transfer and G1 checkpoints ko 390",
+      "Go2 transfer and G1 checkpoints ja 320"
+    ],
+    "firefox": [
+      "firefox 162.0",
+      "Go2 transfer and G1 checkpoints en 1440",
+      "Go2 transfer and G1 checkpoints ko 390",
+      "Go2 transfer and G1 checkpoints ja 320"
+    ],
+    "webkit": [
+      "webkit 27.2",
+      "Go2 transfer and G1 checkpoints en 1440",
+      "Go2 transfer and G1 checkpoints ko 390",
+      "Go2 transfer and G1 checkpoints ja 320"
+    ]
+  }
+}

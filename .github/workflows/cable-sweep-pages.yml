@@ -6,6 +6,8 @@ on:
       - .github/workflows/cable-sweep-pages.yml
       - web/**
       - reports/**
+      - research/**
+      - scripts/build_validation.py
       - docs/display/**
       - scripts/build_cable_site.py
       - scripts/build_classroom.py

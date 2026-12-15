@@ -1,0 +1,285 @@
+{
+  "python": {
+    "3.9.6": {
+      "notebooks": [
+        {
+          "filename": "go2.ipynb",
+          "language": "en",
+          "sha256": "3203bc40ff1aa0ca0f2067406f46e06c4fec74be60585d91d681a1171a52a49e",
+          "cells": 20,
+          "codeCells": 10,
+          "numeric": "A firstFootMs 138 stableMs 330\nB firstFootMs 138 stableMs 310\nA 8 ° 330   \nC 8 ° 330   \nA 28 ° 610   \nC 28 ° 618   \nA 31 ° None Non-foot floor contact RR_thigh 0.99366101\nC 31 ° 1786   \n24 {'A': 22, 'B': 20, 'C': 24}\n780 {'A': 752, 'B': 746, 'C': 754}\n{'A': 0, 'C': 2, 'a': 452, 'c': 36, '=': 264, '×': 26}\n[((40, -31), 'C'), ((40, 31), 'C')]\nN = 780    N(A ∩ C) = 752\nA 752 P90 680 P90(A ∩ C) 680\nC 754 P90 690 P90(A ∩ C) 690\n500 ms   A 413    C 405\n700 ms   A 696    C 696\n2600 ms   A 752    C 754\nC − A -16    ms 686\nC − A 4    ms 672\nA #129 40,31,,Non-foot floor contact,124,1836,1836,124,1702,124,1742,RR_thigh,20,0.99366101,1,0.99267527,2,1966,233.81,31\nSHA-256 59e8b82ef75e3d3db6bf5511995fa2316814ad0a433f3f01a9aa660c71827cf8\nC #129 40,31,1786,,124,1656,1656,124,1548,124,,,,,,,0,1786,233.32,31.03\nSHA-256 713c85c9696b17bacc8b7d9fa5bb83258ef0508ebc51e0221242ec64f09ad3c8\n",
+          "figures": [
+            "2d817ef40d6f7d964e0472e7c10112a7c461256fb04d534aefe724fe068c7f87",
+            "5e43050ca37d904be2c5163a99dbb213234cc4359ea0d95405230bec5fd21a5f"
+          ]
+        },
+        {
+          "filename": "go2.ko.ipynb",
+          "language": "ko",
+          "sha256": "7915c580a380978fde9e27ac3ae2f772e3e78b946007ccd843783a24cb701797",
+          "cells": 20,
+          "codeCells": 10,
+          "numeric": "A firstFootMs 138 stableMs 330\nB firstFootMs 138 stableMs 310\nA 8 ° 330   \nC 8 ° 330   \nA 28 ° 610   \nC 28 ° 618   \nA 31 ° None Non-foot floor contact RR_thigh 0.99366101\nC 31 ° 1786   \n24 {'A': 22, 'B': 20, 'C': 24}\n780 {'A': 752, 'B': 746, 'C': 754}\n{'A': 0, 'C': 2, 'a': 452, 'c': 36, '=': 264, '×': 26}\n[((40, -31), 'C'), ((40, 31), 'C')]\nN = 780    N(A ∩ C) = 752\nA 752 P90 680 P90(A ∩ C) 680\nC 754 P90 690 P90(A ∩ C) 690\n500 ms   A 413    C 405\n700 ms   A 696    C 696\n2600 ms   A 752    C 754\nC − A -16    ms 686\nC − A 4    ms 672\nA #129 40,31,,Non-foot floor contact,124,1836,1836,124,1702,124,1742,RR_thigh,20,0.99366101,1,0.99267527,2,1966,233.81,31\nSHA-256 59e8b82ef75e3d3db6bf5511995fa2316814ad0a433f3f01a9aa660c71827cf8\nC #129 40,31,1786,,124,1656,1656,124,1548,124,,,,,,,0,1786,233.32,31.03\nSHA-256 713c85c9696b17bacc8b7d9fa5bb83258ef0508ebc51e0221242ec64f09ad3c8\n",
+          "figures": [
+            "2d817ef40d6f7d964e0472e7c10112a7c461256fb04d534aefe724fe068c7f87",
+            "5e43050ca37d904be2c5163a99dbb213234cc4359ea0d95405230bec5fd21a5f"
+          ]
+        },
+        {
+          "filename": "go2.ja.ipynb",
+          "language": "ja",
+          "sha256": "da3810199c17feea11413826fcac85f4b52d9912c20898e4db1ef45f5dee1f80",
+          "cells": 20,
+          "codeCells": 10,
+          "numeric": "A firstFootMs 138 stableMs 330\nB firstFootMs 138 stableMs 310\nA 8 ° 330   \nC 8 ° 330   \nA 28 ° 610   \nC 28 ° 618   \nA 31 ° None Non-foot floor contact RR_thigh 0.99366101\nC 31 ° 1786   \n24 {'A': 22, 'B': 20, 'C': 24}\n780 {'A': 752, 'B': 746, 'C': 754}\n{'A': 0, 'C': 2, 'a': 452, 'c': 36, '=': 264, '×': 26}\n[((40, -31), 'C'), ((40, 31), 'C')]\nN = 780    N(A ∩ C) = 752\nA 752 P90 680 P90(A ∩ C) 680\nC 754 P90 690 P90(A ∩ C) 690\n500 ms   A 413    C 405\n700 ms   A 696    C 696\n2600 ms   A 752    C 754\nC − A -16    ms 686\nC − A 4    ms 672\nA #129 40,31,,Non-foot floor contact,124,1836,1836,124,1702,124,1742,RR_thigh,20,0.99366101,1,0.99267527,2,1966,233.81,31\nSHA-256 59e8b82ef75e3d3db6bf5511995fa2316814ad0a433f3f01a9aa660c71827cf8\nC #129 40,31,1786,,124,1656,1656,124,1548,124,,,,,,,0,1786,233.32,31.03\nSHA-256 713c85c9696b17bacc8b7d9fa5bb83258ef0508ebc51e0221242ec64f09ad3c8\n",
+          "figures": [
+            "2d817ef40d6f7d964e0472e7c10112a7c461256fb04d534aefe724fe068c7f87",
+            "5e43050ca37d904be2c5163a99dbb213234cc4359ea0d95405230bec5fd21a5f"
+          ]
+        }
+      ],
+      "requests": {
+        "threads": 12,
+        "partialWasm": 6,
+        "completeWasm": 7,
+        "fullAfterFirstRequests": 62,
+        "complete": 68,
+        "stderrBytes": 0,
+        "files": {
+          "vendor/mujoco.wasm": "b4b59d8129e7435b1f756cbdd58b8b20bb52f79026efbb84866a18dc6483d42b",
+          "classroom/index.html": "1c00036a73760e3e0b9c1476362cea6287ae53b35cf68cba859b220d7531cf0a",
+          "classroom/main.js": "d1e5e70465712539ae741f5d16295a4381dda0a13cf8807fad928150b8e96a74",
+          "classroom/lesson.js": "3b5da09ca4cd875be08879a5ed550a7aeee5b489912091d486e6428cacd5213c",
+          "robots/assets/go2.mjb": "e043ddc38513dfb1478a79ef77161f75eaa543976dc06439478b7169516766fd",
+          "robots/landing-grid/data/reference.csv": "7ad1f7a1c11d0e260c485885a79ffdf6a1a77f1db37674ac0f48f3ec2b7005e4"
+        }
+      }
+    },
+    "3.11.14": {
+      "notebooks": [
+        {
+          "filename": "go2.ipynb",
+          "language": "en",
+          "sha256": "3203bc40ff1aa0ca0f2067406f46e06c4fec74be60585d91d681a1171a52a49e",
+          "cells": 20,
+          "codeCells": 10,
+          "numeric": "A firstFootMs 138 stableMs 330\nB firstFootMs 138 stableMs 310\nA 8 ° 330   \nC 8 ° 330   \nA 28 ° 610   \nC 28 ° 618   \nA 31 ° None Non-foot floor contact RR_thigh 0.99366101\nC 31 ° 1786   \n24 {'A': 22, 'B': 20, 'C': 24}\n780 {'A': 752, 'B': 746, 'C': 754}\n{'A': 0, 'C': 2, 'a': 452, 'c': 36, '=': 264, '×': 26}\n[((40, -31), 'C'), ((40, 31), 'C')]\nN = 780    N(A ∩ C) = 752\nA 752 P90 680 P90(A ∩ C) 680\nC 754 P90 690 P90(A ∩ C) 690\n500 ms   A 413    C 405\n700 ms   A 696    C 696\n2600 ms   A 752    C 754\nC − A -16    ms 686\nC − A 4    ms 672\nA #129 40,31,,Non-foot floor contact,124,1836,1836,124,1702,124,1742,RR_thigh,20,0.99366101,1,0.99267527,2,1966,233.81,31\nSHA-256 59e8b82ef75e3d3db6bf5511995fa2316814ad0a433f3f01a9aa660c71827cf8\nC #129 40,31,1786,,124,1656,1656,124,1548,124,,,,,,,0,1786,233.32,31.03\nSHA-256 713c85c9696b17bacc8b7d9fa5bb83258ef0508ebc51e0221242ec64f09ad3c8\n",
+          "figures": [
+            "2d817ef40d6f7d964e0472e7c10112a7c461256fb04d534aefe724fe068c7f87",
+            "5e43050ca37d904be2c5163a99dbb213234cc4359ea0d95405230bec5fd21a5f"
+          ]
+        },
+        {
+          "filename": "go2.ko.ipynb",
+          "language": "ko",
+          "sha256": "7915c580a380978fde9e27ac3ae2f772e3e78b946007ccd843783a24cb701797",
+          "cells": 20,
+          "codeCells": 10,
+          "numeric": "A firstFootMs 138 stableMs 330\nB firstFootMs 138 stableMs 310\nA 8 ° 330   \nC 8 ° 330   \nA 28 ° 610   \nC 28 ° 618   \nA 31 ° None Non-foot floor contact RR_thigh 0.99366101\nC 31 ° 1786   \n24 {'A': 22, 'B': 20, 'C': 24}\n780 {'A': 752, 'B': 746, 'C': 754}\n{'A': 0, 'C': 2, 'a': 452, 'c': 36, '=': 264, '×': 26}\n[((40, -31), 'C'), ((40, 31), 'C')]\nN = 780    N(A ∩ C) = 752\nA 752 P90 680 P90(A ∩ C) 680\nC 754 P90 690 P90(A ∩ C) 690\n500 ms   A 413    C 405\n700 ms   A 696    C 696\n2600 ms   A 752    C 754\nC − A -16    ms 686\nC − A 4    ms 672\nA #129 40,31,,Non-foot floor contact,124,1836,1836,124,1702,124,1742,RR_thigh,20,0.99366101,1,0.99267527,2,1966,233.81,31\nSHA-256 59e8b82ef75e3d3db6bf5511995fa2316814ad0a433f3f01a9aa660c71827cf8\nC #129 40,31,1786,,124,1656,1656,124,1548,124,,,,,,,0,1786,233.32,31.03\nSHA-256 713c85c9696b17bacc8b7d9fa5bb83258ef0508ebc51e0221242ec64f09ad3c8\n",
+          "figures": [
+            "2d817ef40d6f7d964e0472e7c10112a7c461256fb04d534aefe724fe068c7f87",
+            "5e43050ca37d904be2c5163a99dbb213234cc4359ea0d95405230bec5fd21a5f"
+          ]
+        },
+        {
+          "filename": "go2.ja.ipynb",
+          "language": "ja",
+          "sha256": "da3810199c17feea11413826fcac85f4b52d9912c20898e4db1ef45f5dee1f80",
+          "cells": 20,
+          "codeCells": 10,
+          "numeric": "A firstFootMs 138 stableMs 330\nB firstFootMs 138 stableMs 310\nA 8 ° 330   \nC 8 ° 330   \nA 28 ° 610   \nC 28 ° 618   \nA 31 ° None Non-foot floor contact RR_thigh 0.99366101\nC 31 ° 1786   \n24 {'A': 22, 'B': 20, 'C': 24}\n780 {'A': 752, 'B': 746, 'C': 754}\n{'A': 0, 'C': 2, 'a': 452, 'c': 36, '=': 264, '×': 26}\n[((40, -31), 'C'), ((40, 31), 'C')]\nN = 780    N(A ∩ C) = 752\nA 752 P90 680 P90(A ∩ C) 680\nC 754 P90 690 P90(A ∩ C) 690\n500 ms   A 413    C 405\n700 ms   A 696    C 696\n2600 ms   A 752    C 754\nC − A -16    ms 686\nC − A 4    ms 672\nA #129 40,31,,Non-foot floor contact,124,1836,1836,124,1702,124,1742,RR_thigh,20,0.99366101,1,0.99267527,2,1966,233.81,31\nSHA-256 59e8b82ef75e3d3db6bf5511995fa2316814ad0a433f3f01a9aa660c71827cf8\nC #129 40,31,1786,,124,1656,1656,124,1548,124,,,,,,,0,1786,233.32,31.03\nSHA-256 713c85c9696b17bacc8b7d9fa5bb83258ef0508ebc51e0221242ec64f09ad3c8\n",
+          "figures": [
+            "2d817ef40d6f7d964e0472e7c10112a7c461256fb04d534aefe724fe068c7f87",
+            "5e43050ca37d904be2c5163a99dbb213234cc4359ea0d95405230bec5fd21a5f"
+          ]
+        }
+      ],
+      "requests": {
+        "threads": 12,
+        "partialWasm": 6,
+        "completeWasm": 7,
+        "fullAfterFirstRequests": 62,
+        "complete": 68,
+        "stderrBytes": 0,
+        "files": {
+          "vendor/mujoco.wasm": "b4b59d8129e7435b1f756cbdd58b8b20bb52f79026efbb84866a18dc6483d42b",
+          "classroom/index.html": "1c00036a73760e3e0b9c1476362cea6287ae53b35cf68cba859b220d7531cf0a",
+          "classroom/main.js": "d1e5e70465712539ae741f5d16295a4381dda0a13cf8807fad928150b8e96a74",
+          "classroom/lesson.js": "3b5da09ca4cd875be08879a5ed550a7aeee5b489912091d486e6428cacd5213c",
+          "robots/assets/go2.mjb": "e043ddc38513dfb1478a79ef77161f75eaa543976dc06439478b7169516766fd",
+          "robots/landing-grid/data/reference.csv": "7ad1f7a1c11d0e260c485885a79ffdf6a1a77f1db37674ac0f48f3ec2b7005e4"
+        }
+      }
+    },
+    "3.12.12": {
+      "notebooks": [
+        {
+          "filename": "go2.ipynb",
+          "language": "en",
+          "sha256": "3203bc40ff1aa0ca0f2067406f46e06c4fec74be60585d91d681a1171a52a49e",
+          "cells": 20,
+          "codeCells": 10,
+          "numeric": "A firstFootMs 138 stableMs 330\nB firstFootMs 138 stableMs 310\nA 8 ° 330   \nC 8 ° 330   \nA 28 ° 610   \nC 28 ° 618   \nA 31 ° None Non-foot floor contact RR_thigh 0.99366101\nC 31 ° 1786   \n24 {'A': 22, 'B': 20, 'C': 24}\n780 {'A': 752, 'B': 746, 'C': 754}\n{'A': 0, 'C': 2, 'a': 452, 'c': 36, '=': 264, '×': 26}\n[((40, -31), 'C'), ((40, 31), 'C')]\nN = 780    N(A ∩ C) = 752\nA 752 P90 680 P90(A ∩ C) 680\nC 754 P90 690 P90(A ∩ C) 690\n500 ms   A 413    C 405\n700 ms   A 696    C 696\n2600 ms   A 752    C 754\nC − A -16    ms 686\nC − A 4    ms 672\nA #129 40,31,,Non-foot floor contact,124,1836,1836,124,1702,124,1742,RR_thigh,20,0.99366101,1,0.99267527,2,1966,233.81,31\nSHA-256 59e8b82ef75e3d3db6bf5511995fa2316814ad0a433f3f01a9aa660c71827cf8\nC #129 40,31,1786,,124,1656,1656,124,1548,124,,,,,,,0,1786,233.32,31.03\nSHA-256 713c85c9696b17bacc8b7d9fa5bb83258ef0508ebc51e0221242ec64f09ad3c8\n",
+          "figures": [
+            "2d817ef40d6f7d964e0472e7c10112a7c461256fb04d534aefe724fe068c7f87",
+            "5e43050ca37d904be2c5163a99dbb213234cc4359ea0d95405230bec5fd21a5f"
+          ]
+        },
+        {
+          "filename": "go2.ko.ipynb",
+          "language": "ko",
+          "sha256": "7915c580a380978fde9e27ac3ae2f772e3e78b946007ccd843783a24cb701797",
+          "cells": 20,
+          "codeCells": 10,
+          "numeric": "A firstFootMs 138 stableMs 330\nB firstFootMs 138 stableMs 310\nA 8 ° 330   \nC 8 ° 330   \nA 28 ° 610   \nC 28 ° 618   \nA 31 ° None Non-foot floor contact RR_thigh 0.99366101\nC 31 ° 1786   \n24 {'A': 22, 'B': 20, 'C': 24}\n780 {'A': 752, 'B': 746, 'C': 754}\n{'A': 0, 'C': 2, 'a': 452, 'c': 36, '=': 264, '×': 26}\n[((40, -31), 'C'), ((40, 31), 'C')]\nN = 780    N(A ∩ C) = 752\nA 752 P90 680 P90(A ∩ C) 680\nC 754 P90 690 P90(A ∩ C) 690\n500 ms   A 413    C 405\n700 ms   A 696    C 696\n2600 ms   A 752    C 754\nC − A -16    ms 686\nC − A 4    ms 672\nA #129 40,31,,Non-foot floor contact,124,1836,1836,124,1702,124,1742,RR_thigh,20,0.99366101,1,0.99267527,2,1966,233.81,31\nSHA-256 59e8b82ef75e3d3db6bf5511995fa2316814ad0a433f3f01a9aa660c71827cf8\nC #129 40,31,1786,,124,1656,1656,124,1548,124,,,,,,,0,1786,233.32,31.03\nSHA-256 713c85c9696b17bacc8b7d9fa5bb83258ef0508ebc51e0221242ec64f09ad3c8\n",
+          "figures": [
+            "2d817ef40d6f7d964e0472e7c10112a7c461256fb04d534aefe724fe068c7f87",
+            "5e43050ca37d904be2c5163a99dbb213234cc4359ea0d95405230bec5fd21a5f"
+          ]
+        },
+        {
+          "filename": "go2.ja.ipynb",
+          "language": "ja",
+          "sha256": "da3810199c17feea11413826fcac85f4b52d9912c20898e4db1ef45f5dee1f80",
+          "cells": 20,
+          "codeCells": 10,
+          "numeric": "A firstFootMs 138 stableMs 330\nB firstFootMs 138 stableMs 310\nA 8 ° 330   \nC 8 ° 330   \nA 28 ° 610   \nC 28 ° 618   \nA 31 ° None Non-foot floor contact RR_thigh 0.99366101\nC 31 ° 1786   \n24 {'A': 22, 'B': 20, 'C': 24}\n780 {'A': 752, 'B': 746, 'C': 754}\n{'A': 0, 'C': 2, 'a': 452, 'c': 36, '=': 264, '×': 26}\n[((40, -31), 'C'), ((40, 31), 'C')]\nN = 780    N(A ∩ C) = 752\nA 752 P90 680 P90(A ∩ C) 680\nC 754 P90 690 P90(A ∩ C) 690\n500 ms   A 413    C 405\n700 ms   A 696    C 696\n2600 ms   A 752    C 754\nC − A -16    ms 686\nC − A 4    ms 672\nA #129 40,31,,Non-foot floor contact,124,1836,1836,124,1702,124,1742,RR_thigh,20,0.99366101,1,0.99267527,2,1966,233.81,31\nSHA-256 59e8b82ef75e3d3db6bf5511995fa2316814ad0a433f3f01a9aa660c71827cf8\nC #129 40,31,1786,,124,1656,1656,124,1548,124,,,,,,,0,1786,233.32,31.03\nSHA-256 713c85c9696b17bacc8b7d9fa5bb83258ef0508ebc51e0221242ec64f09ad3c8\n",
+          "figures": [
+            "2d817ef40d6f7d964e0472e7c10112a7c461256fb04d534aefe724fe068c7f87",
+            "5e43050ca37d904be2c5163a99dbb213234cc4359ea0d95405230bec5fd21a5f"
+          ]
+        }
+      ],
+      "requests": {
+        "threads": 12,
+        "partialWasm": 6,
+        "completeWasm": 7,
+        "fullAfterFirstRequests": 62,
+        "complete": 68,
+        "stderrBytes": 0,
+        "files": {
+          "vendor/mujoco.wasm": "b4b59d8129e7435b1f756cbdd58b8b20bb52f79026efbb84866a18dc6483d42b",
+          "classroom/index.html": "1c00036a73760e3e0b9c1476362cea6287ae53b35cf68cba859b220d7531cf0a",
+          "classroom/main.js": "d1e5e70465712539ae741f5d16295a4381dda0a13cf8807fad928150b8e96a74",
+          "classroom/lesson.js": "3b5da09ca4cd875be08879a5ed550a7aeee5b489912091d486e6428cacd5213c",
+          "robots/assets/go2.mjb": "e043ddc38513dfb1478a79ef77161f75eaa543976dc06439478b7169516766fd",
+          "robots/landing-grid/data/reference.csv": "7ad1f7a1c11d0e260c485885a79ffdf6a1a77f1db37674ac0f48f3ec2b7005e4"
+        }
+      }
+    }
+  },
+  "startup": {
+    "python": "3.11.14",
+    "unit": "ms",
+    "trials": [
+      [
+        55.95,
+        56.92
+      ],
+      [
+        56.33,
+        57.32
+      ],
+      [
+        57.71,
+        58.76
+      ],
+      [
+        60.36,
+        61.85
+      ],
+      [
+        59.82,
+        60.64
+      ],
+      [
+        56.95,
+        57.79
+      ],
+      [
+        56.26,
+        57.59
+      ],
+      [
+        56.7,
+        57.37
+      ],
+      [
+        64.52,
+        65.45
+      ],
+      [
+        68.11,
+        69.29
+      ]
+    ],
+    "p75Bound": 60.36,
+    "p75HTML": 61.85,
+    "maxHTML": 69.29
+  },
+  "node": "v24.24.0",
+  "worksheets": [
+    {
+      "sheet": 1,
+      "state": "780 rows re-simulated",
+      "gain": 37,
+      "rule": "shared",
+      "leader": "A",
+      "passes": 754,
+      "p90Ms": 688,
+      "deadline": 500,
+      "onTime": [
+        413,
+        409
+      ],
+      "row": 129,
+      "answers": {
+        "prediction": "B",
+        "limit": "grid"
+      }
+    },
+    {
+      "sheet": 2,
+      "state": "780 rows re-simulated",
+      "gain": 39,
+      "rule": "byTime",
+      "leader": "A",
+      "passes": 754,
+      "p90Ms": 690,
+      "deadline": 500,
+      "onTime": [
+        413,
+        405
+      ],
+      "row": 129,
+      "answers": {
+        "prediction": "A",
+        "limit": "contact"
+      }
+    }
+  ],
+  "offlineBrowserChecks": {
+    "chromium": [
+      "chromium 159.0.8154.59",
+      "PASS · shared clock, contact, 24 poses, pause, archive, score changes, proof and review",
+      "PASS · 320px, three languages, private link, theme, invalid parameter",
+      "PASS · no WebGL, no workers, corrupt table"
+    ],
+    "webkit": [
+      "webkit 27.2",
+      "PASS · shared clock, contact, 24 poses, pause, archive, score changes, proof and review",
+      "PASS · 320px, three languages, private link, theme, invalid parameter",
+      "PASS · no WebGL, no workers, corrupt table"
+    ]
+  },
+  "archive": {
+    "name": "go2-workshop.zip",
+    "files": 58,
+    "sha256": "3d35c349a0a167c3c6caf0ad9021885ed4961d466b2a14d1998251408eeef915",
+    "changedSinceIssue02": [
+      "SHA256SUMS",
+      "serve.py"
+    ]
+  }
+}

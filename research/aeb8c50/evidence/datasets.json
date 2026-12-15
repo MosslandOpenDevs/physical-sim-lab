@@ -1,0 +1,173 @@
+[
+  {
+    "name": "fr3-research.zip",
+    "bytes": 834749,
+    "sha256": "a7eb69799b9a3fe34b42f199b2b40a784422bae2957bf3e561cc1b3187cb3338",
+    "rows": 16605,
+    "files": 17,
+    "url": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/fr3-research.zip",
+    "csv_counts": {
+      "study.csv": 606,
+      "feedback/continuous.csv": 303,
+      "feedback/train.csv": 186,
+      "feedback/test.csv": 300,
+      "feedback/bias.csv": 300,
+      "stress/sweep-15.csv": 2130,
+      "stress/sweep-50.csv": 2130,
+      "stress/sweep-100.csv": 2130,
+      "seeds/flow-17.csv": 2130,
+      "seeds/flow-37.csv": 2130,
+      "seeds/flow-79.csv": 2130,
+      "seeds/flow-101.csv": 2130
+    }
+  },
+  {
+    "name": "fr3-probe.zip",
+    "bytes": 12486492,
+    "sha256": "1f6dfa660e14fb4ba64ceccfe4c561b43d066bdefaecfe8c8eebfd5388c498eb",
+    "runs": 69360,
+    "files": 23,
+    "url": "https://mosslandopendevs.github.io/physical-sim-lab/lab/probe/data/fr3-probe.zip",
+    "csv_counts": {
+      "fixtures.csv": 5184,
+      "scores.csv": 12138,
+      "dt-1000us.csv": 12138,
+      "dt-500us.csv": 12138,
+      "dt-250us.csv": 12138,
+      "seeds.csv": 20808
+    }
+  },
+  {
+    "name": "fr3-transfer.zip",
+    "bytes": 26136020,
+    "sha256": "2c7612d8e1f19cad03412f54e96be7e36c97f683bee1a071c9c10798a97073a3",
+    "runs": 51200,
+    "files": 29,
+    "url": "https://mosslandopendevs.github.io/physical-sim-lab/lab/transfer/data/fr3-transfer.zip",
+    "csv_counts": {
+      "fixtures.csv": 5184,
+      "scores.csv": 8192,
+      "dt-1000us.csv": 8192,
+      "dt-500us.csv": 8192,
+      "dt-250us.csv": 8192,
+      "seeds.csv": 18432
+    }
+  },
+  {
+    "name": "g1-balance.zip",
+    "bytes": 3676822,
+    "sha256": "1a90467f1917ac7703f88fe6a2705316884ea10d043049c79afb9cf75f93dbc9",
+    "rows": 20484,
+    "files": 10,
+    "url": "https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/g1-balance.zip",
+    "csv_counts": {
+      "sweep.csv": 4096,
+      "native/dt-2000us.csv": 4097,
+      "native/dt-1000us.csv": 4097,
+      "native/dt-500us.csv": 4097,
+      "native/dt-250us.csv": 4097
+    }
+  },
+  {
+    "name": "fr3-step.zip",
+    "bytes": 11586206,
+    "sha256": "599ba64ad5adadafefd1f78d9e4006f91e9c67c7b045bac6ceeb806b66dda513",
+    "runs": 50176,
+    "files": 27,
+    "url": "https://mosslandopendevs.github.io/physical-sim-lab/lab/step/data/fr3-step.zip",
+    "csv_counts": {
+      "clean.csv": 17408,
+      "native/clean.csv": 17408,
+      "frozen.csv": 15360,
+      "native/frozen.csv": 15360,
+      "coarse.csv": 17408,
+      "native/coarse.csv": 17408,
+      "grid.csv": 1024
+    }
+  },
+  {
+    "name": "fr3-wrist.zip",
+    "bytes": 16422109,
+    "sha256": "a6e916a0e7236c4d1cf634cf510850dd540cfe4492b1ce289be5ec6bc5883cf3",
+    "runs": 145408,
+    "files": 42,
+    "url": "https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/data/fr3-wrist.zip",
+    "csv_counts": {
+      "full.csv": 12288,
+      "tail.csv": 12288,
+      "middle.csv": 12288,
+      "long.csv": 12288,
+      "ridge.csv": 4096,
+      "duration/10ms.csv": 6144,
+      "duration/20ms.csv": 6144,
+      "duration/30ms.csv": 6144,
+      "duration/40ms.csv": 6144,
+      "duration/60ms.csv": 6144,
+      "duration/70ms.csv": 6144,
+      "duration/90ms.csv": 6144,
+      "duration/100ms.csv": 6144,
+      "duration/110ms.csv": 6144,
+      "duration/120ms.csv": 6144,
+      "restore/20.csv": 6144,
+      "restore/21.csv": 6144,
+      "restore/22.csv": 6144,
+      "restore/23.csv": 6144,
+      "restore/24.csv": 6144
+    }
+  },
+  {
+    "name": "g1-foothold.zip",
+    "bytes": 43088709,
+    "sha256": "8a9e4ffe50c1846a2d117793f650ac5bcc189cbc84c70e397a5c68c8c91e90e9",
+    "runs": 993792,
+    "files": 78,
+    "url": "https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/data/g1-foothold.zip",
+    "csv_counts": {
+      "support.csv": 20704,
+      "estimates.csv": 46584,
+      "registration.csv": 225
+    }
+  },
+  {
+    "name": "g1-clocks.zip",
+    "bytes": 27319485,
+    "sha256": "8044d75bca0ebf73fc50262ca8e6914457d4683626002c54f169fd4184e5223e",
+    "runs": 869568,
+    "files": 40,
+    "url": "https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/data/g1-clocks.zip",
+    "csv_counts": {
+      "pairs.csv": 168,
+      "horizons.csv": 7056,
+      "switches.csv": 6541,
+      "placements.csv": 18116
+    }
+  },
+  {
+    "name": "go2-grid.zip",
+    "bytes": 99682,
+    "sha256": "2b7a693279fa9629d92a2480226ca709baf88032e024ec481ec0b9e10309b631",
+    "runs": 16380,
+    "files": 7,
+    "url": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/study/go2-grid.zip",
+    "csv_counts": {
+      "data/reference.csv": 780,
+      "data/damped.csv": 780,
+      "data/example.csv": 780,
+      "margins/native.csv": 14040
+    }
+  },
+  {
+    "name": "fr3-shapes.zip",
+    "bytes": 24180585,
+    "sha256": "1aeed095e3832ef4e07fa85adf30053e00b674dd88ad70046007014a90216e96",
+    "runs": 5616,
+    "files": 50,
+    "url": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/data/fr3-shapes.zip",
+    "csv_counts": {
+      "data/runs.csv": 5184,
+      "data/references.csv": 432,
+      "teachers/demonstrations.csv": 6144,
+      "data/sampling.csv": 5616
+    }
+  }
+]

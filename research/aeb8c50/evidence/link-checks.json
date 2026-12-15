@@ -1,0 +1,923 @@
+{
+  "browsers": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "pdf": [
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=en",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=en&theme=light&stage=0",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=en&theme=light&stage=1&gain=39&rollDeg=28&ms=618",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=en&theme=light&stage=2&gain=39&rollDeg=31&ms=1742#grid",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=en&theme=light&stage=3&criterion=byTime&deadline=500&rollDeg=31&ms=1742#scores",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=en&theme=light&stage=3&rollDeg=31&ms=1742&criterion=byTime&deadline=500#scores",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=en&theme=light&stage=4&rollDeg=31&ms=1742",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2.ipynb",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/guide.html?lang=en&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&theme=light&set=landing&file=data%2Freference.csv&row=129#record",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&theme=light&set=landing&file=margins%2Fnative.csv&row=1190#record",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&theme=light&set=probe&file=fixtures.csv&row=4609#record",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&theme=light&set=probe&join=xy&pairs=pairs&pair=4609#overlap",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&theme=light&set=shapes&file=data%2Fruns.csv&row=1141#record",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&theme=light&set=shapes&file=data%2Fruns.csv&row=1143#record",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&theme=light&set=shapes&file=data%2Fsampling.csv&row=11#record",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&theme=light&set=transfer&file=fixtures.csv&row=4592#record",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&theme=light&family=skew&seed=17&c=0.7&x=-1.6&block=primary&freeze=0&a=probe-joints&b=probe-both&ms=3726#replay",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&theme=light&family=skew&x=-1.6&c=0.7&seed=17&a=probe-joints&b=probe-both&ms=3726#replay",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&theme=light&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&frame=3998000&us=3998000&phase=0&every=2000&trim=0&magnify=2.5#replay",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&theme=light&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&frame=3998250&us=3998250&phase=250&every=2000&trim=0&magnify=2.5#replay",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&theme=light&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&frame=3998250&us=3998250&phase=250&every=2000&trim=0&magnify=2.5#sampling",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&theme=light&view=arm&ms=1864#replay",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&theme=light&x=-1.6&ms=1864#replay",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p1",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p10",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p11",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p12",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p13",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p2",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p3",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p4",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p5",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p6",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p7",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p8",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en&theme=light#p9",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/checks/?lang=en&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=en&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=en&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=en&theme=light&height=40&roll=31&ms=1742",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=en&theme=light&height=40&roll=31&ms=1742&view=detail&shapes=1",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=en&theme=light&roll=-31&margin=0.95&ms=1750&view=detail&shapes=1",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=en&theme=light&course=reference&case=after&ms=4320",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=en&theme=light&course=reference&case=after&ms=4502",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko&theme=light&stage=0",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko&theme=light&stage=1&gain=39&rollDeg=28&ms=618",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko&theme=light&stage=2&gain=39&rollDeg=31&ms=1742#grid",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko&theme=light&stage=3&criterion=byTime&deadline=500&rollDeg=31&ms=1742#scores",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko&theme=light&stage=3&rollDeg=31&ms=1742&criterion=byTime&deadline=500#scores",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko&theme=light&stage=4&rollDeg=31&ms=1742",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2.ko.ipynb",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/guide.ko.html?lang=ko&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&theme=light&set=landing&file=data%2Freference.csv&row=129#record",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&theme=light&set=landing&file=margins%2Fnative.csv&row=1190#record",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&theme=light&set=probe&file=fixtures.csv&row=4609#record",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&theme=light&set=probe&join=xy&pairs=pairs&pair=4609#overlap",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&theme=light&set=shapes&file=data%2Fruns.csv&row=1141#record",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&theme=light&set=shapes&file=data%2Fruns.csv&row=1143#record",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&theme=light&set=shapes&file=data%2Fsampling.csv&row=11#record",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&theme=light&set=transfer&file=fixtures.csv&row=4592#record",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&theme=light&family=skew&seed=17&c=0.7&x=-1.6&block=primary&freeze=0&a=probe-joints&b=probe-both&ms=3726#replay",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&theme=light&family=skew&x=-1.6&c=0.7&seed=17&a=probe-joints&b=probe-both&ms=3726#replay",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&theme=light&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&frame=3998000&us=3998000&phase=0&every=2000&trim=0&magnify=2.5#replay",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&theme=light&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&frame=3998250&us=3998250&phase=250&every=2000&trim=0&magnify=2.5#replay",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&theme=light&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&frame=3998250&us=3998250&phase=250&every=2000&trim=0&magnify=2.5#sampling",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&theme=light&view=arm&ms=1864#replay",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&theme=light&x=-1.6&ms=1864#replay",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p1",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p10",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p11",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p12",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p13",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p2",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p3",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p4",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p5",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p6",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p7",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p8",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko&theme=light#p9",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/checks/?lang=ko&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ko&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&theme=light&height=40&roll=31&ms=1742",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&theme=light&height=40&roll=31&ms=1742&view=detail&shapes=1",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ko&theme=light&roll=-31&margin=0.95&ms=1750&view=detail&shapes=1",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&theme=light&course=reference&case=after&ms=4320",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&theme=light&course=reference&case=after&ms=4502",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja&theme=light&stage=0",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja&theme=light&stage=1&gain=39&rollDeg=28&ms=618",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja&theme=light&stage=2&gain=39&rollDeg=31&ms=1742#grid",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja&theme=light&stage=3&criterion=byTime&deadline=500&rollDeg=31&ms=1742#scores",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja&theme=light&stage=3&rollDeg=31&ms=1742&criterion=byTime&deadline=500#scores",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja&theme=light&stage=4&rollDeg=31&ms=1742",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2.ja.ipynb",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/classroom/guide.ja.html?lang=ja&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&theme=light&set=landing&file=data%2Freference.csv&row=129#record",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&theme=light&set=landing&file=margins%2Fnative.csv&row=1190#record",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&theme=light&set=probe&file=fixtures.csv&row=4609#record",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&theme=light&set=probe&join=xy&pairs=pairs&pair=4609#overlap",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&theme=light&set=shapes&file=data%2Fruns.csv&row=1141#record",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&theme=light&set=shapes&file=data%2Fruns.csv&row=1143#record",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&theme=light&set=shapes&file=data%2Fsampling.csv&row=11#record",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&theme=light&set=transfer&file=fixtures.csv&row=4592#record",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&theme=light&family=skew&seed=17&c=0.7&x=-1.6&block=primary&freeze=0&a=probe-joints&b=probe-both&ms=3726#replay",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&theme=light&family=skew&x=-1.6&c=0.7&seed=17&a=probe-joints&b=probe-both&ms=3726#replay",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&theme=light&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&frame=3998000&us=3998000&phase=0&every=2000&trim=0&magnify=2.5#replay",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&theme=light&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&frame=3998250&us=3998250&phase=250&every=2000&trim=0&magnify=2.5#replay",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&theme=light&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&frame=3998250&us=3998250&phase=250&every=2000&trim=0&magnify=2.5#sampling",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&theme=light&view=arm&ms=1864#replay",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&theme=light&x=-1.6&ms=1864#replay",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p1",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p10",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p11",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p12",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p13",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p2",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p3",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p4",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p5",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p6",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p7",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p8",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja&theme=light#p9",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/checks/?lang=ja&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=ja&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&theme=light",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&theme=light&height=40&roll=31&ms=1742",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&theme=light&height=40&roll=31&ms=1742&view=detail&shapes=1",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ja&theme=light&roll=-31&margin=0.95&ms=1750&view=detail&shapes=1",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&theme=light&course=reference&case=after&ms=4320",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&theme=light&course=reference&case=after&ms=4502",
+      "ok": true
+    }
+  ],
+  "pdfFollowUp": [
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=en&theme=light&course=reference&case=after&ms=4320",
+      "ok": true
+    },
+    {
+      "lang": "en",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=en&theme=light&course=reference&case=after&ms=4502",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&theme=light&course=reference&case=after&ms=4320",
+      "ok": true
+    },
+    {
+      "lang": "ko",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&theme=light&course=reference&case=after&ms=4502",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&theme=light&course=reference&case=after&ms=4320",
+      "ok": true
+    },
+    {
+      "lang": "ja",
+      "source": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&theme=light&course=reference&case=after&ms=4502",
+      "ok": true
+    }
+  ],
+  "readme": [
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&case=after&ms=4500#replay",
+      "lang": "ko",
+      "width": 390,
+      "t": 4500,
+      "value": "+3.77 mm",
+      "advanced": true
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko#leaderboard",
+      "lang": "ko",
+      "width": 390,
+      "t": 0,
+      "value": "+293.0 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&course=slick&ms=4250#replay",
+      "lang": "ko",
+      "width": 390,
+      "t": 4250,
+      "value": "−2.69 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&course=fast&ms=4314#replay",
+      "lang": "ko",
+      "width": 390,
+      "t": 4314,
+      "value": "−2.84 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&theme=light&course=slick&ms=4250#replay",
+      "lang": "ko",
+      "width": 390,
+      "t": 4250,
+      "value": "−2.69 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ko&theme=light#leaderboard",
+      "lang": "ko",
+      "width": 390,
+      "t": 0,
+      "value": "+293.0 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&case=after&ms=4500#replay",
+      "lang": "ja",
+      "width": 320,
+      "t": 4500,
+      "value": "+3.77 mm",
+      "advanced": true
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja#leaderboard",
+      "lang": "ja",
+      "width": 320,
+      "t": 0,
+      "value": "+293.0 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&course=slick&ms=4250#replay",
+      "lang": "ja",
+      "width": 320,
+      "t": 4250,
+      "value": "−2.69 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&course=fast&ms=4314#replay",
+      "lang": "ja",
+      "width": 320,
+      "t": 4314,
+      "value": "−2.84 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&theme=dark&course=slick&ms=4250#replay",
+      "lang": "ja",
+      "width": 320,
+      "t": 4250,
+      "value": "−2.69 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?lang=ja&theme=dark#leaderboard",
+      "lang": "ja",
+      "width": 320,
+      "t": 0,
+      "value": "+293.0 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/#leaderboard",
+      "lang": "en",
+      "width": 1440,
+      "t": 0,
+      "value": "+293.0 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?course=slick&ms=4250#replay",
+      "lang": "en",
+      "width": 1440,
+      "t": 4250,
+      "value": "−2.69 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/",
+      "lang": "en",
+      "width": 1440,
+      "t": 0,
+      "value": "+293.0 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?ms=8000#replay",
+      "lang": "en",
+      "width": 1440,
+      "t": 8000,
+      "value": "+264.1 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4320",
+      "lang": "en",
+      "width": 1440,
+      "t": 4320,
+      "value": "+224.1 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4500#replay",
+      "lang": "en",
+      "width": 1440,
+      "t": 4500,
+      "value": "+3.77 mm",
+      "advanced": true
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?case=after&ms=4320#courses",
+      "lang": "en",
+      "width": 1440,
+      "t": 4320,
+      "value": "+224.1 mm",
+      "advanced": false
+    },
+    {
+      "address": "https://mosslandopendevs.github.io/physical-sim-lab/robots/slip/?course=fast&ms=4314#replay",
+      "lang": "en",
+      "width": 1440,
+      "t": 4314,
+      "value": "−2.84 mm",
+      "advanced": false
+    }
+  ]
+}

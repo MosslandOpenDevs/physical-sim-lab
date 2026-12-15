@@ -12,7 +12,7 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[Explore 44 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [45-minute lab](https://mosslandopendevs.github.io/physical-sim-lab/classroom/) · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Report 02](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en#p9) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
+**[Explore 44 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [Research & reproducibility](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en) · [45-minute lab](https://mosslandopendevs.github.io/physical-sim-lab/classroom/) · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Report 02](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en#p9) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce)
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
@@ -72,6 +72,18 @@ Start recording every 2 ms at [0 µs](https://mosslandopendevs.github.io/physica
 Try the [780-pose Go2 map](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=en&height=48&roll=31#p8) or [omit one of 48 loads](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/?lang=en&omit=45#p11) to see the G1 ranking change. The 13-page report covers simulated trials at [cded23c](https://github.com/MosslandOpenDevs/physical-sim-lab/tree/cded23cb43980ef4cd042c6f6eb9b8ddbfa2a54f). The ZIP includes the data and three notebooks for recomputing six comparisons offline.
 
 [English PDF](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results-en.pdf) · [Offline HTML](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results.html) · [Jupyter + data](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-checks-cded23c.zip) · [SHA-256](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/SHA256SUMS) · [Build and cite](reports/2026-12/README.md)
+
+## Research & reproducibility
+
+[**Step through the last 2 ms of a G1 trial**](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en&case=g1&ms=4500). The pelvis moves from 3.77 mm above the cutoff to 0.13 mm below it. Rotate the 3D view, advance one step and share the exact frame.
+
+[![G1 at 4.500 s, with a 0.50 m reference plane, the measured trajectory and 2 ms controls](docs/research/research-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en&case=g1&ms=4500&theme=dark)
+
+[Move the Go2 deadline](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en&case=go2&deadline=500) to compare 780 landings, or [shift the FR3 recorder](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en&case=fr3&phase=250) to inspect a 96.998 N difference in sampled peaks. Each comparison links to its source.
+
+[Verification report](research/aeb8c50/README.md) · [Evidence ZIP](https://mosslandopendevs.github.io/physical-sim-lab/research/physical-sim-lab-validation-aeb8c50.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/research/SHA256SUMS) · [15 research notes](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en#notes) · [Research roadmap](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en#roadmap)
+
+The [release archive](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/tag/validation-aeb8c50) preserves the checks for `aeb8c50`. Unpack it and run `python3 verify.py` inside the folder. [The verification guide](research/README.md) explains how to recompute each comparison from the source files.
 
 ## Insertion microscope
 

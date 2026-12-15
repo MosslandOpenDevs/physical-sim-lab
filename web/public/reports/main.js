@@ -161,6 +161,7 @@ function render() {
     return li;
   }));
   const other=current?first:second;
+  line("evidence",t("Research & reproducibility","연구와 재현성","研究と再現性")+" →",route("../research/"));
   line("also",(current?"01":"02")+"　/　"+other.contents[root.lang][0][1]+" →",route(other.edition+"/"));
   line("extra",current?t("Go2 · Teach the 45-minute landing lab","Go2 · 45분 착지 실습 수업 열기","Go2 · 45分の着地実習を開く")+" →":
     t("Go2 · Compare two controllers at 1,742 ms","Go2 · 1,742 ms에서 두 제어기 비교","Go2 · 1,742 msの制御器を比較")+" →",

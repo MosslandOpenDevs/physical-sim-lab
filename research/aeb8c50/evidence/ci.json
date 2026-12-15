@@ -1,0 +1,325 @@
+{
+  "repository": "MosslandOpenDevs/physical-sim-lab",
+  "revision": "aeb8c50bc55bc0bd1af185a7aa64adbc94777af4",
+  "checks": [
+    {
+      "name": "Publish browser demos",
+      "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/actions/runs/49499121147",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "score-grid",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v7",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm --prefix web ci --ignore-scripts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compute evaluator and runtime fingerprint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Restore trusted Go2 records",
+              "conclusion": "success"
+            },
+            {
+              "name": "Score uncached controllers and verify all 780 rows per result",
+              "conclusion": "success"
+            },
+            {
+              "name": "Store records only for the default branch",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run actions/upload-artifact@v7",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v7",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@v7",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm --prefix web ci",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check 14,040 independent native margin trials",
+              "conclusion": "success"
+            },
+            {
+              "name": "Recalculate 5,184 FR3 trials and 432 reference trials from the archived CSVs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify browser simulation models",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python3 scripts/build_cable_site.py _site",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/download-artifact@v8",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify independently scored records before publication",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check research archives against the source files",
+              "conclusion": "success"
+            },
+            {
+              "name": "Recompute the report tables and interactive controls",
+              "conclusion": "success"
+            },
+            {
+              "name": "Evaluate Go2 landing leaderboard",
+              "conclusion": "success"
+            },
+            {
+              "name": "Evaluate G1 walking leaderboard",
+              "conclusion": "success"
+            },
+            {
+              "name": "Evaluate FR3 insertion leaderboard",
+              "conclusion": "success"
+            },
+            {
+              "name": "Evaluate low-grip challenge and contact sweeps",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/upload-pages-artifact@v5",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@v7",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Deploy to GitHub Pages",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OpenUSD physics experiments",
+      "url": "https://github.com/MosslandOpenDevs/physical-sim-lab/actions/runs/49499121175",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "Verify on ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install -r requirements.txt",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check authored USD structure",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the browser models match the USD exports",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify cable outcomes and control inputs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run the drop contact experiment",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run the two-cube stack experiment",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run the incline friction experiment",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run the robot tray experiment",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run industrial experiments",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check measurement timestamps",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "Verify on macos-15",
+          "status": "completed",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install -r requirements.txt",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check authored USD structure",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the browser models match the USD exports",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify cable outcomes and control inputs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run the drop contact experiment",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run the two-cube stack experiment",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run the incline friction experiment",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run the robot tray experiment",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run industrial experiments",
+              "conclusion": "success"
+            },
+            {
+              "name": "Check measurement timestamps",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@v6",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
