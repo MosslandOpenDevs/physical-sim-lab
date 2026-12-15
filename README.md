@@ -969,3 +969,7 @@ trace_dir=$(mktemp -d)
 ## License
 
 Repository source code is licensed under the [Apache License 2.0](LICENSE). Third-party robot models and policies keep their respective licenses ([Go2](web/public/robots/assets/go2-LICENSE.txt), [FR3](web/public/robots/assets/fr3-LICENSE.txt), [G1](web/public/robots/g1/UNITREE-LICENSE.txt)).
+
+---
+
+Authoring: **AI-assisted · human review pending before publication** (the December 2026 badges, lifecycle and license notes) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

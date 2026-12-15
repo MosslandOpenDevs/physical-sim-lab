@@ -209,3 +209,7 @@
 ## 라이선스
 
 이 저장소의 소스코드는 [Apache License 2.0](LICENSE)으로 제공합니다. 외부 로봇 모델과 정책은 각 원본 라이선스([Go2](web/public/robots/assets/go2-LICENSE.txt), [FR3](web/public/robots/assets/fr3-LICENSE.txt), [G1](web/public/robots/g1/UNITREE-LICENSE.txt))를 따릅니다.
+
+---
+
+작성 방식: **AI 보조 · 발행 전 사람 검토 예정** (2026년 12월 배지·상태·라이선스 안내) · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
