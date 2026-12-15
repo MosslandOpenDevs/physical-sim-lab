@@ -30,7 +30,7 @@ async function exercise(browser,width,lang,theme){
   await ready();await checkWidth();
   assert.equal(await text("#total"),"16,605");
   assert.equal(await find("#files article").count(),17);
-  assert.equal(await find("#studies button").count(),8);
+  assert.equal(await find("#studies button").count(),10);
   await find("#inspect").click();await shown();
   assert.equal(await text("#count"),"606");
   assert.equal(await find("#rows a").count(),8);
@@ -295,7 +295,7 @@ async function exercise(browser,width,lang,theme){
   assert.equal(await find(".badge").first().getAttribute("data-held"),"true");
   assert.deepEqual(failures,[]);
   await page.close();
-  console.log("OK",width,lang,theme,"8 archives, 31,881 timing rows, 250 native falls, 638 regression holds, 524 wrist holds, 67,513 foot rows, 512 holds, subset, share, local hash check, 3D replay");
+  console.log("OK",width,lang,theme,"10 archives, 31,881 timing rows, 250 native falls, 638 regression holds, 524 wrist holds, 67,513 foot rows, 512 holds, subset, share, local hash check, 3D replay");
 }
 async function faults(browser){
   const p=await browser.newPage();

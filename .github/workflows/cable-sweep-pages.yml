@@ -12,6 +12,9 @@ on:
       - scripts/probe_bundle.py
       - scripts/step_bundle.py
       - scripts/study_bundles.py
+      - scripts/study_catalog.py
+      - scripts/study_notes.json
+      - docs/study-catalog.md
       - scripts/*fr3_shapes.py
       - scripts/*fr3_sampling.py
       - scripts/shape_*.py
@@ -121,7 +124,12 @@ jobs:
       - name: Verify independently scored records before publication
         run: cd _site/robots/landing-grid/data && sha256sum -c SHA256SUMS
       - name: Check research archives against the source files
-        run: python3 scripts/verify_lab_downloads.py --site _site
+        run: |
+          python3 scripts/verify_lab_downloads.py --site _site
+          python3 scripts/study_catalog.py _site --check
+          node web/verify-rows.js _site
+          node web/verify-overlaps.js _site
+          node web/verify-aggregates.js _site
       - name: Recompute the report tables and interactive controls
         run: python3 reports/2026-12/snapshot.py _site
       - name: Evaluate Go2 landing leaderboard

@@ -5,6 +5,7 @@
 <script src="../../ui/boot.js"></script>
 <link rel="preload" as="script" href="../../ui/messages.js">
 <script defer src="../../ui/messages.js"></script>
+<script defer src="strings.js"></script>
 <script defer src="../../ui/locale.js"></script>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="data.css">
 <script type="module" src="data.js"></script><link rel="stylesheet" href="../../ui/theme.css">
@@ -13,13 +14,26 @@
 <nav><a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
 <div><a href="../">Microscope</a><a href="../probe/">Contact probe</a><a href="../transfer/">Joint sensing</a><a href="#files-title">Files</a><a href="../../reports/" data-reports>Research reports</a></div></nav>
 <main>
-<div class="title"><div><small>SIMULATION DATA &nbsp; / &nbsp; FR3 + G1</small><h1>Robotics data library</h1></div>
+<div class="title"><div><small>SIMULATION DATA &nbsp; / &nbsp; FR3 · G1 · Go2</small><h1>Robotics data library</h1></div>
+<div id="library-counts" aria-label="Library totals">
+<div><b>10</b><span>Studies</span></div><div><b>71</b><span>CSV files</span></div><div><b>547,951</b><span>Table rows</span></div>
+</div></div>
+<p class="intro">Start with a question, follow a bar to its source row, then replay the experiment in 3D. Counts include repeat measurements and summaries.</p>
+<div class="study-nav"><b>Choose a study</b><div class="actions">
+<a href="catalog.json" download>All metadata ↓</a>
+<button id="previous-study" aria-label="Previous study">←</button><button id="next-study" aria-label="Next study">→</button>
+</div></div>
+<div id="studies" role="group" aria-label="Research datasets"></div>
+<noscript><a href="../probe/data/fr3-probe.zip" download>Probe ZIP ↓</a> · <a href="../transfer/data/fr3-transfer.zip" download>Joint ZIP ↓</a> · <a href="../../robots/balance/g1-balance.zip" download>G1 ZIP ↓</a> · <a href="../step/data/fr3-step.zip" download>Inference ZIP ↓</a> · <a href="../wrist/data/fr3-wrist.zip" download>Wrist ZIP ↓</a> · <a href="../../robots/foothold/data/g1-foothold.zip" download>G1 ankle ZIP ↓</a> · <a href="../../robots/foothold/clocks/data/g1-clocks.zip" download>G1 timing ZIP ↓</a> · <a href="../../robots/landing-grid/study/go2-grid.zip" download>Go2 ZIP ↓</a> · <a href="../shapes/data/fr3-shapes.zip" download>FR3 shapes ZIP ↓</a></noscript>
+<div class="study-card">
+<div class="study-title"><div><small id="number-label" translate="no"></small><h2 id="study-name">Insertion and tilt</h2></div>
 <div class="actions"><a id="download" class="primary" href="fr3-research.zip" download>Download ZIP ↓</a>
 <a id="manifest" href="manifest.json">Manifest</a><a id="sums" href="SHA256SUMS" download>SHA-256</a></div></div>
-<p>Choose a study, filter a table and open a trial in 3D. Each archive includes data, checksums and a guide. The FR3 archives also include trained weights.</p>
-<div id="studies" role="group" aria-label="Research datasets"></div>
-<noscript><a href="../probe/data/fr3-probe.zip" download>Probe ZIP ↓</a> · <a href="../transfer/data/fr3-transfer.zip" download>Joint ZIP ↓</a> · <a href="../../robots/balance/g1-balance.zip" download>G1 ZIP ↓</a> · <a href="../step/data/fr3-step.zip" download>Inference ZIP ↓</a> · <a href="../wrist/data/fr3-wrist.zip" download>Wrist ZIP ↓</a> · <a href="../../robots/foothold/data/g1-foothold.zip" download>G1 ankle ZIP ↓</a> · <a href="../../robots/foothold/clocks/data/g1-clocks.zip" download>G1 timing ZIP ↓</a></noscript>
 <p id="status" role="status">Loading the data manifest…</p>
+<div id="example" hidden>
+  <div class="story-text"><small>THREE SOURCE ROWS</small><h3 id="story-question"></h3><p id="story-desc"></p></div>
+  <div class="mini"><div id="bar-metric"></div><div id="samples"></div></div>
+</div>
 <div class="overview">
 <div><b id="total">—</b><span id="label-total">Trial rows</span></div>
 <div><b id="tables">—</b><span>CSV files</span></div>
@@ -28,12 +42,85 @@
 </div>
 <div class="actions shortcuts"><button id="inspect" disabled>Inspect trials ↓</button><a id="open" href="../">Open study →</a>
 <a id="card" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/fr3-data.md">Data card and verification script ↗</a><a href="#verify">Check a download ↓</a></div>
+<details id="provenance" hidden><summary>What counts as one observation?</summary>
+<div class="provenance-grid">
+  <div><b>Unit of analysis</b><p id="analysis-unit"></p></div>
+  <div><b>Keep together</b><p id="grouping"></p></div>
+  <div><b>Limits and overlap</b><p id="caution"></p></div>
+</div>
+<div class="actions"><a id="source-meta" href="catalog.json" download>Study metadata ↓</a><a id="terms" href="../../robots/assets/fr3-LICENSE.txt" download>Model license ↓</a>
+<a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/study-catalog.md">Sources and checks ↗</a></div>
+</details>
+<details id="overlap" hidden>
+  <summary>Can I combine the two FR3 training sets?</summary>
+  <h3>What makes two fixtures the same?</h3>
+  <p>Match the probe and joint sensing studies using different fields. Each file lists 5,184 training and validation positions. A shared ID can refer to different socket conditions.</p>
+  <div id="overlap-load" role="status"></div>
+  <div id="pair-view" hidden>
+    <div id="overlap-keys" role="group" aria-label="Choose matching fields"></div>
+    <div id="pair-info">
+      <div><span>Both signal windows present</span><b id="pair-windows"></b></div>
+      <div><span>Probe only</span><b id="pair-unmatchedA"></b></div>
+      <div><span>Joint sensing only</span><b id="pair-unmatchedB"></b></div>
+    </div>
+    <div class="pair-view-grid">
+    <div class="pair-location-wrap">
+      <div id="pair-location" role="slider" tabindex="0" aria-label="Choose a shared position" aria-valuemin="1" aria-valuenow="1" aria-valuemax="1" aria-describedby="pair-hint"><canvas width="552" height="552" aria-hidden="true"></canvas></div>
+      <p id="pair-hint">Select the nearest point or use arrow keys.</p>
+    </div>
+    <div><div class="actions">
+      <select id="overlap-selection" aria-label="Which pairs to inspect"></select>
+      <button id="pair-back" aria-label="Previous pair">←</button>
+      <b id="pair-caption" aria-live="polite" translate="no"></b>
+      <button id="pair-forward" aria-label="Next pair">→</button>
+      <button id="pair-csv">All matched pairs ↓ CSV</button>
+    </div>
+    <div id="pair-cards"></div>
+    <p id="pair-note"></p></div></div>
+  </div>
+</details></div>
 <section id="viewer" hidden>
   <div class="title"><div><small id="filename" translate="no"></small><h2>Explore the table</h2></div>
     <div class="actions"><button id="subset" disabled>Filtered CSV ↓</button><button id="share" disabled>Copy view link</button><button id="close">Close</button></div>
   </div>
   <p id="load" role="status"></p>
   <div id="preview" hidden>
+    <div id="record" hidden tabindex="-1" role="region" aria-label="Selected source row">
+      <div class="record-head"><div><small id="record-id" translate="no"></small><h3 id="row-caption"></h3></div>
+        <div class="actions"><a data-reports id="row-play" class="primary" href="../">Replay in 3D →</a>
+          <button id="copy-row">Copy row link</button><button id="receipt" disabled>Row reference ↓</button>
+          <button id="unpin" aria-label="Close source row">×</button></div></div>
+      <div id="row-identity"></div>
+      <a id="row-origin" href="#" hidden data-reports>Open the original command →</a>
+      <div id="basis" hidden>
+        <div class="actions" id="basis-clock" hidden>
+          <div><span>A · step / control</span><b id="basis-a"></b></div>
+          <div><span>B · step / control</span><b id="basis-b"></b></div>
+        </div>
+        <p id="basis-formula"></p>
+        <div class="actions"><button id="recalculate">Recalculate this row</button><span id="basis-size" translate="no"></span>
+          <span id="basis-status" role="status"></span></div>
+        <div id="basis-result" hidden>
+          <dl id="basis-numbers"></dl>
+          <div class="basis-head"><b id="basis-caption"></b><div><span>Site</span> <b id="basis-site"></b></div></div>
+          <div id="basis-strip" role="group" aria-label="Paired support outcomes" aria-describedby="basis-help"></div>
+          <p id="basis-help"><b>✓</b> <span>Supported</span> · <b>×</b> <span>Support failed</span> · <span>Select a cell for 3D. Use arrow keys to move.</span></p>
+        </div>
+        <details><summary>Calculation inputs</summary><div class="actions" id="basis-files"></div>
+          <a href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/web/public/lab/data/aggregates.js">Calculation code ↗</a></details>
+      </div>
+      <details id="record-details"><summary>All fields and SHA-256</summary>
+        <dl id="raw-fields" translate="no"></dl>
+        <p>Original CSV line</p><code id="source-text"></code>
+        <p>Row SHA-256 · UTF-8 without the line ending</p><code id="row-hash"></code>
+        <p>Table SHA-256</p><code id="row-file-hash"></code>
+      </details>
+    </div>
+    <form id="lookup">
+      <label for="number">Source row</label><input id="number" type="number" min="1" step="1" inputmode="numeric" required>
+      <button>Find row</button><span>Row 1 follows the header.</span>
+    </form>
+    <p id="row-note" role="status"></p>
     <div class="selectors">
       <label>Measurement <select id="metric"></select></label>
       <label>Controller <select id="controller"></select></label>

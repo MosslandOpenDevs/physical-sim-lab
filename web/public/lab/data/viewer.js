@@ -1,5 +1,8 @@
 import {digest,distribution,metricKeys,metricLabels,metricNote,ordered,parseSheet,policy,settingUnits,terrain,
   settingsFor,subsetCsv,trialLink,verdict,scenarioFor,timingName} from "./library.js";
+import {attach,choiceNames,linkedSheets,pairedValue} from "./paired.js";
+import {displayLink,rowNumber} from "./receipts.js";
+import {inspector} from "./record.js";
 import {cases} from "../wrist/protocol.js";
 
 const el=name=>document.getElementById(name);
@@ -30,19 +33,44 @@ function toggle(disabled){
   for(const key of ["subset","share"])el(key).disabled=disabled;
 }
 
-export function viewer(url){
+export function viewer(url,manifest){
+  const recordPane=inspector(manifest);
+  let pinned=null;
   let token=0,source,item,sheet,data,rows=[],page=0,bin=null;
   const panel=el("viewer");
   let conditions={},previous=null,canMatch=false;
-  const columns=["file","metric","controller","result","bin","page","sort",...Object.keys(settingUnits)];
+  const columns=["file","row","metric","controller","result","bin","page","sort",...Object.keys(settingUnits)];
   const active=()=>el("metric").value;
   const key=(name,value)=>value===null||value===""?url.searchParams.delete(name):url.searchParams.set(name,value);
-  const conditionNames={a:"A · step / control",b:"B · step / control",rule:"Support criterion",value:"Time (ms) or count",draw:"Draw"};
+  const conditionNames={...choiceNames,a:"A · step / control",b:"B · step / control",rule:"Support criterion",value:"Time (ms) or count",draw:"Draw"};
   const metricName=metric=>Object.hasOwn(conditionNames,metric)?conditionNames[metric]:
+    source.key==="shapes"&&["xMm","yMm"].includes(metric)?(metric==="xMm"?"X · mm":"Y · mm"):
+    source.key==="shapes"&&metric==="impulseNs"?"Wall impulse at physics steps · N·s":
+    source.key==="landing"&&metric==="marginMm"?"Listed margin · mm":
     metric==="site"?"Site":metric==="terrain"?"Terrain":metric==="peakN"&&source.key==="insertion"?"Peak normal load · N":
     metric==="impulseNs"&&source.key==="balance"?"Push impulse · N·s":metricLabels[metric];
+  function unpin(){
+    pinned=null;recordPane.reset();key("row",null);
+    if(url.hash==="#record")url.hash="#viewer";
+  }
+  function pin(number,scroll=true){
+    const i=rows.findIndex(r=>r.row===number);
+    if(i<0){
+      unpin();
+      el("row-note").textContent="This row is outside the current view. Reset filters or choose another row.";
+      history.replaceState(null,"",url);return;
+    }
+    page=Math.floor(i/perPage);
+    pinned=number;key("row",number);url.hash="#record";
+    renderTable();
+    recordPane.show(source,item,rows[i]);
+    if(scroll){
+      el("record").focus({preventScroll:true});
+      el("record").scrollIntoView({block:"start"});
+    }
+  }
   function close(){
-    token++;
+    token++;unpin();
     panel.hidden=true;
     rows=[];
     sheet=data=null;
@@ -53,7 +81,7 @@ export function viewer(url){
   function match(record){
     if(!previous)previous=new URLSearchParams(url.search);
     el("undo-match").hidden=false;
-    for(const k of Object.keys(conditions))el(k).value=["phaseMs","seed"].includes(k)?"":record[k];
+    for(const k of Object.keys(conditions))el(k).value=["phaseMs","seed","mode"].includes(k)?"":record[k];
     el("condition-filters").open=true;
     el("controller").value="";
     el("result").value="";
@@ -75,7 +103,9 @@ export function viewer(url){
     const header=el("columns"),body=el("rows");
     header.replaceChildren();
     body.replaceChildren();
-    const fields=[["row","#"],["controller","Controller"],["seed","Seed"],["clearanceMm","c · mm"],
+    const fields=[["row","#"],["controller","Controller"],
+      ...(source.key==="landing"?["baseCm","heightCm","rollDeg","mode","nonFootMs","firstOtherMs","minContactGapMm","minOtherDistanceMm"]:
+      source.key==="shapes"?["family","block","xMm","yMm","freezeMs","wallPeakN","peakContactN","depthMm","gapMm"]:[]).map(k=>[k,metricName(k)]),["seed","Seed"],["clearanceMm","c · mm"],
       ["timeMs","τ · ms"],["friction","μ"],["tiltDeg","θ · °"],["offset","Offset · mm"],
       ["dxMm","X · mm"],["dyMm","Y · mm"],...(source.key==="foothold"?
         [["site","Site"],...["terrain","stepUs","yawDeg","xMm","yMm","xErrorMm","yErrorMm","observed","absoluteError"]
@@ -85,6 +115,7 @@ export function viewer(url){
         ["phaseMs","durationMs","directionDeg","impulseNs"].map(k=>[k,metricName(k)]):[])]
       .filter(([k])=>k==="row"||(k!==active()&&sheet.fields.includes(k)&&(!conditions[k]||!el(k).value)));
     fields.splice(1,0,[active(),metricName(active())],["verdict","Result"]);
+    fields.splice(3,0,["record","Source"]);
     if(item.path==="ridge.csv")fields.splice(3,0,["signal","Wrist signal"]);
     const example=trialLink(source,item.path,sheet.records[0]);
     if(example)fields.splice(1,0,["replay","3D"]);
@@ -92,6 +123,8 @@ export function viewer(url){
     for(const [,heading] of fields)add(tr,"th",heading).scope="col";
     for(const record of selection){
       const tr=add(body,"tr","");
+      tr.dataset.number=record.row;
+      if(record.row===pinned)tr.classList.add("pinned");
       for(const [name] of fields){
         const cell=add(tr,"td","");
         if(name==="row"&&canMatch){
@@ -101,6 +134,13 @@ export function viewer(url){
           button.setAttribute("aria-label","Match physical settings · "+record.row);
           button.onclick=()=>match(record);
         }
+        else if(name==="record"){
+          const button=add(cell,"button","Inspect");
+          button.className="pin";button.onclick=()=>pin(record.row);
+          button.setAttribute("aria-label",(window.MossI18n?.t("Inspect")??"Inspect")+" · "+record.row);
+          button.setAttribute("aria-pressed",String(pinned===record.row));
+        }
+        else if(["mode","family","block"].includes(name))cell.textContent=pairedValue(name,record[name]);
         else if(name==="controller")cell.textContent=policy(record.controller,source);
         else if(name==="terrain")cell.textContent=terrain(record.terrain);
         else if(source.key==="clocks"&&["a","b","rule"].includes(name))cell.textContent=timingName(name,record[name]);
@@ -108,7 +148,8 @@ export function viewer(url){
         else if(name==="verdict")cell.textContent=verdict(record);
         else if(name==="replay"){
           const anchor=add(cell,"a","3D ↗");
-          anchor.href=trialLink(source,item.path,record);
+          anchor.href=displayLink(trialLink(source,item.path,record));
+          anchor.dataset.reports="";
           anchor.setAttribute("aria-label","3D ↗ · Open trial in 3D · "+record.row);
         }else{
           cell.textContent=record[name]===""?"—":decimal(Number(record[name]));
@@ -121,6 +162,14 @@ export function viewer(url){
     el("next").disabled=page+1>=pages;
     el("cursor").textContent=(n?format(page*perPage+1)+"–"+format(page*perPage+selection.length):"0")+" / "+format(n);
     if(!n)el("replay-note").textContent="No rows match. Clear a filter to see more trials.";
+    else if(source.key==="landing")el("replay-note").textContent=item.path==="margins/native.csv"?
+      "Open 3D to compare rescoring with a new simulation at this margin. The right panel repeats the selected native setting.":
+      item.path==="data/example.csv"?"Hip 39 replays on the right. This example is outside the ranking.":
+      "The selected controller replays on the left. Blank recovery times are failures.";
+    else if(source.key==="shapes")el("replay-note").textContent=item.path==="data/sampling.csv"?
+      "Each row remeasures an existing command. Open the peak on A or inspect its linked command. The filtered CSV contains the original physics samples.":
+      item.path==="teachers/demonstrations.csv"?"These are training demonstrations. Keep both signs and all readings from a demonstration together.":
+      "The selected command is A. B changes the inputs or the reference policy. The signal freeze is masked for joint-only controllers.";
     else if(source.key==="clocks")el("replay-note").textContent=item.path==="switches.csv"?
       "Each row is a drop where changing the control period changed support at 600 ms.":
       "Open 3D for the first disagreement in each group, or its first pair if all agree. A and B show step and control period in ms.";
@@ -143,7 +192,7 @@ export function viewer(url){
     history.replaceState(null,"",url);
   }
   function choose(next){
-    bin=next;
+    unpin();bin=next;
     page=0;
     draw();
   }
@@ -174,7 +223,7 @@ export function viewer(url){
     const all=ordered(sheet.records.filter(r=>(!controller||r.controller===controller)&&(!result||verdict(r)===result)&&
       constraints.every(([k,v])=>r[k]===v)),metric,sort);
     data={...distribution(all,metric),rows:all};
-    if(!restore){bin=null;page=0;}
+    if(!restore){bin=null;page=0;unpin();}
     if(bin==="missing"&&!data.missing.length||bin!=="missing"&&!data.bins[bin]?.rows.length)bin=null;
     const plot=el("plot");
     plot.replaceChildren();
@@ -207,6 +256,8 @@ export function viewer(url){
   }
   function start(restore){
     const field=name=>restore?url.searchParams.get(name):null;
+    const requestedRow=field("row");
+    unpin();
     const controllers=unique(sheet.records.map(r=>r.controller).filter(Boolean));
     const results=unique(sheet.records.map(verdict));
     previous=null;
@@ -232,14 +283,17 @@ export function viewer(url){
       }
       const select=add(label,"select","");
       select.id=k;
-      options(k,["",...conditions[k]],n=>n?k==="terrain"?terrain(n):timingName(k,n)+settingUnits[k]:"All",field(k));
+      options(k,["",...conditions[k]],n=>n?k==="terrain"?terrain(n):
+        ["block","family","mode"].includes(k)?pairedValue(k,n):timingName(k,n)+settingUnits[k]:"All",field(k));
       select.onchange=()=>filter();
     }
     el("condition-filters").hidden=!settings.childElementCount;
-    el("condition-filters").open=["balance","foothold","clocks"].includes(source.key)||Object.keys(conditions).some(k=>el(k).value);
-    canMatch=source.key==="balance"||controllers.length>1;
+    el("condition-filters").open=["balance","foothold","clocks","shapes","landing"].includes(source.key)||Object.keys(conditions).some(k=>el(k).value);
+    canMatch=source.key==="balance"||controllers.length>1&&item.path!=="teachers/demonstrations.csv";
     el("match-tools").hidden=!canMatch;
-    el("match-note").textContent=source.key==="balance"?
+    el("match-note").textContent=source.key==="landing"?
+      "Select a row number to compare all controllers and margins at this height and roll.":
+      source.key==="balance"?
       "Select a row number to compare all phases of the same push.":
       "Select a row number to compare controllers and seeds at the same physical settings.";
     el("sort").value=["asc","desc"].includes(field("sort"))?field("sort"):"";
@@ -252,6 +306,18 @@ export function viewer(url){
     const p=Number(field("page"));
     page=Number.isSafeInteger(p)&&p>0?p-1:0;
     filter(true);
+    if(requestedRow!==null){
+      const n=rowNumber(requestedRow,sheet.records.length);
+      if(n!==null)pin(n,false);
+      else el("row-note").textContent="Invalid row number. The first data row is 1.";
+    }
+  }
+  async function read(file,collection,verified){
+    const response=await fetch(collection.base+file.path);
+    if(!response.ok)throw new Error("Table missing");
+    const bytes=await response.arrayBuffer();
+    if(bytes.byteLength!==file.bytes||verified&&await digest(bytes)!==file.sha256)throw new Error("Checksum mismatch");
+    return parseSheet(new TextDecoder().decode(bytes),file);
   }
   async function open(file,collection,restore=false){
     if(!file?.rows)return;
@@ -266,17 +332,16 @@ export function viewer(url){
     el("load").textContent="Loading and checking the table…";
     if(!restore)for(const field of columns)key(field,null);
     key("file",item.path);
-    url.hash="#viewer";
+    url.hash=restore&&url.searchParams.has("row")?"#record":"#viewer";
     history.replaceState(null,"",url);
     if(!restore)panel.scrollIntoView({block:"start"});
     try{
-      const response=await fetch(collection.base+file.path);
-      if(!response.ok)throw new Error("Table missing");
-      const bytes=await response.arrayBuffer();
       const verified=!!globalThis.crypto?.subtle;
-      if(bytes.byteLength!==file.bytes||verified&&await digest(bytes)!==file.sha256)throw new Error("Checksum mismatch");
+      const parents=linkedSheets(collection,file.path).map(path=>manifest().files.find(f=>f.path===path));
+      const [primary,...support]=await Promise.all([file,...parents].map(f=>read(f,collection,verified)));
       if(token!==id)return;
-      sheet=parseSheet(new TextDecoder().decode(bytes),file);
+      sheet=attach(primary,collection,file.path,support);
+      el("number").max=file.rows;el("number").placeholder="1–"+format(file.rows);
       toggle(false);
       el("load").textContent=verified?"File matches the published checksum.":"Checksum unavailable. Use HTTPS or localhost to verify.";
       start(restore);
@@ -288,12 +353,19 @@ export function viewer(url){
       el("load").textContent="Could not load or verify this table. Try the archive instead.";
     }
   }
+  el("lookup").onsubmit=e=>{
+    e.preventDefault();
+    const n=rowNumber(el("number").value,sheet.records.length);
+    if(n===null){el("row-note").textContent="Invalid row number. The first data row is 1.";return;}
+    pin(n);
+  };
+  el("unpin").onclick=()=>{unpin();renderTable();el("number").focus();};
   el("close").onclick=()=>{close();el("inspect").focus();};
   for(const name of ["controller","result","metric","sort"])el(name).onchange=()=>filter();
   el("missing").onclick=()=>choose(bin==="missing"?null:"missing");
   el("reset").onclick=()=>start(false);
-  el("previous").onclick=()=>{page--;renderTable();};
-  el("next").onclick=()=>{page++;renderTable();};
+  el("previous").onclick=()=>{unpin();page--;renderTable();};
+  el("next").onclick=()=>{unpin();page++;renderTable();};
   el("subset").onclick=()=>{
     const csv=subsetCsv(sheet,rows);
     const a=document.createElement("a");

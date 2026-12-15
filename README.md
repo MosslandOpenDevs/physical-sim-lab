@@ -298,7 +298,22 @@ Choose any cell to recompute both landings. Select a foot contact band to seek b
 
 ## Research data
 
-[Browse the data library](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) for the FR3 and G1 studies. Each archive has a manifest, file hashes and a data card. Conditions repeat across controllers, training seeds and integration steps. Keep matched trials together.
+**[Browse 10 studies](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=shapes)** · [Sources, units and splits](docs/study-catalog.md) · [Machine-readable catalog](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/catalog.json) · [30 verified examples](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/examples.json)
+
+The FR3, G1 and Go2 archives contain **71 CSV tables with 547,951 rows**. From 424,425 of them you can open the trial or a representative member of a group in 3D. Counts include training inputs, repeated conditions and summaries. Keep matched trials together when forming a new split.
+
+[![Choose a robotics study and open the source row behind one of three recorded peak loads](docs/study-catalog/overview-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=shapes)
+
+| Start from a question | Try it in the browser |
+| --- | --- |
+| [When do the training sets overlap?](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=probe&join=xy&pair=4609#overlap) | Pair by XY, then add clearance and contact time. Of 5,156 shared positions, 17 have different split labels. Those 17 differ in physical settings. Download the matched pairs. |
+| [How often did the ankle support the load?](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=clocks&file=switches.csv&row=1796#record) | Choose **Recalculate this row**. A passes 17 of 21 checks and B passes 14. Select a time to open both drops. |
+| [Where did the force peak go?](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=shapes&file=data%2Fsampling.csv&row=11#record) | Trace FR3 row 11 to the original correction, then open 3D at 3.99825 s. |
+| [Why did the landing verdict change?](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=landing&file=margins%2Fnative.csv&row=1190#record) | Inspect Go2 row 1,190 at 40 cm and −31°. Reopen the 0.95 mm rerun at 1,750 ms. |
+
+[![G1 support checks at 21 times from one pair of drops, recalculated from the native records](docs/study-catalog/checks-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=clocks&file=switches.csv&row=1796#record)
+
+Use **Row reference** to save the unrounded fields, source and replay links, and both SHA-256 hashes. The [offline check](docs/study-catalog.md#verify-a-download-or-a-citation) reproduces each reference. A separate command reconstructs all **99,394** rows of the seven G1 ankle tables from the underlying data.
 
 | Study | Simulation rows | Fitted models | Files |
 | --- | ---: | ---: | --- |
@@ -313,7 +328,7 @@ Choose any cell to recompute both landings. Select a foot contact band to seek b
 | [G1 timing lab](docs/g1-clocks.md) | 869,568 drops, including 248,448 from the ankle study | Fixed feedback | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/data/g1-clocks.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/data/SHA256SUMS) |
 | [G1 balance and feedback](docs/g1-balance.md) | 20,484 | [Fixed policy](web/public/robots/g1/policy.f32) | [ZIP](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/g1-balance.zip) · [SHA-256](https://mosslandopendevs.github.io/physical-sim-lab/robots/balance/SHA256SUMS) |
 
-The original eight archives from [Report 01](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/) contain 63 CSV tables with 514,195 rows, including sensor records used for training. The browser links 396,813 rows to the corresponding 3D settings. Counts above describe simulation runs. A [G1 site row](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=foothold&file=support.csv&site=489#viewer) summarizes 48 drops and opens one representative load. The archive includes all individual outcomes. Native-only simulations, training rows and individual fits without a matching player remain available as data.
+The original eight archives from [Report 01](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/) contain 63 CSV tables with 514,195 rows, including sensor records used for training. That edition links 396,813 rows to the corresponding 3D settings. Counts in the table above describe simulation runs. A [G1 site row](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=foothold&file=support.csv&site=489#viewer) summarizes 48 drops and opens one representative load. The archive includes all individual outcomes. Native-only simulations, training rows and individual fits without a matching player remain available as data.
 
 **[Compare all eight controllers at one socket position](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=transfer&file=dt-250us.csv&metric=marginMm&clearanceMm=0.375&timeMs=23&dxMm=-2.75&dyMm=-1.75#viewer)**. Select a row number to hold the physical settings fixed. Switch between the original order and a ranking by any measurement. [Try the same interaction with 16 walking phases](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=balance&file=sweep.csv&metric=drift&durationMs=100&directionDeg=90&impulseNs=24#viewer).
 
@@ -323,7 +338,7 @@ We [replayed all 120,560 runs](docs/fr3-replay.json) in the two sensing studies 
 
 **[Inspect the 512 mixed-training holds](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=transfer&file=dt-250us.csv&metric=marginMm&controller=FusionMix&result=Held#viewer)**. Choose a fit-margin range, download the matching rows or open one in 3D. The browser checks a selected CSV against the published digest before drawing the distribution. Use **Check a downloaded file** to verify a ZIP or data file locally.
 
-[![Research library with FR3 and G1 archives and links to paired studies](docs/display/library-home-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=transfer)
+[![Which training and validation positions do the two FR3 studies share?](docs/study-catalog/split-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=probe&join=xy&pair=4609#overlap)
 
 [![Filtered rows and a fit-margin histogram for the mixed controller. Each row links to the original simulated trial.](docs/display/library-subset-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=transfer&file=dt-250us.csv&metric=marginMm&controller=FusionMix&result=Held#viewer)
 
@@ -337,13 +352,15 @@ python3 scripts/verify_lab_downloads.py
 
 [English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/) · [Display settings and link options](docs/display.md)
 
-The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 36 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 37 hosted pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
 
 | [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 | --- | --- |
 | [![Korean experiment catalog in light mode](docs/display/catalog-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [![Japanese FR3 microscope in dark mode with both contact forces at 3.284 s](docs/display/microscope-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 
 [English catalog screenshot](docs/experiment-catalog.png) · [Korean phone layout](docs/display/explore-ko.webp) · [Japanese phone layout](docs/display/phone-ja.webp)
+
+**[Go2 contact margin](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/)** · **[FR3 unseen sockets](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/)** · **[G1 support by instant](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=clocks&file=switches.csv&row=1796#record)** · [Data library](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/) · [Check for overlapping positions](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=en&set=probe&join=xy&pair=4609#overlap)
 
 ### Pick a frame and open it in 3D
 

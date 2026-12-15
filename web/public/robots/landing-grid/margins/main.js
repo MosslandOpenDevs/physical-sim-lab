@@ -37,7 +37,7 @@ function sync(){
     cutoff:margins[state.mode],preset:profiles[state.id]})+"#margin");
   if(record){
     el("source").href=link("../../../lab/data/?"+new URLSearchParams({set:"landing",file:"margins/native.csv",
-      heightCm:state.heightCm,rollDeg:state.rollDeg,controller:profiles[state.id],mode:state.mode,row:record.number})+"#viewer");
+      row:record.number})+"#record");
   }
   return u.href;
 }

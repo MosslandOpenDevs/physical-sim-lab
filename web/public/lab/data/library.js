@@ -1,4 +1,5 @@
 // DOM-free helpers used by the archive browser and its round-trip tests.
+import {paired,namesForPair,pairedLink,pairedTitle,supplemental,studyMetric,extraSettings} from "./paired.js";
 import {names} from "../probe/profile.js";
 import {titleOf,scenarioName,indexOf} from "../step/analysis.js";
 import {cases,delayKey,label,signals} from "../wrist/protocol.js";
@@ -22,13 +23,14 @@ export const collections=[
     trial:"support.csv",image:"g1-foothold",title:"G1 ankle support",description:"Uneven terrain, contact points and sensor alignment."},
   {key:"clocks",directory:"../../robots/foothold/clocks/data/",base:"../../robots/foothold/clocks/data/",archive:"g1-clocks",card:"g1-clocks",
     trial:"switches.csv",image:"g1-clocks",title:"G1 timing lab",description:"Physics steps, control periods and 21 support checks."},
+  ...paired,
 ];
 export const collection=key=>collections.find(c=>c.key===key)??collections[0];
 export const studyURL=source=>source.key==="clocks"?"../../robots/foothold/clocks/":source.key==="foothold"?"../../robots/foothold/":
-  source.key==="balance"?source.base:source.key==="insertion"?"../":"../"+source.key+"/";
+  ["balance","landing","shapes"].includes(source.key)?source.base:source.key==="insertion"?"../":"../"+source.key+"/";
 const wristNames={...label,Ridge:"Ridge regression"};
 const footNames={...predictorName,...policyName};
-export const policy=(name,source)=>(source?.key==="step"?titleOf[name]:source?.key==="wrist"?wristNames[name]:
+export const policy=(name,source)=>["landing","shapes"].includes(source?.key)?namesForPair(name):(source?.key==="step"?titleOf[name]:source?.key==="wrist"?wristNames[name]:
   source?.key==="foothold"?footNames[name]:names[name])??name;
 export const terrain=name=>name==="all"?"All terrains":terrainName[name]??name;
 export const timingName=(key,name)=>key==="a"||key==="b"?timing(Number(name)):
@@ -55,7 +57,7 @@ const fixedTitles={
 };
 
 export function validPath(path){
-  return typeof path==="string"&&/^(?:[\w-]+\/)*[\w-]+\.(csv|json|bin(?:\.gz)?|mjb|xml|txt)$/.test(path);
+  return typeof path==="string"&&/^(?:[\w-]+\/)*[\w-]+\.(csv|json|bin(?:\.gz)?|mjb|xml|txt|f32)$/.test(path);
 }
 export const isWeight=item=>item.group?item.group==="Weights":item.path.endsWith(".bin")&&!["windows.bin","evaluation.bin","hold.bin","pooling.bin"].includes(item.path);
 export function group(item){
@@ -73,6 +75,7 @@ export function stepUs(file,source){
   return Number(file.match(/^(?:native\/)?dt-(\d+)us\.csv$/)?.[1]??2000);
 }
 export function describe(item,source){
+  if(["shapes","landing"].includes(source?.key))return pairedTitle(item);
   if(source?.key==="clocks"){
     if(item.path.startsWith("source/"))return describe({...item,path:item.path.slice(7)},collection("foothold"));
     const clockFiles={"pairs.csv":"All pairs at 600 ms","horizons.csv":"All timing rules",
@@ -141,6 +144,7 @@ export function parseSheet(content,item){
   return {header,records,fields};
 }
 export const metricLabels={
+  ...supplemental,
   changed:"Disagreements",votesA:"A · checks passed",votesB:"B · checks passed",
   onlyA:"A only",onlyB:"B only",both:"Both",neither:"Neither",
   majority:"At least 11",always:"All 21",mixed:"Both results within 40 ms",
@@ -173,6 +177,8 @@ export const metricLabels={
 };
 // Column names are shared across studies, but some sensors and clocks differ.
 export function metricNote(metric,source){
+  const extra=studyMetric(metric,source);
+  if(extra)return extra;
   const base=source.key==="insertion";
   if(source.key==="clocks"){
     if(["changed","onlyA","onlyB","both","neither"].includes(metric))
@@ -248,6 +254,9 @@ export function metricKeys(fields){
   return fields.includes("xErrorMm")?["brier",...keys.filter(k=>k!=="brier")]:keys;
 }
 export function verdict(r){
+  if(Object.hasOwn(r,"stableMs"))return r.failure||"Recovered";
+  if(r.denseHeld!==undefined)return r.denseHeld==="1"?"Hold passed":"Missed";
+  if(r.family&&r.outcome)return {held:"Hold passed",shallow:"Too shallow",late:"Late hold",outside:"Outside bore",interference:"Wall overlap"}[r.outcome];
   if(r.supportedBy)return r.supportedBy==="A"?"A only":"B only";
   if(r.changed&&r.trials)return Number(r.changed)?"Some pairs disagree":"All pairs agree";
   if(Object.hasOwn(r,"xErrorMm"))return "Scan offset";
@@ -305,13 +314,14 @@ export function ordered(rows,metric,direction){
     return sign*(Number(x)-Number(y));
   });
 }
-export const settingUnits={durationMs:" ms",directionDeg:"°",impulseNs:" N·s",phaseMs:" ms",
+export const settingUnits={...extraSettings,durationMs:" ms",directionDeg:"°",impulseNs:" N·s",phaseMs:" ms",
   a:"",b:"",rule:"",value:"",draw:"",
   site:"",terrain:"",yawDeg:"°",stepUs:" µs",xMm:" mm",yMm:" mm",xErrorMm:" mm",yErrorMm:" mm",
   clearanceMm:" mm",timeMs:" ms",dxMm:" mm",dyMm:" mm",offset:" mm",tiltDeg:"°",friction:"",seed:""};
 export function settingsFor(sheet,source){
   const map={};
   for(const k of Object.keys(settingUnits)){
+    if(Object.hasOwn(extraSettings,k)&&!["landing","shapes"].includes(source.key))continue;
     if(!sheet.fields.includes(k)||k==="impulseNs"&&source.key!=="balance")continue;
     // In registration.csv the site is the largest residual, not a condition.
     if(["a","b","rule","value","draw"].includes(k)&&source.key!=="clocks")continue;
@@ -321,7 +331,7 @@ export function settingsFor(sheet,source){
     const values=[...new Set(sheet.records.map(r=>r[k]).filter(Boolean))];
     // Some training coordinates vary continuously. Their exact-value lists are impractical.
     if(values.length>1&&(values.length<=128||k==="site"))
-      map[k]=k==="terrain"?values:values.sort((a,b)=>Number(a)-Number(b));
+      map[k]=["terrain","family","block","mode"].includes(k)?values:values.sort((a,b)=>Number(a)-Number(b));
   }
   return map;
 }
@@ -333,6 +343,7 @@ export function scenarioFor(file,row){
 }
 // Never substitute an ensemble replay for a single model's score.
 export function trialLink(source,file,r){
+  if(["shapes","landing"].includes(source.key))return pairedLink(source,file,r);
   const url=(base,params)=>base+"?"+new URLSearchParams(params);
   if(source.key==="clocks"){
     if(!["pairs.csv","placements.csv","switches.csv","horizons.csv"].includes(file))return null;

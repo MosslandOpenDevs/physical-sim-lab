@@ -13,6 +13,7 @@ if __package__:
     from .probe_bundle import build_probe_bundle
     from .step_bundle import build_step_bundle
     from .study_bundles import build_additional_bundles
+    from .study_catalog import build as build_study_catalog
     from .wrist_bundle import build_wrist_bundle
 else:
     from foothold_bundle import build_foothold_bundle
@@ -22,6 +23,7 @@ else:
     from probe_bundle import build_probe_bundle
     from step_bundle import build_step_bundle
     from study_bundles import build_additional_bundles
+    from study_catalog import build as build_study_catalog
     from wrist_bundle import build_wrist_bundle
 
 
@@ -91,6 +93,8 @@ def main():
     build_foothold_bundle(output)
     build_clocks_bundle(output)
     build_additional_bundles(output)
+    build_study_catalog(output)
+    subprocess.run(["node", str(web / "verify-rows.js"), str(output), "--write"], check=True)
     subprocess.run(["node", str(ROOT / "reports/2026-12/build.mjs"), str(output)], check=True)
 
     # Reference-only copy for offline builds. CI replaces it with the independently scored board.

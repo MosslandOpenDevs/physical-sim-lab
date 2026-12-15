@@ -1,0 +1,281 @@
+{
+  "insertion": {
+    "evidence": {
+      "file": "study.csv",
+      "metric": "peakN",
+      "numbers": [
+        168,
+        370,
+        572
+      ],
+      "labels": [
+        10,
+        20,
+        30
+      ],
+      "unit": "ms",
+      "question": "Does the contact time constant change the search peak?",
+      "caption": "The same search starts 3.3 mm off center. Compare contact time constants of 10, 20 and 30 ms."
+    },
+    "observation": "One four-second insertion at one offset, time constant and controller.",
+    "split": "Group by offset and time constant before splitting controllers, tilt, friction and model seeds.",
+    "limits": "The fitting table includes three demonstrations without a trigger. Repeated offsets across tables are paired conditions.",
+    "code": [
+      "web/run-fr3-study.js",
+      "web/fr3-feedback.js",
+      "web/run-fr3-stress.js",
+      "scripts/train_fr3_flow.py"
+    ]
+  },
+  "probe": {
+    "evidence": {
+      "file": "scores.csv",
+      "metric": "peakN",
+      "numbers": [
+        659,
+        661,
+        663
+      ],
+      "labels": [
+        "Straight",
+        "Dwell",
+        "Sweep"
+      ],
+      "unit": "controller",
+      "question": "Which probe reduces the peak?",
+      "caption": "At the same offset, only the sweep holds. Compare the three wrist force peaks."
+    },
+    "observation": "One trial on a two-axis fixture. There are 1,734 test fixtures.",
+    "split": "Use the supplied training and validation split. Group evaluation rows by offset, clearance and contact time constant.",
+    "limits": "A skipped force trigger has no window. Single-seed results and ensemble replays are different measurements.",
+    "code": [
+      "web/collect-fr3-probe.js",
+      "scripts/train_fr3_probe.py",
+      "web/run-fr3-probe.js",
+      "scripts/check_fr3_native.py"
+    ]
+  },
+  "transfer": {
+    "evidence": {
+      "file": "dt-250us.csv",
+      "metric": "depthMm",
+      "numbers": [
+        3141,
+        3139,
+        3143
+      ],
+      "labels": [
+        "JointsMix",
+        "WrenchMix",
+        "FusionMix"
+      ],
+      "unit": "controller",
+      "question": "Can a deep insertion still fail?",
+      "caption": "At 250 µs, the combined model reaches 24 mm but overlaps a wall. Check the fit margin."
+    },
+    "observation": "One test fixture with a controller and integration step. The four clocks share 1,024 fixtures.",
+    "split": "Keep fixed and mixed windows for the same position together. Evaluation uses unseen offsets and socket settings.",
+    "limits": "Validation uses 2 ms windows. The 250 µs evaluation extrapolates beyond the steps used for training.",
+    "code": [
+      "web/collect-fr3-transfer.js",
+      "scripts/train_fr3_transfer.py",
+      "web/run-fr3-probe.js",
+      "scripts/check_fr3_native.py"
+    ]
+  },
+  "balance": {
+    "evidence": {
+      "file": "sweep.csv",
+      "metric": "minHeight",
+      "numbers": [
+        38,
+        166,
+        294
+      ],
+      "labels": [
+        0,
+        50,
+        100
+      ],
+      "unit": "ms",
+      "question": "Will a 50 ms delay prevent this fall?",
+      "caption": "One 24 N·s push to the left, applied at three gait phases. Check the lowest pelvis height."
+    },
+    "observation": "One eight-second walk. The grid covers 4,096 combinations of push and gait phase.",
+    "split": "Group the same push and phase across engines and physics steps. Keep the no-push references separate.",
+    "limits": "The controller follows the same speed command. Fall counts can change with integration step.",
+    "code": [
+      "web/run-g1-balance.js",
+      "scripts/run_g1_balance.py",
+      "scripts/check_g1_balance.py"
+    ]
+  },
+  "step": {
+    "evidence": {
+      "file": "clean.csv",
+      "metric": "depthMm",
+      "numbers": [
+        2042,
+        2045,
+        2048
+      ],
+      "labels": [
+        "Regressor",
+        "Flow1",
+        "Flow16"
+      ],
+      "unit": "controller",
+      "question": "Does a longer prediction reach a clean fit?",
+      "caption": "Keep seed 1731 fixed. Compare one and sixteen flow updates with direct regression."
+    },
+    "observation": "One command and its four-second execution on a grid of 1,024 fixtures.",
+    "split": "Keep all budgets, sensing conditions and model seeds for one fixture in the same partition.",
+    "limits": "Seven hold labels differ in 50,176 paired browser and Python runs. Inspect the boundary cases before pooling.",
+    "code": [
+      "web/collect-fr3-step.js",
+      "scripts/train_fr3_step.py",
+      "web/run-fr3-step.js",
+      "scripts/run_fr3_step_native.py"
+    ]
+  },
+  "wrist": {
+    "evidence": {
+      "file": "tail.csv",
+      "metric": "peakN",
+      "numbers": [
+        4600,
+        4603,
+        4606
+      ],
+      "labels": [
+        "DenseBurst",
+        "Attention",
+        "AttentionBurst"
+      ],
+      "unit": "controller",
+      "question": "What happens when the last five readings freeze?",
+      "caption": "Two models trained with outages hold. The model trained on an intact signal stops short on this fixture."
+    },
+    "observation": "One model, fixture, seed and simulated signal history. Wrist readings are spaced 10 ms apart.",
+    "split": "Keep all outage lengths and restored readings from the same source window together.",
+    "limits": "The study reuses a 1,024-fixture grid. An outage and its repaired versions share a physical history.",
+    "code": [
+      "web/collect-fr3-wrist.js",
+      "scripts/train_fr3_wrist.py",
+      "web/run-fr3-wrist.js",
+      "scripts/check_fr3_wrist.py"
+    ]
+  },
+  "foothold": {
+    "evidence": {
+      "file": "support.csv",
+      "metric": "holds",
+      "numbers": [
+        3717,
+        3719,
+        3720
+      ],
+      "labels": [
+        "Fixed",
+        "Ankle",
+        "AnkleUpright"
+      ],
+      "unit": "controller",
+      "question": "What keeps the sole supported?",
+      "caption": "At placement 505 each setup sees the same 48 loads. Compare a locked ankle, ankle PD control and PD with an upright torque."
+    },
+    "observation": "Each support row summarizes 48 drops at one location and heading, with one controller and clock.",
+    "split": "Keep all loads, control settings and scan shifts from one placement together. Use terrain groups for a new-terrain test.",
+    "limits": "This is an isolated ankle. The timing study reuses 248,448 of these drops.",
+    "code": [
+      "scripts/prepare_g1_foothold.py",
+      "scripts/run_g1_foothold.py",
+      "scripts/train_g1_foothold.py",
+      "scripts/report_g1_foothold.py"
+    ]
+  },
+  "clocks": {
+    "evidence": {
+      "file": "switches.csv",
+      "metric": "votesB",
+      "numbers": [
+        1796,
+        1797,
+        1803
+      ],
+      "labels": [
+        1,
+        9,
+        43
+      ],
+      "unit": "draw",
+      "question": "Do most samples predict the final instant?",
+      "caption": "At site 1947, B passes more than half of 21 checks in all three cases. Only one passes at 600 ms."
+    },
+    "observation": "One placement and load at two clock settings. A pair may be scored at several times or by a vote.",
+    "split": "Keep each placement, load and timing sequence intact across the 21 checks and all scoring rules.",
+    "limits": "The seven settings share 124,224 initial conditions. Two settings reuse 248,448 drops from the ankle study.",
+    "code": [
+      "scripts/run_g1_clocks.py",
+      "web/run-g1-clocks.js",
+      "scripts/report_g1_clocks.py",
+      "scripts/inspect_g1_clocks.py"
+    ]
+  },
+  "landing": {
+    "evidence": {
+      "file": "margins/native.csv",
+      "metric": "firstOtherMs",
+      "numbers": [
+        1194,
+        1191,
+        1190
+      ],
+      "labels": [
+        1,
+        0.99,
+        0.95
+      ],
+      "unit": "mm",
+      "question": "When does the thigh reach the floor margin?",
+      "caption": "Release from 40 cm at −31°. Reducing the margin changes the motion. Follow the last 10 ms of the approach."
+    },
+    "observation": "One three-second release at a signed roll and height, using one controller and contact margin.",
+    "split": "Keep left and right rolls together at each height. The 780 poses form 396 mirror groups.",
+    "limits": "The 2,340 original poses are repeated at 1 mm in the native sweep. A listed contact may have a positive gap.",
+    "code": [
+      "web/run-landing-grid.js",
+      "web/public/robots/landing-grid/trial.js",
+      "scripts/study_go2_margin.py",
+      "scripts/verify_go2_margin.py"
+    ]
+  },
+  "shapes": {
+    "evidence": {
+      "file": "data/sampling.csv",
+      "metric": "wallPeakN",
+      "numbers": [
+        11,
+        1415,
+        2819
+      ],
+      "labels": [
+        250,
+        500,
+        2000
+      ],
+      "unit": "µs",
+      "question": "Which peak falls between control ticks?",
+      "caption": "Changing the physics step also changes the observations. Open one row to compare two sampling rates on the same command."
+    },
+    "observation": "One held-out shape, clearance and offset. The 54 physical fixtures recur across seeds and sensing conditions.",
+    "split": "Hold out the entire socket family before fitting or standardization. Keep mirror pairs and all readings together.",
+    "limits": "The 5,616 sampling rows measure existing commands. Eight impulse differences exceed 0.001 N·s in browser replay.",
+    "code": [
+      "scripts/collect_fr3_shapes.py",
+      "scripts/train_fr3_shapes.py",
+      "scripts/evaluate_fr3_shapes.py",
+      "scripts/study_fr3_sampling.py"
+    ]
+  }
+}

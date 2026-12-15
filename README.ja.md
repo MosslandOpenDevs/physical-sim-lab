@@ -217,7 +217,21 @@
 
 ## 集計結果から3Dでの再生へ
 
-[データライブラリー](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)では8種類の研究データを公開しています。CSVファイル63点の計514,195行のうち、396,813行から該当する実験条件を3Dで開けます。[判定の分かれた1組](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=clocks&file=switches.csv&a=6&site=1879&draw=13&lang=ja#viewer)を選ぶか、[制御周期の実験データ一式](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/data/g1-clocks.zip)をダウンロードしてください。
+[データライブラリー](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)ではFR3・G1・Go2の研究データを**10種類、CSVファイル71点、計547,951行**公開しています。うち424,425行から、該当する試行や集計対象の代表例を3Dで開けます。総行数には学習用の入力や繰り返し測定、集計結果も含みます。[判定の分かれた1組](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=clocks&file=switches.csv&a=6&site=1879&draw=13&lang=ja#viewer)を選ぶか、[制御周期の実験データ一式](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/data/g1-clocks.zip)をダウンロードしてください。
+
+[![10種類の研究データとFR3の最大荷重を測った3つの条件](docs/study-catalog/overview-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=shapes)
+
+**[2つの学習データに共通する位置は？](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=probe&join=xy&pair=4609#overlap)** 接触探索の実験と関節・手首のセンサーを使った実験をX・Y座標で照合すると、5,156か所が一致します。そのうち17か所は一方で学習に、もう一方で検証に使われました。すきまと接触の時定数まで一致する4,920組では、学習・検証の区分も一致します。図の点を選んで両方の元データを開いたり、照合したペアをCSVで保存したりできます。
+
+[![同じ座標ですきまと時定数が異なるFR3の学習・検証データを比較](docs/study-catalog/split-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=probe&join=xy&pair=4609#overlap)
+
+**[G1の落下を21時点で再判定する](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=clocks&file=switches.csv&row=1796#record)** から **この行を再計算** を選んでください。支持に成功したのはAが17回、Bが14回です。時刻を選ぶと2つの軌跡を同時に開けます。G1の足首に関する集計表7点、計99,394行を[検証コマンド](docs/study-catalog.md#verify-a-download-or-a-citation)で元データから再計算できます。
+
+[![560～600 msの各時点での支持判定と入力ファイルの照合結果](docs/study-catalog/checks-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=clocks&file=switches.csv&row=1796#record)
+
+[FR3の最大荷重を記録した11行目](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=shapes&file=data%2Fsampling.csv&row=11#record) · [Go2の接触マージンを0.95 mmに変えて再計算した1,190行目](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=landing&file=margins%2Fnative.csv&row=1190#record) · [出典と単位](docs/study-catalog.md) · [検証済みの30例](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/examples.json)
+
+**行情報のJSON** には、丸める前の値、元の表と該当行のSHA-256、再生リンクが入ります。引用する場合は元の表と一緒に保存してください。
 
 [G1の足首の実験結果](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja&set=foothold&file=support.csv&site=489#viewer)は、1行につき同じ地点で荷重条件を48通り試した集計です。[表示例](docs/display/library-foot-ja.webp)の3Dボタンから、2 ms刻みと1 ms刻みを並べて比較できます。
 

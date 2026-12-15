@@ -20,6 +20,8 @@ The [Go2 grid](https://mosslandopendevs.github.io/physical-sim-lab/robots/landin
 
 The [report index](https://mosslandopendevs.github.io/physical-sim-lab/reports/) pairs four captured G1 poses with measured pelvis heights. Choose a time and open that instant in 3D. The [interactive reader](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12/) has a page selector and previous and next buttons. On page 8 pick a height and roll, then use pages 10 and 11 to change the G1 scoring time and omit one load. **Copy link** preserves the page, display settings and these selections. The [downloadable HTML](https://github.com/MosslandOpenDevs/physical-sim-lab/releases/download/reports-2026-12/physical-sim-lab-results.html) also works offline. Its copied links point to the public report.
 
+The [robotics library](study-catalog.md) uses `set`, `file` and `row` to restore an original CSV row. Use `#record` for a source reference. On the [G1 timing example](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=clocks&file=switches.csv&row=1796#record), choose **Recalculate this row**. Each tile opens a common time in both 3D panes. Use arrow keys for the adjacent tile and Home or End for the endpoints. The [fixture comparison](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=probe&join=xy&pair=4609#overlap) restores the matching rule, subset and source position. Selecting either study title opens that source row.
+
 ## Catalog previews
 
 [Open the FR3 at first contact](https://mosslandopendevs.github.io/physical-sim-lab/explore/?sample=932). The graph, both images and the measured values follow a single time cursor. Drag it, use the arrow keys to step through individual captures or press Home or End. The button below the graph jumps to a named event. **Open in 3D** opens the original experiment at the displayed instant. **Research data** opens the relevant table with the comparison settings applied. The daylight example links to the daily charts.
@@ -84,6 +86,11 @@ NODE_PATH="$pw/node_modules" node web/check-wrist.cjs http://127.0.0.1:8995/ "$p
 NODE_PATH="$pw/node_modules" node web/check-step.cjs http://127.0.0.1:8995/ "$pw/step"
 NODE_PATH="$pw/node_modules" node web/check-balance.cjs http://127.0.0.1:8995/ "$pw/balance"
 NODE_PATH="$pw/node_modules" node web/check-library.cjs http://127.0.0.1:8995/ "$pw/library"
+NODE_PATH="$pw/node_modules" node web/check-rows.cjs http://127.0.0.1:8995/ "$pw/references"
+NODE_PATH="$pw/node_modules" node web/check-overlap.cjs http://127.0.0.1:8995/ "$pw/overlap"
+NODE_PATH="$pw/node_modules" node web/check-aggregates.cjs http://127.0.0.1:8995/ "$pw/aggregates"
+NODE_PATH="$pw/node_modules" node web/check-margins.cjs http://127.0.0.1:8995/ "$pw/margins"
+NODE_PATH="$pw/node_modules" node web/check-shapes.cjs http://127.0.0.1:8995/ "$pw/shapes"
 NODE_PATH="$pw/node_modules" node web/check-probe.cjs http://127.0.0.1:8995/ "$pw/probe"
 NODE_PATH="$pw/node_modules" node web/check-transfer.cjs http://127.0.0.1:8995/ "$pw/transfer"
 ```
@@ -91,6 +98,12 @@ NODE_PATH="$pw/node_modules" node web/check-transfer.cjs http://127.0.0.1:8995/ 
 The check uses desktop Chrome and a 390 CSS pixel touch viewport. It opens 41 routes across 37 pages, changes languages and colors, checks heading scripts and page width, and verifies that select values survive a round trip. It also exercises localized search, Go2 form errors and evaluation, data filters, FR3 playback position and shared settings, the damper cutaway and the vestibule door. It saves three screenshots when given an output folder. These are desktop browser tests with emulated touch input. They do not establish performance on a physical phone.
 
 The study-specific checks also cover a 768 px tablet viewport. The archive test verifies checksums locally, rejects a modified file without sending it to a server, restores a filtered page and follows a record into its 3D replay. The FR3 contact studies verify the controller inputs, plots, trace exports and degraded operation when a model or graphics context is unavailable. The G1 check compares the live walks with the sweep, checks the linked foot load and path displays, moves through the saved feedback recordings and verifies the exported samples.
+
+The [30 source checks](../web/check-rows.cjs) open ten studies at three viewport sizes, download real row references and compare them to the regenerated hashes and URLs. The [fixture comparison](../web/check-overlap.cjs) checks CSV export, URL restoration and selecting a point by touch or keyboard. The [aggregate check](../web/check-aggregates.cjs) reconstructs seven G1 table types, opens selected members in 3D and tests cancellation and corrupted inputs. To regenerate the library screenshots with `cwebp` on the executable path, use the following command.
+
+```sh
+NODE_PATH="$pw/node_modules" node web/capture-library.cjs http://127.0.0.1:8995/ docs/study-catalog
+```
 
 ### Check touch behavior in WebKit
 
@@ -112,7 +125,7 @@ The [G1 support check](../web/check-foothold.cjs) changes terrain, angle and sen
 
 ### Audit labels, keyboard scrolling and contrast
 
-The [optional accessibility check](../web/check-accessibility.cjs) opens the same 41 routes plus a filtered G1 results table. At widths of 320, 390, 768 and 1,440 CSS pixels it checks all six language and theme combinations, for **984 page states per browser**. It verifies that the G1 feedback readouts on phones have the same labels and values as the wide table. It also checks horizontal overflow and keyboard access to the FR3 results table on narrow screens. Focus the table and use Left, Right, Home or End without moving the replay cursor. It runs axe-core on the built pages using the WCAG 2.0 and 2.1 A and AA rule tags.
+The [optional accessibility check](../web/check-accessibility.cjs) opens the same 41 routes plus six library states covering a filtered G1 table, four source rows and the FR3 matching tool. At widths of 320, 390, 768 and 1,440 CSS pixels it checks all six language and theme combinations, for **1,128 page states per browser**. It verifies that the G1 feedback readouts on phones have the same labels and values as the wide table. It also checks horizontal overflow and keyboard access to the FR3 results table on narrow screens. Focus the table and use Left, Right, Home or End without moving the replay cursor. It runs axe-core on the built pages using the WCAG 2.0 and 2.1 A and AA rule tags.
 
 Run the commands below after building the site and generating the leaderboards and contact sweeps above. The test loads axe-core from a temporary local directory. The public pages have no dependency on the audit package.
 

@@ -74,7 +74,10 @@
     if ((m = s.match(/^([\d/]+) held$/))) return m[1]+(ko?"건 유지":"件維持");
     if ((m = s.match(/^([\d/]+) seated$/))) return m[1]+(ko?" 안착":" 挿入完了");
     if ((m = s.match(/^(.+) rows$/))) return m[1]+(ko?"행":"行");
-    if ((m = s.match(/^Download (.+\.(?:csv|json|bin))$/))) return m[1]+" "+phrase("Download");
+    if ((m = s.match(/^Download (.+\.(?:csv|json|bin|bin\.gz|f32|xml|txt|mjb))$/))) return m[1]+" "+phrase("Download");
+    if ((m = s.match(/^(Square|Diamond|Skew) · ((?:Straight|Probe) · Joints(?: \+ wrist)?) · (\d+)$/))) {
+      return phrase(m[1])+" · "+phrase(m[2])+" · "+m[3];
+    }
     if ((m = s.match(/^seed (\d+)$/))) return phrase("Seed")+" "+m[1];
     if ((m = s.match(/^(kp|kd|offset) (hip|thigh|calf)$/))) return phrase(m[2][0].toUpperCase()+m[2].slice(1))+" "+phrase(m[1]);
     if ((m = s.match(/^(.+) (scale|offset)$/))) return phrase(m[1])+" "+phrase(m[2]);

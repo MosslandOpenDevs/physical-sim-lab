@@ -1,12 +1,17 @@
 import {collection,collections,describe,digest,group,isWeight,studyURL,validPath} from "./library.js";
+import {overlap} from "./overlap.js";
 import {viewer} from "./viewer.js";
+import {displayLink} from "./receipts.js";
+import {loadIndex,spotlight} from "./spotlight.js";
 
 const id=name=>document.getElementById(name);
 const tag=(name,text)=>Object.assign(document.createElement(name),{textContent:text});
 const format=value=>value.toLocaleString("en-US");
 const url=new URL(location.href);
 let active,manifest,request=0,check=0,archiveHash;
-const inspector=viewer(url);
+const inspector=viewer(url,()=>manifest);
+const index=loadIndex();
+const matching=overlap(url);
 window.addEventListener("moss:display",()=>{
   const current=new URL(location.href);
   for(const key of ["lang","theme"])if(current.searchParams.has(key))url.searchParams.set(key,current.searchParams.get(key));
@@ -67,7 +72,15 @@ function questions(source){
   id("questions").hidden=first;
   id("questions").replaceChildren();
   if(first)return;
-  const choices=source.key==="clocks"?[
+  const choices=source.key==="landing"?[
+    ["1,750 ms","Which margin changes the motion?","Follow the left rear thigh in two simulations of one pose.","margins/"],
+    ["0.99 mm","What about the other side?","Try the mirrored release and find the new point of contact.","margins/?roll=31&margin=0.99&ms=1744&view=detail&shapes=1"],
+    ["780","Two extra recoveries","Compare the time on poses where both controllers succeed.","#map"],
+  ]:source.key==="shapes"?[
+    ["+8 / −7","Did wrist sensing help?","Compare matched demonstrations on shapes held out of training.","?x=-1.6&ms=3726"],
+    ["+1.6 mm","Reverse the offset","Keep the model and switch the sign of the placement error.","?x=1.6&ms=3146"],
+    ["96.998 N","A peak between control ticks","Inspect the first physics step after the last control sample.","?family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250#sampling"],
+  ]:source.key==="clocks"?[
     ["598 → 600 ms","1 vs 5 contacts","Step forward 2 ms from a shared pass.","?value=598"],
     ["40 mm","Travel limit","Compare travel while both feet touch the step.","?site=13&d=23&span=whole&metric=maximum&rate=0.125"],
     ["7 × 7","Timing matrix","Try a majority of the 21 checks instead of the final sample.","?rule=votes&value=11#grid"],
@@ -98,7 +111,8 @@ function questions(source){
   ];
   for(const [hint,title,explanation,path] of choices){
     const link=tag("a","");
-    link.href=studyURL(source)+path;
+    link.href=displayLink(studyURL(source)+path);
+    link.dataset.reports="";
     link.append(tag("small",hint),tag("h3",title+" →"),document.createTextNode(explanation));
     id("questions").append(link);
   }
@@ -142,6 +156,7 @@ async function choose(source,initial=false){
   active=source;
   clearVerification();
   if(!initial){
+    matching.clear();
     url.searchParams.delete("group");
     url.hash="";
     inspector.close();
@@ -154,7 +169,13 @@ async function choose(source,initial=false){
   id("sums").href=source.directory+"SHA256SUMS";
   id("manifest").href=source.directory+"manifest.json";
   id("card").href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/"+source.card+".md";
-  id("open").href=studyURL(source);
+  id("open").href=displayLink(studyURL(source));id("open").dataset.reports="";
+  id("study-name").textContent=source.title;
+  id("example").hidden=true;id("provenance").hidden=true;
+  id("number-label").textContent=String(collections.indexOf(source)+1).padStart(2,"0")+"   /   "+source.archive;
+  const current=id("studies").querySelector('[aria-pressed="true"]');
+  const host=id("studies");
+  host.scrollLeft=current.offsetLeft-(host.clientWidth-current.clientWidth)/2;
   id("inspect").disabled=true;
   id("files").replaceChildren();
   id("filters").replaceChildren();
@@ -169,10 +190,12 @@ async function choose(source,initial=false){
     if(token!==request)return;
     if(!m.files.every(item=>validPath(item.path)&&/^[0-9a-f]{64}$/.test(item.sha256)))throw new Error("Invalid manifest");
     const base=source.key==="insertion",balance=source.key==="balance";
-    id("label-total").textContent=m.rows?"Trial rows":"Evaluation runs";
+    id("label-total").textContent=source.key==="landing"?"Recorded runs":m.rows?"Trial rows":"Evaluation runs";
     id("label-steps").textContent=base?"Simulation step":"Physics steps";
-    id("label-models").textContent=balance?"Distinct pushes":source.key==="clocks"?"Timing settings":"Weight files";
-    id("status").textContent=source.key==="clocks"?"MuJoCo 4.1.0 · 2,588 sites × 48 loads × 7 timing settings":
+    id("label-models").textContent=source.key==="landing"?"Release poses":balance?"Distinct pushes":source.key==="clocks"?"Timing settings":"Weight files";
+    id("status").textContent=source.key==="landing"?"MuJoCo 4.1.0 · 2,340 browser runs and 14,040 native reruns on the same 780 poses":
+      source.key==="shapes"?"MuJoCo 4.1.0 · 5,184 learned trials and 432 reference trials. The sampling table measures these same runs.":
+      source.key==="clocks"?"MuJoCo 4.1.0 · 2,588 sites × 48 loads × 7 timing settings":
       source.key==="foothold"?"MuJoCo 4.1.0 · 2,588 sites × 48 loads × 4 configurations × 2 physics steps":
       source.key==="wrist"?"MuJoCo 4.1.0 · 0.25 ms · 141,312 neural predictions and 4,096 linear predictions":
       source.key==="step"?"MuJoCo 4.1.0 · 50,176 browser trials and 50,176 independent Python trials":
@@ -180,21 +203,27 @@ async function choose(source,initial=false){
       m.engine+" · 4 s per trial · Simulated contact and control data";
     id("total").textContent=format(m.rows??m.runs);
     id("tables").textContent=m.files.filter(r=>r.rows).length;
-    id("models").textContent=balance?format(m.fixtures):source.key==="clocks"?m.periods.length:m.files.filter(isWeight).length;
+    id("models").textContent=balance||source.key==="landing"?format(m.fixtures):source.key==="clocks"?m.periods.length:m.files.filter(isWeight).length;
     id("steps").textContent=base?m.stepSeconds*1000+" ms":m.stepMicroseconds.length;
     id("hash").textContent=m.modelSha256;
     manifest=m;
     archiveHash=sum;
+    const meta=await index;
+    if(token!==request)return;
+    if(meta&&meta.studies[source.key]?.archive.sha256===sum)spotlight(source,m,meta.studies[source.key]);
     id("local").disabled=!/^[0-9a-f]{64}$/.test(sum);
     if(id("local").disabled)id("checked").textContent="Archive checksum unavailable.";
+    matching.show(source.key);
     filters(source,m);
     id("inspect").disabled=false;
     id("inspect").onclick=()=>inspector.open(m.files.find(item=>item.path===source.trial),source);
     const selected=m.files.find(item=>item.rows&&item.path===url.searchParams.get("file"));
-    if(selected)await inspector.open(selected,source,true);
+    if(selected&&url.hash!=="#overlap")await inspector.open(selected,source,true);
     else if(url.searchParams.has("file"))inspector.close();
-    if(token===request&&["#viewer","#files-title","#verify"].includes(url.hash)){
-      document.querySelector(url.hash)?.scrollIntoView();
+    if(token===request&&["#viewer","#record","#files-title","#verify","#provenance","#overlap"].includes(url.hash)){
+      const destination=document.querySelector(url.hash);
+      if(destination instanceof HTMLDetailsElement&&url.hash==="#provenance")destination.open=true;
+      destination?.scrollIntoView();
     }
   }catch{
     if(token===request)id("status").textContent="Manifest unavailable. Use the ZIP link above for the offline copy.";
@@ -207,9 +236,13 @@ for(const source of collections){
   thumb.src="../../explore/art/"+source.image+".webp";
   thumb.alt="";
   const copy=tag("div","");
-  copy.append(tag("b",source.title),tag("span",source.description));
+  copy.append(tag("b",source.title));
+  button.title=source.description;
   button.append(thumb,copy);
   button.onclick=()=>{if(active!==source)choose(source);};
   id("studies").append(button);
+}
+for(const [name,offset] of [["previous-study",-1],["next-study",1]]){
+  id(name).onclick=()=>choose(collections[(collections.indexOf(active)+collections.length+offset)%collections.length]);
 }
 await choose(collection(url.searchParams.get("set")),true);

@@ -219,7 +219,21 @@
 
 ## 실험 결과에서 3D 화면으로
 
-[데이터 라이브러리](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)에서 연구 자료 8종의 CSV 63개와 총 514,195행을 열어 볼 수 있습니다. 396,813행에서 실험 조건을 3D로 불러올 수 있습니다. [판정이 엇갈린 한 쌍](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=clocks&file=switches.csv&a=6&site=1879&draw=13&lang=ko#viewer)을 선택하거나 [제어 주기 실험 전체 자료](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/data/g1-clocks.zip)를 내려받으세요.
+[데이터 라이브러리](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)에서 FR3·G1·Go2 연구 자료 **10종, CSV 71개, 총 547,951행**을 열어 볼 수 있습니다. 이 중 424,425행에서 해당 실험이나 집계에 포함된 대표 사례를 3D로 재생할 수 있습니다. 전체 행 수에는 학습 입력과 반복 측정, 집계 결과도 포함됩니다. [판정이 엇갈린 한 쌍](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?set=clocks&file=switches.csv&a=6&site=1879&draw=13&lang=ko#viewer)을 선택하거나 [제어 주기 실험 전체 자료](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/data/g1-clocks.zip)를 내려받으세요.
+
+[![연구 자료 10종과 FR3 최대 하중을 측정한 세 가지 조건](docs/study-catalog/overview-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=shapes)
+
+**[두 학습 자료를 합치면 어떤 위치가 겹칠까요?](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=probe&join=xy&pair=4609#overlap)** 접촉 탐색 실험과 관절·손목 센서 실험을 X·Y 좌표로 짝지으면 공통 위치가 5,156개입니다. 그중 17개는 한쪽에서 학습에, 다른 쪽에서는 검증에 쓰였습니다. 틈새와 접촉 시정수까지 같은 4,920쌍에서는 이런 차이가 없었습니다. 지도에서 점을 골라 양쪽 원자료를 대조하거나 짝지은 목록을 CSV로 내려받으세요.
+
+[![같은 좌표에 서로 다른 틈새와 시정수를 적용한 FR3 학습·검증 자료 비교](docs/study-catalog/split-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=probe&join=xy&pair=4609#overlap)
+
+**[G1 한 쌍의 낙하를 21개 시점에서 다시 판정하기](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=clocks&file=switches.csv&row=1796#record)**에서 **이 행 다시 계산**을 누르세요. A는 17회, B는 14회 지지에 성공했습니다. 원하는 시점을 누르면 두 장면이 함께 열립니다. G1 발목 집계표 7개의 99,394행은 [검증 명령](docs/study-catalog.md#verify-a-download-or-a-citation)으로 원자료에서 다시 계산할 수 있습니다.
+
+[![560~600 ms 구간의 지지 결과와 입력 파일 검증 화면](docs/study-catalog/checks-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=clocks&file=switches.csv&row=1796#record)
+
+[FR3 최대 하중을 기록한 11번 행](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=shapes&file=data%2Fsampling.csv&row=11#record) · [Go2 접촉 여유 0.95 mm로 다시 낙하시킨 1,190번 행](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=landing&file=margins%2Fnative.csv&row=1190#record) · [출처와 단위](docs/study-catalog.md) · [검증한 예시 30개](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/examples.json)
+
+**행 정보 JSON**에는 반올림 전 값과 원본 표·해당 행의 SHA-256, 재생 링크가 담깁니다. 인용할 때는 원본 표와 함께 보관하세요.
 
 [G1 발목 실험 결과표](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko&set=foothold&file=support.csv&site=489#viewer)의 각 행에는 같은 위치에서 시험한 하중 조건 48개의 결과가 담겨 있습니다. [화면 예시](docs/display/library-foot-ko.webp)에서 3D를 누르면 계산 간격 2 ms와 1 ms를 나란히 비교할 수 있습니다.
 

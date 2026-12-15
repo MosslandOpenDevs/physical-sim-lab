@@ -7,6 +7,11 @@ import {modes} from "./public/robots/foothold/protocol.js";
 import {parsed as parseFoot} from "./public/robots/foothold/state.js";
 import {parsed as parseTiming} from "./public/robots/foothold/clocks/study.js";
 import {studyData} from "./foothold-files.js";
+import {fromQuery,margins,profiles} from "./public/robots/landing-grid/margins/conditions.js";
+import {parseView} from "./public/robots/landing-grid/selection.js";
+import {presetOf} from "./public/robots/landing-grid/protocol.js";
+import {selection,rowId} from "./public/lab/shapes/records.js";
+import {attach,linkedSheets} from "./public/lab/data/paired.js";
 import {collection,collections,describe,distribution,group,isWeight,metricKeys,metricNote,parseSheet,stepUs,subsetCsv,
   ordered,settingsFor,trialLink,validPath,verdict} from "./public/lab/data/library.js";
 const insertion=["study.csv",...["continuous","train","test","bias"].map(n=>"feedback/"+n+".csv"),
@@ -17,7 +22,14 @@ const step=["grid.csv",...["clean","coarse","frozen"].flatMap(s=>[s+".csv","nati
 const wrist=["ridge.csv",...Object.keys(cases).map(s=>s+".csv"),...added.map(delayFile),...restored.map(restoreFile)];
 const foothold=["support.csv","estimates.csv","registration.csv"];
 const clocks=["pairs.csv","switches.csv","horizons.csv","placements.csv"];
-const files={insertion,probe:instrumented,transfer:instrumented,balance,step,wrist,foothold,clocks};
+const landing=["data/reference.csv","data/damped.csv","data/example.csv","margins/native.csv"];
+const shapes=["data/runs.csv","data/references.csv","teachers/demonstrations.csv","data/sampling.csv"];
+const files={insertion,probe:instrumented,transfer:instrumented,balance,step,wrist,foothold,clocks,landing,shapes};
+function loadTable(source,path){
+  const url=new URL("./public/lab/data/"+source.base+path,import.meta.url);
+  const csv=readFileSync(url,"utf8"),lines=csv.trimEnd().split(/\r?\n/);
+  return parseSheet(csv,{path,rows:lines.length-1,columns:lines[0].split(",")});
+}
 const page=new URL("https://example.org/lab/data/");
 
 test("the table sorts numbers, preserves ties and leaves blanks at the end",()=>{
@@ -43,6 +55,7 @@ test("Only recognized relative data paths and experiment identifiers can be sele
   assert.equal(isWeight({path:"sweep-17.bin"}),true);
   assert.equal(group({path:"wrenchmix-37.bin"}),"Weights");
   assert.equal(group({path:"native.json"}),"Checks");
+  assert.equal(validPath("data/packets.f32"),true);
   assert.equal(validPath("feedback/motion.bin.gz"),true);
   assert.equal(validPath("feedback/motion.bin.gz.gz"),false);
   assert.equal(isWeight({path:"feedback/motion.bin.gz"}),false);
@@ -71,7 +84,9 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
     const url=new URL("./public/lab/data/"+source.base+path,import.meta.url);
     const csv=readFileSync(url,"utf8");
     const lines=csv.trimEnd().split(/\r?\n/);
-    const sheet=parseSheet(csv,{path,rows:lines.length-1,columns:lines[0].split(",")});
+    const raw=parseSheet(csv,{path,rows:lines.length-1,columns:lines[0].split(",")});
+    const parents=linkedSheets(source,path).map(name=>loadTable(source,name));
+    const sheet=attach(raw,source,path,parents);
     if(source.key==="foothold"){
       const sites=settingsFor(sheet,source).site;
       if(path==="registration.csv")assert.equal(sites,undefined);
@@ -92,14 +107,44 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
       n++;
       assert.ok(verdict(r));
       const href=trialLink(source,path,r);
-      if(["fixtures.csv","seeds.csv","feedback/train.csv","grid.csv"].includes(path)||path.startsWith("native/")){
+      if(["fixtures.csv","seeds.csv","feedback/train.csv","grid.csv","teachers/demonstrations.csv"].includes(path)||path.startsWith("native/")){
         assert.equal(href,null);continue;
       }
       playable++;
       const target=new URL(href,page);
       assert.equal(target.origin,page.origin);
       const query=target.searchParams;
-      if(source.key==="clocks"){
+      if(source.key==="landing"){
+        const native=path==="margins/native.csv";
+        if(native){
+          const {state,repaired}=fromQuery(query);
+          assert.equal(target.pathname,"/robots/landing-grid/margins/");
+          assert.equal(repaired,false);
+          assert.deepEqual([state.heightCm,state.rollDeg,state.mode,state.id],[+r.heightCm,+r.rollDeg,r.mode,r.id]);
+          assert.equal(state.ms,+r.firstOtherMs||+r.stableMs||3000);
+          assert.equal(profiles[r.id],r.controller);
+          assert.equal(margins[r.mode],Number(r.nonFootMarginMm));
+        }else{
+          const state=parseView(query);
+          assert.equal(target.pathname,"/robots/landing-grid/");
+          assert.deepEqual([state.baseCm,state.rollDeg],[+r.baseCm,+r.rollDeg]);
+          assert.equal(r.controller==="example"?presetOf(state.entry):state.base,r.controller);
+          assert.equal(state.ms,+r.nonFootMs||+r.stableMs||3000);
+        }
+      }else if(source.key==="shapes"){
+        const {state,repaired}=selection(query);
+        assert.equal(target.pathname,"/lab/shapes/");
+        assert.equal(repaired,false);assert.equal(rowId(state,state.a),r.id);
+        if(path==="data/sampling.csv"){
+          const p=parents[r.origin.path==="data/runs.csv"?0:1].records[r.origin.number-1];
+          assert.equal(p.id,r.id);
+          assert.equal(Number(r.peakDeltaN),Number(r.wallPeakN)-Number(p.peakContactN));
+          if(r.peakUs){
+            assert.equal(query.get("us"),r.peakUs);assert.equal(target.hash,"#sampling");
+            assert.equal(state.ms,2*Math.floor(Number(r.peakUs)/2000));
+          }
+        }
+      }else if(source.key==="clocks"){
         const v=parseTiming(query);
         assert.equal(target.pathname,"/robots/foothold/clocks/");
         assert.deepEqual([v.site,v.d,v.a,v.b,v.terrain,v.rule,v.value],
@@ -169,6 +214,21 @@ for(const source of collections)test("All "+source.key+" tables preserve rows, l
       }
     }
   }
-  assert.equal(n,{insertion:16605,probe:74544,transfer:56384,balance:20484,step:101376,wrist:145408,foothold:67513,clocks:31881}[source.key]);
-  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768,balance:4096,step:50176,wrist:145408,foothold:67513,clocks:31881}[source.key]);
+  assert.equal(n,{insertion:16605,probe:74544,transfer:56384,balance:20484,step:101376,wrist:145408,foothold:67513,clocks:31881,landing:16380,shapes:17376}[source.key]);
+  assert.equal(playable,{insertion:16419,probe:48552,transfer:32768,balance:4096,step:50176,wrist:145408,foothold:67513,clocks:31881,landing:16380,shapes:11232}[source.key]);
+});
+
+test("a dense row is tied to the same command, packet and clock",()=>{
+  const source=collection("shapes"),file="data/sampling.csv";
+  const parents=linkedSheets(source,file).map(path=>loadTable(source,path));
+  const load=()=>loadTable(source,file);
+  const sheet=attach(load(),source,file,parents);
+  const r=sheet.records[10];
+  assert.equal(r.id,"primary-square-400--3200-0-17-straight-both");
+  assert.equal(Number(r.peakDeltaN).toFixed(3),"96.998");
+  assert.equal(r.origin.number,11);
+  const corrupted=load();corrupted.records[0].integrationUs="500";
+  assert.throws(()=>attach(corrupted,source,file,parents),/Unmatched/);
+  assert.throws(()=>attach(load(),source,file,[]),/Missing/);
+  assert.throws(()=>attach(load(),source,file,[parents[0],parents[0]]),/Duplicate/);
 });

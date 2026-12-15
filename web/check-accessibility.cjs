@@ -11,6 +11,13 @@ const tags=["wcag2a","wcag2aa","wcag21a","wcag21aa"];
 const engine=require("axe-core");
 const results=[],errors=[];
 const extra="lab/data/?set=clocks&file=switches.csv#viewer";
+const dataViews=[extra,
+  "lab/data/?set=shapes&file=data/sampling.csv&row=11#record",
+  "lab/data/?set=landing&file=margins/native.csv&row=1190#record",
+  "lab/data/?set=foothold&file=support.csv&row=3719#record",
+  "lab/data/?set=clocks&file=switches.csv&row=1796#record",
+  "lab/data/?set=probe&join=xy&pair=4609#overlap",
+];
 const browsers=process.env.LAB_BROWSER||"chromium";
 async function waitForLayout(page){
   await page.evaluate(async()=>{
@@ -59,6 +66,17 @@ async function examine(browser,{route,width}){
     await p.goto(base+route);
     await waitForDemo(p,route);
     if(route===extra)await p.waitForSelector("#rows a");
+    if(route.endsWith("#overlap"))await p.waitForSelector("#pair-cards a");
+    if(route.startsWith("lab/data/")&&route.endsWith("#record")){
+      await p.waitForSelector("#receipt:enabled");
+      await p.locator("#record-details summary").click();
+      await p.locator("#provenance summary").click();
+      if(await p.locator("#recalculate").isVisible()){
+        await p.click("#recalculate");
+        await p.waitForSelector("#basis-status[data-status=match]");
+        await p.click("#basis summary");
+      }
+    }
     if(route==="robots/foothold/clocks/")await p.waitForSelector("#ulpChart:visible");
     await p.addScriptTag({content:engine.source});
     for(const lang of ["en","ko","ja"]){
@@ -97,7 +115,7 @@ async function examine(browser,{route,width}){
     "Serve a local build for this audit");
   assert.ok(base.endsWith("/")&&widths.every(n=>Number.isInteger(n)&&n>=320&&n<=4096));
   const routes=await hostedRoutes(base);
-  routes.add(extra);
+  dataViews.forEach(route=>routes.add(route));
   const queue=widths.flatMap(width=>[...routes].map(route=>({width,route})));
   const browser=await launch(),version=browser.version();
   try{
