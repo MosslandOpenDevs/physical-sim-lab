@@ -234,7 +234,7 @@ function armPart(scene,geometry,tint){
 const home={section:{yaw:.52,pitch:.31},front:{yaw:0,pitch:.002},arm:{yaw:.74,pitch:.33}};
 export function resetView(mode){return {...home[mode],zoom:1};}
 
-export function createStage(host,slot,onDrag,onLost){
+export function createStage(host,slot,onDrag,onLost,onRelease){
   const canvas=document.createElement("canvas");
   canvas.setAttribute("aria-hidden","true");
   const gl=canvas.getContext("webgl2",{antialias:true,alpha:true,powerPreference:"high-performance"});
@@ -261,10 +261,10 @@ export function createStage(host,slot,onDrag,onLost){
     const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
     drag=[e.clientX,e.clientY];onDrag(dx,dy);
   });
-  canvas.addEventListener("lostpointercapture",()=>{drag=null;});
+  canvas.addEventListener("lostpointercapture",()=>{drag=null;onRelease();});
   function render(){
     if(!current)return;
-    const {run,i,shape,mode,orbit}=current;
+    const {run,i,shape,mode,orbit,points}=current;
     const w=host.clientWidth,h=host.clientHeight;
     if(!w||!h)return;
     if(w!==lastWidth||h!==lastHeight){
@@ -296,7 +296,7 @@ export function createStage(host,slot,onDrag,onLost){
       }
       // Hold the same framing for both sides throughout contact and retry.
       const approach=Math.max(-sample.depth-17,0);
-      height=Math.max(78+approach,55/aspect);
+      height=Math.max(78+approach,(points?82:55)/aspect);
       // Keep both cameras on the socket axis. Zoom moves the common
       // target toward the lip instead of cropping the initial contact.
       target.set(0,0,9.5-Math.min(1,zoom-1)*6-approach*.45);
@@ -304,6 +304,19 @@ export function createStage(host,slot,onDrag,onLost){
       if(dot.visible)dot.position.set(...sample.point);
     }
     height/=zoom;
+    if(!full&&points?.length){
+      // Fit both contact rings in the same camera, even on a narrow phone.
+      // Keep the socket axis centered. A deep contact can be well below the lip.
+      const depths=points.map(p=>p[2]);
+      target.z=Math.max(target.z,(Math.max(...depths)+Math.min(...depths))/2);
+      const horizontal=new T.Vector3(-dir.y,dir.x,0).normalize();
+      const vertical=new T.Vector3().crossVectors(horizontal,dir);
+      for(const p of points){
+        const v=new T.Vector3(...p).sub(target);
+        height=Math.max(height,Math.abs(v.dot(horizontal))/.41/aspect,Math.abs(v.dot(vertical))/.32);
+      }
+    }
+    if(!full)dot.scale.setScalar(points?Math.max(1,5*height/h):1);
     camera.left=-height*aspect/2;camera.right=-camera.left;
     camera.top=height/2;camera.bottom=-camera.top;
     camera.up.set(0,0,full?1:-1);
@@ -314,7 +327,7 @@ export function createStage(host,slot,onDrag,onLost){
   }
   const observer=new ResizeObserver(render);observer.observe(host);
   return {
-    draw(run,i,shape,mode,orbit){current={run,i,shape,mode,orbit};render();},
+    draw(run,i,shape,mode,orbit,points){current={run,i,shape,mode,orbit,points};render();},
     dispose(){observer.disconnect();release(world);release(close);env.dispose();renderer.dispose();canvas.remove();}
   };
 }

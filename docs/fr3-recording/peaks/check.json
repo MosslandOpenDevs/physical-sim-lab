@@ -1,0 +1,30 @@
+{
+  "engine": "MuJoCo 4.1.0 WASM",
+  "node": "v25.4.0",
+  "os": "darwin",
+  "arch": "arm64",
+  "modelSha256": "42d2d53fe40c841d841fff1e162146667004c088beb8531342c4a333f33feccc",
+  "fitsSha256": "fc44ba86b68e921ebea416924e112512c676c28ecae03604c3e15f2ead7079b1",
+  "runsSha256": "556844d9933fa90bdf0a763d0bd18645fb12f1221703955c044edb9410315b74",
+  "nativePhasesSha256": "24491cfa8fe03890b61cbe468412013e913a7d85472cabea51550d51a257a31f",
+  "pairs": 324,
+  "recordings": 5184,
+  "poses": 14063,
+  "missing": 1489,
+  "absent": {
+    "peak": 248,
+    "first": 248,
+    "retry": 993
+  },
+  "maxWallErrorN": 0,
+  "maxWristErrorN": 0,
+  "maxNativePeakErrorN": 0.000004631648209851846,
+  "changedNativePeakTimes": 0,
+  "nativeReversals": [
+    "primary-square-400--1600-0-17-straight-joints"
+  ],
+  "browserReversals": [
+    "primary-square-400--1600-0-17-straight-joints"
+  ],
+  "differentOrder": 0
+}

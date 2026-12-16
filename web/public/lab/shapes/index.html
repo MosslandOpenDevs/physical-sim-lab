@@ -9,6 +9,7 @@
 <link rel="icon" href="../../explore/mark.svg">
 <script src="../../ui/boot.js"></script>
 <link rel="stylesheet" href="../../ui/theme.css"><link rel="stylesheet" href="shapes.css">
+<link rel="stylesheet" href="inspector.css">
 <link rel="preload" as="script" href="../../ui/messages.js">
 <link rel="modulepreload" href="../../vendor/three.core.js">
 <link rel="modulepreload" href="../../vendor/three.module.js">
@@ -50,20 +51,83 @@
 <button id="share" aria-label="Copy scene" title="Copy scene" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 15 6-6M6 12l-2 2a4.3 4.3 0 0 0 6 6l3-3M18 12l2-2a4.3 4.3 0 0 0-6-6l-3 3"/></svg><span>Copy scene</span></button>
 </div></div>
 <input id="url" type="text" readonly aria-label="Scene link" hidden>
+<div class="replay-modes">
+<div class="switch" role="group" aria-label="Replay mode">
+<button id="regular" aria-pressed="true" disabled>Full motion</button>
+<button id="compare-peaks" aria-pressed="false" disabled>Compare contacts</button>
+</div>
 <div class="context" id="context"></div>
+<button id="peak-example" disabled title="Switch between 0 and 500 µs on the square socket"><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M1 5H10L14 13H23"/><path d="M1 13H10L14 5H23"/></svg><span>Peak reversal</span> <b translate="no">0 ⇄ 500 µs</b></button>
+</div>
 <div class="pair" id="pair" aria-busy="true"></div>
 <template id="scope"><article>
-<div class="lane"><label><b translate="no"></b><select disabled></select></label><span class="result"></span></div>
+<div class="lane"><label><b translate="no"></b><span class="model-name" aria-hidden="true"></span><select disabled></select></label><span class="result"></span></div>
 <div class="viewport">
 <div class="reading"><span>Tip depth</span><b class="depth" translate="no">—</b><span>Wall load</span><b class="load" translate="no">—</b></div>
+<div class="instant" translate="no"></div>
+<div class="absent" hidden>No positive wall load recorded</div>
 <div class="plan"><svg viewBox="-13 -13 26 26" aria-hidden="true"></svg><span>Gap now</span><b class="gap" translate="no">—</b></div>
 <div class="waiting"><span></span><small>Solving contact…</small></div>
+</div>
+<div class="event-stats">
+<div class="stat-peak"><span>Recorded peak</span><strong class="peak-value" translate="no"></strong><b class="peak-time" translate="no"></b></div>
+<div class="stat-first"><span>First contact recorded</span><strong class="first-value" translate="no"></strong><b class="first-time" translate="no"></b></div>
+<svg class="event-wave" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">
+<line class="origin" x1="150" x2="150" y1="0" y2="70"/><path class="signal"/><path class="dots"/><line class="needle" y1="0" y2="70"/><circle r="4"/></svg>
 </div>
 <dl class="summary">
 <div><dt>Correction x / y</dt><dd class="shift" translate="no">—</dd></div>
 <div><dt>Peak sampled every 2 ms</dt><dd class="peak" translate="no">—</dd></div>
 <div><dt>Final hold</dt><dd class="held" translate="no">—</dd></div>
 </dl></article></template>
+<section id="inspector" aria-label="Compare recorded contacts" hidden>
+<div class="offset-controls">
+<div class="peak-change">
+<span>Peak difference</span> <b translate="no">B − A</b>
+<strong id="peak-delta" translate="no"></strong>
+<div><span>Recording starts at</span> <b id="start-time" translate="no"></b></div>
+</div>
+<div id="starts" role="group" aria-label="First reading and peak difference in newtons"></div>
+<div class="clock-options">
+<label><span>Record every</span><select id="compare-period" translate="no"></select></label>
+<label class="omit"><input type="checkbox" id="compare-trim"><span>Omit the final 2 ms</span></label>
+<span id="one-start" hidden>One possible start at this physics step.</span>
+</div>
+</div>
+<div class="timing">
+<div class="switch" role="group" aria-label="Contact event">
+<button data-event="peak" aria-pressed="true">Peak load</button>
+<button data-event="first" aria-pressed="false">First contact</button>
+<button data-event="retry" aria-pressed="false">Retry contact</button>
+</div>
+<div class="switch" role="group" aria-label="3D view times">
+<button data-sync="each" aria-pressed="true">Separate times</button>
+<button data-sync="a" aria-pressed="false">Both at A</button>
+<button data-sync="b" aria-pressed="false">Both at B</button>
+</div>
+<div class="micro-time">
+<button id="sweep" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2 18 10 4 18Z"/></svg><span>Slow replay</span></button>
+<button id="micro-prev" aria-label="Previous physics step">−</button>
+<button id="micro-home" title="Return to the event" aria-label="Return to the event"><b translate="no"></b></button>
+<button id="micro-next" aria-label="Next physics step">+</button>
+</div>
+</div>
+<div class="micro-axis">
+<span class="axis-title">Time from event</span><span id="lower" translate="no"></span>
+<input type="range" id="micros" aria-label="Time relative to the selected event">
+<span id="upper" translate="no"></span>
+<span class="view-delay" title="Displayed time of B minus displayed time of A"><span translate="no">Δt (B − A)</span> <b id="time-difference" translate="no"></b></span>
+</div>
+<div class="inspect-footer">
+<div><p id="clock-note">Only the recording times change. The red ring marks the strongest contact. The readout sums all normal loads on the walls.</p>
+<p id="inspect-caption"></p></div>
+<div class="inspect-files">
+<button id="peak-csv">Starting times · CSV</button>
+<button id="peak-json">Both poses · JSON</button>
+</div>
+</div>
+<div id="comparison-live" role="status" class="sr-record" translate="no"></div>
+</section>
 <div class="controls">
 <div class="clock">
 <button id="play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 14 8-14 8z"/></svg><span>Play</span></button>
@@ -169,7 +233,7 @@
 </div></div>
 <div class="record-controls">
 <div class="record-n"><span>Readings per run</span><b id="record-n" translate="no"></b><span id="single" hidden>One possible start at this physics step.</span></div>
-<button id="logged">Locate this peak</button><button id="pose-at">View in 3D</button><button id="log-csv">All starting times · CSV</button>
+<button id="logged">Locate this peak</button><button id="pose-at">View in 3D</button><button id="record-pair">Compare contacts</button><button id="log-csv">All starting times · CSV</button>
 </div>
 <p class="record-note">Bars start at zero. Spread is the highest peak minus the lowest. Open the exact physics step in 3D to inspect the contact.</p>
 <div class="sr-record" id="record-a11y" role="status"></div>

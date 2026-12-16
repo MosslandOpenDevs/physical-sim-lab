@@ -8,7 +8,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
 
-[44件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [研究と再現性](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja) · [45分実習](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [第2号](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja#p9) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
+[44件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [FR3 の接触比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [研究と再現性](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja) · [45分実習](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [第2号](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja#p9) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja)
 
 ブラウザでロボットを動かし、同じ時刻の動作と計測値を左右に並べて比べられます。画面上部で言語を選び、太陽と月のアイコンで配色を切り替えます。初期設定は英語とダークテーマです。上のリンクからは日本語で開きます。
 
@@ -65,6 +65,25 @@
 [受講者用ノートブック](https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2.ja.ipynb) · [指導ガイド](https://mosslandopendevs.github.io/physical-sim-lab/classroom/guide.ja.html) · [提出物の確認](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja#compare) · [オフライン教材](https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2-workshop.zip) · [得点の検証方法](docs/classroom.md)
 
 受講者は再生リンク、元データの2行、採点方法、結論の限界を実習シートに保存できます。教員は一度に12件まで端末上で比較し、受講者が選んだゲインで全780姿勢を再計算できます。
+
+## FR3 · 記録開始を 0.5 ms 遅らせると、最大荷重はどう変わる？
+
+[**2 つの制御器の最大荷重を 3D で比較**](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [0 µs から記録](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=0&magnify=2#replay) · [最初の接触](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=first&phase=500&magnify=2#replay) · [再挿入時の接触 · 1,500 µs](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=retry&phase=1500&magnify=2#replay)
+
+動作はそのままで、壁面荷重を 2 ms ごとに記録します。**0 µs** から記録すると、関節情報だけを使う A の最大荷重が **1.71 N** 大きくなります。**500 µs** を選ぶと、関節情報に手首の力覚を加えた B のほうが **45.05 N** 大きくなります。どちらも目標の深さに届かなかったという結果は変わりません。
+
+[![FR3 の接触断面。A は 3.69450 秒で 158.418 N、B は 2.93850 秒で 203.466 N を記録。下のボタンで 8 通りの記録開始時刻を選べます。](docs/fr3-recording/peaks/pair-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay)
+
+**個別に表示** ではそれぞれの最大荷重の瞬間を並べます。[**B に合わせる**](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&sync=b&magnify=2#replay)を選ぶと、B が最大荷重に達した瞬間の A の荷重は **117.295 N** です。**− / +** で 250 µs ずつ進めたり戻したりできます。**スロー再生** で接触前後の動きも確認できます。
+
+<details>
+<summary>どの測定点がピークを捉えたのか。16 ms の波形と全 324 組の結果を見る</summary>
+
+[![B の壁面荷重を 250 µs 刻みで示した波形。0 µs 開始では見逃す 2.93850 秒のピークを 500 µs 開始で捉えます。](docs/fr3-recording/peaks/trace-ja.svg)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay)
+
+記録開始時刻を 8 通りに変えて最大荷重の大小が逆転したのは 324 組のうち 1 組です。全結果を調べた後でこの例を選びました。[検証方法と限界](docs/fr3-recording/peaks/#日本語) · [8 通りの記録](docs/fr3-recording/peaks/example.csv) · [全組の比較表](docs/fr3-recording/peaks/pairs.csv)
+
+</details>
 
 ## FR3 · 手首の力覚はいつ役立つ？
 

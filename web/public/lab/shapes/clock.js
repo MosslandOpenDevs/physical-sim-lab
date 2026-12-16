@@ -1,7 +1,7 @@
 // Decimate the existing force samples. The arm, policy and scoring code
 // have no access to these recording choices. End times are exclusive.
 export const periods=[2000,1000,500,250];
-export const fullEnd=4000000,earlyEnd=fullEnd-2000;
+export const fullEnd=4000000,earlyEnd=fullEnd-2000,retryStart=2460000;
 export const initialClock=()=>({every:2000,phase:0,trim:false,side:1});
 export function normalizeClock(state,us){
   if(!periods.includes(us))throw Error("Unknown physics step");
@@ -34,11 +34,17 @@ export function recording(fine,state){
   if(wall.length*us!==fullEnd)throw Error("This study requires a four-second force trace");
   const stride=every/us,end=trim?earlyEnd:fullEnd;
   const offsets=Array.from({length:stride},(_,j)=>({phase:j*us,time:null,peak:0}));
+  const firstUs=Array(stride).fill(null),retryUs=Array(stride).fill(null);
   let max=0;
   for(let i=0;i<end/us;i++){
     const value=wall[i];
     if(!Number.isFinite(value)||value<0)throw Error("Invalid normal force");
     const slot=offsets[i%stride];
+    // A geometric contact can have zero load. Count the first positive reading.
+    if(value>0){
+      firstUs[i%stride]??=i*us;
+      if(i*us>=retryStart)retryUs[i%stride]??=i*us;
+    }
     // Strictly greater keeps the earliest sample at a tied positive peak.
     if(value>slot.peak){
       slot.peak=value;
@@ -47,7 +53,7 @@ export function recording(fine,state){
     }
   }
   const min=Math.min(...offsets.map(v=>v.peak));
-  return {us,every,end,offsets,selected:offsets[phase/us],max,span:max-min,count:end/every};
+  return {us,every,end,offsets,firstUs,retryUs,selected:offsets[phase/us],max,span:max-min,count:end/every};
 }
 export function logCSV(runs,trim){
   if(runs?.length!==2||runs[0].fine.us!==runs[1].fine.us)throw Error("Mismatched runs");

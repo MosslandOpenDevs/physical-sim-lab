@@ -26,15 +26,15 @@ async function controller(r,fits){
   return models.get(r.policy);
 }
 
-self.onmessage=async({data:{id,pair,meta,instant}})=>{
-  if(instant!==undefined){
+self.onmessage=async({data:{id,pair,meta,instants,ticket}})=>{
+  if(instants!==undefined){
     if(!checkpoints||latest!==id)return;
     try{
       const {rig}=await engine;
       if(!checkpoints||latest!==id)return;
-      const frames=checkpoints.map(cp=>rig.inspect(cp,instant));
-      self.postMessage({id,instant,frames},frames.map(f=>f.poses.buffer));
-    }catch(e){self.postMessage({id,instant,error:e.message});}
+      const frames=checkpoints.map((cp,i)=>instants[i]===null?null:rig.inspect(cp,instants[i]));
+      self.postMessage({id,ticket,frames},frames.filter(Boolean).map(f=>f.poses.buffer));
+    }catch(e){self.postMessage({id,ticket,error:e.message});}
     return;
   }
   latest=id;checkpoints=null;

@@ -10,7 +10,7 @@
 
 > **Lifecycle: Lab** — 실험적이며 best-effort로 운영되어 변경되거나 중단될 수 있습니다. [Mossland 생태계 레지스트리](https://links.moss.land/ecosystem-registry.json)의 `physical-sim-lab` 항목은 2026-09-02 비준된 [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1)을 따릅니다.
 
-[실험 44개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [연구와 재현성](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko) · [45분 실습](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [보고서 2호](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko#p9) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
+[실험 44개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [FR3 접촉 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [연구와 재현성](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko) · [45분 실습](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [보고서 2호](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko#p9) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -67,6 +67,25 @@
 [학생용 노트북](https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2.ko.ipynb) · [수업 진행 안내서](https://mosslandopendevs.github.io/physical-sim-lab/classroom/guide.ko.html) · [실습지 검토](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko#compare) · [오프라인 수업 자료](https://mosslandopendevs.github.io/physical-sim-lab/classroom/go2-workshop.zip) · [점수 검증 방법](docs/classroom.md)
 
 학생은 재생 링크, 원본 행 두 개, 채점 기준과 한계를 실습지에 저장할 수 있습니다. 강사는 한 번에 최대 12개의 파일을 기기에서 비교하고, 학생이 직접 고른 이득으로 780개 자세를 다시 계산해 볼 수 있습니다.
+
+## FR3 · 기록을 0.5 ms 늦게 시작하면 최대 하중이 달라질까요?
+
+[**두 제어기의 최대 하중을 3D로 비교하기**](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [0 µs부터 기록](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=0&magnify=2#replay) · [첫 접촉](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=first&phase=500&magnify=2#replay) · [재삽입 접촉 · 1,500 µs](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=retry&phase=1500&magnify=2#replay)
+
+두 동작은 그대로 두고 2 ms마다 벽면 하중을 기록합니다. **0 µs**부터 기록하면 관절 정보만 쓰는 A의 최대 하중이 **1.71 N** 더 큽니다. **500 µs**를 누르면 관절과 손목 정보를 함께 쓰는 B의 최대 하중이 **45.05 N** 더 크게 측정됩니다. 두 플러그 모두 목표 깊이에 도달하지 못한 결과는 그대로입니다.
+
+[![FR3 접촉 단면 비교. A는 3.69450초에 158.418 N, B는 2.93850초에 203.466 N을 기록했습니다. 아래 버튼으로 여덟 가지 기록 시작 시점을 선택합니다.](docs/fr3-recording/peaks/pair-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay)
+
+**개별 시각**에서는 각 제어기의 최대 하중 순간을 봅니다. [**B 시각에 맞춤**](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&sync=b&magnify=2#replay)을 선택하면 B가 최대 하중에 도달했을 때 A의 순간 하중이 **117.295 N**임을 확인할 수 있습니다. **− / +**로 250 µs씩 이동하거나 **느린 재생**으로 접촉 전후를 살펴보세요.
+
+<details>
+<summary>어느 시점에서 피크를 놓쳤을까요? 16 ms 파형과 전체 324쌍 보기</summary>
+
+[![B의 하중을 250 µs마다 계산한 파형. 0 µs부터 기록하면 놓치는 2.93850초의 피크가 500 µs부터 기록하면 잡힙니다.](docs/fr3-recording/peaks/trace-ko.svg)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay)
+
+기록 시작을 여덟 시점으로 바꿨을 때 최대 하중의 순서가 뒤집힌 경우는 324쌍 중 한 쌍이었습니다. 전체 결과를 확인한 뒤 고른 사례입니다. [검증 방법과 한계](docs/fr3-recording/peaks/#한국어) · [여덟 시점의 수치](docs/fr3-recording/peaks/example.csv) · [전체 비교표](docs/fr3-recording/peaks/pairs.csv)
+
+</details>
 
 ## FR3 · 손목 센서는 언제 도움이 될까?
 

@@ -6,12 +6,17 @@ import {traces,sensor,inset,shapeIcon} from "./charts.js";
 import {$,tr,fmt,signed,node,copy,setupControls,renderMap,findings,explainInputs,wrist} from "./study.js";
 import {save,receipt,traceCSV} from "./download.js";
 import {bindLens} from "./substeps.js";
+import {bindInspector} from "./inspector.js";
+import {writeComparison} from "./comparison.js";
+import {retryStart} from "./clock.js";
 
 const {state,repaired}=selection(location.search);
 const controls=["a","b","c","freeze","block","seed"];
-const dependent=["play","time","first","withdraw","retry-at","highest","finish","csv-a","csv-b","receipt"];
-const panel=$("pair"),time=$("time"),lens=bindLens(()=>frame?frame.us/1000:state.ms,()=>currentURL(),(us,jump=true)=>requestFrame(us,jump));
-let frame=null,pendingUs=null;
+const dependent=["play","time","first","withdraw","retry-at","highest","finish","csv-a","csv-b","receipt","regular","compare-peaks","peak-example"];
+const panel=$("pair"),time=$("time");
+const lens=bindLens(()=>frame?frame.us/1000:state.ms,()=>currentURL(),
+  (us,jump=true)=>requestFrame(us,jump),()=>inspector.followClock());
+let frame=null,pending=null,ticket=0;
 const selectedParams=new URL(location.href).searchParams;
 const preferredKey=location.hash==="#sampling"&&!selectedParams.has("frame")?"us":"frame";
 const frameQuery=selectedParams.getAll(preferredKey);
@@ -24,6 +29,12 @@ const lanes=[0,1].map(()=>{
   panel.append(el);return el;
 });
 setupControls(lanes);
+const inspector=bindInspector(lanes,lens,{
+  request:plan=>requestPoses(plan.instants,plan),
+  standard:()=>seek(state.ms),
+  exportPair:saveComparison,persist,
+});
+if(inspector.selection()){restoreFrame=null;restoredInstant=null;}
 const displays=lanes.map(el=>{
   const cells={};
   for(const name of ["result","viewport","depth","load","gap","shift","peak","held"])cells[name]=el.querySelector("."+name);
@@ -40,11 +51,16 @@ const currentURL=()=>{
   url.searchParams.set("lang",document.documentElement.lang);
   url.searchParams.set("theme",document.documentElement.dataset.theme);
   if(orbit.zoom===1)url.searchParams.delete("magnify");else url.searchParams.set("magnify",orbit.zoom);
-  return lens.write(url);
+  const home=resetView(state.view);
+  for(const k of ["yaw","pitch"]){
+    if(Math.abs(orbit[k]-home[k])<.0000005)url.searchParams.delete(k);
+    else url.searchParams.set(k,orbit[k].toFixed(6));
+  }
+  return writeComparison(lens.write(url),inspector.selection());
 };
 function persist(){
   const u=currentURL();u.hash=location.hash;
-  if(u.hash==="#sampling"&&lens.instant()!=null)u.searchParams.set("us",lens.instant());
+  if(!inspector.selection()&&u.hash==="#sampling"&&lens.instant()!=null)u.searchParams.set("us",lens.instant());
   history.replaceState(null,"",u);
   $("url").hidden=true;
 }
@@ -57,14 +73,15 @@ function stageFallback(){
   $("views").hidden=true;$("reset").hidden=true;
 }
 function rotate(dx,dy){
-  orbit.yaw+=dx*.009;
+  const angle=orbit.yaw+dx*.009;
+  orbit.yaw=Math.atan2(Math.sin(angle),Math.cos(angle));
   orbit.pitch=Math.min(1.4,Math.max(-.22,orbit.pitch+dy*.008));
   drawStages();
 }
 function setupStages(){
   for(const [i,d] of displays.entries()){
     try{
-      const renderer=createStage(d.viewport,i,rotate,stageFallback);
+      const renderer=createStage(d.viewport,i,rotate,stageFallback,persist);
       if(!renderer){stageFallback();break;}
       stages.push(renderer);
     }catch{stageFallback();break;}
@@ -73,7 +90,11 @@ function setupStages(){
 function drawStages(){
   if(!runs||flat)return;
   try{
-    for(let i=0;i<2;i++)stages[i].draw(frame?frame.views[i]:runs[i],frame?0:state.ms/2,shape,state.view,orbit);
+    const points=frame?.plan?frame.views.flatMap(view=>view?.trace[0].point?[view.trace[0].point]:[]):null;
+    for(let i=0;i<2;i++){
+      const view=frame?frame.views[i]:runs[i];
+      if(view)stages[i].draw(view,frame?0:state.ms/2,shape,state.view,orbit,points);
+    }
   }catch(e){
     console.warn("Falling back to plan view",e);
     stageFallback();
@@ -89,11 +110,17 @@ function result(d,s){
 const set=(el,s)=>{if(el.textContent!==s)el.textContent=s;};
 // Keep the 2 ms slider and score intact. Only the two viewports and their
 // live readouts switch to integration steps. Worker replies may arrive after a seek.
+function requestPoses(instants,plan=null){
+  if(!runs||!worker)return;
+  if(playing)setPlaying(false);
+  pending={ticket:++ticket,instants,plan};fromApproach=false;
+  $("replay").setAttribute("aria-busy","true");
+  worker.postMessage({id:sequence,ticket,instants});
+}
 function requestFrame(us,jump=false){
   if(!runs||!worker||!Number.isInteger(us)||us<0||us>=4000000||us%runs[0].fine.us!==0)return;
-  if(playing)setPlaying(false);
-  pendingUs=us;fromApproach=false;
-  worker.postMessage({id:sequence,instant:us});
+  inspector.close();
+  requestPoses([us,us]);
   if(jump){
     const u=new URL(location.href);u.hash="replay";history.replaceState(null,"",u);
     $("replay").focus({preventScroll:true});$("replay").scrollIntoView();
@@ -112,18 +139,33 @@ function stepWindow(us){
   }
   paths[2].setAttribute("d","M"+x(index-start)+" 0V38");
 }
-function receiveFrame({instant,frames,error}){
-  if(pendingUs!==instant||!runs)return;
-  pendingUs=null;
-  if(error||frames?.length!==2||frames.some(({sample:s},i)=>{
+function receiveFrame({ticket,frames,error}){
+  if(pending?.ticket!==ticket||!runs)return;
+  const {instants,plan}=pending;
+  pending=null;
+  $("replay").setAttribute("aria-busy","false");
+  if(error||frames?.length!==2||frames.some((item,i)=>{
+    const instant=instants[i],s=item?.sample;
+    if(instant===null)return item!==null;
+    if(!s)return true;
     const fine=runs[i].fine;
     return s.us!==instant||!(Math.abs(s.load-fine.wall[instant/fine.us])<1e-6)
       ||!(Math.abs(s.wrist-fine.wrist[instant/fine.us])<1e-6);
   })){
+    inspector.close();
+    if(frame?.plan)render(state.ms);
     notice("The force did not match the saved sample. The replay stays at the last verified pose.");
     persist();return;
   }
-  frame={us:instant,views:frames.map(({sample,poses},i)=>({...runs[i],poses,trace:[sample]}))};
+  const instant=instants[lens.selection().side]??instants.find(t=>t!==null)??0;
+  frame={us:instant,plan,views:frames.map((item,i)=>item&&({...runs[i],poses:item.poses,trace:[item.sample]}))};
+  if(plan){
+    render(state.ms,true);
+    inspector.ready(frame.views);
+    if(!plan.shiftUs&&instants.some(t=>t!==null))lens.focus(instant);
+    if(!inspector.playing())persist();
+    return;
+  }
   stepWindow(instant);
   $("tick-size").textContent=runs[0].fine.us+" µs";
   $("tick-us").textContent=(instant/1e6).toFixed(5)+" s";
@@ -134,7 +176,7 @@ function receiveFrame({instant,frames,error}){
 }
 function nudge(sign){
   if(!frame)return;
-  requestFrame((pendingUs??frame.us)+sign*runs[0].fine.us);
+  requestFrame((pending?.instants[0]??frame.us)+sign*runs[0].fine.us);
 }
 $("step-back").onclick=()=>nudge(-1);
 $("step-forward").onclick=()=>nudge(1);
@@ -151,9 +193,23 @@ $("frame-json").onclick=()=>{
   save("fr3-"+frame.us+"us.json","application/json",JSON.stringify(report,null,2)+"\n");
 };
 
+function saveComparison(report,plan){
+  if(!frame?.plan||pending)return;
+  const url=currentURL();url.hash="replay";
+  const {meta}=dataset;
+  const data={study:meta.study,modelSha256:meta.modelSha256,protocolSha256:meta.protocolSha256,
+    scene:url.href,integrationUs:report.us,controlUs:2000,periodUs:report.every,
+    phaseUs:report.selected.phase,endExclusiveUs:report.end,samples:report.count,retryStartUs:retryStart,
+    deltaN:report.selected.deltaN,alignment:plan,
+    coordinates:"Socket frame in mm. Wall is [face pair, sign]. Point marks the strongest contact.",
+    units:{time:"µs",load:"N",wrist:"N",q:"rad",vel:"rad/s",command:"rad",wrench:["N","N","N","N mm","N mm","N mm"]},
+    pair:runs.map((run,i)=>({id:pair[i].id,weightSha256:run.weight,outcome:run.summary.outcome,
+      recorded:report.selected.sides[i],sample:frame.views[i]?.trace[0]??null}))};
+  save("fr3-contacts.json","application/json",JSON.stringify(data,null,2)+"\n");
+}
 function render(ms,keepFrame=false){
-  if(!keepFrame)frame=pendingUs=null;
-  $("exact").hidden=!frame;
+  if(!keepFrame){frame=pending=null;$("replay").setAttribute("aria-busy","false");}
+  $("exact").hidden=!frame||!!frame.plan;
   state.ms=Math.max(0,Math.min(4000,2*Math.round(ms/2)));
   time.value=state.ms;
   $("clock").textContent=frame?(frame.us/1e6).toFixed(5)+" s":(state.ms/1000).toFixed(3)+" s";
@@ -164,7 +220,11 @@ function render(ms,keepFrame=false){
   set($("phase"),tr(phase));
   if(!runs)return;
   for(const [i,d] of displays.entries()){
-    const s=frame?frame.views[i].trace[0]:runs[i].trace[state.ms/2];
+    const s=frame?frame.views[i]?.trace[0]:runs[i].trace[state.ms/2];
+    if(!s){
+      d.depth.textContent=d.load.textContent=d.gap.textContent="—";
+      continue;
+    }
     d.depth.textContent=fmt(s.depth,2)+" mm";
     d.load.textContent=s.load==null?"—":fmt(s.load,frame?3:1)+" N";
     d.gap.textContent=s.gap==null?"—":Math.abs(s.gap)<.0005&&s.gap!==0?
@@ -251,7 +311,7 @@ function fail(message){
 }
 function received({data}){
   if(data.id!==sequence)return;
-  if(data.instant!==undefined){receiveFrame(data);return;}
+  if(data.ticket!==undefined){receiveFrame(data);return;}
   if(data.error){fail("Replay failed. The published results and downloads are still available.");return;}
   runs=data.runs;packet=data.packet;
   for(const [i,run] of runs.entries()){
@@ -266,6 +326,7 @@ function received({data}){
   warnDifferences();lens.load(runs,restoredInstant,pair);restoredInstant=null;persist();
   explainInputs(pair,packet,state);
   render(state.ms);charts();
+  inspector.load(runs,pair);
   if(restoreFrame!==null){requestFrame(restoreFrame);restoreFrame=null;}
 }
 function apply(change={},focus=false){
@@ -277,10 +338,11 @@ function apply(change={},focus=false){
     if("a" in change)state.b=last.a;else state.a=last.b;
   }
   if(change.view)changeView(state.view);
-  frame=pendingUs=null;runs=null;packet=null;busy(true);lens.clear();
+  frame=pending=null;runs=null;packet=null;busy(true);lens.clear();inspector.clear();
   $("warning").hidden=true;
   if(Object.keys(change).length){notice("");restoredInstant=null;restoreFrame=null;}
   for(const k of controls)$(k).value=String(state[k]);
+  for(const [i,id] of ["a","b"].entries())lanes[i].querySelector(".model-name").textContent=copy[state[id]];
   pair=selectPair(dataset.rows,state);
   shape=aperture(state.family,state.c);
   for(const [key,x] of [["gain",-1.6],["loss",1.6]]){
@@ -323,10 +385,21 @@ $("finish").onclick=()=>seek(4000);
 time.oninput=()=>{const at=Number(time.value);if(playing)setPlaying(false);fromApproach=false;render(at);};
 time.onchange=()=>persist();
 $("swap").onclick=()=>apply({a:state.b,b:state.a});
-$("gain").onclick=()=>apply(preset);
-$("loss").onclick=()=>apply({...preset,x:1.6,ms:3146});
+$("gain").onclick=()=>{inspector.close();apply(preset);};
+$("loss").onclick=()=>{inspector.close();apply({...preset,x:1.6,ms:3146});};
+$("peak-example").onclick=()=>{
+  const example={...preset,family:"square",x:-1.6,c:.4,a:"straight-joints",b:"straight-both"};
+  if(["family","x","c","seed","block","freeze","a","b"].every(k=>state[k]===example[k])){
+    if(!inspector.selection())changeView("section",2);
+    inspector.toggleExample();return;
+  }
+  inspector.example();lens.resetClock({phase:500});
+  apply(example,true);
+  changeView("section",2);
+};
 $("freeze-toggle").onclick=()=>apply({freeze:state.freeze?0:50});
 $("missed").onclick=()=>{
+  inspector.close();
   lens.resetClock();
   const url=new URL(location.href);url.hash="sampling";history.replaceState(null,"",url);
   apply({...preset,family:"square",x:-3.2,c:.4,a:"straight-joints",b:"straight-both",ms:3998});
@@ -347,6 +420,7 @@ for(const button of document.querySelectorAll("[data-view]"))button.onclick=()=>
 $("reset").onclick=()=>changeView(state.view);
 $("magnify").onchange=()=>{orbit.zoom=Number($("magnify").value);drawStages();persist();};
 $("share").onclick=async()=>{
+  inspector.stop();
   if(playing)setPlaying(false);
   const target=currentURL();if(frame)target.hash="replay";
   const url=target.href;
@@ -359,8 +433,8 @@ $("share").onclick=async()=>{
   }
 };
 window.addEventListener("moss:display",()=>{persist();study();render(state.ms,true);charts();lens.draw();});
-window.addEventListener("pagehide",()=>{if(playing)setPlaying(false);});
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)setPlaying(false);});
+window.addEventListener("pagehide",()=>{inspector.stop();if(playing)setPlaying(false);});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){inspector.stop();if(playing)setPlaying(false);}});
 const resize=new ResizeObserver(charts);
 resize.observe($("plot"));resize.observe($("input-plot"));
 
@@ -380,7 +454,15 @@ try{
   for(const key of [...controls,"gain","loss","swap","freeze-toggle","share","difference","missed"])$(key).disabled=false;
   const scales=new URLSearchParams(location.search).getAll("magnify");
   const zoom=scales.length===1&&["1.5","2","2.5"].includes(scales[0])?Number(scales[0]):1;
-  changeView(state.view,zoom);apply();
+  changeView(state.view,zoom);
+  for(const [key,min,max] of [["yaw",-Math.PI,Math.PI],["pitch",-.22,1.4]]){
+    const values=selectedParams.getAll(key);
+    if(values.length===1&&/^-?\d(?:\.\d{1,6})?$/.test(values[0])){
+      const value=Number(values[0]);
+      if(value>=min&&value<=max)orbit[key]=value;
+    }
+  }
+  apply();
 }catch(e){
   console.error(e);
   fail("The study files could not be loaded. Reload the page or use the data links below.");

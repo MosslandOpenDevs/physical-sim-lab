@@ -2,7 +2,7 @@ import {$,node,tr,fmt} from "./study.js";
 import {save} from "./download.js";
 import {initialClock,normalizeClock,readClock,writeClock,recording,periods,logCSV} from "./clock.js";
 
-export function bindRecorder({show,draw,instant,pose,link}){
+export function bindRecorder({show,draw,instant,pose,link,compare}){
   const panel=$("recorder"),bank=$("phase-bars"),period=$("period");
   const side=[$("log-a"),$("log-b")];
   let settings=readClock(location.search),runs,readout;
@@ -53,10 +53,14 @@ export function bindRecorder({show,draw,instant,pose,link}){
     history.replaceState(null,"",url);
     $("url").hidden=true;
   }
-  function change(values){
+  function setClock(values){
     settings=normalizeClock({...settings,...values},runs[0].fine.us);
-    refresh(!Object.hasOwn(values,"phase"));
+    refresh(Object.keys(values).some(k=>k!=="phase"));
     locate();
+  }
+  function change(values){
+    setClock(values);
+    if(compare())return;
     here();
     if(readout.selected.time!==null)pose(readout.selected.time,false);
   }
@@ -87,8 +91,8 @@ export function bindRecorder({show,draw,instant,pose,link}){
   period.onchange=()=>change({every:+period.value});
   side.forEach((button,i)=>button.onclick=()=>change({side:i}));
   return {
-    load,
-    resetClock(){settings=initialClock();},
+    load,setClock,
+    resetClock(patch={}){settings={...initialClock(),...patch};},
     clear(){runs=readout=null;panel.hidden=true;},
     write:url=>writeClock(url,settings),
     selection:()=>readout&&{...settings,end:readout.end},

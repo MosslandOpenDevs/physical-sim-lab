@@ -2,6 +2,7 @@
 import {$,fmt,node} from "./study.js";
 import {save} from "./download.js";
 import {bindRecorder} from "./recorder.js";
+import {writeComparison} from "./comparison.js";
 
 export function peak(fine){
   const value=Math.max(...fine.wall),index=fine.wall.indexOf(value);
@@ -20,8 +21,8 @@ export function fineCSV(runs){
 
 const seconds=us=>(us/1e6).toFixed(5)+" s";
 const css=key=>getComputedStyle(document.documentElement).getPropertyValue("--"+key).trim();
-export function bindLens(time,link,pose){
-  const recorder=bindRecorder({show,draw,instant,pose,link});
+export function bindLens(time,link,pose,compare){
+  const recorder=bindRecorder({show,draw,instant,pose,link,compare});
   const slider=$("fast-index"),canvas=$("fast-chart"),metrics=$("fast-metrics"),readout=$("fast-readout");
   let runs,peaks,us,start,span;
   const letters=["A","B"],slot=i=>i===0?"key-a":"key-b";
@@ -135,7 +136,8 @@ export function bindLens(time,link,pose){
   function instant(){return runs?(start+Number(slider.value))*us:null;}
   $("show-instant").onclick=()=>pose(instant());
   $("fast-link").onclick=async()=>{
-    const url=link();url.searchParams.set("us",instant());url.searchParams.set("frame",instant());url.searchParams.set("ms",Math.floor(instant()/2000)*2);url.hash="sampling";
+    const url=writeComparison(link(),null);
+    url.searchParams.set("us",instant());url.searchParams.set("frame",instant());url.searchParams.set("ms",Math.floor(instant()/2000)*2);url.hash="sampling";
     history.replaceState(null,"",url);
     try{
       await navigator.clipboard.writeText(url.href);$("lens-status").textContent="Scene link copied";
@@ -146,5 +148,6 @@ export function bindLens(time,link,pose){
   };
   slider.oninput=draw;
   new ResizeObserver(draw).observe(canvas);
-  return {load,clear,draw,instant,focus:at=>show(at/us),write:recorder.write,resetClock:recorder.resetClock};
+  return {load,clear,draw,instant,focus:at=>show(at/us),write:recorder.write,resetClock:recorder.resetClock,
+    setClock:recorder.setClock,selection:recorder.selection};
 }

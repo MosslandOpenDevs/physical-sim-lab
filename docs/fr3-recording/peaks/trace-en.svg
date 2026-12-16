@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" viewBox="0 0 1080 368" width="1080" height="368" role="img" aria-labelledby="title desc">
+<title id="title">B · Wall load over 16 ms · Peaks over 4 s</title>
+<desc id="desc">B peaks between two readings on the 0 µs clock.</desc>
+<rect width="1080" height="368" rx="18" fill="#101d2d"/>
+<g fill="#eff6ff" font-family="Inter, Helvetica, Arial, sans-serif" font-size="17" style="font-variant-numeric:tabular-nums">
+<text x="26" y="41" font-weight="700" font-size="23">B · Wall load over 16 ms</text>
+<text x="702" y="41" font-weight="700" font-size="23">Peaks over 4 s (N)</text>
+<path d="M667 20L667 348" stroke="#31465b"/>
+<path d="M529 35L559 35" stroke="#eff6ff"/>
+<text x="570" y="41" fill="#aec2d5">250 µs</text>
+<path d="M70 285L630 285" stroke="#31465b"/>
+<text x="59" y="290" text-anchor="end" fill="#aec2d5">0</text>
+<path d="M70 240L630 240" stroke="#31465b"/>
+<text x="59" y="245" text-anchor="end" fill="#aec2d5">50</text>
+<path d="M70 195L630 195" stroke="#31465b"/>
+<text x="59" y="200" text-anchor="end" fill="#aec2d5">100</text>
+<path d="M70 150L630 150" stroke="#31465b"/>
+<text x="59" y="155" text-anchor="end" fill="#aec2d5">150</text>
+<path d="M70 105L630 105" stroke="#31465b"/>
+<text x="59" y="110" text-anchor="end" fill="#aec2d5">200</text>
+<text x="35" y="79" fill="#aec2d5" font-weight="700">N</text>
+<path d="M122.5 285L122.5 291" stroke="#31465b"/>
+<text x="122.5" y="311" text-anchor="middle" fill="#aec2d5">2932</text>
+<path d="M192.5 285L192.5 291" stroke="#31465b"/>
+<text x="192.5" y="311" text-anchor="middle" fill="#aec2d5">2934</text>
+<path d="M262.5 285L262.5 291" stroke="#31465b"/>
+<text x="262.5" y="311" text-anchor="middle" fill="#aec2d5">2936</text>
+<path d="M332.5 285L332.5 291" stroke="#31465b"/>
+<text x="332.5" y="311" text-anchor="middle" fill="#aec2d5">2938</text>
+<path d="M402.5 285L402.5 291" stroke="#31465b"/>
+<text x="402.5" y="311" text-anchor="middle" fill="#aec2d5">2940</text>
+<path d="M472.5 285L472.5 291" stroke="#31465b"/>
+<text x="472.5" y="311" text-anchor="middle" fill="#aec2d5">2942</text>
+<path d="M542.5 285L542.5 291" stroke="#31465b"/>
+<text x="542.5" y="311" text-anchor="middle" fill="#aec2d5">2944</text>
+<path d="M612.5 285L612.5 291" stroke="#31465b"/>
+<text x="612.5" y="311" text-anchor="middle" fill="#aec2d5">2946</text>
+<text x="350" y="344" text-anchor="middle" fill="#aec2d5">Simulation time (ms)</text>
+<polyline points="70,187.040 78.75,187.106 87.5,187.156 96.25,187.195 105,187.224 113.75,187.245 122.5,186.333 131.25,186.442 140,186.528 148.75,186.594 157.5,186.644 166.25,186.683 175,186.711 183.75,186.733 192.5,185.826 201.25,185.935 210,186.020 218.75,186.086 227.5,186.136 236.25,186.174 245,186.203 253.75,186.224 262.5,185.350 271.25,185.455 280,185.537 288.75,185.600 297.5,185.649 306.25,185.686 315,185.713 323.75,185.733 332.5,184.859 341.25,184.963 350,101.881 358.75,240.976 367.5,234.411 376.25,229.118 385,224.835 393.75,221.356 402.5,217.298 411.25,215.236 420,213.520 428.75,212.091 437.5,210.899 446.25,209.906 455,209.083 463.75,208.609 472.5,208.151 481.25,207.876 490,207.652 498.75,207.381 507.5,207.013 516.25,206.725 525,206.501 533.75,206.332 542.5,204.983 551.25,205.152 560,152.443 568.75,153.906 577.5,155.335 586.25,156.725 595,158.069 603.75,159.305 612.5,149.417 621.25,151.070 630,152.578" fill="none" stroke="#eff6ff" stroke-linejoin="round" stroke-width="2.4"/>
+<path d="M70 181.03975036112524l6 6 -6 6 -6 -6Z" fill="#65e8d3" stroke="#101d2d"/>
+<circle cx="122.5" cy="186.33271980165154" r="5" fill="#101d2d" stroke="#ffbd76" stroke-width="2.4"/>
+<path d="M140 180.52759193571762l6 6 -6 6 -6 -6Z" fill="#65e8d3" stroke="#101d2d"/>
+<circle cx="192.5" cy="185.82644239302456" r="5" fill="#101d2d" stroke="#ffbd76" stroke-width="2.4"/>
+<path d="M210 180.0201414576263l6 6 -6 6 -6 -6Z" fill="#65e8d3" stroke="#101d2d"/>
+<circle cx="262.5" cy="185.35000309954376" r="5" fill="#101d2d" stroke="#ffbd76" stroke-width="2.4"/>
+<path d="M280 179.53716117959573l6 6 -6 6 -6 -6Z" fill="#65e8d3" stroke="#101d2d"/>
+<circle cx="332.5" cy="184.85867308832414" r="5" fill="#101d2d" stroke="#ffbd76" stroke-width="2.4"/>
+<path d="M350 95.88073200267115l6 6 -6 6 -6 -6Z" fill="#65e8d3" stroke="#101d2d"/>
+<circle cx="402.5" cy="217.29804184405938" r="5" fill="#101d2d" stroke="#ffbd76" stroke-width="2.4"/>
+<path d="M420 207.5204728935979l6 6 -6 6 -6 -6Z" fill="#65e8d3" stroke="#101d2d"/>
+<circle cx="472.5" cy="208.15058782841803" r="5" fill="#101d2d" stroke="#ffbd76" stroke-width="2.4"/>
+<path d="M490 201.65240455942757l6 6 -6 6 -6 -6Z" fill="#65e8d3" stroke="#101d2d"/>
+<circle cx="542.5" cy="204.9825565772288" r="5" fill="#101d2d" stroke="#ffbd76" stroke-width="2.4"/>
+<path d="M560 146.44311909918898l6 6 -6 6 -6 -6Z" fill="#65e8d3" stroke="#101d2d"/>
+<circle cx="612.5" cy="149.4168363827996" r="5" fill="#101d2d" stroke="#ffbd76" stroke-width="2.4"/>
+<path d="M630 146.57787560226106l6 6 -6 6 -6 -6Z" fill="#65e8d3" stroke="#101d2d"/>
+<path d="M350 91.88073200267115L350 71.88073200267115" stroke="#65e8d3"/>
+<path d="M350 71.88073200267115L376 71.88073200267115" stroke="#65e8d3"/>
+<text x="383" y="77.88073200267115" font-weight="700" fill="#65e8d3" font-size="21">203.47 N</text>
+<text x="702" y="91" fill="#aec2d5">Start</text>
+<path d="M702 110L1046 110" stroke="#31465b"/>
+<circle cx="831" cy="85" r="5" fill="#101d2d" stroke="#ffbd76" stroke-width="2.4"/>
+<text x="876" y="91" text-anchor="middle" font-weight="700">0 µs</text>
+<text x="866" y="157" text-anchor="middle" font-size="22">158.52</text>
+<text x="866" y="215" text-anchor="middle" font-size="22">156.81</text>
+<text x="866" y="285" text-anchor="middle" font-size="25" font-weight="700" fill="#ffbd76">−1.71</text>
+<path d="M944 79l6 6 -6 6 -6 -6Z" fill="#65e8d3" stroke="#101d2d"/>
+<text x="1001" y="91" text-anchor="middle" font-weight="700">500 µs</text>
+<text x="991" y="157" text-anchor="middle" font-size="22">158.42</text>
+<text x="991" y="215" text-anchor="middle" font-size="22">203.47</text>
+<text x="991" y="285" text-anchor="middle" font-size="25" font-weight="700" fill="#65e8d3">+45.05</text>
+<text x="702" y="157" font-weight="700" font-size="23">A</text>
+<text x="702" y="215" font-weight="700" font-size="23">B</text>
+<path d="M702 240L1046 240" stroke="#31465b"/>
+<text x="702" y="285" font-weight="700" font-size="23">B − A</text>
+<text x="702" y="344" fill="#aec2d5">Recording interval</text>
+<text x="1046" y="344" text-anchor="end" font-weight="700">2 ms</text>
+</g></svg>
