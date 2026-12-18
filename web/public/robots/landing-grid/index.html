@@ -63,7 +63,7 @@
 </template>
 <div class="transport">
 <div class="row player">
-<button class="primary" id="play" disabled>Play</button>
+<button class="primary" id="play" autocomplete="off" disabled>Play</button>
 <button id="back" aria-label="Previous 2 ms" disabled>−2</button>
 <output id="clock" for="scrub">—</output>
 <button id="next" aria-label="Next 2 ms" disabled>+2</button>
@@ -85,7 +85,7 @@
 <div class="bar"><h2>Test a controller</h2><button class="plain" id="import">Load JSON</button>
 <input type="file" id="file" accept=".json,application/json" hidden></div>
 <div class="inside">
-<label class="wide"><b class="tag">A</b><span>Baseline</span><select id="base"><option value="reference">Reference PD</option><option value="damped">Damped PD</option></select></label>
+<label class="wide"><b class="tag">A</b><span>Baseline</span><select id="base" autocomplete="off"><option value="reference">Reference PD</option><option value="damped">Damped PD</option></select></label>
 <label class="wide"><b class="tag right">B</b><span>Test controller</span><select id="preset"><option value="example">Hip gain 39</option><option value="reference">Reference PD</option><option value="damped">Damped PD</option><option value="custom" disabled>Custom</option></select></label>
 <form id="gains">
 <table class="parameters"><thead><tr><th scope="col">B</th><th scope="col">Hip</th><th scope="col">Thigh</th><th scope="col">Calf</th></tr></thead><tbody id="numbers"></tbody></table>
@@ -125,6 +125,15 @@
 <div class="row"><select id="layer" aria-label="Map layer"><option value="difference">Compare A and B</option><option value="time">B by deadline</option><option value="contact">B failures</option></select>
 <button id="zoom" aria-pressed="false">Zoom in</button></div></div>
 <div class="panel map-pane">
+<div class="duelWrap">
+<div class="duel">
+<div><h3>Compare with the leader</h3><p class="small">Keep B and load the first top-ranked controller as A. Select a result to replay the next matching pose.</p></div>
+<button id="leader" disabled>Load #1 as A</button>
+</div>
+<div class="matchLabels" translate="no"><b id="matchA"></b><b id="matchB"></b></div>
+<div id="highlights"></div>
+<p class="small">When both recover, the largest time gaps play first. Each card previews the next pose.</p>
+</div>
 <div class="bar"><div class="row jumps">
 <button id="start">Single drop</button><button id="split">Only one passes</button><button id="fault">Non-foot contact</button><button id="slow">Slow recovery</button></div>
 <span id="coverage"></span></div>
@@ -175,6 +184,7 @@
 <div class="title"><div><small class="section-id">02　/　GO2</small><h2>780-pose leaderboard</h2></div>
 <div class="row"><a href="data/board.json" download>Scores &amp; hashes ↓</a><a href="data/SHA256SUMS" download>SHA256SUMS ↓</a></div></div>
 <p id="boardText">The most passes wins. Ties go to the lower P90 stabilization time among passes. Choose an entry to test it as B.</p>
+<p class="small">Use as A keeps your B settings and results. Select a controller name to replace B.</p>
 <div class="board panel">
 <table><thead><tr><th scope="col">Rank</th><th scope="col">Controller</th><th scope="col">Passes</th><th scope="col">Non-foot contact</th><th scope="col">No stable finish</th><th scope="col">P90</th><th scope="col">Data</th></tr></thead>
 <tbody id="board"></tbody></table></div>

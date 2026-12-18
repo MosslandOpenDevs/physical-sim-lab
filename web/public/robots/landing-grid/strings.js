@@ -190,3 +190,15 @@ Object.assign(window.MossMessages,{
   "Saved → local":["저장 기록 → 이번 실행","保存記録 → 今回の実行"],
   "Replay this pose":["이 자세로 재생","この姿勢で再生"]
 });
+Object.assign(window.MossMessages,{
+  "Ranked controller":["순위표 제어기","ランキングの制御器"],
+  "Compare with the leader":["1위 제어기와 비교","1位の制御器と比較"],
+  "Keep B and load the first top-ranked controller as A. Select a result to replay the next matching pose.":["B는 그대로 두고 순위표 맨 위의 1위 제어기를 A로 불러옵니다. 결과를 누를 때마다 해당 조건의 자세를 차례로 재생합니다.","Bはそのままで、ランキングの先頭にある1位の制御器をAに設定します。結果を選ぶたびに、該当する姿勢を順に再生します。"],
+  "Load #1 as A":["1위를 A로 불러오기","1位をAに設定"],
+  "Use as A":["A로 선택","Aに設定"],
+  "Use as A keeps your B settings and results. Select a controller name to replace B.":["‘A로 선택’을 누르면 B의 설정과 결과가 유지됩니다. 제어기 이름을 누르면 B가 바뀝니다.","「Aに設定」を押すと、Bの設定と結果はそのまま残ります。制御器名を選ぶとBが切り替わります。"],
+  "The linked opponent is no longer listed. A now uses Reference PD.":["링크의 제어기가 순위표에서 빠져 A에 기준 PD를 적용했습니다.","リンク先の制御器がランキングにないため、Aには基準PDを設定しました。"]
+});
+Object.assign(window.MossMessages,{
+  "When both recover, the largest time gaps play first. Each card previews the next pose.":["두 제어기가 모두 회복한 자세는 안정화 시간 차이가 큰 순서로 재생합니다. 카드 아래에는 다음 자세가 표시됩니다.","両方が回復した姿勢は、安定までの時間差が大きい順に再生します。各カードの下段に次の姿勢を表示します。"]
+});

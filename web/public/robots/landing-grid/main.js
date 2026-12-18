@@ -1,3 +1,4 @@
+import {baseline,findOpponent,baseId} from "./opponent.js";
 import {compareRows} from "./audit.js";
 import {el,ms,node,save,t,message} from "./elements.js";
 import {heights,rolls,key,paramsOf,withGains,statistics,signature,presetOf,
@@ -25,7 +26,7 @@ for(const id of controls)el(id).disabled=true;
 for(const h of heights)el("height").add(new Option(h+" cm",h));
 for(const r of rolls)el("roll").add(new Option((r>0?"+":"")+r+"°",r));
 el("height").value=state.baseCm;el("roll").value=state.rollDeg;
-el("base").value=state.base;
+if(state.base.length!==64)el("base").value=state.base;
 for(const [field,low,high] of [["kp",0,100],["kd",0,10],["offset",-.3,.3]]){
   const row=el("numbers").insertRow(),th=node("th",field);
   th.scope="row";row.append(th);
@@ -46,7 +47,7 @@ function fill(){
 fill();
 const empty=new Map();
 function tables(){
-  const a=saved.get(signature(presets[state.base]))?.rows??empty;
+  const a=saved.get(signature(baseline(state)))?.rows??empty;
   const b=source==="local"?sweep.rows:source==="saved"?saved.get(signature(state.entry))?.rows??empty:empty;
   return {a,b};
 }
@@ -201,10 +202,7 @@ async function batch(full){
 }
 function register(){
   el("height").onchange=el("roll").onchange=()=>showPose({baseCm:+el("height").value,rollDeg:+el("roll").value});
-  el("base").onchange=e=>{
-    state.base=e.target.value;
-    map.render();if(valid)replay.load();
-  };
+  el("base").onchange=e=>chooseA(e.target.value);
   el("preset").onchange=e=>switchEntry(presets[e.target.value]);
   el("gains").oninput=()=>{
     let entry;
@@ -289,10 +287,41 @@ async function records(item){
   if(Object.keys(stats).some(k=>item[k]!==stats[k]))throw new Error("Invalid score summary");
   saved.set(signature(item.entry),{rows:table,item});
 }
+let selection=0;
+async function chooseA(id,scroll=false){
+  const token=++selection;
+  el("base").setAttribute("aria-busy","true");
+  el("leader").setAttribute("aria-busy","true");
+  el("base").value=state.base;
+  try{
+    const item=findOpponent(board.results,id);
+    if(!saved.has(signature(item.entry)))await records(item);
+    if(token!==selection)return;
+    state.base=id;
+    state.opponent=item.source==="reference"?null:item;
+    el("base").value=id;
+    map.render();
+    if(valid)replay.load();
+    if(scroll)el("compare").scrollIntoView();
+  }catch{
+    if(token===selection)message("Could not verify this entry. Reload and try again.");
+  }finally{
+    if(token===selection){
+      el("base").removeAttribute("aria-busy");
+      el("leader").removeAttribute("aria-busy");
+    }
+  }
+}
 function renderBoard(){
   const headers=[...document.querySelectorAll(".board th")];
   for(const item of board.results){
     const row=el("board").insertRow();
+    const id=baseId(item);
+    if(item.source==="submission"&&![...el("base").options].some(o=>o.value===id)){
+      const option=new Option("#"+(item.rank??"—")+" · "+item.entry.name,id);
+      option.translate=false;
+      el("base").add(option);
+    }
     const button=node("button",item.entry.name,"plain");
     if(item.source==="submission")button.translate=false;
     button.onclick=async()=>{
@@ -308,8 +337,15 @@ function renderBoard(){
     link.href="data/"+item.file;
     const fields=[item.rank??"—",button,item.passes,item.contact,item.unstable,ms(item.p90Ms),link];
     for(const field of fields)row.insertCell().append(field);
+    const asA=node("button","Use as A","asA");
+    asA.onclick=()=>chooseA(id,true);
+    row.cells[1].append(asA);
     row.cells[1].append(node("small",item.source==="reference"?"Reference":"@"+item.handle));
   }
+  el("base").value=state.base;
+  const leader=board.results.find(r=>r.rank===1);
+  el("leader").disabled=!leader;
+  if(leader)el("leader").onclick=()=>chooseA(baseId(leader),true);
   const label=()=>{for(const row of el("board").rows)
     for(const cell of row.cells)cell.dataset.label=headers[cell.cellIndex].textContent;};
   label();window.addEventListener("moss:display",label);
@@ -325,6 +361,17 @@ async function start(){
   const baselines=[...board.results.filter(r=>r.source==="reference"),board.example];
   if(baselines.length!==3||baselines.some(r=>!Object.hasOwn(presets,r.id)||signature(r.entry)!==signature(presets[r.id])))throw new Error("Unknown reference");
   await Promise.all(baselines.map(records));
+  if(state.base.length===64){
+    const item=board.results.find(r=>baseId(r)===state.base);
+    if(item){
+      await records(item);
+      state.opponent=item;
+    }else{
+      state.base="reference";
+      el("warning").textContent="The linked opponent is no longer listed. A now uses Reference PD.";
+      el("warning").hidden=false;
+    }
+  }
   const previous=board.results.find(r=>signature(r.entry)===signature(state.entry));
   if(previous&&!saved.has(signature(state.entry)))await records(previous);
   sweep=new Sweep(()=>new Solver(model));
@@ -338,6 +385,7 @@ async function start(){
   ready=true;controlsForRun();score();map.refresh();
   el("entryNote").textContent="Finish all 780 in your browser to download an entry.";
   await replay.load();
+  el("compare").dataset.initialized="true";
   const anchor=location.hash.slice(1);
   if(["map","margin","leaderboard","submit","rules","controller","compare"].includes(anchor))
     el(anchor).scrollIntoView({block:"start"});

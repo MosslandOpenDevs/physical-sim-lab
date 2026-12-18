@@ -189,3 +189,20 @@ done
 ```
 
 Each size counts synthetic entries only. The initial run also computes two references and one tutorial. We add one distinct controller, require exactly one new evaluation, then independently rebuild the final roster without a cache. Both the ranked board and the SHA-256 manifest of every pose table must agree. We truncate the new local cache record, require a single recomputation, then add a differently named duplicate and require the same rank and table without recomputing. The program writes report.json only after all assertions pass. It leaves the inputs and outputs in the study directory. These tests never enter the public submission queue.
+
+### Scaling up the roster
+
+[Download the measurements and recount the scores](landing-grid/additions/). Pass a third argument to run the initial and clean physics evaluations in separate worker pools, each with a new empty output directory. For example, `node benchmark-grid-add.js "$study/parallel-10" 10 10` starts ten workers for a roster of ten. Each worker integrates all 780 poses of a controller. The standard compiler validates the resulting records and assembles the board. Incremental evaluation and repair still use the serial compiler. The report separates worker evaluations from assembly events.
+
+### Keep B and compare with the leader
+
+1. [Load the example](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/#map) or import your controller as B. Run the preview or the full grid for unsaved gains.
+2. **Load #1 as A** loads the first listed leader, including reference controllers. **Use as A** on the board lets you pick a particular tied controller. Choosing the controller name instead replaces B. The selector groups entries with the same physics record.
+3. The four cards show counts over the evaluated poses. Only A or only B includes exactly one success. A faster and B faster include two successes and a strict time difference. Equal times and double failures remain on the map. The lower line previews the next pose in each group. For paired passes the largest absolute difference comes first, then ascending height and roll. Repeated selection advances from the current pose and wraps. Replay starts at the earlier stabilization time for two successes, or at the contact inspection event for a split outcome.
+4. [Inspect a 60 ms gap](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?height=44&roll=-31&ms=1506#compare). Hip 39 stabilizes at 1,506 ms, Reference PD at 1,566 ms. A shared URL identifies a submitted A by its saved record key and B by its nine gains. If the record is removed or the runtime key changes, a warning identifies the fallback to Reference PD. A local B sweep stays on the current device. Re-run unsaved gains to refill the map after reopening a link.
+
+For an optional browser test, install Playwright externally and point the following command at a local reference build and the ten-entry scratch directory. It loads test records only in intercepted requests on the local page.
+
+```sh
+node web/check-grid-opponents.cjs http://127.0.0.1:46483/ "$study/parallel-10/initial"
+```

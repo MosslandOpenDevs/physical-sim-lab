@@ -40,9 +40,13 @@
 
 [公開ランキング](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja#leaderboard)は成功数の多い順です。同数なら成功した試行の安定化時間の90パーセンタイル（P90）が短い順です。両方が同じ場合は同順位、成功が0件の場合は順位が付きません。操作例と手元での試行は集計対象外です。
 
-[![780通りの判定と、両方が成功した姿勢に絞った時間の比較](docs/landing-grid/go2-map-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&theme=dark#map)
+[**自分の制御器と1位を比較**](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja#map) · 自分の制御器を **B** に設定し、**1位をAに設定** を押します。ランキングの **Aに設定** から対戦相手を選ぶこともできます。カードを選ぶと、片方だけが回復した姿勢や、安定までの時間に差が出た姿勢を3Dで再生できます。
 
-初期設定の例は基準の制御器より2通り多く成功します。一方、両方が成功した752通りのうち、452通りでは基準の制御器の方が早く安定しました。[接触の基準を0.95 mmに変える](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&cutoff=0.95#margin)と、基準の制御器は元の軌跡を再採点した場合に754通り、物理計算からやり直した場合に753通りで成功します。[データと再現手順](docs/go2-grid.md)
+[![次に再生する姿勢と安定までの時間差を示す4枚のカードと着地マップ](docs/landing-grid/compare-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja#map)
+
+初期設定ではBだけが回復した姿勢は2通りです。両方が回復した752通りのうち、452通りではAが先に安定しました。 [**Bが60 ms早く安定した場面**](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&height=44&roll=-31&ms=1506#compare) · [模擬提出1件・10件・50件の検証データ](docs/landing-grid/additions/)
+
+[接触の基準を0.95 mmに変える](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&cutoff=0.95#margin)と、基準の制御器は元の軌跡を再採点した場合に754通り、物理計算からやり直した場合に753通りで成功します。[データと再現手順](docs/go2-grid.md)
 
 **[同じしきい値で、なぜ判定が分かれるのでしょうか。](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ja)** 高さ40 cm、傾き−31°で記録された最小の隙間は0.988347 mmです。この記録を0.95 mmで再採点すると成功します。ところがモデルの設定を0.95 mmにして落下させると、左後脚と床の隙間が**0.949766 mm**まで縮まり、失敗します。軌道に差が出るのは1,742 msです。[反対側に傾けた例も確認できます。](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ja&roll=31&margin=0.99&ms=1744&view=detail&shapes=1)
 

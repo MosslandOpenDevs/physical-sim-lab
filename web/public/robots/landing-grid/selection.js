@@ -41,7 +41,7 @@ export function parseView(params){
   for(const [field,choices] of [["base",["reference","damped"]],["view",angles],["layer",layers]]){
     if(params.has(field)){
       const item=owned(field);
-      if(!choices.includes(item))throw new Error("Unknown view");
+      if(!choices.includes(item)&&!(field==="base"&&/^[a-f0-9]{64}$/.test(item)))throw new Error("Unknown view");
       next[field]=item;
     }
   }

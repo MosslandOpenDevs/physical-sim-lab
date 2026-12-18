@@ -1,3 +1,4 @@
+import {baseline} from "./opponent.js";
 import {createLandingProbe} from "../landing/challenge.js";
 import {presets,key,stepMs,samples,lastMs,feet,presetOf} from "./protocol.js";
 import {crossSection,drawCut,inspectTarget} from "./section.js";
@@ -180,7 +181,7 @@ export async function setupReplay(state,bytes,tables){
     const section=describe(target);
     panels.forEach(({get,lanes,heading,summary},j)=>{
       const {row,bands}=pair[j];
-      const title=j?(presetOf(stored)==="example"?"Hip gain 39":"Test controller"):presets[state.base].name;
+      const title=j?(presetOf(stored)==="example"?"Hip gain 39":"Test controller"):state.opponent?t("Ranked controller")+" · #"+(state.opponent.rank??"—"):baseline(state).name;
       get("name").textContent=title;
       get("outcome").textContent=row.failure?(row.nonFootMs!==null?t("Failed")+" · "+ms(row.nonFootMs):t("No stable finish")):t("Pass")+" · "+ms(row.stableMs);
       get("outcome").dataset.fail=!!row.failure;
@@ -245,7 +246,7 @@ export async function setupReplay(state,bytes,tables){
   async function load(when){
     invalidate();
     const id=ticket,index=key(state);
-    const a=presets[state.base],b=structuredClone(state.entry);
+    const a=baseline(state),b=structuredClone(state.entry);
     el("note").textContent="Loading the two landings…";loading=true;
     try{
       const left=await solver.solve(index,a,true);

@@ -1,5 +1,6 @@
+import {baseline} from "./opponent.js";
 import {el,t,node,signed,ms} from "./elements.js";
-import {presets,presetOf} from "./protocol.js";
+import {presetOf} from "./protocol.js";
 import {profiles} from "./margins/conditions.js";
 import {cutoffs,compareMargins,recordedStudy,rerun} from "./sensitivity.js";
 import {checked} from "./integrity.js";
@@ -21,7 +22,7 @@ export function marginPanel(state,tables,select,board){
     el("marginInfo").hidden=!!calculation;
     if(!calculation)return;
     const fixed=calculation.pairs[i];
-    const pair=[presets[state.base],state.entry];
+    const pair=[baseline(state),state.entry];
     const measurements=pair.map((entry,j)=>rerun(report?.[i],entry,fixed[j]));
     const threshold=el("threshold");
     threshold.textContent=calculation.sensitive?"Pass order changes with the cutoff":"Pass order unchanged at these cutoffs";

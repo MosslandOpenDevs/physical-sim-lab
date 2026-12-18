@@ -1,5 +1,6 @@
+import {baseline} from "./opponent.js";
 import {drawCut} from "./section.js";
-import {version,modelSha256,presets} from "./protocol.js";
+import {version,modelSha256} from "./protocol.js";
 import {save,t,ms,signed,dark} from "./elements.js";
 
 // Draw both WebGL buffers in the same event as the last synchronous render.
@@ -26,7 +27,7 @@ export function frameSheet(state,panels,pair,sections){
   text(t("Base height")+"  "+state.baseCm+" cm     ·     "+t("Initial roll")+"  "+signed(state.rollDeg),48,119,fg,42,740,false,1100);
   text(ms(state.ms),1552,119,fg,48,740,true,368);
   panels.forEach(({get},j)=>{
-    const x=48+j*764, path=scenes[j],{row}=pair[j],entry=j?state.entry:presets[state.base];
+    const x=48+j*764, path=scenes[j],{row}=pair[j],entry=j?state.entry:baseline(state);
     const accent=j?(light?"#603eab":"#c5afff"):pass;
     rect(x,162,740,v+148,panel);
     rect(x,155,740,6,accent);

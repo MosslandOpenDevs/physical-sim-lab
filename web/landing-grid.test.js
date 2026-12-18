@@ -232,3 +232,34 @@ test("audit all fields in pose order and separate score changes from diagnostics
   b.delete(1);
   assert.throws(()=>compareRows(a,b),/Incomplete/);
 });
+
+test("comparison links pin the stored opponent across rank changes without exposing names",async()=>{
+  const {baseline,findOpponent,baseId}=await import("./public/robots/landing-grid/opponent.js");
+  const record="a1".repeat(32);
+  const entry={...presets.example,name:"Test lab"};
+  const item={record,rank:2,entry,source:"submission",id:"entry-jane"};
+  const state={...initial(),base:baseId(item),opponent:item};
+  const url=permalink("https://example.org/grid/",state,"ko","light");
+  assert.equal(url.searchParams.get("base"),record);
+  assert.doesNotMatch(url.href,/jane|Test/);
+  const restored=parseView(url.searchParams);
+  restored.opponent=findOpponent([{...item,rank:1}],restored.base);
+  assert.deepEqual(baseline(restored),entry);
+  assert.deepEqual(baseline(initial()),presets.reference);
+  assert.throws(()=>findOpponent([],record));
+  for(const id of ["__proto__","entry-jane",record+"a",record.slice(1)])
+    assert.throws(()=>parseView(new URLSearchParams({base:id})));
+});
+
+test("pose shortcuts rank time gaps only on mutual successes and preserve deterministic ties",async()=>{
+  const {highlights}=await import("./public/robots/landing-grid/opponent.js");
+  const a=stored.reference,b=stored.example;
+  const groups=highlights(a,b);
+  assert.deepEqual(groups,highlights(a,new Map([...b].reverse())));
+  assert.deepEqual(Object.values(groups).map(rows=>rows.length),[0,2,452,36]);
+  assert.deepEqual(groups.fasterRight[0],{index:131,delta:60,when:1506});
+  assert.deepEqual(groups.fasterLeft[0],{index:387,delta:14,when:792});
+  assert.deepEqual(groups.right.map(row=>row.index),[66,128]);
+  assert.deepEqual(highlights(b,a).left,groups.right);
+  assert.equal(highlights(a,new Map()).right.length,0);
+});

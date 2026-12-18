@@ -42,9 +42,13 @@
 
 [공개 순위표](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko#leaderboard)는 성공 횟수를 먼저 봅니다. 횟수가 같으면 성공한 자세의 안정화 시간 중 90백분위수(P90)가 짧은 순서입니다. 두 값이 모두 같으면 공동 순위이며 성공이 없으면 순위를 매기지 않습니다. 예시와 개인 실험은 순위에서 빠집니다.
 
-[![780개 자세별 판정과 두 제어기가 모두 성공한 경우의 속도 차이](docs/landing-grid/go2-map-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&theme=light#map)
+[**내 제어기와 1위 비교하기**](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko#map) · 내 제어기를 **B**에 두고 **1위를 A로 불러오기**를 누르세요. 순위표에서 원하는 제어기를 **A로 선택**할 수도 있습니다. 카드에서 한쪽만 회복하거나 먼저 안정된 자세를 골라 3D로 재생하세요.
 
-기본 예시는 기준 제어기보다 두 자세에서 더 성공합니다. 하지만 둘 다 성공한 752개 중 452개에서는 기준 제어기가 빨랐습니다. [접촉 기준을 0.95 mm로 바꿔 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&cutoff=0.95#margin) 저장한 궤적을 재채점하면 기준 제어기는 754개, 물리 계산부터 다시 하면 753개에서 성공합니다. [원자료와 재현 방법](docs/go2-grid.md)
+[![다음 재생 자세와 안정화 시간 차이를 보여주는 네 개의 카드와 착지 지도](docs/landing-grid/compare-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko#map)
+
+기본 예제에서는 B만 회복한 자세가 두 개입니다. 두 제어기가 모두 회복한 752개 자세 중 452개에서는 A가 먼저 안정됐습니다. [**B가 60ms 먼저 안정된 장면**](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&height=44&roll=-31&ms=1506#compare) · [모의 제출 1·10·50건 검산 자료](docs/landing-grid/additions/)
+
+[접촉 기준을 0.95 mm로 바꿔 보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&cutoff=0.95#margin) 저장한 궤적을 재채점하면 기준 제어기는 754개, 물리 계산부터 다시 하면 753개에서 성공합니다. [원자료와 재현 방법](docs/go2-grid.md)
 
 **[같은 기준으로 채점하는데 왜 결과가 다를까요?](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ko)** 40 cm·−31°에서 기존 접촉 기록의 최소 간격은 0.988347 mm입니다. 판정 기준만 0.95 mm로 낮추면 성공합니다. 같은 값을 모델에 적용해 다시 떨어뜨리면 왼쪽 뒷다리와 바닥 사이가 **0.949766 mm**까지 좁아져 실패합니다. 1,742 ms에서 두 간격이 달라지기 시작합니다. [반대쪽으로 기울인 사례도 살펴보세요.](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/margins/?lang=ko&roll=31&margin=0.99&ms=1744&view=detail&shapes=1)
 

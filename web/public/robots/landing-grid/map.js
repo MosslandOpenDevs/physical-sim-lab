@@ -1,5 +1,6 @@
+import {highlights,baseline} from "./opponent.js";
 import {marginPanel} from "./margin-panel.js";
-import {heights,rolls,poses,key,outcome,summarizePair,contactFailure} from "./protocol.js";
+import {presetOf,heights,rolls,poses,key,outcome,summarizePair,contactFailure} from "./protocol.js";
 import {el,ms,node,signed,t} from "./elements.js";
 
 const labels={
@@ -90,10 +91,41 @@ export function setupMap(state,tables,select,board){
       el("compare").scrollIntoView({block:"start"});
     };
   }
+  const cards=Object.entries(highlights(new Map(),new Map())).map(([name])=>{
+    const button=node("button"),value=node("b"),detail=node("small");
+    button.dataset.side=name==="left"||name==="fasterLeft"?"a":"b";
+    button.append(node("span",labels[name][1]),value,detail);
+    el("highlights").append(button);
+    return {name,button,value,detail};
+  });
   function refresh(){
     updateMargins();read(key(state));
     const {a,b}=tables(),count=b.size;
     el("coverage").textContent=t("Evaluated")+" · "+count+" / 780";
+    const base=baseline(state);
+    const titleA=state.opponent?"#"+(state.opponent.rank??"—")+" · "+base.name:t(base.name);
+    const titleB=presetOf(state.entry)==="example"?t("Hip gain 39"):t(presetOf(state.entry)?state.entry.name:"Test controller");
+    el("matchA").textContent="A　"+titleA;
+    el("matchB").textContent="B　"+titleB;
+    const matches=highlights(a,b);
+    for(const {name,button,value,detail} of cards){
+      const items=matches[name];
+      button.disabled=!items.length;
+      value.textContent=count?items.length:"—";
+      const current=items.findIndex(item=>item.index===key(state));
+      const next=items[(current+1)%items.length];
+      const pose=next&&poses[next.index];
+      detail.textContent=pose?(next.delta!==null?"Δ "+ms(next.delta)+" · ":"")+pose.baseCm+" cm / "+signed(pose.rollDeg):"—";
+      const preview=()=>buttons.get(next?.index)?.classList.add("suggested");
+      const clear=()=>buttons.get(next?.index)?.classList.remove("suggested");
+      button.onpointerenter=button.onfocus=preview;
+      button.onpointerleave=button.onblur=clear;
+      button.onclick=()=>{
+        if(!next)return;
+        select(pose,next.when);
+        el("compare").scrollIntoView({block:"start"});
+      };
+    }
     const counts={empty:poses.length-count},splits=[],faults=[],slow=[];
     for(const [i,row] of b){
       const value=code(i);

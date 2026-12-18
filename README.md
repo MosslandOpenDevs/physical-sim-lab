@@ -23,6 +23,12 @@ Run robot control experiments, inspect contact failures and download simulation 
 
 [![Go2 comparison at 1,742 ms with foot counts, measured thigh gaps and editable gains](docs/landing-grid/go2-grid-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/)
 
+[**Compare your controller with the leader**](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=en#map) · Keep your controller in **B** and choose **Load #1 as A**, or choose **Use as A** beside any entry. The cards replay poses where one controller recovered or one stabilized sooner.
+
+[![Landing map with four shortcuts to the next matching pose](docs/landing-grid/compare-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=en#map)
+
+In the default pair, B recovers twice when A fails. A stabilizes first on 452 of the 752 shared passes. [**Watch B recover 60 ms sooner**](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=en&height=44&roll=-31&ms=1506#compare) · [Recheck the 1, 10 and 50 entry experiments](docs/landing-grid/additions/)
+
 [**Recheck all 780 landings**](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=en&preset=example#controller) · Keep the example settings and choose **Run all 780**. Compare B’s outcome and stabilization time with the saved run, then check all 20 fields. Select any differing pose to replay it in 3D.
 
 [![Recheck all 780 landings](docs/landing-grid/audit-en.png)](docs/go2-grid.md#reproducing-a-new-submission)
