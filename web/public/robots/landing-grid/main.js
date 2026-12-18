@@ -1,3 +1,4 @@
+import {compareRows} from "./audit.js";
 import {el,ms,node,save,t,message} from "./elements.js";
 import {heights,rolls,key,paramsOf,withGains,statistics,signature,presetOf,
   presets,modelSha256,rules,readTable,csv,readEntry,validFilename,version} from "./protocol.js";
@@ -98,7 +99,45 @@ function score(){
   }
 }
 
+function auditRun(existing){
+  const panel=el("audit"),select=el("auditSelect");
+  panel.hidden=false;
+  el("auditDiff").hidden=true;
+  el("auditBar").hidden=true;
+  el("auditCounts").textContent="";
+  el("auditMeta").parentElement.hidden=!existing;
+  if(!existing){
+    el("auditStatus").textContent=t("No saved result for these gains.");
+    return;
+  }
+  const {item,rows}=existing;
+  const {scores,changes}=compareRows(rows,sweep.rows);
+  el("auditMeta").textContent=[item.id,board.runtime.engine,board.runtime.node,
+    "Input SHA-256 · "+item.inputSha256,"CSV SHA-256 · "+item.sha256,
+    "Runtime · "+board.fingerprint].join("\n");
+  el("auditStatus").textContent=t("Matching scores")+" · "+(780-scores)+" / 780";
+  el("auditBar").hidden=false;
+  el("auditBar").value=780-scores;
+  el("auditCounts").textContent=t("Identical rows")+" · "+(780-changes.length)+" / 780";
+  if(!changes.length)return;
+  el("auditDiff").hidden=false;
+  select.replaceChildren();
+  for(const {pose,scoring} of changes)
+    select.add(new Option(pose.baseCm+" cm · "+pose.rollDeg+"°"+(scoring?" *":"")));
+  select.selectedIndex=Math.max(0,changes.findIndex(c=>c.scoring));
+  select.onchange=()=>{
+    const {fields,a,b,pose}=changes[select.selectedIndex];
+    el("auditFields").textContent=t("Saved → local")+"\n"+fields.map(k=>
+      k+" · "+(a[k]??"—")+" → "+(b[k]??"—")).join("\n");
+    el("auditReplay").onclick=()=>{
+      showPose(pose,b.nonFootMs??a.nonFootMs??b.stableMs??a.stableMs??0);
+      el("compare").scrollIntoView();
+    };
+  };
+  select.onchange();
+}
 function resetResults(cancelReplay=true){
+  el("audit").hidden=true;
   revision++;
   if(cancelReplay)clearTimeout(pending);
   clearTimeout(painting);painting=null;
@@ -155,10 +194,7 @@ async function batch(full){
       controlsForRun();score();map.render();
       if(full&&sweep.complete){
         const existing=saved.get(signature(state.entry));
-        if(existing&&sweep.sorted().some(row=>{
-          const expected=existing.rows.get(key(row));
-          return expected.stableMs!==row.stableMs||expected.failure!==row.failure;
-        }))el("problem").textContent="Local outcomes differ from the stored table. The leaderboard uses the recorded runtime.";
+        auditRun(existing);
       }
     }
   }

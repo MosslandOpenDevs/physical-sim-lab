@@ -215,3 +215,20 @@ test("holding trajectories fixed and changing a physics margin can give differen
   assert.equal(compareMargins(stored.reference,stored.damped).sensitive,false);
   assert.equal(rerun(profiles[0],references[2],0),null);
 });
+
+test("audit all fields in pose order and separate score changes from diagnostics",async()=>{
+  const {compareRows}=await import("./public/robots/landing-grid/audit.js");
+  const a=stored.reference,b=structuredClone(new Map([...a].reverse()));
+  assert.deepEqual(compareRows(a,b),{scores:0,changes:[]});
+  b.get(0).peakTiltDeg-=1;
+  b.get(3).stableMs=100;
+  b.get(779).failure="Changed";
+  const {scores,changes}=compareRows(a,b);
+  assert.equal(scores,2);
+  assert.deepEqual(changes.map(c=>key(c.pose)),[0,3,779]);
+  assert.deepEqual(changes.map(c=>c.fields),[["peakTiltDeg"],["stableMs"],["failure"]]);
+  b.set(1,b.get(2));
+  assert.throws(()=>compareRows(a,b),/Misplaced/);
+  b.delete(1);
+  assert.throws(()=>compareRows(a,b),/Incomplete/);
+});

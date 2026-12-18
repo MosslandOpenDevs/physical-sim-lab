@@ -23,6 +23,10 @@ Run robot control experiments, inspect contact failures and download simulation 
 
 [![Go2 comparison at 1,742 ms with foot counts, measured thigh gaps and editable gains](docs/landing-grid/go2-grid-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/)
 
+[**Recheck all 780 landings**](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=en&preset=example#controller) · Keep the example settings and choose **Run all 780**. Compare B’s outcome and stabilization time with the saved run, then check all 20 fields. Select any differing pose to replay it in 3D.
+
+[![Recheck all 780 landings](docs/landing-grid/audit-en.png)](docs/go2-grid.md#reproducing-a-new-submission)
+
 **Try it in one minute.** Change B’s hip gain. Run **Preview 24**, then **Continue to 780**. Choose **Only one passes** to find a split decision. Use **Copy view link** or **PNG** to share the pose. [Enter the challenge](#enter-the-780-pose-challenge) · [Leaderboard](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/#leaderboard) · [Raw trials and protocol](docs/go2-grid.md)
 
 ## Go2 · A 45-minute control lab

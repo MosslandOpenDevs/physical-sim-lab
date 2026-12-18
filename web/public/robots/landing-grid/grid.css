@@ -316,3 +316,8 @@ footer{font-size:14px;padding:24px 0;margin:40px auto 24px;color:var(--muted);bo
 #nativeReport small{font-size:13px}
 @media(max-width:900px){#sensitivity{grid-template-columns:1fr}#cutoffs{display:grid;grid-template-columns:repeat(3,1fr)}#cutoffs button{padding:5px}}
 @media(max-width:450px){#effects div{font-size:13px}#cutoffs button{font-size:12px;padding:5px 1px}}
+#audit{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+#audit progress{width:100%;accent-color:var(--a)}
+#audit select{width:100%}
+#audit pre,#auditMeta{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 monospace;padding:10px;background:var(--field);border-radius:8px}
+#audit summary{color:var(--a);margin-top:8px}

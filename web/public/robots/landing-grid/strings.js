@@ -180,3 +180,13 @@ Object.assign(window.MossMessages, {
   "Rear right hip": ["오른쪽 뒷다리 고관절","右後脚の股関節"],
   "Rear right calf": ["오른쪽 뒷다리 아래쪽","右後脚の下部"],
 });
+Object.assign(window.MossMessages,{
+  "Check against saved results":["저장 기록과 대조","保存済みの結果と照合"],
+  "Matching scores":["판정과 안정화 시각 일치","判定と安定時刻が一致"],
+  "Identical rows":["모든 항목 일치","全項目が一致"],
+  "No saved result for these gains.":["이 제어 설정으로 저장된 기록이 없습니다.","この設定の保存記録はありません。"],
+  "Saved run details":["저장 기록의 실행 환경과 해시","保存記録の実行環境とハッシュ値"],
+  "Changed poses":["차이가 있는 자세","差がある姿勢"],
+  "Saved → local":["저장 기록 → 이번 실행","保存記録 → 今回の実行"],
+  "Replay this pose":["이 자세로 재생","この姿勢で再生"]
+});

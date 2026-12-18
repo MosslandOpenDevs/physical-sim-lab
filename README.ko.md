@@ -32,6 +32,10 @@
 
 [![두 Go2의 자세, 바닥까지의 간격과 제어기 설정을 한 화면에서 비교](docs/landing-grid/go2-grid-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&theme=light)
 
+[**780개 착지 다시 검산하기**](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko&preset=example#controller) · 기본 설정에서 **780개 전체 평가**를 누르면 B의 판정·안정화 시각과 전체 기록을 각각 저장된 값과 대조합니다. 차이가 있는 자세를 선택해 3D로 다시 볼 수 있습니다.
+
+[![780개 착지 다시 검산하기](docs/landing-grid/audit-ko.png)](docs/go2-grid.md#reproducing-a-new-submission)
+
 1. B의 고관절 이득을 바꾸고 **24개 미리보기 → 나머지 평가**를 누르세요. 기본 예시는 24개에서 모두 성공하지만 780개로 넓히면 26개에서 실패합니다.
 2. [착지 지도](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko#map)에서 **한쪽만 성공**을 누르고 발별 접지 기록을 펼쳐 보세요. **현재 화면 링크 복사**나 **PNG**로 결과를 공유할 수 있습니다. 이름은 담기지 않습니다.
 3. 780개 평가를 마치면 **결과 CSV**와 **실행 기록 JSON**을 보관하세요. 참가할 때는 공개할 이름과 GitHub 아이디를 입력한 뒤 **제출 파일 다운로드**를 누르세요. [지정 폴더](web/landing-grid-entries/README.md)에 소문자 아이디로 된 JSON 한 개만 추가해 풀 리퀘스트를 엽니다.

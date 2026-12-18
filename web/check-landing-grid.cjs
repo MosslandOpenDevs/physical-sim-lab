@@ -157,6 +157,9 @@ async function full(b,id){
   console.log(id,{previewMs,elapsedMs,hash:hash(results.text),different:compare.length},compare.slice(0,2));
   if(output)await writeFile(join(output,id+".csv"),results.text);
   assert.equal(hash(results.text),hash(expected));
+  assert.equal(await p.locator("#auditBar").evaluate(el=>el.value),780);
+  assert.match(await p.innerText("#auditCounts"),/780 \/ 780/);
+  assert.equal(await p.isVisible("#auditDiff"),false);
   const receipt=JSON.parse((await save(p,"#receipt")).text);
   assert.equal(receipt.sha256,hash(expected));assert.equal(receipt.score.runs,780);
   assert.equal(receipt.mode,"browser");assert.equal(receipt.parameters.length,9);

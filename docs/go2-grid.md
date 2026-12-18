@@ -168,3 +168,24 @@ The table below shows a local cost check on the M4 Pro with Node 25.4.0. Each vo
 | 50 | 2013.393 s | 0.292 s | 33.395 s | 0.267 s |
 
 [All build measurements](landing-grid/costs.csv) include two more cold repeats at one submission. Their SHA256SUMS were identical.
+
+## Reproducing a new submission
+
+[Open the example](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?preset=example#controller) and run all 780 poses. The two counters compare B against the stored table for the **same nine control values**. A name change does not change the motion. The first counter checks failure reason and stabilization time. The second checks all 20 CSV fields at their published precision. A custom controller without a saved table has no comparison.
+
+When values differ, select a pose to inspect saved and local values. An asterisk marks a score field change. Replay starts at the local non-foot contact if present, then falls back to saved contact, local or saved stabilization, or release. The two 3D views still show A and B simulated in the browser. The table supplies the saved observations. Expand the details to identify the stored input, runtime and CSV. Local results never overwrite the published board.
+
+### Offline benchmark
+
+From a checkout with the web dependencies installed, run each size in a new directory outside the checkout.
+
+```sh
+cd web
+study=$(mktemp -d)
+for n in 1 10 50
+do
+  node benchmark-grid-add.js "$study/$n" "$n" || exit 1
+done
+```
+
+Each size counts synthetic entries only. The initial run also computes two references and one tutorial. We add one distinct controller, require exactly one new evaluation, then independently rebuild the final roster without a cache. Both the ranked board and the SHA-256 manifest of every pose table must agree. We truncate the new local cache record, require a single recomputation, then add a differently named duplicate and require the same rank and table without recomputing. The program writes report.json only after all assertions pass. It leaves the inputs and outputs in the study directory. These tests never enter the public submission queue.

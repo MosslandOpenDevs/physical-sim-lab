@@ -101,6 +101,19 @@
 <div class="bar"><h3 id="source"></h3><a href="#map">Inspect map ↓</a></div>
 <div class="metrics"><div><span>Passes</span><b id="passes">—</b></div><div><span>Failures</span><b id="failures">—</b></div><div><span>P90</span><b id="p90">—</b></div></div>
 <p id="evaluation" role="status"></p>
+<section id="audit" hidden>
+<h3>Check against saved results</h3>
+<p id="auditStatus" role="status"></p>
+<progress id="auditBar" max="780"></progress>
+<p id="auditCounts"></p>
+<div id="auditDiff" hidden>
+<label for="auditSelect">Changed poses</label>
+<select id="auditSelect"></select>
+<pre id="auditFields" translate="no"></pre>
+<button id="auditReplay">Replay this pose</button>
+</div>
+<details><summary>Saved run details</summary><div id="auditMeta" translate="no"></div></details>
+</section>
 </div>
 <div class="export row"><button id="results" disabled>Results CSV ↓</button><button id="receipt" disabled>Run JSON ↓</button><a href="#submit">Submit an entry ↓</a></div>
 </div>

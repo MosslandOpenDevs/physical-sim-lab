@@ -30,6 +30,10 @@
 
 [![同じ時刻のGo2の姿勢と床までの距離、制御器の設定を比較](docs/landing-grid/go2-grid-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&theme=dark)
 
+[**780通りの着地を再検証**](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja&preset=example#controller) · 初期設定のまま**780通りを評価**すると、Bの判定と安定時刻が一致した件数と、全項目が一致した件数を確認できます。差がある姿勢を選ぶと3Dで再生できます。
+
+[![780通りの着地を再検証](docs/landing-grid/audit-ja.png)](docs/go2-grid.md#reproducing-a-new-submission)
+
 1. Bの股関節のゲインを変え、**24通りで試す → 残りを評価**の順に進みます。初期設定の例では24通りすべてで成功しますが、780通りに広げると26通りで失敗します。
 2. [着地マップ](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja#map)で**片方だけ成功**を選び、脚ごとの接地の記録を開きます。**この画面のリンクをコピー**または**PNG**で場面を共有できます。名前は含まれません。
 3. 全件の評価後、結果のCSVと実行記録のJSONを手元に保存します。参加する場合は公開用の表示名とGitHubのユーザー名を入力し、**提出ファイルをダウンロード**します。[指定フォルダー](web/landing-grid-entries/README.md)に、小文字のユーザー名をファイル名にしたJSONを1つだけ追加し、プルリクエストを送ります。
