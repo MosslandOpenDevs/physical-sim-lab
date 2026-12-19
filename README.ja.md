@@ -24,6 +24,16 @@
 
 カードのしおりを押すと、選んだ順に**保存済み**に並びます。**保存リストのリンクをコピー**で一覧を共有できます。受け取った人の保存リストには影響しません。[タブレットでの表示](docs/display/explore-ja.webp) · [スマートフォンでの表示](docs/display/phone-ja.webp) · [チャレンジの参加条件](docs/display/explore-challenges-ja.webp)
 
+## G1 · センサーの値が同じでも、足場の安定性は同じ？
+
+[**予測誤差マップ**](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja&a=505&b=489&seed=1731&d=29&ms=510#unseen) · [2地点を3Dで比較](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja&a=505&b=489&seed=1731&d=29&ms=510#stage) · [研究手法とデータ](docs/g1-unseen.md)
+
+飛び石を学習から外したニューラルネットは、どちらの地点でも荷重を支えられる確率を **12.0%** と予測しました。足首のシミュレーションでは、地点505で **48回中48回**、地点489で **48回中3回** 支えられました。
+
+[![予測誤差マップ](docs/g1-unseen-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja&a=505&b=489&seed=1731&d=29&ms=510#unseen)
+
+地図上の地点を選び、48通りの荷重を試せます。2,584地点を均等に扱うとニューラルネットのブライアスコアが低く、6種類の地形を均等に扱うとロジスティック回帰の方が低くなりました。3つの学習シードで共通の結果です。斜面の評価地点は4か所だけです。
+
 ## 2台とも立ち直ったのに、なぜ片方だけ失格なのか
 
 [Go2の着地チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ja)を開くと、**1,742 ms**の場面で止まっています。Aの右後脚の上部と床の隙間は0.994 mm。モデルの接触マージンである1 mmを下回り、接触と判定されました。**1,966 ms**からは4本の脚で安定して立っていますが、失格の判定は残ります。

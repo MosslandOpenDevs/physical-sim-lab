@@ -17,7 +17,7 @@ export const speeds=[.05,.125,.25,.5,1];
 export const opening=Object.freeze({
   a:489,b:505,d:29,k:3,us:2000,mode:"sites",ms:510,metric:"travel",view:"motion",
   pitch:40,seed:1731,method:"Pitch40",rate:.125,aim:"b",scale:"terrain",camera:null,dx:0,dy:0,
-  region:"sites",basis:2000,center:4,outer:64,
+  weight:"site",region:"sites",basis:2000,center:4,outer:64,
 });
 export const inspect=Object.freeze({...opening,a:1585,b:1585,d:1,ms:600,aim:"a",mode:"step",metric:"support",view:"contact"});
 export const pick=(data,site,yaw)=>{
@@ -26,7 +26,7 @@ export const pick=(data,site,yaw)=>{
 };
 export function parsed(q,data){
   const v={...opening};
-  for(const [key,items] of Object.entries({mode:Object.keys(group),metric:Object.keys(metrics),view:layers,
+  for(const [key,items] of Object.entries({weight:["site","family"],mode:Object.keys(group),metric:Object.keys(metrics),view:layers,
     aim:["a","b"],scale:["terrain","all"],region:["sites","terrains",...Object.keys(data.terrains)],method:args})){
     if(items.includes(q.get(key)))v[key]=q.get(key);
   }

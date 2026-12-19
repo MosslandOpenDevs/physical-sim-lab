@@ -17,6 +17,16 @@ Run robot control experiments, inspect contact failures and download simulation 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
 
+## G1 · Same sensor readings, different landings
+
+[**Explore prediction errors**](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=en&a=505&b=489&seed=1731&d=29&ms=510#unseen) · [Compare the two sites in 3D](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=en&a=505&b=489&seed=1731&d=29&ms=510#stage) · [Methods and data](docs/g1-unseen.md)
+
+The network trained without stepping stones predicts **12.0%** support at both sites. The simulated ankle held at site 505 in **48 of 48** loads and at site 489 in **3 of 48**.
+
+[![Explore prediction errors](docs/g1-unseen-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=en&a=505&b=489&seed=1731&d=29&ms=510#unseen)
+
+Choose a terrain and select a cell to inspect its 48 trials. Across 2,584 sites the neural network has the lower Brier score. Weight six terrain types equally and logistic regression wins for all three seeds. The slope has just four sites.
+
 ## Go2 · 780 landings
 
 **[Why did one robot fail when both ended on their feet?](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/)** Stop at **1,742 ms**. A’s right rear thigh is 0.994 mm above the floor, inside MuJoCo’s 1 mm contact margin. That event disqualifies A. Both robots later stand on all four feet. Open the foot tracks to see when support returns.

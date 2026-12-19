@@ -1,3 +1,4 @@
+import {unseen} from "./unseen/panel.js";
 import {readStudy} from "./resources.js";
 import {replay} from "./engine.js";
 import {parsed,opening,inspect,query,url,focus,settings} from "./state.js";
@@ -66,12 +67,13 @@ async function setup(){
     }
     scene.update(detail,p,runs,failure);
   }
+  let updateHoldout;
   function choose(change,scroll=false){
     scene.stop();
     const old=trial(v),next={...v,...change};
     if(change.mode==="sites"&&v.mode!=="sites"&&change.aim==null)next.aim="b";
     v=parsed(query(next),data);
-    detail=focus(data,v);share(scroll);
+    detail=focus(data,v);share(scroll);updateHoldout?.();
     if(old===trial(v)&&!failure)repaint();else compute();
     if(scroll)$("stage").scrollIntoView({block:"start"});
   }
@@ -118,10 +120,13 @@ async function setup(){
       event.preventDefault();scene.play();
     }
   });
-  await Promise.all([pending,display,study]);
+  const transfer=unseen(data,read,choose).then(fn=>{updateHoldout=fn;}).catch(error=>{
+    console.error(error);text("unseen","Unable to load the study. Please reload.");
+  });
+  await Promise.all([pending,display,study,transfer]);
   $("stage").dataset.loaded="true";
   const section=location.hash.slice(1);
-  if(["stage","scan","alignment","mix","placements","models","audit","repeat"].includes(section))$(section).scrollIntoView();
+  if(["stage","unseen","scan","alignment","mix","placements","models","audit","repeat"].includes(section))$(section).scrollIntoView();
 }
 setup().catch(error=>{
   console.error(error);

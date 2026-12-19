@@ -18,7 +18,7 @@
 <body>
 <nav>
 <a href="../../explore/"><b>MOSSLAND</b> / Physical Simulation Lab</a>
-<div><a href="#scan">Height samples</a><a href="#alignment">Scan offset</a><a href="#placements">Placement map</a><a href="#models">Prediction errors</a>
+<div><a href="#unseen" id="usLink">G1 · AI</a><a href="#scan">Height samples</a><a href="#alignment">Scan offset</a><a href="#placements">Placement map</a><a href="#models">Prediction errors</a>
 <a href="#audit">Contact check</a><a href="clocks/">G1 timing lab</a><a href="#repeat">Method</a><a href="../../reports/2026-12/#p9" data-reports>Read the report</a></div>
 </nav>
 <main>
@@ -70,7 +70,7 @@
 <div class="probability">
 <div class="line"><span>Supported</span><b class="supported"></b></div>
 <div class="bar"><i></i></div>
-<p class="reason"></p></div>
+<p class="reason"></p><a class="holdoutRate" href="#unseen" hidden></a></div>
 </article>
 </template>
 <div class="instruments">
@@ -98,6 +98,7 @@
 </div>
 </section>
 
+<section id="unseen"></section>
 <section id="scan">
 <div class="line heading">
 <div><small>01 / TERRAIN SENSING</small><h2>What does the sensor miss?</h2></div>

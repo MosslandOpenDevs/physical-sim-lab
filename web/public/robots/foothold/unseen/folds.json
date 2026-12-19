@@ -1,0 +1,61 @@
+{
+  "torch": "2.9.1",
+  "numpy": "2.4.6",
+  "folds": {
+    "edge": {
+      "train": 102400,
+      "validation": 5120,
+      "sites": 132,
+      "trainIndex": "9505543a43206c10010d2b36b9ea163aa03243c625a121eadf99ab598f97713f",
+      "validationIndex": "9ddc9855e57f0f6dff7bb10d8d21c741cc7e421b05d4449a2c2a678c06993810",
+      "normalization": "aeb09e7cc49817be462afe564a58d5ad69d1613ce295478b9633a196304f28be"
+    },
+    "gap": {
+      "train": 102400,
+      "validation": 5120,
+      "sites": 164,
+      "trainIndex": "b423fea0e6c6c8f81c67469b2eed578c2d4d5ae1ddf2c0d6e01713442e887f22",
+      "validationIndex": "313e92e31cb402a11f7567ffa0713e7ce22d5546024a80bd3aa82f858abd736c",
+      "normalization": "50420d8f187ec398f34a440b194d20ba49114adfc11d256980ab99852b94cc2f"
+    },
+    "rail": {
+      "train": 102400,
+      "validation": 5120,
+      "sites": 124,
+      "trainIndex": "19a4c3f7afecbc7269bed2851a74fbcaa1b4c9f7dafc89b5bc3800b299a1ad39",
+      "validationIndex": "0446f8deb8a68f4be7609e308d0bb14174cf9bee8d6cb7cea152797cfe7ad671",
+      "normalization": "fc009c12253404bbf980ce5b34ca2d0a9b2b1ed21d3f5087ec45511ba7f1bd12"
+    },
+    "island": {
+      "train": 102400,
+      "validation": 5120,
+      "sites": 1020,
+      "trainIndex": "4ec1df159cf0b5775d74970dc576f46e77e424fa7da8afb528c89895b8e14151",
+      "validationIndex": "0d9a0afbe3c94bd5c03c9d5b908602e5f9ca782ee51a930960c9193ea19509f8",
+      "normalization": "8f844bf2ff90b1e63852bc7c432ac1d8c68f590c8d63c9a250ddbaa49b7464a2"
+    },
+    "tiles": {
+      "train": 102400,
+      "validation": 5120,
+      "sites": 1140,
+      "trainIndex": "6245ad432e254d3a19e3c1880aeb00478e0200f2106fb73877d2331d8b7ffddf",
+      "validationIndex": "fb6da6426cfcf0675e12137f4d7b99d6ca8925f0d0ac9d2f50adccffc81647c2",
+      "normalization": "f0bd0a719e6e486b726582f8ca427659d35f212ed57d2628cfb4337ceced81b2"
+    },
+    "ramp": {
+      "train": 102400,
+      "validation": 5120,
+      "sites": 4,
+      "trainIndex": "4d3caa7314a2defb7a3bb91af28fe0f74e456adc6c42060f7ce738562c6d4be2",
+      "validationIndex": "8e96632056b787e4ccf65ae05366de5f404894b446bf791d9dbbe3b214502f9d",
+      "normalization": "9e31d2b3f66c69890b4b9280be5a41ba8c1080cee757ff62d6b87df2228531fe"
+    }
+  },
+  "hashes": {
+    "support.csv": "c5ac63a9adc11a928d218ba75935e4f3768f2d41948cc5ecfd5d448ba3f3fd07",
+    "fitting.bin": "f7ecdfbb9b83ea5fc906500fbe042e89ea152982ebb81523d671fd123ccdf1eb",
+    "fitting.json": "49046902d0e01b63673c048dbe2eae0e0f7fbdc20cfbf554644a06cdb8f5a187",
+    "flags.bin": "fd505956d338b67027aa01cebe351d33f33056638c10889f9fb21ad5db971876"
+  },
+  "predictions": "a5ff1225d5f8ef961793df316c567cbf789e05dda8521128e300f49540ecf667"
+}

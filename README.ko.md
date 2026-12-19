@@ -26,6 +26,16 @@
 
 카드의 책갈피를 누르면 고른 순서대로 **저장함**에 모입니다. **저장 목록 링크 복사**로 공유해 보세요. 상대방의 저장함은 그대로 유지됩니다. [휴대폰 화면](docs/display/explore-ko.webp) · [저장함 예시](docs/display/explore-list-ko.webp)
 
+## G1 · 같은 센서값인데 왜 한쪽만 버틸까요?
+
+[**예측 오차 지도**](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko&a=505&b=489&seed=1731&d=29&ms=510#unseen) · [두 지점의 3D 비교](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko&a=505&b=489&seed=1731&d=29&ms=510#stage) · [연구 방법과 데이터](docs/g1-unseen.md)
+
+디딤돌을 학습에서 제외한 신경망은 두 지점 모두 지지 확률을 **12.0%**로 예측했습니다. 발목 시뮬레이션에서 505번은 **48회 중 48회**, 489번은 **48회 중 3회** 하중을 버텼습니다.
+
+[![예측 오차 지도](docs/g1-unseen-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko&a=505&b=489&seed=1731&d=29&ms=510#unseen)
+
+지도에서 지점을 누르고 하중 48개 중 하나를 골라 보세요. 2,584개 지점에 같은 비중을 주면 신경망의 Brier 점수가 더 낮고, 6개 지형에 같은 비중을 주면 로지스틱 회귀가 더 낮습니다. 세 학습 시드에서 모두 관찰됐고, 경사면은 평가 지점이 4개뿐입니다.
+
 ## 두 로봇이 모두 일어섰는데 왜 한쪽만 실패했을까요?
 
 [Go2 착지 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/?lang=ko)에서 **1,742 ms**에 멈춘 장면입니다. A의 오른쪽 뒷다리 위쪽과 바닥 사이는 0.994 mm입니다. 모델의 접촉 여유값 1 mm 안에 들어와 실격됐습니다. **1,966 ms**부터는 네 발로 안정적으로 서 있지만 판정은 유지됩니다.
