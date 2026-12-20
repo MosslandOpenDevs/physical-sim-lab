@@ -105,6 +105,8 @@ function compare() {
 }
 
 function render() {
+  $("fourth").href=route("04/");
+  $("fourth").querySelector("span").textContent=t("Still upright. Did it get through?","넘어지지 않으면 통과일까?","転ばなければ通過なのか");
   $("third").href=route("03/");
   $("third").querySelector("span").textContent=t("What changes the verdict?","무엇이 판정을 바꿀까?","何が判定を変えるのか");
   const chapters = contents[root.lang];

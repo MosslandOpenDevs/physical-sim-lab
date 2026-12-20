@@ -67,6 +67,7 @@ function addGeoms(machine,model,accent){
   const metal=new THREE.MeshStandardMaterial({color:"#84a8bc",roughness:.5,metalness:.14});
   const gold=new THREE.MeshStandardMaterial({color:accent,roughness:.4,metalness:.3});
   for(let i=1;i<model.ngeom;i++){
+    if(model.geom_bodyid[i]===0)continue;
     const type=model.geom_type[i];
     const [r,h]=model.geom_size.subarray(3*i,3*i+2);
     let geometry;
@@ -142,7 +143,7 @@ function path(color){
   return {ribbon,draw};
 }
 
-function makeStudio(container,model,parts,side,onOrbit,onLoss){
+function makeStudio(container,model,parts,side,onOrbit,onLoss,courseLayer){
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
   renderer.setPixelRatio(Math.min(2,devicePixelRatio));
   renderer.shadowMap.enabled=true;
@@ -193,6 +194,7 @@ function makeStudio(container,model,parts,side,onOrbit,onLoss){
   const trail=path(accent);
   const projection=ring(.035,.048,accent);
   world.add(machine.root,reference.root,arrow,trail.ribbon,projection,...circles);
+  const terrain=courseLayer?.(world,floor,accent);
   const vector=new V(),com=new V().fromArray(model.center);
   function theme(light){
     const bg=light?"#d2e1ea":"#203648";
@@ -223,6 +225,13 @@ function makeStudio(container,model,parts,side,onOrbit,onLoss){
       world.position.y=-(left.y+right.y)*.5;
     }
     const s=run.series;
+    if(terrain){
+      terrain(run,frame,circles,projection);
+      arrow.visible=trail.ribbon.visible=false;
+      if(feet)world.position.z=-.17-(p.z-s.clearance[frame]);
+      render();
+      return;
+    }
     trail.draw(s,frame);
     projection.position.set(p.x,p.y,.006);
     for(let i=0;i<2;i++){
@@ -278,7 +287,7 @@ function makeStudio(container,model,parts,side,onOrbit,onLoss){
   return {draw,orient,capture,theme};
 }
 
-export async function studios(containers,geometry,onOrbit,onLoss){
+export async function studios(containers,geometry,onOrbit,onLoss,courseLayer){
   const parts=await loadSurface().catch(()=>[]);
   if(!parts.length&&!geometry.ngeom)throw new Error("Missing display surface");
   const result=[];
@@ -286,7 +295,7 @@ export async function studios(containers,geometry,onOrbit,onLoss){
     result.push(makeStudio(container,geometry,parts,i?"B":"A",position=>{
       result[1-i]?.orient(position);
       onOrbit(position);
-    },onLoss));
+    },onLoss,courseLayer));
   }
   return {panels:result,surface:!!parts.length};
 }

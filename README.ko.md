@@ -26,6 +26,14 @@
 
 카드의 책갈피를 누르면 고른 순서대로 **저장함**에 모입니다. **저장 목록 링크 복사**로 공유해 보세요. 상대방의 저장함은 그대로 유지됩니다. [휴대폰 화면](docs/display/explore-ko.webp) · [저장함 예시](docs/display/explore-list-ko.webp)
 
+## Research Workspace · G1 — 지형 정보 없이 걷기
+
+[**9 cm와 12 cm 계단 비교**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko&a=stairs3&b=stairs4&ms=2398) · [저마찰 구간](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko&a=flat&b=slick4&ms=3308&metric=loadedSpeed) · [출구를 지난 뒤](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko&a=ramp4&b=dip4&ms=4424) · [04 · 넘어지지 않으면 통과일까?](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=ko)
+
+[![G1 · 9 cm와 12 cm 계단 비교](web/public/reports/04/ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko&ms=2422)
+
+같은 제어기로 17개 지형 조건을 시뮬레이션했습니다. 9 cm 계단에서는 오른쪽 정강이 링크가 모서리에 닿은 뒤 124 ms 만에 넘어졌습니다. 12 cm에서는 낙상 판정이 없었지만 통과하지 못했습니다. 접촉 시점을 눌러 3D에서 위치를 확인하거나 그래프를 드래그해 두 보행을 비교하세요.
+
 ## Research Workspace · G1 — 한 걸음, 50 ms의 차이
 
 [**낙상 100 ms 전을 3D로 보기**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&ms=762) · [늦게 밀었을 때 오히려 넘어지는 사례](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&angle=112.5&j=28&a=0&width=100&ms=932) · [비교표 CSV · 3,840](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/pairs.csv) · [연구 방법](docs/workspace.md)
@@ -140,6 +148,12 @@
 같은 동작을 2 ms마다 기록해도 [0 µs부터 측정할 때](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3240&us=3240000&phase=0&frame=3240000&magnify=2#sampling)와 [250 µs부터 측정할 때](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling)의 최대 하중은 **96.998 N** 차이가 납니다. 마지막 2 ms를 제외하면 여덟 시작 시점에서 얻은 피크의 최댓값과 최솟값 차이가 **0.378 N**으로 줄어듭니다. [648건 전체 결과와 검증 방법](docs/fr3-recording/)
 
 ## 연구 보고서
+
+**[04 · 넘어지지 않으면 통과일까?](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=ko)**　통과 12건, 낙상 4건, 미통과 1건입니다. 그래프에서 지형을 선택하면 평지와 비교할 수 있습니다.
+
+[![04 · 넘어지지 않으면 통과일까?](docs/report04-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=ko)
+
+[Research Workspace](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko) · [JSON · 17](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.json) · [MuJoCo · 2 ms](reports/04/README.md)
 
 **[03 · 무엇이 판정을 바꿀까?](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=ko)**　그래프의 막대를 누르면 같은 조건의 3D 장면이 열립니다. Go2는 Hip39가 두 번 더 성공했지만 둘 다 성공한 752개 자세 중 452개에서는 Reference PD가 더 빨랐습니다. G1은 같은 지지 확률을 예측한 두 지점에서 하중 48개 중 각각 48개와 3개를 버텼습니다. FR3 11번 조건에서는 손목 신호가 50 ms 멈추자 기록된 최대 하중이 84.47 N에서 154.25 N으로 올랐습니다.
 

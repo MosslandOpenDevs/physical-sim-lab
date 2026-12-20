@@ -24,6 +24,14 @@
 
 カードのしおりを押すと、選んだ順に**保存済み**に並びます。**保存リストのリンクをコピー**で一覧を共有できます。受け取った人の保存リストには影響しません。[タブレットでの表示](docs/display/explore-ja.webp) · [スマートフォンでの表示](docs/display/phone-ja.webp) · [チャレンジの参加条件](docs/display/explore-challenges-ja.webp)
 
+## Research Workspace · G1 — 地形情報なしで歩く
+
+[**9 cmと12 cmの階段を比較**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja&a=stairs3&b=stairs4&ms=2398) · [低摩擦区間](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja&a=flat&b=slick4&ms=3308&metric=loadedSpeed) · [出口を過ぎた後](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja&a=ramp4&b=dip4&ms=4424) · [04 · 転ばなければ通過なのか](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=ja)
+
+[![G1 · 9 cmと12 cmの階段を比較](web/public/reports/04/ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja&ms=2422)
+
+同じ制御器で17条件をシミュレーションしました。9 cmの階段では右すねのリンクが角に触れた124 ms後に転倒。12 cmでは転倒の判定はありませんでしたが、通過できませんでした。接触時点を選んで3Dで位置を確認したり、グラフをドラッグして両方の歩行を比較したりできます。
+
 ## Research Workspace · G1 — 同じ一歩、50 msの差
 
 [**転倒の100 ms前を3Dで見る**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&ms=762) · [遅く押すと逆に転倒する例](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&angle=112.5&j=28&a=0&width=100&ms=932) · [比較表 CSV · 3,840](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/pairs.csv) · [研究手法](docs/workspace.md)
@@ -138,6 +146,12 @@
 同じ動きを2 ms間隔で記録しても、[0 µsから始める場合](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3240&us=3240000&phase=0&frame=3240000&magnify=2#sampling)と[250 µsから始める場合](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling)では、最大荷重に **96.998 N** の差が出ます。最後の2 msを除くと、8通りの開始時刻で得たピークの最大値と最小値の差は **0.378 N** に縮まります。[全648試行の結果と検証方法](docs/fr3-recording/)
 
 ## 研究レポート
+
+**[04 · 転ばなければ通過なのか](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=ja)**　通過12件、転倒4件、未通過1件。棒を選ぶと平地と比較できます。
+
+[![04 · 転ばなければ通過なのか](docs/report04-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=ja)
+
+[Research Workspace](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja) · [JSON · 17](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.json) · [MuJoCo · 2 ms](reports/04/README.md)
 
 **[03 · 何が判定を変えるのか](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=ja)**　棒を選ぶと同じ条件の3Dシーンが開きます。Go2はHip39の方が2回多く成功しましたが、両方が成功した752姿勢のうち452姿勢ではReference PDの方が速く安定しました。G1は予測が同じ2地点で、48通りの荷重のうちそれぞれ48通りと3通りに耐えました。FR3の11番では手首信号が50 ms止まると、記録された最大荷重が84.47 Nから154.25 Nに上昇しました。
 

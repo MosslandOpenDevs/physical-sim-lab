@@ -17,6 +17,14 @@ Run robot control experiments, inspect contact failures and download simulation 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
 
+## Research Workspace · G1 — Walking without a terrain map
+
+[**Compare 9 and 12 cm steps**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=en&a=stairs3&b=stairs4&ms=2398) · [Low grip](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=en&a=flat&b=slick4&ms=3308&metric=loadedSpeed) · [After the exit](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=en&a=ramp4&b=dip4&ms=4424) · [04 · Still upright. Did it get through?](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=en)
+
+[![G1 · Compare 9 and 12 cm steps](web/public/reports/04/en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=en&ms=2422)
+
+The same policy tackled 17 simulated courses. On 9 cm steps the right shin link touched the edge 124 ms before the fall. On 12 cm steps the robot avoided the fall threshold but never cleared the course. Select a contact to locate it in 3D or drag the graph to compare both walks.
+
 ## Research Workspace · G1 — One stride, 50 ms apart
 
 [**Inspect the last 100 ms before a fall**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&ms=762) · [Try a later push that causes a fall](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&angle=112.5&j=28&a=0&width=100&ms=932) · [Paired CSV · 3,840](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/pairs.csv) · [Method](docs/workspace.md)
@@ -109,6 +117,12 @@ Only one of the 324 matched pairs changed peak order across eight starting times
 Start recording every 2 ms at [0 µs](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3240&us=3240000&phase=0&frame=3240000&magnify=2#sampling) or [250 µs](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?family=square&x=-3.2&c=0.4&seed=17&a=straight-joints&b=straight-both&ms=3998&us=3998250&phase=250&frame=3998250&magnify=2#sampling). The measured peaks differ by **96.998 N**. Omit the last 2 ms and the spread across all eight starts falls to **0.378 N**. [Check all 648 runs](docs/fr3-recording/).
 
 ## Research reports
+
+**[04 · Still upright. Did it get through?](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=en)**　12 passes, 4 falls and 1 incomplete crossing. Select a bar to compare a terrain against the level control.
+
+[![04 · Still upright. Did it get through?](docs/report04-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=en)
+
+[Research Workspace](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=en) · [JSON · 17](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.json) · [MuJoCo · 2 ms](reports/04/README.md)
 
 **[03 · What changes the verdict?](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=en)**　Select any bar to open the matching 3D scene. Go2 recovered twice more with Hip39, yet Reference PD was faster in 452 of 752 shared successes. G1 sites 505 and 489 had the same predicted support but held 48 and 3 loads respectively. In FR3 case 11 the sampled peak rose from 84.47 to 154.25 N when the wrist reading froze for 50 ms.
 
