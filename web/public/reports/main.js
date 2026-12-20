@@ -105,6 +105,8 @@ function compare() {
 }
 
 function render() {
+  $("third").href=route("03/");
+  $("third").querySelector("span").textContent=t("What changes the verdict?","무엇이 판정을 바꿀까?","何が判定を変えるのか");
   const chapters = contents[root.lang];
   const label = t("Research reports","연구 보고서","研究レポート");
   document.title = label+" · Mossland Physical Simulation Lab";

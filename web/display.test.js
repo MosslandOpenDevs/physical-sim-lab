@@ -44,7 +44,8 @@ test("each English exercise and answer choice has two classroom translations",()
 
 test("all hosted pages link the preference scripts and theme relative to the site",()=>{
   const files=readdirSync(root,{recursive:true}).filter(file=>file.endsWith(".html"));
-  assert.equal(files.length,39);
+  assert.equal(files.length,40);
+  assert.ok(files.includes("reports/03/index.html"));
   assert.ok(files.includes("lab/shapes/pilot.html"));
   for (const file of files) {
     const html=readFileSync(join(root,file),"utf8");
