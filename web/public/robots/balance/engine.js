@@ -20,9 +20,9 @@ export function geometryFor({mujoco:mj,model}){
   return geometry;
 }
 
-export async function simulate(fixture,withGeometry){
+export async function simulate(fixture,withGeometry,diagnostics=false){
   const engine=await (experiment??=initialize().catch(error=>{experiment=null;throw error;}));
-  const run=engine.run(fixture,{record:true});
+  const run=engine.run(fixture,{record:true,diagnostics});
   const geometry=withGeometry?geometryFor(engine):undefined;
   return {run,geometry};
 }

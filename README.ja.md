@@ -24,6 +24,14 @@
 
 カードのしおりを押すと、選んだ順に**保存済み**に並びます。**保存リストのリンクをコピー**で一覧を共有できます。受け取った人の保存リストには影響しません。[タブレットでの表示](docs/display/explore-ja.webp) · [スマートフォンでの表示](docs/display/phone-ja.webp) · [チャレンジの参加条件](docs/display/explore-challenges-ja.webp)
 
+## Research Workspace · G1 — 同じ一歩、50 msの差
+
+[**転倒の100 ms前を3Dで見る**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&ms=762) · [遅く押すと逆に転倒する例](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&angle=112.5&j=28&a=0&width=100&ms=932) · [比較表 CSV · 3,840](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/pairs.csv) · [研究手法](docs/workspace.md)
+
+[![G1の全身歩行を同期し、重心と足の荷重、骨盤高を比較](docs/workspace-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&ms=762)
+
+歩行中のG1を横から240 Nで100 ms押します。762 ms後、Aは両足とも荷重がゼロで、Bは左足に約333 Nかかっています。グラフをドラッグして外力なしの動きを重ね、両方の記録を保存できます。隣り合う3,840組のシミュレーションで外力の開始を50 ms遅らせると、75組で転倒を回避し、83組で新たに転倒しました。
+
 ## G1 · センサーの値が同じでも、足場の安定性は同じ？
 
 [**予測誤差マップ**](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja&a=505&b=489&seed=1731&d=29&ms=510#unseen) · [2地点を3Dで比較](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja&a=505&b=489&seed=1731&d=29&ms=510#stage) · [研究手法とデータ](docs/g1-unseen.md)

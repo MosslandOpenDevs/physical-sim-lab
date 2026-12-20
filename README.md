@@ -17,6 +17,14 @@ Run robot control experiments, inspect contact failures and download simulation 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
 
+## Research Workspace · G1 — One stride, 50 ms apart
+
+[**Inspect the last 100 ms before a fall**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&ms=762) · [Try a later push that causes a fall](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&angle=112.5&j=28&a=0&width=100&ms=932) · [Paired CSV · 3,840](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/pairs.csv) · [Method](docs/workspace.md)
+
+[![Two synchronized G1 walks with projected centers of mass, contact loads and pelvis height](docs/workspace-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&ms=762)
+
+Push a walking G1 sideways with 240 N for 100 ms. At +762 ms, A has no load on either foot while B carries 333 N on the left. Scrub the graph, overlay the unperturbed walk or export both traces. Across 3,840 overlapping simulation pairs, delaying the push by 50 ms prevented 75 falls and introduced 83.
+
 ## G1 · Same sensor readings, different landings
 
 [**Explore prediction errors**](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=en&a=505&b=489&seed=1731&d=29&ms=510#unseen) · [Compare the two sites in 3D](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=en&a=505&b=489&seed=1731&d=29&ms=510#stage) · [Methods and data](docs/g1-unseen.md)

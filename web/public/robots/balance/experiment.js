@@ -43,7 +43,7 @@ export async function createExperiment(bytes,weights){
   }
   // Independent simulator readout, used only for support labels and display.
   // Convert the contact-frame force on geom 2 into the world's vertical axis.
-  function supportLoads(){
+  function supportLoads(points){
     load.left=load.right=0;
     if(!data.ncon)return;
     const list=data.contact;
@@ -60,6 +60,7 @@ export async function createExperiment(bytes,weights){
           mj.mj_contactForce(model,data,j,force);
           const frame=contact.frame,f=force.GetView();
           const vertical=sign*(f[0]*frame[2]+f[1]*frame[5]+f[2]*frame[8]);
+          if(points&&vertical>0)points.push([contact.pos[0],contact.pos[1]]);
           if(foot===feet[0])load.left+=vertical;else load.right+=vertical;
         }finally{contact.delete();}
       }
@@ -108,7 +109,16 @@ export async function createExperiment(bytes,weights){
     // Pose, loads and finite-difference estimates are indexed by interval
     // START. State at 8 s is appended separately and has no outgoing interval.
     // Use the last undisturbed interval for the pre-pulse stance label.
-    if(output||i===first-1)supportLoads();
+    const probe=output?.probe;
+    if(probe){
+      // Pelvis subtree includes all moving links of this single free robot.
+      probe.com.set(data.subtree_com.subarray(3,6),3*i);
+      let peak=0;
+      for(let j=6;j<model.nv;j++)peak=Math.max(peak,Math.abs(data.qfrc_actuator[j]));
+      probe.torque[i]=peak;
+      probe.contacts[i]=[];
+    }
+    if(output||i===first-1)supportLoads(probe?.contacts[i]);
     if(i===first-1){stats.leftN=load.left;stats.rightN=load.right;}
     if(output){
       pose(i);
@@ -120,11 +130,14 @@ export async function createExperiment(bytes,weights){
       s.leftEstimateN[i]=exact.left;s.rightEstimateN[i]=exact.right;
     }
   }
-  function run(fixture,{record=false,commands=false,jointStates=false}={}){
+  function run(fixture,{record=false,commands=false,jointStates=false,diagnostics=false}={}){
     if(jointStates&&!record)throw new Error("Joint states require trace recording");
     states=jointStates?new Float64Array((lastStep+1)*model.nq):null;
     disturbance=pulse(fixture);
     output=record?captureBuffer(model.nbody):null;
+    if(record&&diagnostics)output.probe={
+      com:new Float64Array(lastStep*3),torque:new Float64Array(lastStep),contacts:[],
+    };
     controls=commands?new Float64Array(lastStep*model.nu):null;
     targets=commands?new Float64Array(lastStep*model.nu/settings.controlSteps):null;
     firstInBand=null;

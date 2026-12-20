@@ -2,7 +2,7 @@ import {key,reference} from "./protocol.js";
 
 // Discard outdated requests before they reach the simulator. Playback uses
 // only measured 2 ms frames, whether cached or freshly computed.
-export function createRunner(){
+export function createRunner({diagnostics=false}={}){
   const cache=new Map();
   let worker,job,geometry,generation=0;
   try{
@@ -25,12 +25,12 @@ export function createRunner(){
       try{
         return await new Promise((resolve,reject)=>{
           job={resolve,reject,id};
-          worker.postMessage({id,fixture,withGeometry:!geometry});
+          worker.postMessage({id,fixture,diagnostics,withGeometry:!geometry});
         });
       }catch(error){if(worker)throw error;}
     }
     const {simulate}=await import("./engine.js");
-    return simulate(fixture,!geometry);
+    return simulate(fixture,!geometry,diagnostics);
   }
   let queue=Promise.resolve();
   return function request(a,b){

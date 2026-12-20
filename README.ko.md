@@ -26,6 +26,14 @@
 
 카드의 책갈피를 누르면 고른 순서대로 **저장함**에 모입니다. **저장 목록 링크 복사**로 공유해 보세요. 상대방의 저장함은 그대로 유지됩니다. [휴대폰 화면](docs/display/explore-ko.webp) · [저장함 예시](docs/display/explore-list-ko.webp)
 
+## Research Workspace · G1 — 한 걸음, 50 ms의 차이
+
+[**낙상 100 ms 전을 3D로 보기**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&ms=762) · [늦게 밀었을 때 오히려 넘어지는 사례](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&angle=112.5&j=28&a=0&width=100&ms=932) · [비교표 CSV · 3,840](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/pairs.csv) · [연구 방법](docs/workspace.md)
+
+[![G1 전신 보행 두 장면과 무게중심, 발 접촉 하중, 골반 높이 그래프](docs/workspace-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&ms=762)
+
+걷는 G1을 옆으로 100 ms 동안 240 N의 힘으로 밉니다. 762 ms 뒤 A의 양발 하중은 0 N이지만 B는 왼발로 약 333 N을 받습니다. 그래프를 드래그하거나 외력이 없는 동작을 겹쳐 보고 두 기록을 내려받으세요. 인접한 시뮬레이션 3,840쌍에서 밀기 시작을 50 ms 늦추자 75쌍은 낙상을 피했고 83쌍은 새로 넘어졌습니다.
+
 ## G1 · 같은 센서값인데 왜 한쪽만 버틸까요?
 
 [**예측 오차 지도**](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko&a=505&b=489&seed=1731&d=29&ms=510#unseen) · [두 지점의 3D 비교](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko&a=505&b=489&seed=1731&d=29&ms=510#stage) · [연구 방법과 데이터](docs/g1-unseen.md)
