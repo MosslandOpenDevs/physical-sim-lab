@@ -1,0 +1,42 @@
+main{padding:26px 0 52px}
+#intro,#note,#explain,#status{color:var(--muted);max-width:95ch}
+.tools,.cap{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.tools{margin:15px 0}
+.cap{justify-content:space-between;padding:14px;color:var(--tone)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duo article{--tone:var(--a);background:var(--panel);border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.duo article+article{--tone:var(--b)}
+.duo .viewport{height:clamp(245px,34vh,400px)}
+.duo article>div:last-child{padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.duo span{font-size:13px;color:var(--muted)}
+.duo span b{display:block;font-size:16px;color:var(--ink)}
+#scrub{flex:1;min-width:90px;accent-color:var(--focus)}
+#clockValue{min-width:70px}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+#grid button{flex-direction:column;align-items:start;text-align:left;padding:12px}
+#grid button span{font-size:13px}
+#grid [data-flip=yes]{border-left:4px solid var(--b)}
+#grid [data-flip=no]{border-left:4px solid var(--a)}
+#phases{margin:0}
+#phases button{display:grid;font-size:12px;padding:6px 10px}
+#phases i{height:4px;background:var(--tone);width:var(--size);border-radius:2px}
+#phases i:first-of-type{--tone:var(--a)}
+#phases i:last-child{--tone:var(--b)}
+main button[aria-pressed=true]{border-color:var(--focus);background:var(--tint);color:var(--focus)}
+#status{font-size:13px}
+h2{margin-top:25px}
+@media(max-width:750px){
+#grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo{gap:5px}.duo .viewport{height:210px}
+.duo article>div:last-child{grid-template-columns:1fr;padding:8px}
+.duo span b,.cap{font-size:13px}.cap{padding:8px;display:grid;min-height:76px}
+#phases{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+#phases button{padding:6px 2px}
+}
+.overline{text-transform:none}
+.hud{position:absolute;bottom:9px;left:9px;right:9px;width:fit-content;padding:5px 9px;border-radius:6px;background:var(--panel);color:var(--ink);font:600 13px/1.5 var(--mono);pointer-events:none}
+#timing{margin:16px 0}
+#timing>div{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:10px;padding:13px;background:var(--panel);border-bottom:1px solid var(--line)}
+#timing span{color:var(--a)}
+#timing span+span{color:var(--b)}
+@media(max-width:670px){#timing>div{grid-template-columns:1fr 1fr}#timing b{grid-column:1/-1}.hud{font-size:11px;padding:2px 5px}}

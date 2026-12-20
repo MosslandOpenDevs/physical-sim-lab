@@ -55,6 +55,14 @@ In the default pair, B recovers twice when A fails. A stabilizes first on 452 of
 
 Students can export a private worksheet with a replay link, two source rows, their rule and one limitation. Instructors can compare up to 12 files locally and rerun all 780 poses for a custom gain.
 
+## FR3 · What changes when a wrist reading freezes for 50 ms?
+
+[**Hold to failure**](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=en&case=11) · [Failure to hold](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=en&case=0) · [Peak order reversal](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=en&case=10&mode=live&phase=1750) · [Methods and data](docs/fr3-clearance/)
+
+[![FR3 · What changes when a wrist reading freezes for 50 ms?](docs/fr3-clearance/en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=en&case=11)
+
+With live input the plug cleared the skew socket wall by **0.223 mm**. Holding the last wrist reading still allowed 24 mm of insertion, but the plug overlapped the wall by **0.056 mm**. Two other fixtures changed from failure to a hold. This pilot uses 12 fixtures and one training seed.
+
 ## FR3 · Can the recording clock reverse the peak order?
 
 [**Compare the two peaks in 3D**](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [Start at 0 µs](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=0&magnify=2#replay) · [First contact](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=first&phase=500&magnify=2#replay) · [Retry contact · 1,500 µs](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=retry&phase=1500&magnify=2#replay)

@@ -7,7 +7,7 @@ for(let i=0;i<8;i++)for(const bit of [1,2,4])if(!(i&bit))edges.push([i,i|bit]);
 const trim=x=>Math.abs(x)<1e-15?0:x;
 
 export function aperture(family,c){
-  if(!Object.hasOwn(families,family)||![.4,.7].includes(c))throw new Error("Unexpected aperture");
+  if(!Object.hasOwn(families,family)||![.4,.7,.55,.85].includes(c))throw new Error("Unexpected aperture");
   const normals=families[family].map(a=>[trim(Math.cos(a*Math.PI/180)),trim(Math.sin(a*Math.PI/180))]);
   const half=normals.map(([u,v])=>5*(Math.abs(u)+Math.abs(v))+c);
   const [[a,b],[d,e]]=normals,det=a*e-b*d;

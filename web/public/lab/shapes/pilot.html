@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FR3 · 50 ms | Mossland Lab</title>
+<meta name="description" content="Compare two FR3 controllers in a socket shape left out of training. Compare live and frozen wrist readings and inspect changes in correction, depth and wall load.">
+<link rel="icon" href="../../explore/mark.svg">
+<script src="../../ui/boot.js"></script>
+<link rel="stylesheet" href="../../ui/theme.css"><link rel="stylesheet" href="shapes.css">
+<link rel="stylesheet" href="pilot/style.css">
+<link rel="preload" as="script" href="../../ui/messages.js">
+<link rel="modulepreload" href="../../vendor/three.core.js">
+<link rel="modulepreload" href="../../vendor/three.module.js">
+<link rel="preload" href="../../vendor/mujoco.wasm" as="fetch" crossorigin>
+<link rel="preload" href="data/evaluation.json" as="fetch" crossorigin>
+<script defer src="../../ui/messages.js"></script>
+<script defer src="strings.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
+<script type="module" src="pilot/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to comparison</a>
+<header><nav>
+<a class="brand" data-reports href="../../explore/"><img src="../../explore/mark.svg" width="33" height="33" alt=""><span><strong>MOSSLAND</strong>Physical Simulation Lab</span></a>
+<div><a href="./">FR3 · 0.40 / 0.70 mm</a><a download href="pilot/runs.csv">48 × CSV ↓</a><a download href="pilot/phases.csv">384 × CSV ↓</a></div></nav></header>
+<main id="compare" translate="no">
+<p class="overline">FR3 <i></i> PILOT 01 · MUJOCO / 250 µs</p>
+<h1 id="title"></h1><p id="intro"></p>
+<div id="options" class="tools"><select id="family"></select><select id="clearance" aria-label="mm"><option value="0.55">0.55 mm</option><option value="0.85">0.85 mm</option></select>
+<select id="offset" aria-label="X"><option value="-1.6">X −1.6 mm</option><option value="1.6">X +1.6 mm</option></select>
+<select id="mode"></select><button id="gain"></button><button id="loss"></button><button id="flip"></button></div>
+<div class="duo">
+<article><div class="cap"><b id="name0"></b><strong id="outcome0"></strong></div><div class="viewport" id="scene0"><div class="hud" id="hud0"></div></div><div id="stats0"></div></article>
+<article><div class="cap"><b id="name1"></b><strong id="outcome1"></strong></div><div class="viewport" id="scene1"><div class="hud" id="hud1"></div></div><div id="stats1"></div></article>
+</div>
+<div class="tools"><button id="play" disabled></button><input type="range" min="0" max="4000" step="2" id="scrub" aria-label="ms"><output id="clockValue"></output><button id="view"></button><button id="end">4,000 ms</button></div>
+<p role="status" id="status"></p>
+<div class="tools"><strong id="sampling"></strong><div id="phases" class="tools"></div></div>
+<p id="explain"></p><h2 id="gridTitle"></h2>
+<div id="grid"></div><p id="note"></p>
+<h2 id="clockTitle"></h2><p id="clockNote"></p>
+<div id="timing"></div><a download href="pilot/clocks.csv">144 × CSV ↓</a>
+</main></body></html>

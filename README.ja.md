@@ -84,6 +84,14 @@
 
 受講者は再生リンク、元データの2行、採点方法、結論の限界を実習シートに保存できます。教員は一度に12件まで端末上で比較し、受講者が選んだゲインで全780姿勢を再計算できます。
 
+## FR3 · 手首の信号が50 ms止まると？
+
+[**成功から失敗へ**](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=ja&case=11) · [失敗から成功へ](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=ja&case=0) · [最大荷重の逆転](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=ja&case=10&mode=live&phase=1750) · [手法とデータ](docs/fr3-clearance/)
+
+[![FR3 · 手首の信号が50 ms止まると？](docs/fr3-clearance/ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=ja&case=11)
+
+平行四辺形のソケットでは、正常時に壁との隙間が **0.223 mm** ありました。手首の値を最後の50 msだけ固定すると、深さは24 mmを超えても壁と **0.056 mm** 干渉しました。ほかの2条件では逆に成功に転じました。12条件、学習シード1つの予備実験です。
+
 ## FR3 · 記録開始を 0.5 ms 遅らせると、最大荷重はどう変わる？
 
 [**2 つの制御器の最大荷重を 3D で比較**](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [0 µs から記録](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=0&magnify=2#replay) · [最初の接触](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=first&phase=500&magnify=2#replay) · [再挿入時の接触 · 1,500 µs](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=retry&phase=1500&magnify=2#replay)

@@ -86,6 +86,14 @@
 
 학생은 재생 링크, 원본 행 두 개, 채점 기준과 한계를 실습지에 저장할 수 있습니다. 강사는 한 번에 최대 12개의 파일을 기기에서 비교하고, 학생이 직접 고른 이득으로 780개 자세를 다시 계산해 볼 수 있습니다.
 
+## FR3 · 손목 신호가 50ms 멈추면 어떻게 될까요?
+
+[**성공에서 실패로**](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=ko&case=11) · [실패에서 성공으로](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=ko&case=0) · [최대 하중 역전](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=ko&case=10&mode=live&phase=1750) · [방법과 원본 데이터](docs/fr3-clearance/)
+
+[![FR3 · 손목 신호가 50ms 멈추면 어떻게 될까요?](docs/fr3-clearance/ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/pilot.html?lang=ko&case=11)
+
+같은 평행사변형 소켓에 삽입할 때 정상 입력에서는 벽면과 **0.223mm**의 여유가 남았습니다. 마지막 50ms 동안 손목 신호를 고정하자 깊이는 24mm를 넘었지만 벽과 **0.056mm** 겹쳤습니다. 12개 조건 중 두 곳에서는 반대로 실패가 성공으로 바뀌었습니다. 한 학습 시드로 진행한 예비 실험입니다.
+
 ## FR3 · 기록을 0.5 ms 늦게 시작하면 최대 하중이 달라질까요?
 
 [**두 제어기의 최대 하중을 3D로 비교하기**](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [0 µs부터 기록](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=0&magnify=2#replay) · [첫 접촉](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=first&phase=500&magnify=2#replay) · [재삽입 접촉 · 1,500 µs](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=retry&phase=1500&magnify=2#replay)
