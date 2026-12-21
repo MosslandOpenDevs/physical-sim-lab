@@ -103,7 +103,21 @@ const feedFreshness = (() => {
     return {low, high, minPeak, maxPeak, spread: maxPeak - minPeak};
   }
 
-  return {classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
+  // Receipt times record when the operator could observe a change.
+  function transitionLog() {
+    const entries = [];
+    return function record(at, state) {
+      const last = entries.at(-1);
+      if (Number.isSafeInteger(at) && at > 0 && (!last || at >= last.at) &&
+          ["present", "absent", "unknown"].includes(state) && state !== last?.state) {
+        entries.push({at, from: last?.state ?? null, state});
+        if (entries.length > 5) entries.shift();
+      }
+      return entries.map(entry => ({...entry}));
+    };
+  }
+
+  return {transitionLog, classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
 })();
 
 if (typeof module !== "undefined") module.exports = feedFreshness;

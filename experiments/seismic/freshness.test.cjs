@@ -161,3 +161,24 @@ test("sparse observations and failed reads mark gaps without inventing absences"
   assert.equal(resumed.incomplete, true);
   assert.equal(read(600_005, true).incomplete, false);
 });
+
+test("transition log keeps ordered changes and bounds history per pin", () => {
+  const record = require("./freshness.js").transitionLog();
+  record(stamp, "present");
+  record(stamp + 1, "present");
+  record(stamp + 2, "absent");
+  record(stamp, "present");
+  const rows = record(stamp + 3, "unknown");
+  assert.deepEqual(rows, [
+    {at: stamp, from: null, state: "present"},
+    {at: stamp + 2, from: "present", state: "absent"},
+    {at: stamp + 3, from: "absent", state: "unknown"},
+  ]);
+  rows[2].state = "present";
+  record(stamp + 3, "present");
+  record(stamp + 4, "absent");
+  const latest = record(stamp + 5, "present");
+  assert.equal(latest.length, 5);
+  assert.equal(latest[0].from, "present");
+  assert.equal(latest[2].from, "unknown");
+});
