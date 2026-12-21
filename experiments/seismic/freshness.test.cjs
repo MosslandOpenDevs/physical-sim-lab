@@ -109,14 +109,14 @@ test("absence counts distinct observed generations and resets on return", () => 
   const now = stamp + 400_000;
   assert.equal(observe(stamp - 1, false, now), null);
   observe(stamp, true, now);
-  const first = {lastSeen: stamp, missed: 1, gapMs: 60_000};
+  const first = {lastSeen: stamp, missed: 1, gapMs: 60_000, incomplete: false};
   assert.deepEqual(observe(stamp + 60_000, false, now), first);
   assert.deepEqual(observe(stamp + 60_000, false, now), first);
   assert.equal(observe(stamp, true, now), null);
   assert.equal(observe(now + 60_001, false, now), null);
   assert.equal(observe(null, true, now), null);
-  assert.deepEqual(observe(now, false, now), {lastSeen: stamp, missed: 2, gapMs: 400_000});
-  assert.deepEqual(observe(now, true, now), {lastSeen: now, missed: 0, gapMs: 0});
+  assert.deepEqual(observe(now, false, now), {lastSeen: stamp, missed: 2, gapMs: 400_000, incomplete: true});
+  assert.deepEqual(observe(now, true, now), {lastSeen: now, missed: 0, gapMs: 0, incomplete: true});
 });
 
 test("return comparison uses the pinned value before the gap", () => {
@@ -145,4 +145,19 @@ test("peak spread includes the retained magnitude only for matching revisions", 
   }
   assert.equal(revisionEnvelope({...row, updated: 0}, {...source, updated: 0}, peak), null);
   assert.equal(revisionEnvelope(row, source, () => Infinity), null);
+});
+
+test("sparse observations and failed reads mark gaps without inventing absences", () => {
+  const observe = require("./freshness.js").trackPresence();
+  const read = (offset, present, failed) => observe(stamp + offset, present, stamp + offset, failed);
+  read(0, true);
+  assert.equal(read(300_000, false).incomplete, false);
+  assert.equal(read(600_001, false).missed, 2);
+  assert.equal(read(600_001, false).incomplete, true);
+  assert.equal(read(600_002, true).incomplete, true);
+  assert.equal(read(600_003, true).incomplete, false);
+  const resumed = read(600_004, true, true);
+  assert.equal(resumed.missed, 0);
+  assert.equal(resumed.incomplete, true);
+  assert.equal(read(600_005, true).incomplete, false);
 });

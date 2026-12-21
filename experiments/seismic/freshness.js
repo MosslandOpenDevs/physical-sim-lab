@@ -57,18 +57,22 @@ const feedFreshness = (() => {
 
   // Call once per accepted feed, before applying any display filters.
   function trackPresence() {
-    let lastSeen = null, latest = null, missed = 0;
-    return function observe(generatedMs, present, nowMs) {
+    let lastSeen = null, latest = null, missed = 0, gap = false;
+    return function observe(generatedMs, present, nowMs, interrupted = false) {
       const state = classify(generatedMs, nowMs);
       if (state === "invalid" || state === "future" || generatedMs < latest) return null;
+      // Use the existing freshness window, without estimating missing feed counts.
+      gap ||= interrupted || (latest !== null && generatedMs - latest > maxAgeMs);
+      const incomplete = gap;
       if (present) {
+        gap = false;
         lastSeen = generatedMs;
         missed = 0;
       } else if (generatedMs > latest && lastSeen !== null) {
         missed++;
       }
       latest = generatedMs;
-      return lastSeen === null ? null : {lastSeen, missed, gapMs: latest - lastSeen};
+      return lastSeen === null ? null : {lastSeen, missed, gapMs: latest - lastSeen, incomplete};
     };
   }
 
