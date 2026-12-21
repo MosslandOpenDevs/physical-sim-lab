@@ -22,21 +22,27 @@ const feedFreshness = (() => {
     return Math.max(0, previousMs - incomingMs);
   }
 
-  function watch(generatedMs, onChange, clock = globalThis) {
-    let previous, timer, stopped = false;
+  function watch(generatedMs, onChange, clock = globalThis, {trackMinutes = false} = {}) {
+    let previous, previousMinutes, timer, stopped = false;
     function refresh() {
       if (stopped) return;
       clock.clearTimeout(timer);
       const now = clock.Date.now();
       const state = classify(generatedMs, now);
+      const minutes = trackMinutes && state !== "invalid" && now >= generatedMs
+        ? Math.floor((now - generatedMs) / 60_000) : null;
       if (state !== "invalid") {
         const boundary = state === "future" ? generatedMs - maxClockSkewMs :
           state === "fresh" ? generatedMs + maxAgeMs + 1 : Infinity;
-        timer = clock.setTimeout(refresh, Math.min(boundary - now, 60_000));
+        const tick = !trackMinutes ? Infinity : now < generatedMs
+          ? generatedMs - now : 60_000 - ((now - generatedMs) % 60_000);
+        timer = clock.setTimeout(refresh, Math.min(boundary - now, tick, 60_000));
       }
-      if (state !== previous) {
+      if (state !== previous || minutes !== previousMinutes) {
         previous = state;
-        onChange(state);
+        previousMinutes = minutes;
+        if (trackMinutes) onChange(state, minutes);
+        else onChange(state);
       }
     }
     refresh();

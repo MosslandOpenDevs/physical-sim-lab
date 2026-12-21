@@ -69,3 +69,37 @@ test("invalid data schedules no timers", () => {
   });
   assert.deepEqual(states, ["invalid"]);
 });
+
+test("minute updates follow generation time and skip missed ticks on resume", () => {
+  let now = stamp - 1, pending;
+  const seen = [];
+  const clock = {
+    Date: {now: () => now},
+    setTimeout(fn, delay) { return pending = {fn, delay}; },
+    clearTimeout() { pending = undefined; },
+  };
+  const handle = watch(stamp, (...args) => seen.push(args), clock, {trackMinutes: true});
+  assert.equal(pending.delay, 1);
+  now = stamp;
+  pending.fn();
+  now += 59_999;
+  handle.refresh();
+  assert.equal(pending.delay, 1);
+  now++;
+  pending.fn();
+  now = stamp + 300_000;
+  handle.refresh();
+  assert.equal(pending.delay, 1);
+  now++;
+  pending.fn();
+  assert.equal(pending.delay, 59_999);
+  now = stamp + 420_001;
+  handle.refresh();
+  handle.refresh();
+  assert.deepEqual(seen, [
+    ["fresh", null], ["fresh", 0], ["fresh", 1],
+    ["fresh", 5], ["stale", 5], ["stale", 7],
+  ]);
+  handle.stop();
+  assert.equal(pending, undefined);
+});
