@@ -72,7 +72,20 @@ const feedFreshness = (() => {
     };
   }
 
-  return {classify, generationLag, watch, trackPresence};
+  function compareReturn(before, after) {
+    if (!before?.id || before.id !== after?.id) return null;
+    if ([before, after].some(row => row.warning || !Number.isFinite(row.mag) ||
+        !Number.isSafeInteger(row.updated) || row.updated <= 0) ||
+        after.updated < before.updated ||
+        (after.updated === before.updated && after.mag !== before.mag)) {
+      return {status: "unverified"};
+    }
+    const status = after.mag === before.mag ? "unchanged" :
+      after.mag > before.mag ? "increased" : "decreased";
+    return {status, before: before.mag, after: after.mag};
+  }
+
+  return {classify, generationLag, watch, trackPresence, compareReturn};
 })();
 
 if (typeof module !== "undefined") module.exports = feedFreshness;

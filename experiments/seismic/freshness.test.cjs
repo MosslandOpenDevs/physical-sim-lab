@@ -118,3 +118,17 @@ test("absence counts distinct observed generations and resets on return", () => 
   assert.deepEqual(observe(now, false, now), {lastSeen: stamp, missed: 2, gapMs: 400_000});
   assert.deepEqual(observe(now, true, now), {lastSeen: now, missed: 0, gapMs: 0});
 });
+
+test("return comparison uses the pinned value before the gap", () => {
+  const {compareReturn} = require("./freshness.js");
+  const before = {id: "event", mag: 4, updated: stamp};
+  for (const [mag, status] of [[4, "unchanged"], [4.1, "increased"], [3.9, "decreased"]]) {
+    const after = {...before, mag, updated: stamp + 1};
+    assert.deepEqual(compareReturn(before, after), {status, before: 4, after: mag});
+  }
+  assert.equal(compareReturn(before, {...before, id: "other"}), null);
+  for (const patch of [{updated: 0}, {updated: stamp - 1}, {mag: 5}, {mag: NaN}, {warning: true}]) {
+    assert.deepEqual(compareReturn(before, {...before, ...patch}), {status: "unverified"});
+  }
+  assert.deepEqual(compareReturn({...before, warning: true}, before), {status: "unverified"});
+});
