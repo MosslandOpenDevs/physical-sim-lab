@@ -85,7 +85,21 @@ const feedFreshness = (() => {
     return {status, before: before.mag, after: after.mag};
   }
 
-  return {classify, generationLag, watch, trackPresence, compareReturn};
+  // Envelope of competing values for one revision, not a confidence interval.
+  function revisionEnvelope(row, source, peakAt) {
+    if (!Number.isSafeInteger(row.updated) || row.updated <= 0 ||
+        source.updated !== row.updated) return null;
+    const values = [row.mag, source.min, source.max];
+    if (!values.every(Number.isFinite) || source.min > source.max) return null;
+    const low = Math.min(...values), high = Math.max(...values);
+    if (low === high) return null;
+    const peaks = [...new Set(values)].map(mag => peakAt(mag));
+    if (!peaks.every(Number.isFinite)) return null;
+    const minPeak = Math.min(...peaks), maxPeak = Math.max(...peaks);
+    return {low, high, minPeak, maxPeak, spread: maxPeak - minPeak};
+  }
+
+  return {classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
 })();
 
 if (typeof module !== "undefined") module.exports = feedFreshness;

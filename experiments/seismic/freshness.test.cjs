@@ -132,3 +132,17 @@ test("return comparison uses the pinned value before the gap", () => {
   }
   assert.deepEqual(compareReturn({...before, warning: true}, before), {status: "unverified"});
 });
+
+test("peak spread includes the retained magnitude only for matching revisions", () => {
+  const {revisionEnvelope} = require("./freshness.js");
+  const row = {mag: 4, updated: stamp};
+  const source = {min: 5, max: 6, updated: stamp};
+  const peak = mag => mag * 2;
+  assert.deepEqual(revisionEnvelope(row, source, peak),
+    {low: 4, high: 6, minPeak: 8, maxPeak: 12, spread: 4});
+  for (const patch of [{updated: stamp - 1}, {min: 4, max: 4}, {max: NaN}, {min: 7}]) {
+    assert.equal(revisionEnvelope(row, {...source, ...patch}, peak), null);
+  }
+  assert.equal(revisionEnvelope({...row, updated: 0}, {...source, updated: 0}, peak), null);
+  assert.equal(revisionEnvelope(row, source, () => Infinity), null);
+});
