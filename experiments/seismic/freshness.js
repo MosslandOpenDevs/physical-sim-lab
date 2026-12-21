@@ -185,6 +185,20 @@ const feedFreshness = (() => {
       return result.sort((a, b) => b.count - a.count || a.first - b.first ||
         (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
     };
+    observe.checkpoint = () => {
+      const saved = observe.priority().slice(0, 3);
+      if (!saved.length) return null;
+      const since = current.at;
+      return () => {
+        if (current.at <= since) return {since, rows: null};
+        const ranks = new Map(observe.priority().map(({id}, i) => [id, i + 1]));
+        const rows = saved.map(({id}, i) => ({
+          id, before: i + 1, after: ranks.get(id) ?? null,
+          status: ranks.has(id) ? "active" : current.flags.has(id) ? "cleared" : "missing",
+        }));
+        return {since, rows};
+      };
+    };
     return observe;
   }
 

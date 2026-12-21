@@ -258,3 +258,23 @@ test("prioritize recurring active warnings across five distinct observed generat
     {id:"d", count:1, first:stamp+5, last:stamp+5},
   ]);
 });
+
+test("checkpoint distinguishes lower ranks, cleared warnings and missing events", () => {
+  const trend = require("./freshness.js").warningTrend();
+  const flag = id => ({id, warning:true});
+  assert.equal(trend.checkpoint(), null);
+  trend(stamp, ["a","b","c","d"].map(flag), stamp);
+  const compare = trend.checkpoint();
+  trend(stamp, ["a","b","c","d"].map(flag), stamp);
+  assert.equal(compare().rows, null);
+  trend(stamp+1, ["d","e","f"].map(flag), stamp);
+  trend(stamp+2, [...["a","d","e","f"].map(flag), {id:"b"}], stamp);
+  assert.deepEqual(compare().rows, [
+    {id:"a", before:1, after:2, status:"active"},
+    {id:"b", before:2, after:null, status:"cleared"},
+    {id:"c", before:3, after:null, status:"missing"},
+  ]);
+  trend(stamp+3, ["d","e","f"].map(flag), stamp);
+  trend(stamp+4, ["a","d","e","f"].map(flag), stamp);
+  assert.equal(compare().rows[0].after, 4);
+});
