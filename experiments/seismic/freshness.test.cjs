@@ -198,3 +198,18 @@ test("latest issue follows observation order even when transitions share a times
   log(stamp + 2000, "unknown");
   assert.equal(latestIssue(log(stamp + 3000, "present")).index, 3);
 });
+
+test("compare complete returns without counting changes between unresolved states", () => {
+  const {transitionLog, compareReturns} = require("./freshness.js");
+  const log = transitionLog();
+  log(stamp, "present");
+  log(stamp + 100, "absent");
+  const pending = log(stamp + 200, "unknown");
+  assert.deepEqual(compareReturns(pending), {pending: true, latestMs: null, previousMs: null});
+  log(stamp + 400, "present");
+  log(stamp + 500, "absent");
+  const history = log(stamp + 600, "present");
+  assert.deepEqual(compareReturns(history), {pending: false, latestMs: 100, previousMs: 300});
+  assert.equal(compareReturns(history.slice(1)).previousMs, null);
+  assert.equal(compareReturns(log(stamp + 700, "unknown")).pending, true);
+});

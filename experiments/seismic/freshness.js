@@ -128,7 +128,23 @@ const feedFreshness = (() => {
     return null;
   }
 
-  return {latestIssue, transitionLog, classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
+  // Measure between observations. A switch from absent to unknown is not a return.
+  function compareReturns(entries) {
+    let start = null, previousMs = null, latestMs = null;
+    for (const {at, from, state} of entries) {
+      if (state !== "present") {
+        if (from === "present") start = at;
+      } else if (start !== null) {
+        previousMs = latestMs;
+        latestMs = at - start;
+        start = null;
+      }
+    }
+    const pending = entries.length > 0 && entries.at(-1).state !== "present";
+    return {pending, latestMs, previousMs};
+  }
+
+  return {compareReturns, latestIssue, transitionLog, classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
 })();
 
 if (typeof module !== "undefined") module.exports = feedFreshness;
