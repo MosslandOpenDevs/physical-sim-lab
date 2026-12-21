@@ -117,7 +117,18 @@ const feedFreshness = (() => {
     };
   }
 
-  return {transitionLog, classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
+  function latestIssue(entries) {
+    for (let index = entries.length - 1; index >= 0; index--) {
+      const {state, at} = entries[index];
+      if (state !== "unknown" && state !== "absent") continue;
+      const current = entries.at(-1).state;
+      const next = entries[index + 1];
+      return {index, state, current, at, nextAt: next?.at ?? null};
+    }
+    return null;
+  }
+
+  return {latestIssue, transitionLog, classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
 })();
 
 if (typeof module !== "undefined") module.exports = feedFreshness;

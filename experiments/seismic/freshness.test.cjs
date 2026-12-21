@@ -182,3 +182,19 @@ test("transition log keeps ordered changes and bounds history per pin", () => {
   assert.equal(latest[0].from, "present");
   assert.equal(latest[2].from, "unknown");
 });
+
+test("latest issue follows observation order even when transitions share a timestamp", () => {
+  const {transitionLog, latestIssue} = require("./freshness.js");
+  const log = transitionLog();
+  assert.equal(latestIssue([]), null);
+  assert.equal(latestIssue(log(stamp, "present")), null);
+  log(stamp, "unknown");
+  assert.deepEqual(latestIssue(log(stamp, "absent")), {
+    index: 2, state: "absent", current: "absent", at: stamp, nextAt: null,
+  });
+  const recovered = latestIssue(log(stamp + 1000, "present"));
+  assert.equal(recovered.current, "present");
+  assert.equal(recovered.nextAt, stamp + 1000);
+  log(stamp + 2000, "unknown");
+  assert.equal(latestIssue(log(stamp + 3000, "present")).index, 3);
+});
