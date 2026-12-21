@@ -1,8 +1,22 @@
 const {test} = require("node:test");
 const assert = require("node:assert/strict");
-const {classify, watch} = require("./freshness.js");
+const {classify, generationLag, watch} = require("./freshness.js");
 
 const stamp = 1_800_000_000_000;
+test("a feed can regress even within the freshness window", () => {
+  assert.equal(generationLag(stamp, stamp - 1, stamp), 1);
+  assert.equal(generationLag(stamp, stamp, stamp), 0);
+  assert.equal(generationLag(stamp, stamp + 1, stamp), 0);
+  assert.equal(generationLag(stamp, stamp - 500, stamp + 400_000), 500);
+});
+
+test("invalid times and implausible previous generations cannot block recovery", () => {
+  assert.equal(generationLag(null, stamp, stamp), 0);
+  assert.equal(generationLag(stamp, 0, stamp), 0);
+  assert.equal(generationLag(stamp, stamp - 1, NaN), 0);
+  assert.equal(generationLag(stamp + 60_001, stamp, stamp), 0);
+});
+
 test("age and skew boundaries are inclusive", () => {
   assert.equal(classify(stamp, stamp - 60_001), "future");
   assert.equal(classify(stamp, stamp - 60_000), "fresh");

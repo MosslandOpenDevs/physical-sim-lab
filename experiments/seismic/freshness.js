@@ -14,6 +14,14 @@ const feedFreshness = (() => {
     return "fresh";
   }
 
+  // Compare feed generation times independently of individual event revisions.
+  function generationLag(previousMs, incomingMs, nowMs) {
+    const previous = classify(previousMs, nowMs);
+    if (previous === "invalid" || previous === "future" ||
+        classify(incomingMs, nowMs) === "invalid") return 0;
+    return Math.max(0, previousMs - incomingMs);
+  }
+
   function watch(generatedMs, onChange, clock = globalThis) {
     let previous, timer, stopped = false;
     function refresh() {
@@ -41,7 +49,7 @@ const feedFreshness = (() => {
     };
   }
 
-  return {classify, watch};
+  return {classify, generationLag, watch};
 })();
 
 if (typeof module !== "undefined") module.exports = feedFreshness;
