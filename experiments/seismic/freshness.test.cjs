@@ -1,0 +1,57 @@
+const {test} = require("node:test");
+const assert = require("node:assert/strict");
+const {classify, watch} = require("./freshness.js");
+
+const stamp = 1_800_000_000_000;
+test("age and skew boundaries are inclusive", () => {
+  assert.equal(classify(stamp, stamp - 60_001), "future");
+  assert.equal(classify(stamp, stamp - 60_000), "fresh");
+  assert.equal(classify(stamp, stamp + 300_000), "fresh");
+  assert.equal(classify(stamp, stamp + 300_001), "stale");
+  for (const t of [NaN, null, 0, -1, Infinity, "123"]) {
+    assert.equal(classify(t, stamp), "invalid");
+    assert.equal(classify(stamp, t), "invalid");
+  }
+});
+
+test("recheck on resume uses wall time and cancelled callbacks stay silent", () => {
+  let now = stamp - 60_001, pending;
+  const states = [];
+  const clock = {
+    Date: {now: () => now},
+    setTimeout(fn, delay) {
+      assert(!pending);
+      assert(delay > 0 && delay <= 60_000);
+      return pending = {fn, delay};
+    },
+    clearTimeout(timer) {
+      if (timer === pending) pending = undefined;
+    },
+  };
+  const handle = watch(stamp, state => states.push(state), clock);
+  assert.equal(pending.delay, 1);
+  now++;
+  pending.fn();
+  now = stamp + 300_000;
+  handle.refresh();
+  assert.equal(pending.delay, 1);
+  now += 120_000;
+  handle.refresh();
+  handle.refresh();
+  assert.deepEqual(states, ["future", "fresh", "stale"]);
+  const late = pending.fn;
+  handle.stop();
+  now = stamp;
+  late();
+  handle.refresh();
+  assert.equal(pending, undefined);
+  assert.equal(states.length, 3);
+});
+
+test("invalid data schedules no timers", () => {
+  const states = [];
+  watch(null, state => states.push(state), {
+    Date, clearTimeout() {}, setTimeout: assert.fail,
+  });
+  assert.deepEqual(states, ["invalid"]);
+});
