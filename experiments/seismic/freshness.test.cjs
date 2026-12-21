@@ -239,3 +239,22 @@ test("warning comparison separates absent events from resolved warnings", () => 
   assert.deepEqual(observe(stamp + 1, rows, stamp), expected);
   assert.deepEqual(observe(stamp + 2, rows, stamp).ongoing, ["a","d"]);
 });
+
+test("prioritize recurring active warnings across five distinct observed generations", () => {
+  const observe = require("./freshness.js").warningTrend();
+  const read = (n, ids) => observe(stamp + n, ids.map(id => ({id, warning:true})), stamp);
+  assert.deepEqual(observe.priority(), []);
+  read(0, ["b"]);
+  read(1, ["a","c"]);
+  read(2, ["b","c"]);
+  read(3, ["a","c"]);
+  read(4, ["b"]);
+  read(4, ["c"]);
+  read(5, ["b","a","d"]);
+  read(3, ["b"]);
+  assert.deepEqual(observe.priority(), [
+    {id:"a", count:3, first:stamp+1, last:stamp+5},
+    {id:"b", count:2, first:stamp+2, last:stamp+5},
+    {id:"d", count:1, first:stamp+5, last:stamp+5},
+  ]);
+});

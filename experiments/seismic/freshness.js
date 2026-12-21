@@ -156,11 +156,15 @@ const feedFreshness = (() => {
   // Compare the last two distinct fresh generations after event deduplication.
   function warningTrend() {
     let previous, current;
-    return function observe(at, rows, now) {
+    const history = [];
+    function observe(at, rows, now) {
       if (classify(at, now) !== "fresh" || (current && at < current.at)) return null;
       if (current?.at !== at) previous = current;
       const flags = new Map(rows.map(row => [row.id, Boolean(row.warning)]));
       current = {at, flags};
+      if (history.at(-1)?.at === at) history.pop();
+      history.push(current);
+      if (history.length > 5) history.shift();
       if (!previous) return null;
       const result = {since: previous.at, added: [], ongoing: [], cleared: [], missing: []};
       for (const [id, flagged] of flags) {
@@ -170,7 +174,18 @@ const feedFreshness = (() => {
         if (flagged && !flags.get(id)) result[flags.has(id) ? "cleared" : "missing"].push(id);
       }
       return result;
+    }
+    observe.priority = () => {
+      const result = [];
+      for (const [id, flagged] of current?.flags ?? []) {
+        if (!flagged) continue;
+        const hits = history.filter(entry => entry.flags.get(id));
+        result.push({id, count: hits.length, first: hits[0].at, last: current.at});
+      }
+      return result.sort((a, b) => b.count - a.count || a.first - b.first ||
+        (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
     };
+    return observe;
   }
 
   return {warningTrend, recoveryGeneration, compareReturns, latestIssue, transitionLog, classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
