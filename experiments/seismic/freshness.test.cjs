@@ -213,3 +213,16 @@ test("compare complete returns without counting changes between unresolved state
   assert.equal(compareReturns(history.slice(1)).previousMs, null);
   assert.equal(compareReturns(log(stamp + 700, "unknown")).pending, true);
 });
+
+test("recovery requires a fresh generation beyond the last usable feed", () => {
+  const {recoveryGeneration} = require("./freshness.js");
+  const check = (base, next) => recoveryGeneration(stamp + base, stamp + next, stamp);
+  assert.equal(check(0, 0), "unchanged");
+  assert.equal(check(0, -1), "older");
+  assert.equal(check(-400000, -300001), "stale");
+  assert.equal(check(-400000, -300000), "ready");
+  assert.equal(check(0, 60001), "future");
+  assert.equal(check(60001, 0), "ready");
+  assert.equal(check(-1, 0), "ready");
+  assert.equal(check(0, NaN), "invalid");
+});

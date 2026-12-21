@@ -144,7 +144,16 @@ const feedFreshness = (() => {
     return {pending, latestMs, previousMs};
   }
 
-  return {compareReturns, latestIssue, transitionLog, classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
+  function recoveryGeneration(previousMs, incomingMs, nowMs) {
+    const age = classify(incomingMs, nowMs);
+    if (age !== "fresh") return age;
+    if (classify(previousMs, nowMs) === "future" || previousMs == null) return "ready";
+    if (classify(previousMs, nowMs) === "invalid") return "invalid";
+    if (incomingMs === previousMs) return "unchanged";
+    return incomingMs < previousMs ? "older" : "ready";
+  }
+
+  return {recoveryGeneration, compareReturns, latestIssue, transitionLog, classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
 })();
 
 if (typeof module !== "undefined") module.exports = feedFreshness;
