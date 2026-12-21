@@ -153,7 +153,27 @@ const feedFreshness = (() => {
     return incomingMs < previousMs ? "older" : "ready";
   }
 
-  return {recoveryGeneration, compareReturns, latestIssue, transitionLog, classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
+  // Compare the last two distinct fresh generations after event deduplication.
+  function warningTrend() {
+    let previous, current;
+    return function observe(at, rows, now) {
+      if (classify(at, now) !== "fresh" || (current && at < current.at)) return null;
+      if (current?.at !== at) previous = current;
+      const flags = new Map(rows.map(row => [row.id, Boolean(row.warning)]));
+      current = {at, flags};
+      if (!previous) return null;
+      const result = {since: previous.at, added: [], ongoing: [], cleared: [], missing: []};
+      for (const [id, flagged] of flags) {
+        if (flagged) result[previous.flags.get(id) ? "ongoing" : "added"].push(id);
+      }
+      for (const [id, flagged] of previous.flags) {
+        if (flagged && !flags.get(id)) result[flags.has(id) ? "cleared" : "missing"].push(id);
+      }
+      return result;
+    };
+  }
+
+  return {warningTrend, recoveryGeneration, compareReturns, latestIssue, transitionLog, classify, generationLag, watch, trackPresence, compareReturn, revisionEnvelope};
 })();
 
 if (typeof module !== "undefined") module.exports = feedFreshness;

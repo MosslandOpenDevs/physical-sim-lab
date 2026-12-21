@@ -226,3 +226,16 @@ test("recovery requires a fresh generation beyond the last usable feed", () => {
   assert.equal(check(-1, 0), "ready");
   assert.equal(check(0, NaN), "invalid");
 });
+
+test("warning comparison separates absent events from resolved warnings", () => {
+  const observe = require("./freshness.js").warningTrend();
+  const flag = id => ({id, warning: true});
+  assert.equal(observe(stamp, ["a","b","c"].map(flag), stamp), null);
+  assert.equal(observe(stamp + 90000, [], stamp), null);
+  const rows = [flag("a"), {id:"b"}, flag("d")];
+  const expected = {since:stamp, added:["d"], ongoing:["a"], cleared:["b"], missing:["c"]};
+  assert.deepEqual(observe(stamp + 1, rows, stamp), expected);
+  assert.equal(observe(stamp, [], stamp), null);
+  assert.deepEqual(observe(stamp + 1, rows, stamp), expected);
+  assert.deepEqual(observe(stamp + 2, rows, stamp).ongoing, ["a","d"]);
+});
