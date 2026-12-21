@@ -103,3 +103,18 @@ test("minute updates follow generation time and skip missed ticks on resume", ()
   handle.stop();
   assert.equal(pending, undefined);
 });
+
+test("absence counts distinct observed generations and resets on return", () => {
+  const observe = require("./freshness.js").trackPresence();
+  const now = stamp + 400_000;
+  assert.equal(observe(stamp - 1, false, now), null);
+  observe(stamp, true, now);
+  const first = {lastSeen: stamp, missed: 1, gapMs: 60_000};
+  assert.deepEqual(observe(stamp + 60_000, false, now), first);
+  assert.deepEqual(observe(stamp + 60_000, false, now), first);
+  assert.equal(observe(stamp, true, now), null);
+  assert.equal(observe(now + 60_001, false, now), null);
+  assert.equal(observe(null, true, now), null);
+  assert.deepEqual(observe(now, false, now), {lastSeen: stamp, missed: 2, gapMs: 400_000});
+  assert.deepEqual(observe(now, true, now), {lastSeen: now, missed: 0, gapMs: 0});
+});

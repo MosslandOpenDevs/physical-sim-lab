@@ -55,7 +55,24 @@ const feedFreshness = (() => {
     };
   }
 
-  return {classify, generationLag, watch};
+  // Call once per accepted feed, before applying any display filters.
+  function trackPresence() {
+    let lastSeen = null, latest = null, missed = 0;
+    return function observe(generatedMs, present, nowMs) {
+      const state = classify(generatedMs, nowMs);
+      if (state === "invalid" || state === "future" || generatedMs < latest) return null;
+      if (present) {
+        lastSeen = generatedMs;
+        missed = 0;
+      } else if (generatedMs > latest && lastSeen !== null) {
+        missed++;
+      }
+      latest = generatedMs;
+      return lastSeen === null ? null : {lastSeen, missed, gapMs: latest - lastSeen};
+    };
+  }
+
+  return {classify, generationLag, watch, trackPresence};
 })();
 
 if (typeof module !== "undefined") module.exports = feedFreshness;
