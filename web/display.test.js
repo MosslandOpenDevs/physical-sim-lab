@@ -84,3 +84,20 @@ test("oscillator embeds the verified sampling model without changes",()=>{
   const model=readFileSync(join(root,"../../experiments/seismic/sampling.js"),"utf8");
   assert.equal(html.split('<script id="model">\n')[1].split('</script>')[0],model);
 });
+
+test("paired samples compare absolute peaks at a shared initial velocity",()=>{
+  const html=readFileSync(join(root,"lab/oscillator.html"),"utf8");
+  const sandbox={};
+  for(const id of ["model","comparison"]){
+    runInNewContext(html.split(`<script id="${id}">`)[1].split("</script>")[0],sandbox);
+  }
+  const {comparePeaks,seismicOscillator}=sandbox;
+  const model=seismicOscillator(0);
+  const a=model.samplingError(0.21,500,0);
+  const b=model.samplingError(0.21,500,0.5);
+  assert.equal(comparePeaks(a,b).best,"B");
+  assert.equal(comparePeaks(b,a).best,"A");
+  assert.ok(Math.abs(comparePeaks(a,b).delta-210/(2*Math.PI))<1e-10);
+  assert.equal(comparePeaks(b,model.samplingError(0.21,250,0)).best,"");
+  assert.equal(comparePeaks(model.samplingError(0,1),model.samplingError(0,500,359/360)).best,"");
+});

@@ -21,32 +21,55 @@ button:hover{border-color:var(--shaded)}
 .readings>div{flex:1 1 106px}
 .readings b{display:block;font-size:clamp(19px,3.1vw,32px);letter-spacing:-.035em}
 .a{color:var(--shaded)}.b{color:var(--reference)}
-#plot{display:block;width:100%;height:clamp(230px,36vh,355px);font-size:12px}
-#strip{width:100%;height:44px;display:block;margin-top:10px;cursor:crosshair}
+.plot{display:block;width:100%;height:clamp(230px,36vh,355px);font-size:12px}
+.strip{width:100%;height:44px;display:block;margin-top:10px;cursor:crosshair}
 #presets{margin-block:10px;display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:850px){.controls label{flex-basis:45%}.controls{font-size:13px}.readings>div{flex-basis:43%}}
 @media(max-width:475px){.controls output{display:block;float:none}.controls{gap:5px 14px}.row,button{font-size:13px}.readings{gap:6px}h1{margin:10px 0}}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair .panel{min-width:0}
+.tag,.score,#outcome{font-size:20px;font-weight:700}
+#outcome{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.pair b,.baseline{display:block}
+.pair .controls label{flex-basis:100%}
+.pair .controls{gap:0}
+[data-best="true"]{outline:2px solid var(--shaded);outline-offset:-2px}
+[data-best="true"] .score{color:var(--shaded)}
+@media(max-width:760px){
+.pair{gap:6px;font-size:13px}
+.pair .panel{padding:8px;border-radius:12px}
+.pair output{display:block;float:none}
+.pair .row{gap:2px}
+.pair .controls label{font-size:12px}
+.pair .timing{display:block;min-height:34px}
+.score,#outcome{font-size:16px}
+.plot{height:205px;font-size:10px}
+}
 </style>
 <nav><a href="../explore/#catalog" data-reports style="color:var(--shaded);padding-block:9px">← <span>Experiments</span></a><strong>f₀ = 1 Hz　·　x₀ = 0 mm</strong></nav>
 <main translate="no">
 <div class="row"><h1>x″ + 2ζω₀x′ + ω₀²x = 0</h1>
-<div id="presets"><button id="nodes">ζ 0 · 500 ms · 0°</button><button id="peaks">ζ 0 · 500 ms · 180°</button><button id="reset">Reset</button></div></div>
+<div id="presets"><button id="nodes">A · ζ 0 · 500 ms · 0°</button><button id="peaks">A · ζ 0 · 500 ms · 180°</button><button id="reset">Reset</button></div></div>
 <section class="panel">
 <div class="controls" id="controls"></div>
-<div class="row"><span>φ = 360° t₀ / Δt</span><span id="timing"></span></div>
-<svg id="strip" role="img" aria-label="Δx / x max"></svg>
-<div class="row"><small>0°</small><small>Δx / |x|ₘₐₓ · %</small><small>360°</small></div>
+<div class="row"><span class="a"><span id="analytic"></span> <b id="exact"></b></span><span>φ = 360° t₀ / Δt</span></div>
+<div id="outcome" role="status"></div>
 </section>
+<div class="pair" id="pair"></div>
+<template id="trial">
 <section class="panel">
-<div class="readings" aria-live="polite">
-<div class="a"><span id="analytic"></span><b id="exact"></b></div>
-<div class="b"><span id="samples"></span><b id="measured"></b></div>
-<div>↕ Δx<b id="loss"></b></div>
-<div>Δx / |x|ₘₐₓ<b id="percent"></b></div>
-</div>
-<svg id="plot" role="img" aria-label="|x(t)| mm"></svg>
-<div class="row"><span>φ = 0°</span><span id="baseline"></span></div>
+<div class="row"><strong class="tag"></strong><b class="score"></b></div>
+<div class="controls"></div>
+<small class="timing"></small>
+<svg class="strip" role="img" aria-label="Δx / x max"></svg>
+<div class="row"><small>0°</small><small>Δx %</small><small>360°</small></div>
+<svg class="plot" role="img" aria-label="|x(t)| mm"></svg>
+<div class="b"><span class="samples"></span><b class="measured"></b></div>
+<div>↕ Δx <b class="loss"></b></div>
+<small>φ = 0° · Δx</small><small class="baseline"></small>
 </section>
+</template>
 </main>
 <script id="model">
 "use strict";
@@ -92,6 +115,13 @@ if (typeof module !== "undefined") module.exports = seismicOscillator;
 </script>
 <script src="../ui/messages.js"></script>
 <script src="../ui/locale.js"></script>
+<script id="comparison">
+function comparePeaks(a,b){
+  const delta=Math.abs(a.sampled-b.sampled);
+  const tied=delta<=a.exact*1e-12;
+  return {delta,best:tied?"":a.sampled>b.sampled?"A":"B"};
+}
+</script>
 <script>
 "use strict";
 const byId=id=>document.getElementById(id);
@@ -101,37 +131,61 @@ const fields=[
   ["dt",1,500,500,"Δt","Sample interval","표본 간격","標本間隔"],
   ["phase",0,359,30,"φ","Sampling phase","표본 위상","サンプリング位相"]
 ];
-for(const [id,min,max,value] of fields){
-  byId("controls").insertAdjacentHTML("beforeend",
-    `<label><span id="${id}Name"></span><output id="${id}Out"></output><input type="range" id="${id}" min="${min}" max="${max}" value="${value}"></label>`);
+const trials=["A","B"].map(name=>{
+  const panel=byId("trial").content.firstElementChild.cloneNode(true);
+  panel.id=name;
+  panel.querySelector(".tag").textContent=name;
+  byId("pair").append(panel);
+  return panel;
+});
+function sliders(container,items,prefix=""){
+  for(const [key,min,max,value] of items){
+    const id=prefix+key;
+    const initial=prefix==="B"?(key==="dt"?500:180):value;
+    container.insertAdjacentHTML("beforeend",
+      `<label><span id="${id}Name"></span><output id="${id}Out"></output><input type="range" id="${id}" min="${min}" max="${max}" value="${initial}"></label>`);
+  }
 }
+sliders(byId("controls"),fields.slice(0,2));
+for(const panel of trials)sliders(panel.querySelector(".controls"),fields.slice(2),panel.id);
+let language=0;
 function labels(){
   const i=({en:0,ko:1,ja:2})[document.documentElement.lang]??0;
+  language=i;
   for(const [id,,,,symbol,...names] of fields){
-    byId(id+"Name").textContent=names[i]+" "+symbol;
-    byId(id).setAttribute("aria-label",names[i]);
+    for(const prefix of ["dt","phase"].includes(id)?["A","B"]:[""]){
+      byId(prefix+id+"Name").textContent=names[i]+" "+symbol;
+      byId(prefix+id).setAttribute("aria-label",(prefix?prefix+" ":"")+names[i]);
+    }
   }
   byId("analytic").textContent=["━ Analytic peak","━ 해석해 최댓값","━ 解析解の最大値"][i];
-  byId("samples").textContent=["● Sample peak","● 표본 최댓값","● 標本の最大値"][i];
+  for(const panel of trials)panel.querySelector(".samples").textContent=["● Sample peak","● 표본 최댓값","● 標本の最大値"][i];
   byId("reset").textContent=["Reset","초기화","リセット"][i];
 }
-function draw(){
-  const [v,z,dt,angle]=fields.map(([id])=>Number(byId(id).value));
-  const speed=v/1000, model=seismicOscillator(z/100),phase=angle/360;
+function output(id,text){
+  byId(id+"Out").textContent=text;
+  byId(id).setAttribute("aria-valuetext",text);
+}
+function drawTrial(panel,model,speed){
+  const get=key=>panel.querySelector("."+key);
+  const dt=+byId(panel.id+"dt").value,angle=+byId(panel.id+"phase").value;
+  const phase=angle/360;
   const {points,exact,sampled}=model.sampleSeries(speed,dt,phase);
   const error=model.samplingError(speed,dt,phase),base=model.samplingError(speed,dt);
   const mm=x=>x.toFixed(3)+" mm";
   const pct=e=>e.percent===null?"—":e.percent.toFixed(3)+" %";
-  const values={vOut:speed.toFixed(3)+" m/s",zOut:(z/100).toFixed(2),dtOut:dt+" ms",phaseOut:angle+"°",
-    timing:"t₀ = "+(dt*phase).toFixed(2)+" ms · N = "+points.length,
-    exact:mm(exact),measured:mm(sampled),loss:mm(error.loss),percent:pct(error),
-    baseline:"Δx = "+mm(base.loss)+" · "+pct(base)};
-  for(const [id,text] of Object.entries(values))byId(id).textContent=text;
-  for(const [id] of fields)byId(id).setAttribute("aria-valuetext",values[id+"Out"]);
-  const plot=byId("plot"),w=plot.clientWidth,h=plot.clientHeight;
+  output(panel.id+"dt",dt+" ms");
+  output(panel.id+"phase",angle+"°");
+  byId("exact").textContent=mm(exact);
+  get("timing").textContent="t₀ = "+(dt*phase).toFixed(2)+" ms · N = "+points.length;
+  get("score").textContent="Δ "+pct(error);
+  get("measured").textContent=mm(sampled);
+  get("loss").textContent=mm(error.loss);
+  get("baseline").textContent=mm(base.loss)+" · "+pct(base);
+  const plot=get("plot"),w=plot.clientWidth,h=plot.clientHeight;
   const x=t=>36+t*(w-60)/6,y=a=>h-32-(h-58)*a/(exact||1);
   let svg='<g fill="var(--muted)" text-anchor="middle">';
-  for(let t=0;t<=6;t++)svg+=`<path stroke="var(--line)" d="M${x(t)} 22V${h-32}"/><text x="${x(t)}" y="${h-10}">${t}s</text>`;
+  for(let t=0;t<=6;t+=w<240?2:1)svg+=`<path stroke="var(--line)" d="M${x(t)} 22V${h-32}"/><text x="${x(t)}" y="${h-10}">${t}s</text>`;
   for(const a of [0,.5,1]){
     const level=(exact||1)*a;
     svg+=`<path stroke="var(--line)" d="M36 ${y(level)}H${w-24}"/><text x="16" y="${y(level)+4}">${level.toFixed(1)}</text>`;
@@ -142,27 +196,43 @@ function draw(){
   svg+=`<path fill="none" stroke="var(--reference)" stroke-dasharray="4 4" d="M36 ${y(sampled)}H${w-12}"/>`;
   svg+=`<path stroke="var(--reference)" stroke-width="2" d="M${w-12} ${y(exact)}V${y(sampled)}m-5 0h10M${w-17} ${y(exact)}h10"/>`;
   plot.innerHTML=svg+points.map(p=>`<circle cx="${x(p.ms/1000)}" cy="${y(p.value)}" r="${dt<40?1.3:3.3}" fill="var(--reference)"/>`).join("");
-  const strip=byId("strip"),width=strip.clientWidth;
+  const strip=get("strip"),width=strip.clientWidth;
   let path="";
   for(let a=0;a<360;a+=3){
     const fraction=(model.samplingError(speed,dt,a/360).percent||0)/100;
     path+=`M${(a+1.5)*width/360} 44v-${1+fraction*42}`;
   }
   strip.innerHTML=`<path stroke="var(--reference)" stroke-width="${width/125}" d="${path}"/><path stroke="var(--ink)" stroke-width="3" d="M${phase*width} 0v44"/>`;
+  return error;
 }
-byId("controls").oninput=draw;
-byId("strip").onclick=e=>{
+function draw(){
+  const speed=byId("v").value/1000,z=byId("z").value/100;
+  output("v",speed.toFixed(3)+" m/s");
+  output("z",z.toFixed(2));
+  const model=seismicOscillator(z);
+  const [a,b]=trials.map(panel=>drawTrial(panel,model,speed));
+  const {delta,best}=comparePeaks(a,b);
+  for(const panel of trials)panel.dataset.best=String(panel.id===best);
+  const title=["Peak capture","최대 변위 포착","最大変位の捕捉"][language];
+  const amount=delta<0.001&&best?delta.toExponential(2):delta.toFixed(3);
+  byId("outcome").textContent=title+" · "+(!speed?"—":!best?"A = B":best+" > "+(best==="A"?"B":"A")+" · "+amount+" mm");
+}
+document.querySelector("main").oninput=draw;
+for(const panel of trials)panel.querySelector(".strip").onclick=e=>{
   const r=e.currentTarget.getBoundingClientRect();
-  byId("phase").value=Math.floor((e.clientX-r.left)*360/r.width);
+  byId(panel.id+"phase").value=Math.floor((e.clientX-r.left)*360/r.width);
   draw();
 };
 for(const id of ["nodes","peaks"])byId(id).onclick=()=>{
-  byId("z").value=0;byId("dt").value=500;byId("phase").value=id==="nodes"?0:180;draw();
+  byId("z").value=0;byId("Adt").value=500;byId("Aphase").value=id==="nodes"?0:180;draw();
 };
-byId("reset").onclick=()=>{for(const [id,,,value] of fields)byId(id).value=value;draw()};
-window.addEventListener("moss:display",labels);
+byId("reset").onclick=()=>{
+  for(const input of document.querySelectorAll("main input"))input.value=input.defaultValue;
+  draw();
+};
+window.addEventListener("moss:display",()=>{labels();draw()});
 labels();
-new ResizeObserver(draw).observe(byId("plot"));
+new ResizeObserver(draw).observe(document.querySelector(".plot"));
 draw();
 </script>
 </html>
