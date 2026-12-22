@@ -1667,6 +1667,7 @@ window.MossMessages = {
   "Outside tolerance": ["허용 오차 초과", "許容範囲外"],
   "Blocked": ["입구 걸림", "入口で停止"],
   "Experiments": ["실험", "実験"],
+  "1 Hz oscillator": ["1 Hz 진동자", "1 Hz 振動子"],
   "Search by robot or task": ["로봇 또는 작업 검색", "ロボット・作業で検索"],
   "Search experiments": ["실험 검색", "実験を検索"],
   "Model type": ["모델 유형", "モデルの種類"],
