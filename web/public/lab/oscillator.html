@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1 Hz · x″ + 2ζω₀x′ + ω₀²x = 0</title>
+<script src="../ui/boot.js"></script>
+<link rel="stylesheet" href="../ui/theme.css">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;width:min(1120px,94%);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+nav,.row,.controls,.readings{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{border-bottom:1px solid var(--line)}
+h1{font-size:clamp(23px,4vw,38px);letter-spacing:-.04em;margin:18px 0}
+small,.label{color:var(--muted)}
+.panel{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:clamp(12px,2vw,24px);margin-bottom:14px}
+.controls label{flex:1 1 185px;min-width:0}
+input{display:block;width:100%;height:38px;accent-color:var(--shaded);margin:0;cursor:pointer}
+output{float:right;font-weight:650}
+button{border-radius:9px;border:1px solid var(--line);background:var(--field);color:inherit;font:inherit;padding:9px 13px;min-height:42px;cursor:pointer}
+button:hover{border-color:var(--shaded)}
+.readings>div{flex:1 1 106px}
+.readings b{display:block;font-size:clamp(19px,3.1vw,32px);letter-spacing:-.035em}
+.a{color:var(--shaded)}.b{color:var(--reference)}
+#plot{display:block;width:100%;height:clamp(230px,36vh,355px);font-size:12px}
+#strip{width:100%;height:44px;display:block;margin-top:10px;cursor:crosshair}
+#presets{margin-block:10px;display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:850px){.controls label{flex-basis:45%}.controls{font-size:13px}.readings>div{flex-basis:43%}}
+@media(max-width:475px){.controls output{display:block;float:none}.controls{gap:5px 14px}.row,button{font-size:13px}.readings{gap:6px}h1{margin:10px 0}}
+</style>
+<nav><strong>f₀ = 1 Hz　·　x₀ = 0 mm</strong></nav>
+<main translate="no">
+<div class="row"><h1>x″ + 2ζω₀x′ + ω₀²x = 0</h1>
+<div id="presets"><button id="nodes">ζ 0 · 500 ms · 0°</button><button id="peaks">ζ 0 · 500 ms · 180°</button><button id="reset">Reset</button></div></div>
+<section class="panel">
+<div class="controls" id="controls"></div>
+<div class="row"><span>φ = 360° t₀ / Δt</span><span id="timing"></span></div>
+<svg id="strip" role="img" aria-label="Δx / x max"></svg>
+<div class="row"><small>0°</small><small>Δx / |x|ₘₐₓ · %</small><small>360°</small></div>
+</section>
+<section class="panel">
+<div class="readings" aria-live="polite">
+<div class="a"><span id="analytic"></span><b id="exact"></b></div>
+<div class="b"><span id="samples"></span><b id="measured"></b></div>
+<div>↕ Δx<b id="loss"></b></div>
+<div>Δx / |x|ₘₐₓ<b id="percent"></b></div>
+</div>
+<svg id="plot" role="img" aria-label="|x(t)| mm"></svg>
+<div class="row"><span>φ = 0°</span><span id="baseline"></span></div>
+</section>
+</main>
+<script id="model">
+"use strict";
+
+// One-hertz free vibration. Velocity in m/s, time in seconds, displacement in mm.
+function seismicOscillator(z) {
+  if (!(Number.isFinite(z) && z >= 0 && z < 1)) throw new RangeError("damping");
+  const omega = 2 * Math.PI;
+  const wd = omega * Math.sqrt(1 - z * z);
+  const peak = Math.acos(z) / wd;
+  const response = (v, t) => 1000 * v * Math.exp(-z * omega * t) * Math.sin(wd * t) / wd;
+
+  // Phase is a fraction of one sampling period. The observation window stays fixed.
+  function sampleSeries(v, stepMs, phase = 0) {
+    if (!Number.isFinite(phase) || phase < 0 || phase >= 1)
+      throw new RangeError("sampling phase");
+    if (!Number.isFinite(v) || !Number.isInteger(stepMs) || stepMs < 1 || stepMs > 6000)
+      throw new RangeError("velocity or sample interval");
+    const exact = Math.abs(response(v, peak));
+    if (!Number.isFinite(exact)) throw new RangeError("peak overflow");
+    const points = [];
+    let sampled = 0;
+    const start = phase * stepMs;
+    for (let i = 0; i * stepMs <= 6000; i++) {
+      const ms = start + i * stepMs;
+      if (ms > 6000) break;
+      const value = Math.abs(response(v, ms / 1000));
+      points.push({ms, value});
+      sampled = Math.max(sampled, value);
+    }
+    return {points, exact, sampled};
+  }
+
+  function samplingError(v, stepMs, phase = 0) {
+    const {exact, sampled} = sampleSeries(v, stepMs, phase);
+    const loss = Math.max(0, exact - sampled);
+    return {exact, sampled, loss, percent: exact ? 100 * loss / exact : null};
+  }
+  return {peak, response, sampleSeries, samplingError};
+}
+
+if (typeof module !== "undefined") module.exports = seismicOscillator;
+</script>
+<script src="../ui/messages.js"></script>
+<script src="../ui/locale.js"></script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const fields=[
+  ["v",0,500,210,"v₀","Initial velocity","초기 속도","初速度"],
+  ["z",0,99,5,"ζ","Damping ratio","감쇠비","減衰比"],
+  ["dt",1,500,500,"Δt","Sample interval","표본 간격","標本間隔"],
+  ["phase",0,359,30,"φ","Sampling phase","표본 위상","サンプリング位相"]
+];
+for(const [id,min,max,value] of fields){
+  byId("controls").insertAdjacentHTML("beforeend",
+    `<label><span id="${id}Name"></span><output id="${id}Out"></output><input type="range" id="${id}" min="${min}" max="${max}" value="${value}"></label>`);
+}
+function labels(){
+  const i=({en:0,ko:1,ja:2})[document.documentElement.lang]??0;
+  for(const [id,,,,symbol,...names] of fields){
+    byId(id+"Name").textContent=names[i]+" "+symbol;
+    byId(id).setAttribute("aria-label",names[i]);
+  }
+  byId("analytic").textContent=["━ Analytic peak","━ 해석해 최댓값","━ 解析解の最大値"][i];
+  byId("samples").textContent=["● Sample peak","● 표본 최댓값","● 標本の最大値"][i];
+  byId("reset").textContent=["Reset","초기화","リセット"][i];
+}
+function draw(){
+  const [v,z,dt,angle]=fields.map(([id])=>Number(byId(id).value));
+  const speed=v/1000, model=seismicOscillator(z/100),phase=angle/360;
+  const {points,exact,sampled}=model.sampleSeries(speed,dt,phase);
+  const error=model.samplingError(speed,dt,phase),base=model.samplingError(speed,dt);
+  const mm=x=>x.toFixed(3)+" mm";
+  const pct=e=>e.percent===null?"—":e.percent.toFixed(3)+" %";
+  const values={vOut:speed.toFixed(3)+" m/s",zOut:(z/100).toFixed(2),dtOut:dt+" ms",phaseOut:angle+"°",
+    timing:"t₀ = "+(dt*phase).toFixed(2)+" ms · N = "+points.length,
+    exact:mm(exact),measured:mm(sampled),loss:mm(error.loss),percent:pct(error),
+    baseline:"Δx = "+mm(base.loss)+" · "+pct(base)};
+  for(const [id,text] of Object.entries(values))byId(id).textContent=text;
+  for(const [id] of fields)byId(id).setAttribute("aria-valuetext",values[id+"Out"]);
+  const plot=byId("plot"),w=plot.clientWidth,h=plot.clientHeight;
+  const x=t=>36+t*(w-60)/6,y=a=>h-32-(h-58)*a/(exact||1);
+  let svg='<g fill="var(--muted)" text-anchor="middle">';
+  for(let t=0;t<=6;t++)svg+=`<path stroke="var(--line)" d="M${x(t)} 22V${h-32}"/><text x="${x(t)}" y="${h-10}">${t}s</text>`;
+  for(const a of [0,.5,1]){
+    const level=(exact||1)*a;
+    svg+=`<path stroke="var(--line)" d="M36 ${y(level)}H${w-24}"/><text x="16" y="${y(level)+4}">${level.toFixed(1)}</text>`;
+  }
+  svg+='</g><text x="4" y="12" fill="var(--muted)">mm</text>';
+  const curve=Array.from({length:1201},(_,i)=>x(i/200)+","+y(Math.abs(model.response(speed,i/200)))).join(" ");
+  svg+=`<polyline fill="none" stroke="var(--shaded)" stroke-width="2" points="${curve}"/>`;
+  svg+=`<path fill="none" stroke="var(--reference)" stroke-dasharray="4 4" d="M36 ${y(sampled)}H${w-12}"/>`;
+  svg+=`<path stroke="var(--reference)" stroke-width="2" d="M${w-12} ${y(exact)}V${y(sampled)}m-5 0h10M${w-17} ${y(exact)}h10"/>`;
+  plot.innerHTML=svg+points.map(p=>`<circle cx="${x(p.ms/1000)}" cy="${y(p.value)}" r="${dt<40?1.3:3.3}" fill="var(--reference)"/>`).join("");
+  const strip=byId("strip"),width=strip.clientWidth;
+  let path="";
+  for(let a=0;a<360;a+=3){
+    const fraction=(model.samplingError(speed,dt,a/360).percent||0)/100;
+    path+=`M${(a+1.5)*width/360} 44v-${1+fraction*42}`;
+  }
+  strip.innerHTML=`<path stroke="var(--reference)" stroke-width="${width/125}" d="${path}"/><path stroke="var(--ink)" stroke-width="3" d="M${phase*width} 0v44"/>`;
+}
+byId("controls").oninput=draw;
+byId("strip").onclick=e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  byId("phase").value=Math.floor((e.clientX-r.left)*360/r.width);
+  draw();
+};
+for(const id of ["nodes","peaks"])byId(id).onclick=()=>{
+  byId("z").value=0;byId("dt").value=500;byId("phase").value=id==="nodes"?0:180;draw();
+};
+byId("reset").onclick=()=>{for(const [id,,,value] of fields)byId(id).value=value;draw()};
+window.addEventListener("moss:display",labels);
+labels();
+new ResizeObserver(draw).observe(byId("plot"));
+draw();
+</script>
+</html>

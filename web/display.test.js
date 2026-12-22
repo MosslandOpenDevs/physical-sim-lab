@@ -44,7 +44,8 @@ test("each English exercise and answer choice has two classroom translations",()
 
 test("all hosted pages link the preference scripts and theme relative to the site",()=>{
   const files=readdirSync(root,{recursive:true}).filter(file=>file.endsWith(".html"));
-  assert.equal(files.length,43);
+  assert.equal(files.length,44);
+  assert.ok(files.includes("lab/oscillator.html"));
   assert.ok(files.includes("robots/workspace/terrain.html"));
   assert.ok(files.includes("reports/04/index.html"));
   assert.ok(files.includes("robots/workspace/index.html"));
@@ -76,4 +77,10 @@ test("first visit, explicit preferences, invalid links and blocked storage",()=>
   assert.deepEqual(visit("?lang=bad&theme=bad"),["ko","light"]);
   assert.deepEqual(visit("?lang=ja&theme=dark",true),["ja","dark"]);
   assert.deepEqual(visit(""),["ko","light"]);
+});
+
+test("oscillator embeds the verified sampling model without changes",()=>{
+  const html=readFileSync(join(root,"lab/oscillator.html"),"utf8");
+  const model=readFileSync(join(root,"../../experiments/seismic/sampling.js"),"utf8");
+  assert.equal(html.split('<script id="model">\n')[1].split('</script>')[0],model);
 });
