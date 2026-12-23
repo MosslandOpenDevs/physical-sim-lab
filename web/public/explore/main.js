@@ -75,7 +75,15 @@ function cardFor(item){
   const title=node("h3",item.title);
   title.append(node("span",item.art?"→":"↗"));
   card.append(img,key,title,node("p",item.description));
-  if(!item.art)card.append(node("small","MuJoCo Live · MJCF ↗"));
+  if(!item.art){
+    const viewer=node("small","MuJoCo Live · MJCF ↗");
+    if(card.hostname==="live.mujoco.org"){
+      const hint=node("span","External viewer · Landscape recommended");
+      hint.className="viewer-hint";
+      viewer.append(hint);
+    }
+    card.append(viewer);
+  }
   const button=node("button");
   button.type="button";button.className="pin";
   button.append(saved.querySelector("svg").cloneNode(true));labelBookmark(button,item);
