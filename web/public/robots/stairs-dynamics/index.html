@@ -9,7 +9,7 @@
 <script type="importmap">{"imports":{"@mujoco/mujoco":"../../vendor/mujoco.js","three":"../../vendor/three.module.js","three/addons/controls/OrbitControls.js":"../../vendor/OrbitControls.js"}}</script>
 <script type="module" src="./main.js"></script><link rel="stylesheet" href="../../ui/theme.css">
 </head><body>
-<header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="brand" href="../">Open Robot Bench</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#go2-stair-dynamics">Methods and source ↗</a></nav></header>
+<header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="brand" href="../">Open Robot Bench</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#go2-stair-dynamics">Methods and source ↗</a><a class="catalog-return" href="../../explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a></nav></header>
 <main class="shell"><h1>Go2 stair dynamics</h1><p class="intro">Replay two foot swing patterns with the same joint gains and a freely moving body. Gravity and foot contacts determine whether either controller reaches the upper landing.</p>
 <div class="experiment commands"><button id="play" disabled>Play both</button><button id="reset" disabled>Reset</button><label>Riser height<select id="condition"><option value='low'>45 mm</option><option value='medium'>75 mm</option><option value='high'>100 mm</option></select></label><label>Replay <input type="range" id="time" min="0" max="1" step="0.01" value="0" disabled></label><output id="clock">0.00 s</output></div>
 <p id="status" class="view-note" role="status">Loading MuJoCo…</p>

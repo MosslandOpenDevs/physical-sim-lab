@@ -75,3 +75,9 @@ html:is(:lang(ja),:lang(ko)) .hero h1 {font-size:clamp(35px,4.1vw,68px);line-hei
   [data-theme] .hero a div {flex-wrap:wrap}
   [data-theme] .hero a div span {flex:1}
 }
+[data-theme] nav a.catalog-return {
+  display:inline-flex; align-items:center; gap:6px; min-height:40px;
+  padding:0 12px; border:1px solid var(--line); border-radius:10px;
+  background:var(--tint); color:var(--shaded); font-weight:600; white-space:nowrap;
+}
+[data-theme] nav a.catalog-return:is(:hover,:focus-visible) {border-color:currentColor}
