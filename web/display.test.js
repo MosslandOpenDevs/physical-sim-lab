@@ -62,21 +62,29 @@ test("all hosted pages link the preference scripts and theme relative to the sit
 
 test("first visit, explicit preferences, invalid links and blocked storage",()=>{
   const store=new Map();
-  function visit(search,disabled=false) {
+  function visit(search,disabled=false,languages) {
     const page={dataset:{}};
     const localStorage={
       getItem:key=>store.get(key),
       setItem:(key,value)=>store.set(key,value),
     };
     runInNewContext(script("boot"),{document:{documentElement:page},location:{search},
-      URLSearchParams,localStorage:disabled?null:localStorage});
+      URLSearchParams,localStorage:disabled?null:localStorage,navigator:languages&&{languages}});
     return [page.lang,page.dataset.theme];
   }
+  // Without a link or a saved choice the browser's own order decides.
+  assert.deepEqual(visit("",false,["ko-KR","en-US"]),["ko","dark"]);
+  assert.deepEqual(visit("",false,["fr-FR","JA","en"]),["ja","dark"]);
+  assert.deepEqual(visit("",false,["de","kok-IN"]),["en","dark"]);
+  assert.deepEqual(visit("",true,["ja"]),["ja","dark"]);
+  assert.deepEqual(visit("?lang=en",true,["ko"]),["en","dark"]);
+  assert.equal(store.size,0);
   assert.deepEqual(visit(""),["en","dark"]);
   assert.deepEqual(visit("?lang=ko&theme=light"),["ko","light"]);
   assert.deepEqual(visit("?lang=bad&theme=bad"),["ko","light"]);
   assert.deepEqual(visit("?lang=ja&theme=dark",true),["ja","dark"]);
   assert.deepEqual(visit(""),["ko","light"]);
+  assert.deepEqual(visit("",false,["ja-JP"]),["ko","light"]);
 });
 
 test("a 3D view takes the wheel only after a press, with a modifier or from a pinch",()=>{

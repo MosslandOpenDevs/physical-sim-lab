@@ -1,16 +1,20 @@
 // Apply saved colors before the first paint, also in storage-restricted tabs.
 (() => {
   const params = new URLSearchParams(location.search);
-  function preference(key, allowed) {
+  function preference(key, allowed, fallback = allowed[0]) {
     const value = params.get(key);
     try {
       if (allowed.includes(value)) localStorage.setItem("moss." + key, value);
       const stored = localStorage.getItem("moss." + key);
       if (allowed.includes(stored)) return stored;
     } catch { /* the URL still works */ }
-    return allowed.includes(value) ? value : allowed[0];
+    return allowed.includes(value) ? value : fallback;
   }
-  document.documentElement.lang = preference("lang", ["en", "ko", "ja"]);
+  // A first visit follows the browser. A link or an earlier choice comes first.
+  const languages = ["en", "ko", "ja"];
+  const reader = [...globalThis.navigator?.languages ?? []]
+    .map(tag => tag.toLowerCase().split("-")[0]).find(tag => languages.includes(tag));
+  document.documentElement.lang = preference("lang", languages, reader);
   document.documentElement.dataset.theme = preference("theme", ["dark", "light"]);
 })();
 
