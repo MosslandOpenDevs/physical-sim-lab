@@ -82,7 +82,7 @@ dd.negative{color:var(--bad)}
 #signals{padding:14px 16px}
 #scrub{min-width:80px;flex:1;accent-color:var(--a);margin:0;height:30px;cursor:pointer}
 #clock{font:15px ui-monospace,monospace}
-#play{min-width:75px}
+#play{min-width:76px}:lang(ja) #play{min-width:109px}
 .event-row{margin:10px 0 12px}
 #signal{display:block;width:100%;height:124px;touch-action:pan-y;cursor:crosshair}
 .signal-title{font-size:14px;gap:9px 18px}
@@ -166,7 +166,7 @@ td button{min-height:31px;min-width:36px;padding:4px;margin-right:4px}
   .signal-title{gap:6px 10px;font-size:13px}
   .signal-title label{font-size:12px}
   #samples{margin:0}
-  #play{min-width:0}
+  #play{min-width:66px}:lang(ja) #play{min-width:95px}
   #atlas{display:flex;gap:10px;padding:14px}
   #atlas .square{width:min(100%,450px);align-self:center}
   #atlas .key{grid-template-columns:1fr 1fr;width:100%}

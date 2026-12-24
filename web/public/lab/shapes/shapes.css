@@ -269,7 +269,7 @@ footer{flex-wrap:wrap;gap:15px 25px;padding:24px 0 36px;border-top:1px solid var
  .summary dt{font-size:11px}.summary dd{font-size:12px;margin-top:0}
  .controls{padding:8px;gap:6px}.clock{gap:7px}.jumps{display:flex;width:100%;gap:3px}
  .jumps button{font-size:11px;padding:5px 4px;flex:1 1 auto;min-height:37px;line-height:1.18}
- #play{min-width:76px;padding:7px;gap:4px;font-size:13px}#rate{font-size:13px;width:66px;padding:4px}
+ #play{min-width:76px;padding:7px;gap:4px;font-size:13px}:lang(ko) #play{min-width:87px}:lang(ja) #play{min-width:91px}#rate{font-size:13px;width:66px;padding:4px}
  #clock{font-size:16px}#phase{font-size:12px}
  .timeplot{padding:8px 9px}.chart-key{font-size:11px;gap:6px 11px}
  .chart-key .key-a::before,.chart-key .key-b::before{width:14px}

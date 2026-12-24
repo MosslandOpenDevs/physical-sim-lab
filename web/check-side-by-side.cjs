@@ -29,6 +29,9 @@ async function check(browser,route,width,height,lang,theme){
   assert.equal(tops[1],tops[0],name+": the second run lies below the first");
   await page.waitForFunction(()=>document.querySelectorAll(".compare dt").length>5,null,{timeout:8000});
   const start=await layout(page);
+  // What cannot be used yet looks so, and the note counts the download.
+  assert.deepEqual(await page.locator(".trial>.experiment button").evaluateAll(list=>list.filter(n=>!n.disabled||getComputedStyle(n).opacity>.6).map(n=>n.id)),[],name+": looks ready while loading");
+  assert.match(await page.locator("#status").textContent(),/\d+\.\d \/ \d+\.\d MB$/,name);
   release();
   const ready=route.endsWith("reach/")?"#reset:enabled":"#play:enabled";
   await page.waitForSelector(ready,{timeout:60000});
@@ -36,6 +39,9 @@ async function check(browser,route,width,height,lang,theme){
   const loaded=await layout(page);
   assert.deepEqual(loaded,start,name+": loading moves the page");
   assert.ok(loaded.wide<=0,name+": too wide");
+  if(width<1000)assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll(
+    ".trial>.experiment :is(button,select,input),.controller :is(input,button),.panel :is(header a,td a,td button)")]
+    .filter(n=>n.offsetHeight<40).map(n=>n.id||n.textContent)),[],name+": too small for a finger");
   const [a,b]=loaded.panels,[left,right]=loaded.views;
   assert.equal(a[1],b[1],name);assert.equal(a[3],b[3],name);assert.equal(left[1],right[1],name);assert.equal(left[3],right[3],name);
   assert.ok(a[0]+a[2]<=b[0],name+": panels overlap");
@@ -79,6 +85,38 @@ async function check(browser,route,width,height,lang,theme){
   }
   await context.close();
 }
+// A lost download offers another try and does not blame the browser.
+async function lost(browser,route){
+  for(const file of ["mujoco.wasm","three.module.js"]){
+    const name=route+" without "+file,context=await browser.newContext({viewport:{width:390,height:844},...mobile(true)});
+    const page=await context.newPage();
+    await page.route("**/"+file,r=>r.abort());
+    await page.goto(base+route+"?lang=en");
+    const again=page.locator("#status button");
+    await again.waitFor({timeout:20000});
+    assert.match(await page.locator("#status").textContent(),/^The simulation could not open\. Check your connection/,name);
+    await page.unroute("**/"+file);
+    await again.click();
+    await page.waitForSelector(route.endsWith("reach/")?"#reset:enabled":"#play:enabled",{timeout:60000});
+    await context.close();
+  }
+}
+// A row of the results plays its pair in view, also the pair that is already open.
+async function row(browser,route,text){
+  const context=await browser.newContext({viewport:{width:390,height:844},...mobile(true)}),page=await context.newPage();
+  await page.goto(base+route+"?lang=en");
+  for(let turn=0;turn<2;turn++){
+    await page.waitForSelector("#play:enabled",{timeout:60000});
+    await page.locator("#sweep a",{hasText:text}).first().click();
+    await page.waitForFunction(()=>document.querySelector("#play").textContent==="Pause both"&&parseFloat(document.querySelector("#clock").textContent)>0,null,{timeout:60000});
+    const [top,bottom]=await page.evaluate(()=>[document.querySelector("#trial").getBoundingClientRect().top,document.querySelector(".compare .viewport").getBoundingClientRect().bottom]);
+    assert.ok(top>-5&&bottom<844,route+": the chosen pair plays out of sight");
+  }
+  await page.reload();
+  await page.waitForSelector("#play:enabled",{timeout:60000});
+  assert.equal(await page.locator("#play").textContent(),"Play both",route+": a reload starts by itself");
+  await context.close();
+}
 (async()=>{
   if(folder)await fs.mkdir(folder,{recursive:true});
   const browser=await launch();
@@ -88,6 +126,9 @@ async function check(browser,route,width,height,lang,theme){
         await check(browser,route,width,height,lang,theme).then(()=>console.log(route,width,lang),
           e=>{errors.push(e.message.slice(0,400));console.error(route,width,lang,e.message.slice(0,400));});
     }
+    for(const route of ["robots/socket/","robots/g1/","robots/insertion/","robots/reach/"])await lost(browser,route);
+    await row(browser,"robots/socket/","+3 mm");
+    await row(browser,"robots/stairs-dynamics/","45 mm");
     assert.deepEqual(errors,[]);
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

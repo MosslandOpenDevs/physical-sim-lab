@@ -32,7 +32,9 @@ select{padding-right:6px}
 button:not(:disabled):hover,select:hover,#examples button[aria-pressed=true],.actions button[aria-pressed=true]{
   background:var(--tint);border-color:var(--focus);color:var(--focus)}
 button:disabled,input:disabled{cursor:default;opacity:.55}
-#play{background:var(--a);color:#062625;font-weight:680;min-width:75px}
+#play{background:var(--a);color:#062625;font-weight:680;min-width:97px}
+/* As wide as the longest label, so Play does not move the controls beside it. */
+:lang(ja) #play{min-width:109px}
 #play:not(:disabled):hover{background:var(--focus);color:var(--page);filter:brightness(1.1)}
 .actions{gap:7px}
 .prelude{margin:11px 0 16px;gap:6px}
@@ -233,7 +235,6 @@ td[data-fall=true]{color:var(--bad)}
   .transport .bottom{gap:6px}
   .transport .bottom .actions{display:contents}
   .transport .bottom{display:flex;flex-wrap:wrap;justify-content:flex-start}
-  #play{min-width:57px}
   #compass{display:flex;gap:12px;align-items:stretch}
   #dial{width:100%}
   #history{height:100px}
@@ -262,7 +263,7 @@ td[data-fall=true]{color:var(--bad)}
   .stage dt{font-size:11px}.stage dd{font-size:12px}
   .when{font-size:12px}
   .steps button{font-size:12px}.steps button span{font-size:9px}
-  #play{min-width:48px}
+  :lang(ja) #play,#play{min-width:94px}
   .actions select,.actions button{font-size:12px}
   .results dl{grid-template-columns:1fr 1fr}
 }

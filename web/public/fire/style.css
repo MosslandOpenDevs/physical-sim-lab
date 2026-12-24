@@ -22,8 +22,11 @@ h1 { font-size: clamp(2rem, 3.8vw, 3.4rem); letter-spacing: -0.048em; line-heigh
 .timeline { display: grid; grid-template-columns: max-content minmax(0, 1fr) 178px; align-items: center; gap: 15px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .commands { display: flex; gap: 6px; }
 .commands button { border: 1px solid #4f677c; padding: 7px 11px; border-radius: 5px; background: #192f43; font-size: 0.83rem; }
-.commands button:hover { background: #274359; }
-#play { background: #245755; border-color: #478f82; min-width: 57px; }
+.commands button:hover:enabled { background: #274359; }
+#play { background: #245755; border-color: #478f82; min-width: 66px; }
+/* As wide as the longest label, so Play does not move the buttons beside it. */
+:lang(ko) #play { min-width: 75px; }
+:lang(ja) #play { min-width: 105px; }
 .scrub { display: grid; gap: 3px; }
 .scrub label { font-size: 0.75rem; font-weight: 650; }
 .scrub input { margin: 0; width: 100%; accent-color: var(--normal); }
@@ -116,4 +119,9 @@ td.linked-equipment { box-shadow: inset 0 0 0 1px #75b5c5; }
 @media (max-width: 540px) {
   .door-scenes .scenario header { min-height: 78px; align-items: flex-start; }
   .door-charts { grid-template-columns: 1fr; }
+}
+/* Buttons, rows, links, fields and sliders are large enough for a finger. */
+@media(pointer:coarse) {
+  :is(.commands,.experiment,.fine-controls,.controller) :is(button,select,input:not([type=checkbox])) { min-height:40px; }
+  .panel :is(header a,td a,#board button),.view-note>a:only-child { display:inline-flex; align-items:center; min-height:40px; min-width:40px; }
 }

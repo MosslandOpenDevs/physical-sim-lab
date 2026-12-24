@@ -12,7 +12,10 @@
 /* The loading note lies over the empty views, so the page keeps its height when it goes. */
 .compare>#status { position:absolute; inset:0 0 auto; margin:96px auto 0; width:fit-content; max-width:88%; padding:8px 14px;
   border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:14px; text-align:center; }
-.trial #play { min-width:92px; }
+/* As wide as its longest label. A longer one could wrap the row and push the views down. */
+:is(.experiment,.transport)>#play { min-width:98px; }
+:lang(ko) :is(.experiment,.transport)>#play { min-width:120px; }
+:lang(ja) :is(.experiment,.transport)>#play { min-width:120px; }
 .trial .readings { align-items:baseline; }
 /* Tables and forms below the comparison line up with their own headings. */
 .view-note+.panel.controller,.panel.controller+.panel.controller { margin-top:14px; }
@@ -38,7 +41,7 @@
   .trial>.experiment label:has([type=range]) { order:2; flex:1 1 130px; min-width:0; }
   .trial>.experiment label:has([type=range]~output) { flex-basis:250px; }
   .trial>.experiment label output { min-width:5ch; text-align:right; }
-  .trial>.experiment [type=range] { flex:1; min-width:0; width:0; height:36px; margin:0; }
+  .trial>.experiment [type=range] { flex:1; min-width:0; width:0; height:40px; margin:0; }
   .trial>.experiment>output { margin-left:auto; }
   .trial>.experiment #free-comparison~output { order:4; }
   .trial>.experiment button { padding-inline:9px; }

@@ -20,6 +20,7 @@ button:disabled,select:disabled {opacity:.52;cursor:default}
 select {padding:4px 6px}
 html[data-theme] button[aria-pressed="true"],html[data-theme] button:hover:enabled {background-color:var(--tint);color:var(--a);border-color:var(--a)}
 html[data-theme] #play {background:var(--a);color:var(--page);border-color:var(--a);min-width:90px}
+html[data-theme]:lang(ja) #play {min-width:97px}
 html[data-theme=light] #play {color:white}
 html[data-theme] #play:hover:enabled {filter:brightness(1.1)}
 [hidden] {display:none!important}
@@ -187,6 +188,7 @@ html[data-theme] #matrix button[aria-pressed=true] {color:var(--b);border-color:
   .actions {gap:5px}
   .transport {padding:10px}
   #play {min-width:68px!important}
+  html:lang(ja) #play {min-width:90px!important}
   #chart {height:118px}
   button,select {min-height:36px}
   .sectionline {margin-top:26px}
