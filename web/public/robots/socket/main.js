@@ -1,4 +1,4 @@
-import {fetchAsset,mountReplay,reopen,seconds} from "../replay.js";
+import {fetchAsset,mountReplay,reopen,replayLink,seconds} from "../replay.js";
 import {createSocket,duration,offsets} from "./model.js";
 
 const condition=document.querySelector("#condition");
@@ -17,7 +17,7 @@ async function showSweep(){
     const rows=await response.json();
     for(const row of rows){
       const tr=document.querySelector("#sweep").insertRow();
-      const link=document.createElement("a");link.href="?offset="+row.offset;link.textContent=`+${row.offset} mm`;
+      const link=document.createElement("a");replayLink(link,"?offset="+row.offset);link.textContent=`+${row.offset} mm`;
       tr.insertCell().append(link);
       for(const value of [outcome(row),`${(row.depth*1000).toFixed(2)} mm`,`${row.peak.toFixed(1)} N`]) tr.insertCell().textContent=value;
     }

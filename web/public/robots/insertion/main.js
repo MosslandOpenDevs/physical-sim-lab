@@ -1,4 +1,5 @@
 import {createViewer} from "../view.js";
+import {showDownload} from "../download.js";
 import {createReach} from "../reach/physics.js";
 import {protocol as insertion,references,validateEntry} from "./challenge.js";
 
@@ -52,6 +53,7 @@ const rows=["direct","detour"].map(id=>labels.map(label=>{
   return value;
 }));
 try {
+  showDownload(byId("status"));
   const response=await fetch("../assets/fr3-post.mjb");
   if (!response.ok) throw new Error(`FR3 model HTTP ${response.status}`);
   const reach=await createReach(new Uint8Array(await response.arrayBuffer()));
@@ -132,6 +134,6 @@ try {
   for (const control of [timeline,play,column,reset,byId("evaluate")]) control.disabled=false;
   byId("status").hidden=true;
 } catch (error) {
-  byId("status").textContent="The insertion simulation could not load. Try a WebGL 2 browser.";
+  window.MossFailed(byId("status"));
   console.error(error);
 }

@@ -78,7 +78,7 @@ async function select(name) {
   } catch(error) {
     if (request!==generation) return;
     console.error(error);
-    get("error").hidden=false;
+    window.MossFailed(get("error"));
     status.textContent="Unavailable";
   }
 }
@@ -136,5 +136,5 @@ catch(error) {
   console.warn("Could not initialize 3D rendering",error);
   get("viewport").textContent="WebGL 2 is needed for 3D. The metrics still run.";
 }
-benchmarks().catch(error=>{ console.error(error);get("error").hidden=false; });
+benchmarks().catch(error=>{ console.error(error);window.MossFailed(get("error")); });
 select("crouch");

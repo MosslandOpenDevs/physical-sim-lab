@@ -146,7 +146,6 @@ async function load(path) {
   return response;
 }
 
-let loaded = false;
 try {
   const [data, xml] = await Promise.all([
     load("../sweep.json").then(response => response.json()),
@@ -158,7 +157,6 @@ try {
       ...data, insertionSeconds: duration - data.setupSeconds, retry: slot.retry,
     });
   }));
-  loaded = true;
   slots.forEach((slot, index) => {
     slot.view = createView(slot.card.querySelector(".viewport"), slot.experiment, slot.name,
       pose => slots[1 - index].view?.syncCamera(pose));
@@ -171,7 +169,5 @@ try {
 } catch (error) {
   console.error(error);
   status("Simulation unavailable");
-  get("error").textContent = loaded ? "The 3D simulation could not load. Reload using a browser with WebGL 2 support."
-    : "The simulation data could not be loaded. Reload the page to try again.";
-  get("error").hidden = false;
+  window.MossFailed(get("error"));
 }

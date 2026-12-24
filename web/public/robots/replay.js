@@ -1,4 +1,5 @@
 import {createViewer} from "./view.js";
+import {showDownload} from "./download.js";
 
 export async function fetchAsset(url,{gzip=false}={}) {
   const response=await fetch(url);
@@ -11,10 +12,33 @@ export function reopen(query) {
   const scrolled=document.getElementById("trial").getBoundingClientRect().top<0;
   location.assign(query+(scrolled?"#trial":""));
 }
+// A row of the results table opens its pair and plays it. The next page reads this once.
+const playKey="moss.play";
+export function replayLink(link,query) {
+  link.href=query+"#trial";
+  link.addEventListener("click",event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey)return;
+    if(link.search===location.search) {
+      // This pair is already on the page.
+      event.preventDefault();
+      document.getElementById("trial").scrollIntoView();
+      for(const id of ["reset","play"])document.getElementById(id).click();
+      return;
+    }
+    try{sessionStorage.setItem(playKey,query);}catch{/* the pair still opens */}
+  });
+}
+function chosen() {
+  try{
+    const query=sessionStorage.getItem(playKey);
+    sessionStorage.removeItem(playKey);
+    return query!==null&&query===location.search;
+  }catch{return false;}
+}
 export const seconds=value=>value===null?"—":`${value.toFixed(2)} s`;
 
 export async function mountReplay({duration,load,labels,describe,highlight,track=true,timeStep,onTime,decorate}) {
-  const byId=id=>document.getElementById(id);
+  const byId=id=>document.getElementById(id),autoplay=chosen();
   const play=byId("play"),reset=byId("reset"),scrub=byId("time"),clock=byId("clock");
   // The rows are in place before the model arrives, so nothing moves on load.
   const rows=["left","right"].map(id=>labels.map(label=>{
@@ -24,6 +48,7 @@ export async function mountReplay({duration,load,labels,describe,highlight,track
     return value;
   }));
   try {
+    showDownload(byId("status"));
     const runs=await load();
     const views=runs.map((run,index)=>{
       const id=index?"right":"left";
@@ -77,8 +102,13 @@ export async function mountReplay({duration,load,labels,describe,highlight,track
     render(0);
     play.disabled=reset.disabled=scrub.disabled=false;
     byId("status").hidden=true;
+    if(autoplay) {
+      byId("trial").scrollIntoView();
+      play.focus({preventScroll:true});
+      play.click();
+    }
   } catch (error) {
-    byId("status").textContent="The simulation could not load. Try reloading in a WebGL 2 browser.";
+    window.MossFailed(byId("status"));
     console.error(error);
   }
 }

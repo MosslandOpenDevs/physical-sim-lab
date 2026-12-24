@@ -1,4 +1,5 @@
 import { createViewer } from "../view.js";
+import { showDownload } from "../download.js";
 import { createReach } from "./physics.js";
 
 const byId=id=>document.getElementById(id);
@@ -12,6 +13,7 @@ for (const id of ["locked","free"]) for (const label of labels) {
 }
 
 try {
+  showDownload(status);
   const response=await fetch("../assets/fr3-post.mjb");
   if (!response.ok) throw new Error(`FR3 model HTTP ${response.status}`);
   const reach=await createReach(new Uint8Array(await response.arrayBuffer()));
@@ -49,6 +51,6 @@ try {
   update();
   status.hidden=true;
 } catch (error) {
-  status.textContent="The FR3 simulation could not load. Try reloading in a WebGL 2 browser.";
+  window.MossFailed(status);
   console.error(error);
 }

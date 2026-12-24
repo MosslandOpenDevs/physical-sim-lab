@@ -1,4 +1,4 @@
-import {fetchAsset,mountReplay,reopen,seconds} from "../replay.js";
+import {fetchAsset,mountReplay,reopen,replayLink,seconds} from "../replay.js";
 import {courses,createDynamicStairs,duration} from "./model.js";
 
 const height=document.querySelector("#condition");
@@ -16,14 +16,14 @@ async function showSweep(){
     const rows=await response.json();
     for(const row of rows){
       const tr=document.querySelector("#sweep").insertRow();
-      const link=document.createElement("a");link.href="?height="+row.id;link.textContent=`${row.rise*1000} mm`;
+      const link=document.createElement("a");replayLink(link,"?height="+row.id);link.textContent=`${row.rise*1000} mm`;
       tr.insertCell().append(link);
       for(const run of row.results){
         tr.insertCell().textContent=run.finish===null?(run.fall===null?"Incomplete":`Fall at ${seconds(run.fall)}`):seconds(run.finish);
         tr.insertCell().textContent=`${run.slip.toFixed(2)} m`;
       }
     }
-    status.textContent="One deterministic run per height and controller.";
+    status.textContent="Select a height to replay both patterns. One deterministic run per height and controller.";
   } catch {status.textContent="The sweep results are unavailable. You can replay any height above.";}
 }
 showSweep();

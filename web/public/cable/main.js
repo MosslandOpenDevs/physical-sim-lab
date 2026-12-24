@@ -269,7 +269,6 @@ async function get(path) {
   return response;
 }
 
-let loaded = false;
 try {
   const data = await (await get("../sweep.json")).json();
   drawHeatmap(data.cells);
@@ -277,7 +276,6 @@ try {
   await Promise.all(slots.map(async slot => {
     slot.experiment = await createExperiment(xml, data);
   }));
-  loaded = true;
   for (const slot of slots) {
     const other = slots.find(item => item !== slot);
     slot.view = createView(slot.card.querySelector(".viewport"), slot.experiment, slot.label,
@@ -299,8 +297,5 @@ try {
 } catch (error) {
   console.error(error);
   phase.textContent = "Simulation unavailable";
-  const notice = byId("error");
-  notice.textContent = loaded ? "The 3D simulation could not load. Reload using a browser with WebGL 2 support."
-    : "The simulation data could not be loaded. Reload the page to try again.";
-  notice.hidden = false;
+  window.MossFailed(byId("error"));
 }

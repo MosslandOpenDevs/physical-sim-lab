@@ -1,4 +1,5 @@
 import { createViewer } from "../view.js";
+import { showDownload } from "../download.js";
 import { createWalker, duration } from "./physics.js";
 import { joints, protocol, references, validateEntry } from "./challenge.js";
 
@@ -153,6 +154,7 @@ for (const id of ["left","right"])
     byId(`${id}-metrics`).append(term,value);
   }
 try {
+  showDownload(status);
   const [compressedModel,policy]=await Promise.all([fetchAsset("g1.mjb.gz",true),fetchAsset("policy.f32")]);
   sides=await Promise.all(["left","right"].map(async(id)=>{
     const walker=await createWalker(new Uint8Array(compressedModel),new Float32Array(policy));
@@ -180,6 +182,6 @@ try {
     frame=requestAnimationFrame(tick);
   });
 } catch (error) {
-  status.textContent="The G1 simulation could not load. Try reloading in a WebGL 2 browser.";
+  window.MossFailed(status);
   console.error(error);
 }

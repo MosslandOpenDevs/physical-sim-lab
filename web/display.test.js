@@ -1,9 +1,10 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {readFileSync,readdirSync} from "node:fs";
+import {readFileSync,readdirSync,statSync} from "node:fs";
 import {join,dirname,resolve} from "node:path";
 import {runInNewContext} from "node:vm";
 import {experiments} from "./public/explore/experiments.js";
+import {engineBytes} from "./public/robots/download.js";
 
 const root = join(import.meta.dirname,"public");
 const script = name => readFileSync(join(root,"ui",name+".js"),"utf8");
@@ -201,4 +202,18 @@ test("paired samples compare absolute peaks at a shared initial velocity",()=>{
   assert.ok(Math.abs(comparePeaks(a,b).delta-210/(2*Math.PI))<1e-10);
   assert.equal(comparePeaks(b,model.samplingError(0.21,250,0)).best,"");
   assert.equal(comparePeaks(model.samplingError(0,1),model.samplingError(0,500,359/360)).best,"");
+});
+
+test("the loading note knows the size of the engine",()=>{
+  assert.equal(engineBytes,statSync(join(import.meta.dirname,"node_modules/@mujoco/mujoco/mujoco.wasm")).size);
+});
+
+test("no page blames the browser for a simulation that did not arrive",()=>{
+  for(const file of readdirSync(root,{recursive:true}).filter(name=>/\.(js|html)$/.test(name)))
+    assert.doesNotMatch(readFileSync(join(root,file),"utf8"),/could not load[^"]*WebGL/,file);
+  for(const text of ["The simulation could not open. Check your connection and try again.",
+    "This browser cannot show the 3D views. They need WebGL 2.","Try again"]){
+    assert.ok(script("locale").includes(text));
+    assert.ok(Object.hasOwn(labels,text),text);
+  }
 });
