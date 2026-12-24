@@ -7,7 +7,7 @@ const local=[
   [robot,dynamics,"G1 walking","Track 1.00 m/s without falling. Compare speed RMSE on the leaderboard.","robots/g1/#leaderboard","g1-walking-challenge",true],
   [robot,pose,"FR3 column insertion","Plan an elbow detour and measure clearance along the route.","robots/insertion/","fr3-column-insertion",true],
   [robot,dynamics,"G1 low-grip recovery","Cross four slippery courses with different gait parameters.","robots/slip/#leaderboard","g1-low-grip-recovery",true],
-  [industry,dynamics,"Cable insertion","Pair alignment and slack settings from a grid of 437 trials.","","rack-cable-cutaway"],
+  [industry,dynamics,"Cable insertion","Pair alignment and slack settings from a grid of 437 trials.","cable/","rack-cable-cutaway"],
   [industry,dynamics,"Cable retry","Withdraw and correct the plug after wall contact.","retry/","cable-retry-compare"],
   [robot,dynamics,"Go2 stair dynamics","Compare foot placement schedules under gravity at three riser heights.","robots/stairs-dynamics/","go2-stair-dynamics"],
   [robot,dynamics,"G1 speed tracking","Change the walking speed command with a fixed policy.","robots/g1/","g1-speed-tracking"],

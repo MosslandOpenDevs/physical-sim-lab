@@ -12,7 +12,7 @@
 
 [실험 44개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [FR3 접촉 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [연구와 재현성](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko) · [45분 실습](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [보고서 2호](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko#p9) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko) · [03 · 무엇이 판정을 바꿀까?](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=ko)
 
-브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 영어와 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
+브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 브라우저 언어에 맞춰 한국어, 영어, 일본어 가운데 하나로 열리고 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
 [![한국어 라이트 테마로 본 실험 목록](docs/display/catalog-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light)
 

@@ -1,5 +1,5 @@
-import { createExperiment } from "./cable-physics.js";
-import { createView } from "./cable-view.js";
+import { createExperiment } from "../cable-physics.js";
+import { createView } from "../cable-view.js";
 
 const byId = id => document.getElementById(id);
 const heatmap = byId("heatmap");
@@ -256,9 +256,9 @@ async function get(path) {
 }
 
 try {
-  const data = await (await get("./sweep.json")).json();
+  const data = await (await get("../sweep.json")).json();
   drawHeatmap(data.cells);
-  const xml = await (await get("./rack-cable.xml")).text();
+  const xml = await (await get("../rack-cable.xml")).text();
   await Promise.all(slots.map(async slot => {
     slot.experiment = await createExperiment(xml, data);
   }));

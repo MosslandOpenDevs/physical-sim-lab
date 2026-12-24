@@ -44,7 +44,7 @@ test("each English exercise and answer choice has two classroom translations",()
 
 test("all hosted pages link the preference scripts and theme relative to the site",()=>{
   const files=readdirSync(root,{recursive:true}).filter(file=>file.endsWith(".html"));
-  assert.equal(files.length,44);
+  assert.equal(files.length,45);
   assert.ok(files.includes("lab/oscillator.html"));
   assert.ok(files.includes("robots/workspace/terrain.html"));
   assert.ok(files.includes("reports/04/index.html"));
@@ -58,6 +58,19 @@ test("all hosted pages link the preference scripts and theme relative to the sit
       assert.ok(links.some(url=>resolve(root,dirname(file),url)===join(root,"ui",asset)),file+" "+asset);
     }
   }
+});
+
+test("the site address opens the catalog and old cable links keep working",()=>{
+  const code=readFileSync(join(root,"index.html"),"utf8").match(/<script>([\s\S]*?)<\/script>/)[1];
+  const open=(search,hash)=>{
+    let target;
+    runInNewContext(code,{location:{search,hash,replace:url=>target=url}});
+    return target;
+  };
+  assert.equal(open("",""),"explore/");
+  assert.equal(open("?lang=ko&theme=light",""),"explore/?lang=ko&theme=light");
+  assert.equal(open("?lang=ja","#catalog"),"explore/?lang=ja#catalog");
+  assert.equal(open("?lang=ja","#simulation-heading"),"cable/?lang=ja#simulation-heading");
 });
 
 test("first visit, explicit preferences, invalid links and blocked storage",()=>{

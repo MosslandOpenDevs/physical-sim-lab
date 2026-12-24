@@ -466,7 +466,7 @@ python3 scripts/verify_lab_downloads.py
 
 [English](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/) · [Display settings and link options](docs/display.md)
 
-The first visit opens in English with dark mode. Use the language menu and sun or moon button on any of the 41 interactive pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
+The first visit follows the browser language when it is English, Korean or Japanese and opens in dark mode. Use the language menu and sun or moon button on any of the 41 interactive pages. Switch mid-replay without losing the selected time or conditions. The browser remembers your choices when storage is available. The eight external viewer links use their own interface.
 
 | [Light · 한국어](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&theme=light) | [Dark · 日本語](https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&theme=dark&frame=1642) |
 | --- | --- |
@@ -518,7 +518,7 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 | [Robot tray push](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/robot-tray.xml) | A two-axis gantry lowers its tool and pushes a sliding tray into a dock. | [USD](scenes/robot-tray.usda) | [MJCF](scenes/robot-tray.xml) |
 | [Data-center rack cable](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable.xml) | A robot inserts a pre-aligned plug while the tethered cable bends. | [USD](scenes/rack-cable.usda) | [MJCF](scenes/rack-cable.xml) |
 | [Rack cable comparison](https://live.mujoco.org/?model=github:MosslandOpenDevs/physical-sim-lab/main/scenes/rack-cable-cases/interactive.xml) | Change the socket offset and cable slack, then compare seating and stalls. | [USD](scenes/rack-cable.usda) | [Preset results](#compare-alignment-and-slack) |
-| [Rack cable 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/) | Compare two heatmap settings in sync and inspect either first contact in a cutaway. | [USD](scenes/rack-cable.usda) | [Sweep results](#measured-alignment-and-slack-sweep) |
+| [Rack cable 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/cable/) | Compare two heatmap settings in sync and inspect either first contact in a cutaway. | [USD](scenes/rack-cable.usda) | [Sweep results](#measured-alignment-and-slack-sweep) |
 | [Rack cable automatic retry](https://mosslandopendevs.github.io/physical-sim-lab/retry/) | Run the same offset and slack with straight insertion and contact-triggered retry. | [USD](scenes/rack-cable.usda) | [Results](#automatic-cable-retry) |
 | [Parcel loading and unloading](https://mosslandopendevs.github.io/physical-sim-lab/parcel/) | Compare a fixed retry pose and rechecking the box position after a slip. | [Model](web/public/parcel/model.js) | [Results](#parcel-loading-and-unloading) |
 | [Hotel housekeeping](https://mosslandopendevs.github.io/physical-sim-lab/housekeeping/) | Compare holding a caught sheet with releasing and regrasping it. | [Model](web/public/housekeeping/model.js) | [Results](#hotel-housekeeping) |
@@ -702,7 +702,7 @@ Slack at full seat is the fixed cable centerline length minus the straight-line 
 
 ##### Measured alignment and slack sweep
 
-**[Open the clickable heatmap and 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/).**
+**[Open the clickable heatmap and 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/cable/).**
 
 1. Select **Set case A** or **Set case B**, then choose a cell in **Outcome** or **Depth**. The next cell fills the other case. Use the arrow keys and Enter to choose a cell by keyboard.
 2. The two 3D views run on a shared clock. Use **Replay** or **Pause** to control both. Orbit and zoom are linked in the normal view.
@@ -710,11 +710,11 @@ Slack at full seat is the fixed cable centerline length minus the straight-line 
 
 The default comparison pairs +15 mm and +20 mm alignment offsets at the same slack. The +15 mm plug first touches the backstop 1.231 s after insertion starts and seats at 135.0 mm. The +20 mm plug first touches the near wall at 0.432 s and ends at 12.0 mm. The shared clock includes the 0.8 s setup.
 
-[![Side-by-side comparison paused at the first wall contact for case B. The right cutaway shows yellow contact markers on the plug and socket.](docs/rack-cable-cutaway.png)](https://mosslandopendevs.github.io/physical-sim-lab/)
+[![Side-by-side comparison paused at the first wall contact for case B. The right cutaway shows yellow contact markers on the plug and socket.](docs/rack-cable-cutaway.png)](https://mosslandopendevs.github.io/physical-sim-lab/cable/)
 
 The sweep ran the browser model on a grid of **437 slider combinations** on macOS (arm64) with Python 3.11.14, `usd-core` 26.8 and MuJoCo 4.1.0. Alignment commands ranged from −45 to +45 mm in 5 mm increments, and slack-change commands ranged from −140 to +80 mm in 10 mm increments. Each fresh run settled for 0.8 simulated seconds before a 455 mm insertion command. Final depth and outcome were measured four simulated seconds later at a 1 ms timestep.
 
-[![Two heatmaps show the outcome and final insertion depth. Open the interactive version to select and run a setting.](docs/rack-cable-sweep.png)](https://mosslandopendevs.github.io/physical-sim-lab/)
+[![Two heatmaps show the outcome and final insertion depth. Open the interactive version to select and run a setting.](docs/rack-cable-sweep.png)](https://mosslandopendevs.github.io/physical-sim-lab/cable/)
 
 Of the sampled settings, **105 seated**, **230 stopped at the socket mouth**, **42 became taut before the backstop**, and **60 fell outside the three preset criteria**. At the default slack setting, the ±15 mm offsets seated at 135.0 mm, the ±20 mm offsets reached 12.0 mm, and the ±25 mm offsets stopped at the mouth. With zero offset, a −60 mm slack change still seated, −80 mm reached 126.6 mm without backstop contact, and −90 mm became taut at 118.7 mm. These are sampled settings for this fixture.
 
@@ -725,7 +725,7 @@ The vertical axis is the `slack-change-mm` slider command. The CSV reports both 
 .venv/bin/python scripts/sweep_cable_comparison.py --plot docs/rack-cable-sweep.png
 ```
 
-To preview the clickable heatmap locally, install its locked browser dependencies, build the static site and open [localhost:8000](http://localhost:8000/).
+To preview the clickable heatmap locally, install its locked browser dependencies, build the static site and open [localhost:8000/cable/](http://localhost:8000/cable/).
 
 ```sh
 npm --prefix web ci

@@ -1,6 +1,6 @@
 # Language and appearance
 
-Open the [experiment catalog](https://mosslandopendevs.github.io/physical-sim-lab/explore/). Choose **English**, **한국어** or **日本語** in the header. The sun switches to light mode and the moon switches to dark mode. The first visit uses English and dark mode. The browser remembers each preference on this site when local storage is available.
+Open the [experiment catalog](https://mosslandopendevs.github.io/physical-sim-lab/explore/). Choose **English**, **한국어** or **日本語** in the header. The sun switches to light mode and the moon switches to dark mode. The first visit follows the browser language when it is English, Korean or Japanese, uses English otherwise and starts in dark mode. The browser remembers each preference on this site when local storage is available.
 
 | Korean · Light | Japanese · Dark |
 | --- | --- |

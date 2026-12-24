@@ -1,113 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare two measured cable insertion settings in synchronized 3D and inspect the first plug contact.">
-  <title>Rack cable insertion | Mossland Physical Simulation Lab</title>
-  <script src="ui/boot.js"></script>
-<link rel="preload" as="script" href="ui/messages.js">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mossland Physical Simulation Lab</title>
+<meta name="description" content="Replay and compare robot, contact and building simulations in your browser. Every number comes with its data.">
+<script src="ui/boot.js"></script>
+<script>
+// The cable comparison used to open at this address. Its one in-page link moved with it.
+location.replace((location.hash==="#simulation-heading"?"cable/":"explore/")+location.search+location.hash);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=explore/"></noscript>
 <script defer src="ui/messages.js"></script>
 <script defer src="ui/locale.js"></script>
-<link rel="stylesheet" href="./style.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "@mujoco/mujoco": "./vendor/mujoco.js",
-        "three": "./vendor/three.module.js",
-        "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js"
-      }
-    }
-  </script>
-  <script type="module" src="./main.js"></script>
 <link rel="stylesheet" href="ui/theme.css">
 </head>
 <body>
-  <header class="page-header">
-    <div class="header-inner">
-      <a class="brand" href="https://github.com/MosslandOpenDevs/physical-sim-lab">Mossland Physical Simulation Lab</a>
-      <a class="source" href="./explore/">All experiments →</a>
-      <a class="source" href="./reports/" data-reports>Research reports</a>
-      <a class="source" href="./rack-cable-sweep.csv" download>Download CSV <span aria-hidden="true">↓</span></a>
-    </div>
-  </header>
-  <main>
-    <h1>Rack cable insertion</h1>
-    <p class="intro" id="heatmap-instructions">Choose a heatmap cell for A and another for B to compare them in synchronized 3D.</p>
-    <div class="layout">
-      <section class="panel heatmap" aria-labelledby="heatmap-heading" aria-describedby="heatmap-instructions">
-        <div class="panel-header">
-          <h2 id="heatmap-heading">Measured sweep</h2>
-          <div class="toggle" role="group" aria-label="Heatmap measure">
-            <button type="button" id="outcome-mode" aria-pressed="true">Outcome</button>
-            <button type="button" id="depth-mode" aria-pressed="false">Depth</button>
-          </div>
-        </div>
-        <div class="case-picker" role="group" aria-label="Case to assign">
-          <button type="button" id="choose-a" aria-pressed="true">Set case A</button>
-          <button type="button" id="choose-b" aria-pressed="false">Set case B</button>
-          <a href="#simulation-heading" class="view-comparison">View 3D ↓</a>
-        </div>
-        <div class="chart-scroll">
-          <div class="chart">
-            <p class="axis x-axis">Alignment offset command (mm)</p>
-            <p class="axis y-axis">Cable slack change command (mm)</p>
-            <table id="heatmap" aria-label="Measured results by slack change and alignment offset">
-              <thead></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-        <ul id="outcome-legend" class="legend" aria-label="Outcome legend">
-          <li class="seated">Seated</li>
-          <li class="blocked-at-mouth">Blocked at socket mouth</li>
-          <li class="taut-before-stop">Cable taut before backstop</li>
-          <li class="unclassified">Unclassified</li>
-        </ul>
-        <div id="depth-legend" class="depth-legend" aria-label="Insertion depth scale" hidden>
-          <span>0 mm</span><span class="scale"></span><span>140 mm</span>
-        </div>
-      </section>
-      <section class="panel simulation" aria-labelledby="simulation-heading">
-        <div class="panel-header">
-          <h2 id="simulation-heading">3D comparison</h2>
-          <div class="playback">
-            <button type="button" id="replay" disabled>Replay</button>
-            <button type="button" id="pause" disabled>Pause</button>
-          </div>
-        </div>
-        <div class="playback-status">
-          <span id="phase" role="status">Loading simulation…</span>
-          <progress id="progress" aria-label="Shared simulation timeline" max="1" value="0"></progress>
-          <span id="clock">0.000 s</span>
-        </div>
-        <div id="views" class="views"></div>
-        <p class="hint">Drag to orbit · Pinch to zoom, or click a view and use the wheel · Select First contact to inspect a cutaway · <a href="./retry/">Compare automatic retry</a></p>
-      </section>
-    </div>
-    <p class="error" id="error" role="alert" hidden></p>
-    <noscript><p class="error">Enable JavaScript to run the simulation. The measurements are available as a CSV above.</p></noscript>
-  </main>
-  <template id="case-view">
-    <article class="case-view">
-      <div class="case-heading">
-        <span class="case-tag"></span>
-        <div>
-          <h3 class="case-offset"></h3>
-          <p class="case-slack"></p>
-        </div>
-      </div>
-      <div class="viewport"></div>
-      <div class="selection">
-        <p class="outcome" role="status"></p>
-        <dl>
-          <div><dt>Final insertion</dt><dd class="case-depth"></dd></div>
-          <div><dt>Slack at full seat</dt><dd class="case-available"></dd></div>
-        </dl>
-        <button type="button" class="contact-button" aria-pressed="false" disabled>First contact</button>
-        <p class="contact-note" role="status"></p>
-      </div>
-    </article>
-  </template>
+<nav><a href="explore/">Mossland Physical Simulation Lab</a></nav>
+<main><h1>Physical Simulation Lab</h1><p><a href="explore/">All experiments →</a></p></main>
 </body>
 </html>
