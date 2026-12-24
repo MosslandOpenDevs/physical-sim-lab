@@ -28,6 +28,7 @@ exports.waitForDemo=async(p,url)=>{
   if(url.startsWith("research/"))await p.waitForSelector("#entries details",{state:"attached"});
   else if(url.startsWith("classroom/"))await p.waitForSelector("#copy:enabled");
   else if(url.startsWith("robots/landing-grid/"))await p.waitForSelector("#play:enabled");
+  else if(url.startsWith("lab/oscillator.html"))await p.waitForSelector("#outcome:not(:empty)");
   else if(url.startsWith("lab/data/"))await p.waitForSelector("#files article");
   else if(url.startsWith("lab/")||url.startsWith("robots/balance/")||url.startsWith("robots/foothold/"))
     await p.waitForSelector("#play:enabled");

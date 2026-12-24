@@ -24,6 +24,7 @@ const local=[
   [building,energy,"Overhang depth","Follow the sun patch across the floor and compare peak cooling.","daylight/","overhang-daylight"],
   [building,rules,"HVAC and smoke control","Compare normal and stuck dampers in an illustrative sequence.","fire/","hvac-smoke-control"],
   [building,energy,"Vestibule airflow","Open a door and track modeled air exchange and pressure.","door/","vestibule-door"],
+  [basics,energy,"1 Hz oscillator","Sample one damped vibration at two timings. See how much of its peak each one misses.","lab/oscillator.html","oscillator"],
 ];
 const live=[
   [basics,"Single-cube drop","drop-test","Follow the cube from free fall through first contact to rest."],

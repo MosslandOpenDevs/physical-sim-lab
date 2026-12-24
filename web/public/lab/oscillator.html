@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>1 Hz · x″ + 2ζω₀x′ + ω₀²x = 0</title>
+<title>1 Hz oscillator | Mossland Physical Simulation Lab</title>
 <script src="../ui/boot.js"></script>
 <link rel="stylesheet" href="../ui/theme.css">
 <style>
@@ -10,7 +10,9 @@
 body{font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 nav,.row,.controls,.readings{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 h1{font-size:clamp(23px,4vw,38px);letter-spacing:-.04em;margin:18px 0}
+#lead{margin:0 0 6px;max-width:70ch;text-wrap:pretty}
 small,.label{color:var(--muted)}
+small{font-size:13px}
 .panel{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:clamp(12px,2vw,24px);margin-bottom:14px}
 .controls label{flex:1 1 185px;min-width:0}
 input{display:block;width:100%;height:38px;accent-color:var(--shaded);margin:0;cursor:pointer}
@@ -21,7 +23,8 @@ button:hover{border-color:var(--shaded)}
 .readings b{display:block;font-size:clamp(19px,3.1vw,32px);letter-spacing:-.035em}
 .a{color:var(--shaded)}.b{color:var(--reference)}
 .plot{display:block;width:100%;height:clamp(230px,36vh,355px);font-size:12px}
-.strip{width:100%;height:44px;display:block;margin-top:10px;cursor:crosshair}
+.caption{display:block;margin-top:14px}
+.strip{width:100%;height:44px;display:block;margin-top:4px;cursor:crosshair}
 #presets{margin-block:10px;display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:850px){.controls label{flex-basis:45%}.controls{font-size:13px}.readings>div{flex-basis:43%}}
 @media(max-width:475px){.controls output{display:block;float:none}.controls{gap:5px 14px}.row,button{font-size:13px}.readings{gap:6px}h1{margin:10px 0}}
@@ -45,14 +48,18 @@ button:hover{border-color:var(--shaded)}
 .score,#outcome{font-size:16px}
 .plot{height:205px;font-size:10px}
 }
+.score{white-space:nowrap}
+@media(max-width:359px){.score{font-size:14px}#outcome{font-size:15px}}
 </style>
 <nav><a class="lab-brand" data-reports href="../explore/"><img src="../explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a><div><a class="catalog-return" href="../explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a></div></nav>
 <main translate="no">
-<div class="row"><h1>x″ + 2ζω₀x′ + ω₀²x = 0</h1>
-<div id="presets"><button id="nodes">A · ζ 0 · 500 ms · 0°</button><button id="peaks">A · ζ 0 · 500 ms · 180°</button><button id="reset">Reset</button></div></div>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<small>x″ + 2ζω₀x′ + ω₀²x = 0</small>
+<div id="presets"><button id="nodes"></button><button id="peaks"></button><button id="reset"></button></div>
 <section class="panel">
 <div class="controls" id="controls"></div>
-<div class="row"><span class="a"><span id="analytic"></span> <b id="exact"></b></span><span>φ = 360° t₀ / Δt</span></div>
+<div class="row"><span class="a"><span id="analytic"></span> <b id="exact"></b></span><small id="phase"></small></div>
 <div id="outcome" role="status"></div>
 </section>
 <div class="pair" id="pair"></div>
@@ -61,12 +68,14 @@ button:hover{border-color:var(--shaded)}
 <div class="row"><strong class="tag"></strong><b class="score"></b></div>
 <div class="controls"></div>
 <small class="timing"></small>
-<svg class="strip" role="img" aria-label="Δx / x max"></svg>
-<div class="row"><small>0°</small><small>Δx %</small><small>360°</small></div>
-<svg class="plot" role="img" aria-label="|x(t)| mm"></svg>
+<small class="caption stripName"></small>
+<svg class="strip" role="img"></svg>
+<div class="row"><small>0°</small><small>φ</small><small>360°</small></div>
+<small class="caption plotName"></small>
+<svg class="plot" role="img"></svg>
 <div class="b"><span class="samples"></span><b class="measured"></b></div>
-<div>↕ Δx <b class="loss"></b></div>
-<small>φ = 0° · Δx</small><small class="baseline"></small>
+<div><span class="gap"></span><b class="loss"></b></div>
+<small class="atZero"></small><small class="baseline"></small>
 </section>
 </template>
 </main>
@@ -147,6 +156,24 @@ function sliders(container,items,prefix=""){
 }
 sliders(byId("controls"),fields.slice(0,2));
 for(const panel of trials)sliders(panel.querySelector(".controls"),fields.slice(2),panel.id);
+const texts=[
+  ["title","1 Hz oscillator: does a sample catch the peak?","1 Hz 진동자: 표본이 최댓값을 잡을까?","1 Hz振動子：標本は最大値を捉えるか"],
+  ["lead","A and B read the same calculated vibration at different moments. The one whose largest reading is closer to the peak gets an outline. Press an example or move a slider.",
+    "계산으로 만든 같은 진동을 A와 B가 서로 다른 시점에 읽습니다. 읽은 값이 진동의 최댓값에 더 가까운 쪽에 테두리가 생깁니다. 예시를 누르거나 막대를 움직여 보세요.",
+    "計算で求めた同じ振動を、AとBが別々の時点で読み取ります。振動の最大値により近い値を読んだ側が枠で囲まれます。例を押すか、スライダーを動かしてください。"],
+  ["nodes","No damping: A misses every peak","감쇠 없음: A가 최댓값을 모두 놓침","減衰なし：Aが最大値をすべて逃す"],
+  ["peaks","No damping: A catches every peak","감쇠 없음: A가 최댓값을 모두 잡음","減衰なし：Aが最大値をすべて捉える"],
+  ["reset","Reset","초기화","リセット"],
+  ["analytic","━ Peak of the vibration","━ 진동의 최댓값","━ 振動の最大値"],
+  ["phase","Phase φ = first sample time ÷ interval × 360°","위상 φ = 첫 표본 시각 ÷ 간격 × 360°","位相 φ = 最初の標本時刻 ÷ 間隔 × 360°"]
+];
+const captions=[
+  ["stripName","Share of the peak missed at each phase. Press to choose one.","위상마다 놓치는 비율. 누르면 그 위상으로 바뀝니다.","位相ごとの見逃し率。押すとその位相になります。"],
+  ["plotName","Displacement |x| over 6 s, direction left out. Each swing is a hump.","6초 동안의 변위 크기 |x|. 방향을 빼고 그려 흔들릴 때마다 봉우리가 생깁니다.","6秒間の変位の大きさ |x|。向きを除くため、揺れるたびに山になります。"],
+  ["samples","● Largest reading","● 읽은 값 중 최대","● 読み取った最大値"],
+  ["gap","↕ Gap to the peak ","↕ 최댓값과의 차이 ","↕ 最大値との差 "],
+  ["atZero","Gap at phase 0°","위상 0°일 때의 차이","位相0°のときの差"]
+];
 let language=0;
 function labels(){
   const i=({en:0,ko:1,ja:2})[document.documentElement.lang]??0;
@@ -157,9 +184,12 @@ function labels(){
       byId(prefix+id).setAttribute("aria-label",(prefix?prefix+" ":"")+names[i]);
     }
   }
-  byId("analytic").textContent=["━ Analytic peak","━ 해석해 최댓값","━ 解析解の最大値"][i];
-  for(const panel of trials)panel.querySelector(".samples").textContent=["● Sample peak","● 표본 최댓값","● 標本の最大値"][i];
-  byId("reset").textContent=["Reset","초기화","リセット"][i];
+  for(const [id,...words] of texts)byId(id).textContent=words[i];
+  for(const panel of trials){
+    for(const [key,...words] of captions)panel.querySelector("."+key).textContent=words[i];
+    for(const key of ["strip","plot"])
+      panel.querySelector("."+key).setAttribute("aria-label",panel.id+" · "+panel.querySelector("."+key+"Name").textContent);
+  }
 }
 function output(id,text){
   byId(id+"Out").textContent=text;
@@ -176,8 +206,9 @@ function drawTrial(panel,model,speed){
   output(panel.id+"dt",dt+" ms");
   output(panel.id+"phase",angle+"°");
   byId("exact").textContent=mm(exact);
-  get("timing").textContent="t₀ = "+(dt*phase).toFixed(2)+" ms · N = "+points.length;
-  get("score").textContent="Δ "+pct(error);
+  const first=(dt*phase).toFixed(2)+" ms",n=points.length;
+  get("timing").textContent=["First sample at "+first+" · "+n+" in all","첫 표본 "+first+" · 모두 "+n+"개","最初の標本 "+first+" · 全"+n+"個"][language];
+  get("score").textContent=["Missed ","놓침 ","見逃し "][language]+pct(error);
   get("measured").textContent=mm(sampled);
   get("loss").textContent=mm(error.loss);
   get("baseline").textContent=mm(base.loss)+" · "+pct(base);
@@ -212,22 +243,36 @@ function draw(){
   const [a,b]=trials.map(panel=>drawTrial(panel,model,speed));
   const {delta,best}=comparePeaks(a,b);
   for(const panel of trials)panel.dataset.best=String(panel.id===best);
-  const title=["Peak capture","최대 변위 포착","最大変位の捕捉"][language];
-  const amount=delta<0.001&&best?delta.toExponential(2):delta.toFixed(3);
-  byId("outcome").textContent=title+" · "+(!speed?"—":!best?"A = B":best+" > "+(best==="A"?"B":"A")+" · "+amount+" mm");
+  const amount=(delta<0.001&&best?delta.toExponential(2):delta.toFixed(3))+"\u00a0mm";
+  byId("outcome").textContent=(!speed?["Without an initial velocity nothing moves.","초기 속도가 0이면 움직이지 않습니다.","初速度が0なので動きません。"]:
+    !best?["A and B read the same largest value.","A와 B가 읽은 최댓값이 같습니다.","AとBが読み取った最大値は同じです。"]:
+    [best+" is closer to the peak by "+amount+".",best+"가 최댓값에 "+amount+" 더 가깝습니다.",best+"のほうが最大値に"+amount+"近い値です。"])[language];
+}
+// The address keeps the settings that differ from the first example.
+const inputs=[...document.querySelectorAll("main input")];
+function remember(){
+  const url=new URL(location.href);
+  for(const {id,value,defaultValue} of inputs)
+    if(value===defaultValue)url.searchParams.delete(id);else url.searchParams.set(id,value);
+  history.replaceState(null,"",url);
+}
+{
+  const params=new URLSearchParams(location.search);
+  for(const input of inputs)if(/^\d+$/.test(params.get(input.id)))input.value=params.get(input.id);
 }
 document.querySelector("main").oninput=draw;
+document.querySelector("main").onchange=remember;
 for(const panel of trials)panel.querySelector(".strip").onclick=e=>{
   const r=e.currentTarget.getBoundingClientRect();
   byId(panel.id+"phase").value=Math.floor((e.clientX-r.left)*360/r.width);
-  draw();
+  draw();remember();
 };
 for(const id of ["nodes","peaks"])byId(id).onclick=()=>{
-  byId("z").value=0;byId("Adt").value=500;byId("Aphase").value=id==="nodes"?0:180;draw();
+  byId("z").value=0;byId("Adt").value=500;byId("Aphase").value=id==="nodes"?0:180;draw();remember();
 };
 byId("reset").onclick=()=>{
-  for(const input of document.querySelectorAll("main input"))input.value=input.defaultValue;
-  draw();
+  for(const input of inputs)input.value=input.defaultValue;
+  draw();remember();
 };
 window.addEventListener("moss:display",()=>{labels();draw()});
 labels();

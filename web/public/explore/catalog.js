@@ -32,6 +32,7 @@ const aliases={
   "vestibule-door":"door fan pressure 문 차압 ドア 差圧",
   "building-self-shadow":"HVAC solar radiation 일사량 냉방부하 日射 冷房負荷",
   "overhang-daylight":"HVAC sun solar 일사량 차양 日射 庇",
+  "oscillator":"vibration spring sampling seismic 진동 스프링 표본 샘플링 지진 ばね サンプリング 地震",
   "parcel-dock":"parcel delivery 물류 택배 物流 宅配",
 };
 export function indexItems(messages={}){

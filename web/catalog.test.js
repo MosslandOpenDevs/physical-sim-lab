@@ -13,7 +13,7 @@ test("Catalog routes cover the public demo table and have local assets",async()=
   for(const item of experiments){
     if(item.art){
       await access(new URL(item.art,root));
-      await access(new URL(item.url.split(/[?#]/)[0]+"index.html",root));
+      await access(new URL(item.url.split(/[?#]/)[0].replace(/\/$/,"/index.html"),root));
     }else{
       const filename=item.url.split("/main/")[1];
       await access(new URL("../"+filename,import.meta.url));
@@ -99,6 +99,8 @@ test("Bookmark links keep selection order and only accept catalog IDs",()=>{
   assert.equal(link.hash,"#catalog");
   const idx=indexItems(translations);
   const search=(q,domain="All",list=null,method="")=>choose(idx,{domain,method,q,list}).map(item=>item.id);
+  for(const q of ["진동","진동자","1 Hz","oscillator","vibration","振動","振動子"])assert.deepEqual(search(q),["oscillator"],q);
+  assert.ok(search("","Fundamentals").includes("oscillator"));
   assert.deepEqual(search("","All",ids),ids);
   assert.deepEqual(search("Ｇ１","All",ids),ids.slice(0,1));
   assert.deepEqual(search("반도체 wafer"),["mjcf-wafer-transfer"]);

@@ -1670,6 +1670,7 @@ window.MossMessages = {
   "Experiments": ["실험", "実験"],
   "External viewer · Landscape recommended": ["외부 뷰어 · 가로 보기 권장", "外部ビューア · 横向き推奨"],
   "1 Hz oscillator": ["1 Hz 진동자", "1 Hz 振動子"],
+  "Sample one damped vibration at two timings. See how much of its peak each one misses.": ["감쇠 진동 하나를 두 시점에서 표본으로 읽고, 각각 최댓값을 얼마나 놓치는지 봅니다.", "1つの減衰振動を2通りの時点で標本化し、それぞれが最大値をどれだけ逃すかを見ます。"],
   "Search by robot or task": ["로봇 또는 작업 검색", "ロボット・作業で検索"],
   "Search experiments": ["실험 검색", "実験を検索"],
   "Model type": ["모델 유형", "モデルの種類"],
