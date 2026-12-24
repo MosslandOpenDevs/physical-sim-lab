@@ -1,6 +1,7 @@
 Object.assign(window.MossMessages, {
   "Go2 contact margins": ["Go2 접촉 여유 거리 실험","Go2の接触マージン"],
   "Can a smaller contact margin change a landing?": ["접촉 판정 거리를 줄이면 착지 결과가 바뀔까요?","接触マージンを小さくすると着地は変わるか"],
+  "A landing fails when anything but the feet comes within the contact margin of the floor. Left, a smaller margin is applied to a saved simulation. Right, the simulation is run again with that margin.": ["발 이외의 부위가 바닥에서 접촉 여유 거리 안에 들어오면 착지 실패입니다. 왼쪽은 저장된 시뮬레이션에 더 작은 여유 거리를 적용하고, 오른쪽은 그 여유 거리로 다시 시뮬레이션합니다.","足以外の部位が接触マージン以内まで床に近づくと着地は失敗です。左は保存したシミュレーションに小さいマージンを当てはめ、右はそのマージンでシミュレーションをやり直します。"],
   "Try a case": ["조건 선택","条件を選ぶ"],
   "+31° · Both pass": ["+31° · 양쪽 모두 성공","+31°・どちらも成功"],
   "1 mm · Same model": ["1 mm · 같은 모델","1 mm・同じモデル"],

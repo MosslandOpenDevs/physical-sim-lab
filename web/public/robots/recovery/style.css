@@ -35,9 +35,10 @@
   #compare {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
   .viewport {height:clamp(136px,34vw,226px)}
 }
+.lead {margin:8px 0 0;max-width:740px;font-size:15px;line-height:1.55}
 @media(max-width:620px){
   #compare h2 {font-size:14px}
-  #compare .verdict {margin-left:0;flex-basis:100%;font-size:12px}
+  #compare .verdict {margin-left:0;grid-column:span 2;font-size:12px}
   #compare .tag {padding:3px 6px}
   #compare dl {padding:7px 8px 0;gap:3px;grid-template-columns:1fr}
   #compare dl div {display:flex;align-items:center;justify-content:space-between;gap:4px}

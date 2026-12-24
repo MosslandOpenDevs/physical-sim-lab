@@ -8,6 +8,7 @@ Object.assign(window.MossMessages, {
   "Leaderboard": ["순위표","ランキング"],
   "Protocol": ["평가 방법","評価方法"],
   "Go2 landing challenge · 780 poses": ["Go2 착지 챌린지 · 780개 자세","Go2着地チャレンジ・780通り"],
+  "Two simulated Go2 robots drop from the same tilted pose. A landing succeeds when the robot settles on four feet and nothing else touches the floor. A and B differ only in their controller. Press Play to compare them.": ["시뮬레이션한 Go2 두 대를 같은 기울기로 떨어뜨립니다. 발 이외의 부위가 바닥에 닿지 않고 네 발로 안정되면 성공입니다. A와 B는 제어기만 다릅니다. 재생을 눌러 비교해 보세요.","シミュレーションした2台のGo2を同じ傾きから落とします。足以外が床に触れず、4本の足で安定すれば成功です。AとBは制御器だけが違います。再生して比べてください。"],
   "Single drop": ["단일 자세","1姿勢で試す"],
   "Reference data": ["기준 데이터","基準データ"],
   "Orbit view": ["회전 보기","斜めから"],

@@ -45,6 +45,7 @@ footer{border-bottom:1px solid var(--line)}
 .skip{position:absolute;z-index:30;transform:translateY(-135%);background:var(--panel);padding:10px}
 .skip:focus{transform:none}
 .title{margin:26px 0 20px;gap:12px;font-size:14px}
+.lead{margin:8px 0 0;max-width:740px;font-size:15px;line-height:1.55;text-wrap:pretty}
 .section-id{display:block;color:var(--a);font-weight:750;font-size:12px;letter-spacing:.105em;margin-bottom:5px}
 #message:not(:empty),#warning:not(:empty){padding:10px 15px;border:1px solid var(--line);background:var(--field);font-size:14px;border-radius:8px;margin-bottom:16px}
 #warning,.invalid,#entryNote.error{color:var(--bad)}
