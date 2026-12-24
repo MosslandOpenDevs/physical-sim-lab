@@ -1,4 +1,3 @@
-main,nav{max-width:1140px}
 main{padding:12px 0 50px}
 .primary{background:var(--a);color:#062323;border-radius:6px;padding:10px 15px;font-weight:650;text-decoration:none}
 .overview,.questions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -114,7 +113,6 @@ button[aria-pressed=true]{color:var(--a)}
 }
 
 /* Keep the selected source and the three linked rows together above the file list. */
-main,nav{max-width:1216px}
 main{padding-top:4px}
 main>.title{gap:16px 30px}
 .intro{margin:12px 0 23px;max-width:86ch}

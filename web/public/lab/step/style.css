@@ -10,12 +10,7 @@ small {font-size:12px;font-weight:700;color:var(--a);letter-spacing:.1em;display
 p {color:var(--muted);line-height:1.58;text-wrap:pretty}
 a {text-decoration:none;color:var(--a);font-weight:600}
 a:hover {text-decoration:underline;text-underline-offset:4px}
-nav,footer {display:flex;align-items:center;font-size:14px;gap:18px}
-nav {padding-inline:max(3%,(100% - 1520px)/2);background:var(--panel);border-bottom:1px solid var(--line)}
-nav a {color:var(--muted);font-weight:550}
-nav b {letter-spacing:.06em;color:var(--ink)}
-nav a:hover {color:var(--ink)}
-main {width:min(94%,1520px);margin:auto}
+footer {display:flex;align-items:center;font-size:14px;gap:18px}
 footer {margin:32px 0 42px;flex-wrap:wrap}
 footer a:last-child {margin-left:auto}
 button,select,input {font:inherit;max-width:100%;min-width:0;accent-color:var(--a)}
@@ -138,7 +133,6 @@ html[data-theme] #matrix button[aria-pressed=true] {color:var(--b);border-color:
   #at {width:calc(100% - 96px);margin-left:88px}
 }
 @media (max-width:1250px) {
-  main {width:96%}
   #experiment {grid-template-columns:minmax(0,1fr) 326px;gap:12px}
   article header {padding:10px;grid-template-columns:27px minmax(0,1fr) auto;gap:6px}
   .tag {width:27px;height:27px;font-size:15px}
@@ -153,7 +147,6 @@ html[data-theme] #matrix button[aria-pressed=true] {color:var(--b);border-color:
 }
 @media (max-width:1050px) {
   .jump {display:inline-block;font-size:14px;font-weight:650;text-align:center}
-  main {width:94%}
   #experiment {display:flex;flex-direction:column}
   #grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:18px;align-items:center;gap:10px 24px}
   #map {grid-area:1/2/6/3;max-width:390px;justify-self:center}

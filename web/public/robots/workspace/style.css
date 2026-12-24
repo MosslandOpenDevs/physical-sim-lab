@@ -1,9 +1,7 @@
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.5 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-main,nav{width:min(1280px,95%);margin:auto}
-nav,header,.row,.cap,.stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-nav,header,.cap,.stats,.ends{justify-content:space-between}
-nav{border-bottom:1px solid var(--line)}
+header,.row,.cap,.stats{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.cap,.stats,.ends{justify-content:space-between}
 a{color:inherit;text-decoration:none}
 header{padding:20px 0}
 h1,h2{letter-spacing:-.04em;line-height:1.16;margin:6px 0 0}
@@ -51,6 +49,7 @@ output{min-width:8ch;text-align:center}
 #strip .loss{color:var(--reference);border-top-color:currentColor}
 #totals{display:flex;gap:20px;flex-wrap:wrap}
 details{margin:14px 0 40px}
+details p{max-width:82ch}
 summary{cursor:pointer;font-weight:600}
 @media(max-width:900px){
  article{grid-template-columns:1fr}

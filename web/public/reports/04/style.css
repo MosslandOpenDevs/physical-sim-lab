@@ -1,8 +1,6 @@
 *{box-sizing:border-box}
 body{font:16px/1.55 system-ui,sans-serif;margin:0;word-break:keep-all;overflow-wrap:anywhere}
-nav,main{margin:auto;width:min(1250px,94%)}
-nav,.numbers{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-nav{font-size:14px;border-bottom:1px solid var(--line)}
+.numbers{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 a{color:inherit;text-decoration:none}
 header{padding:32px 0 24px}
 header b,article b{font:600 13px monospace;letter-spacing:.1em;color:var(--shaded)}
@@ -29,6 +27,7 @@ article a{padding:20px;border:1px solid var(--line);border-radius:14px;backgroun
 article h2{margin-top:12px}
 article a:hover,.bar:hover,.launch:hover{background:var(--field)}
 p,section h2+small{color:var(--muted)}
+#method p{max-width:82ch}
 footer{padding:20px 0 60px;border-top:1px solid var(--line)}
 footer a{color:var(--shaded)}
 @media(max-width:950px){section,article{grid-template-columns:1fr;gap:15px}.bar{font-size:12px;grid-template-columns:32% 1fr 55px 16%}.bar small,.bar b{font-size:11px}.numbers{gap:12px;font-size:14px}}

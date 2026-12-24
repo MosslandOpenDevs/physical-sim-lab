@@ -16,11 +16,29 @@
   --reference:#984418; --shaded:#00685b; --focus:#00685b;
 }
 [data-theme] body {background:var(--page);color:var(--ink)}
-[data-theme] .top,[data-theme] .masthead {background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
-[data-theme] :is(nav,.header-inner) {flex-wrap:wrap;gap:12px 18px;padding-block:13px}
-[data-theme] :is(nav,.header-inner)>a:first-child {margin-right:auto}
-[data-theme] nav>div {display:flex;flex-wrap:wrap;gap:10px 16px}
-[data-theme] nav>div>a {margin:0}
+/* One header and one page edge on every page: the site mark, the title and the
+   content start on the same line and stay there between pages. */
+:root {--page-edge:40px;--page-max:1400px}
+[data-theme] body {margin:0}
+[data-theme] body>:is(main,footer) {width:min(100% - 2*var(--page-edge),var(--page-max));max-width:none;margin-inline:auto}
+[data-theme] body>header:has(>nav) {margin:0;padding:0;border:0}
+[data-theme] :is(body>nav,body>header>nav) {
+  box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:9px 20px;
+  width:100%;max-width:none;min-height:66px;margin:0;padding:12px max(var(--page-edge),(100% - var(--page-max))/2);
+  background:var(--panel);border-bottom:1px solid var(--line);font-size:14px;-webkit-font-smoothing:antialiased;
+}
+[data-theme] nav>a:first-child {margin-right:auto}
+[data-theme] nav>div {display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:0}
+[data-theme] nav>div>a {margin:0;color:var(--ink);font:550 14px/1.35 system-ui,sans-serif;text-decoration:none}
+[data-theme] nav>div>a:is(:hover,[aria-current]) {color:var(--shaded)}
+/* One site mark in every header, linked to the catalog. */
+[data-theme] nav>a.lab-brand {
+  display:flex;flex-flow:row nowrap;align-items:center;gap:10px;padding:0;color:var(--ink);text-decoration:none;
+  font:630 14px/1.2 system-ui,sans-serif;letter-spacing:-.01em;
+}
+.lab-brand img {width:32px;height:32px;flex:none}
+.lab-brand span {display:grid;gap:2px;min-width:0}
+[data-theme] .lab-brand b {font:700 11px/1.2 system-ui,sans-serif;letter-spacing:.16em;color:var(--focus)}
 [data-theme] .preferences {display:inline-flex;align-items:center;gap:4px;margin:0;flex-shrink:0}
 .preferences :is(#lab-language,#lab-theme) {
   background:var(--panel);color:var(--ink);border:1px solid var(--line);
@@ -70,19 +88,36 @@ html:is(:lang(ja),:lang(ko)) .hero h1 {font-size:clamp(35px,4.1vw,68px);line-hei
 [data-theme="light"] .votes div {background:linear-gradient(to right,#bce4df var(--share),#edf4f5 var(--share))}
 [data-theme="light"] .band button {background:linear-gradient(to top,var(--bar) var(--height),#eaf0f4 var(--height))}
 [data-theme="light"] :is(.band,.row) button:is(.current,.chosen,:hover,:focus-visible) {outline-color:#112b38}
+@media(max-width:1180px) {
+  :root {--page-edge:24px}
+}
+@media(min-width:1001px) and (max-width:1180px) {
+  [data-theme] nav:has(>div>a:nth-child(5))>div {order:2;width:100%}
+}
+/* On tablets and phones the links keep one row below the site mark. The row
+   runs to the screen edge and scrolls sideways when it is longer. */
+@media(max-width:1000px) {
+  [data-theme] nav>a:first-child {flex:1 1 130px;min-width:0}
+  [data-theme] :is(body>nav,body>header>nav)>div {
+    order:2;flex:none;flex-wrap:nowrap;justify-content:flex-start;width:calc(100% + 2*var(--page-edge));
+    margin:-4px calc(-1*var(--page-edge));padding:4px var(--page-edge);overflow-x:auto;scrollbar-width:none;
+  }
+  [data-theme] nav>div>a {display:inline-flex;flex:none;align-items:center;min-height:40px;white-space:nowrap}
+}
 @media(max-width:800px) {
-  [data-theme] :is(nav,.header-inner) {gap:9px 12px;padding-block:10px}
-  [data-theme] :is(nav,.header-inner)>a:first-child {flex:1 1 130px;line-height:1.3;min-width:0}
-  [data-theme] :is(nav,.header-inner)>:not(:first-child,.preferences) {order:2}
-  [data-theme] nav>div {width:100%;gap:7px 13px;font-size:13px}
   .preferences :is(#lab-language,#lab-theme) {height:40px}
   .preferences #lab-theme {width:40px}
   [data-theme] .hero a div {flex-wrap:wrap}
   [data-theme] .hero a div span {flex:1}
 }
-[data-theme] nav a.catalog-return {
+@media(max-width:650px) {
+  :root {--page-edge:12px}
+  [data-theme] :is(body>nav,body>header>nav) {padding-block:10px;column-gap:12px}
+}
+[data-theme] nav a.catalog-return.catalog-return {
   display:inline-flex; align-items:center; gap:6px; min-height:40px;
   padding:0 12px; border:1px solid var(--line); border-radius:10px;
   background:var(--tint); color:var(--shaded); font-weight:600; white-space:nowrap;
 }
 [data-theme] nav a.catalog-return:is(:hover,:focus-visible) {border-color:currentColor}
+[data-theme] nav :is(.catalog-return,.lab-brand) span {color:inherit;font:inherit;border:0;padding:0}

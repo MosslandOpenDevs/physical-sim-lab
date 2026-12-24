@@ -21,16 +21,11 @@ button:disabled{cursor:default;opacity:.55}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 h1,h2,h3,p,figure,dl,dd{margin:0}
 svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-nav,main,footer{width:min(1416px,93%);margin-inline:auto}
-nav,.brand,.eyebrow,.links,.heading,.actions,.tools,.row,#filters,.classify,figcaption,.bar,.side,.readings,footer{display:flex;align-items:center}
+.eyebrow,.links,.heading,.actions,.tools,.row,#filters,.classify,figcaption,.bar,.side,.readings,footer{display:flex;align-items:center}
 .skip{position:fixed;left:8px;top:-90px;background:var(--panel);padding:12px;z-index:5}
 .skip:focus{top:8px}
-[data-theme] nav{min-height:76px;column-gap:28px;font-size:14px;font-weight:530}
-[data-theme] nav>div{gap:24px}
-.brand{gap:12px}
-.brand>span{display:grid;letter-spacing:-.02em;line-height:1.15;font-size:16px;font-weight:630}
-.brand b{font-size:10px;color:var(--a);letter-spacing:.2em;margin-bottom:3px}
-nav div a:hover,footer a:hover,.links a:not(.enter):hover,details summary:hover{color:var(--a)}
+footer a:hover,.links a:not(.enter):hover,details summary:hover{color:var(--a)}
+main{padding-top:20px}
 .hero{
   border:1px solid var(--frame);border-radius:var(--radius);overflow:hidden;
   background:radial-gradient(ellipse at 14% -8%,#23424e 0%,#132a35 43%,#101d27 88%);
@@ -182,9 +177,6 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;gap:2
   #features button{grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;padding:13px 4px;text-align:center}
   #features i{grid-row:1;aspect-ratio:1.6;height:auto;width:58px;margin-bottom:4px}
   #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  [data-theme] nav{column-gap:15px}
-  [data-theme] nav>div{gap:13px}
-  .brand>span{font-size:14px}
   .tools{justify-content:flex-start}
   .tools,#filters{gap:4px}
   #filters{display:contents}
@@ -192,9 +184,6 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;gap:2
   .heading input{width:222px}
 }
 @media(max-width:730px){
-  [data-theme] nav{gap:8px}
-  [data-theme] nav>div{order:2;width:100%;justify-content:space-between;font-size:13px;gap:6px 10px}
-  nav,main,footer{width:94%}
   .focus{grid-template-areas:"intro" "film" "links";grid-template-columns:100%;grid-template-rows:auto;gap:12px;padding:21px 14px 16px}
   .article{padding:0 3px}
   .eyebrow,#reference{font-size:11px}
@@ -232,10 +221,6 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;gap:2
   .heading select{font-size:14px;padding-inline:6px}
   .heading input{padding-left:33px;font-size:16px}
   .search svg{left:9px;width:16px}
-  .brand{gap:7px}
-  .brand>span{font-size:13px}
-  .brand img{height:30px;width:30px}
-  .preferences :is(#lab-language,#lab-theme){font-size:13px;padding-inline:6px}
   .hero{--radius:16px}
   .readings{background:#0c1d29e6;position:relative;padding:7px 8px}
   .readings span{background:transparent;font-size:11px;padding:1px 3px;max-width:46%}
@@ -249,8 +234,6 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;gap:2
   .eyebrow,#reference{letter-spacing:.025em}
 }
 @media(max-width:370px){
-  [data-theme] nav>div{font-size:12px;gap:6px}
-  .brand img{display:none}
   .read span{display:none}
   .focus{padding-inline:10px}
   #features button{font-size:11px}
@@ -260,29 +243,7 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;gap:2
   .heading input{font-size:14px}
 }
 footer{flex-wrap:wrap}
-nav .short{display:none}
 nav .workshop{color:var(--a);font-weight:640}
-@media(min-width:731px) and (max-width:1230px){
-  [data-theme] nav{column-gap:15px}
-  [data-theme] nav>div{gap:14px;font-size:13px}
-  nav a:has(.short)>span:first-child{display:none}
-  nav a .short{display:inline}
-}
-@media(min-width:731px) and (max-width:930px){
-  [data-theme] nav>div{order:2;width:100%;justify-content:space-between}
-}
-@media(max-width:655px){
-  nav>div>a:last-child{display:none}
-  nav a:has(.short)>span:first-child{display:none}
-  nav a .short{display:inline}
-}
-@media(max-width:360px){
-  [data-theme] nav>div a{font-size:11.5px}
-}
 @media(max-width:515px){
-  nav a:has(.short)>span:first-child{display:none}
-  nav a .short{display:inline}
-  [data-theme] nav>div{gap:6px}
-  nav>div>a{display:inline-flex;align-items:center;min-height:32px}
   footer{gap:12px 18px}
 }

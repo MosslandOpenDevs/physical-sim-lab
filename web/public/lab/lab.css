@@ -1,14 +1,10 @@
 :root{color-scheme:dark;--ink:#edf3f6;--mute:#a1b2c0;--line:#2d414f;--panel:#13232e;--a:#72e1d0;--b:#ffb878}
 *{box-sizing:border-box}
 body{background:#09141d;color:var(--ink);margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main,nav{width:min(1360px,94%);margin:auto}
-nav,.title,header,.actions,.events,.plot-title,#legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-nav,.title,.plot-title{justify-content:space-between}
-nav{border-bottom:1px solid var(--line);padding:18px 0;font-size:14px}
-nav b,small,a{color:var(--a)}
-nav b,small{letter-spacing:.12em;font-size:12px;font-weight:650}
-nav a{text-decoration:none;color:var(--ink)}
-nav div a{margin-right:20px}
+.title,header,.actions,.events,.plot-title,#legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.title,.plot-title{justify-content:space-between}
+small,a{color:var(--a)}
+small{letter-spacing:.12em;font-size:12px;font-weight:650}
 .title{margin-top:24px}
 h1,h2{margin:0;font-size:clamp(29px,4vw,48px);line-height:1.15;letter-spacing:-.045em}
 h2{font-size:28px}
@@ -66,7 +62,7 @@ pre{color:#a1b2c0;white-space:pre-wrap;overflow-wrap:anywhere}
 .band button.current,.band button:hover,.band button:focus-visible{outline:2px solid white;z-index:1}
 .band button:nth-child(25){border-right:2px solid #597184}
 .barAxis{display:flex;justify-content:space-between;color:var(--mute);font:12px ui-monospace,monospace}
-@media(max-width:700px){.band{gap:1px}.controls{padding:10px}#split{margin:6px 0}nav div a{margin-right:10px}}
+@media(max-width:700px){.band{gap:1px}.controls{padding:10px}#split{margin:6px 0}}
 
 .pending canvas{visibility:hidden}
 .pending.preview .viewport{background:center / auto 100% no-repeat url("preview-a.webp")}

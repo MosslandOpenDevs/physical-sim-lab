@@ -7,9 +7,8 @@
 <link rel="stylesheet" href="../ui/theme.css">
 <style>
 *{box-sizing:border-box}
-body{margin:auto;width:min(1120px,94%);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 nav,.row,.controls,.readings{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-nav{border-bottom:1px solid var(--line)}
 h1{font-size:clamp(23px,4vw,38px);letter-spacing:-.04em;margin:18px 0}
 small,.label{color:var(--muted)}
 .panel{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:clamp(12px,2vw,24px);margin-bottom:14px}
@@ -47,7 +46,7 @@ button:hover{border-color:var(--shaded)}
 .plot{height:205px;font-size:10px}
 }
 </style>
-<nav><a href="../explore/#catalog" data-reports style="color:var(--shaded);padding-block:9px">← <span>Experiments</span></a><strong>f₀ = 1 Hz　·　x₀ = 0 mm</strong></nav>
+<nav><a class="lab-brand" data-reports href="../explore/"><img src="../explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a><div><a class="catalog-return" href="../explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a></div></nav>
 <main translate="no">
 <div class="row"><h1>x″ + 2ζω₀x′ + ω₀²x = 0</h1>
 <div id="presets"><button id="nodes">A · ζ 0 · 500 ms · 0°</button><button id="peaks">A · ζ 0 · 500 ms · 180°</button><button id="reset">Reset</button></div></div>

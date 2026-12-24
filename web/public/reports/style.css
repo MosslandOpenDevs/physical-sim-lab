@@ -1,16 +1,10 @@
 *{box-sizing:border-box}
 body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
-nav,main,footer{width:min(1296px,91%);margin:auto}
-nav,footer,.brand,.actions,.edition,.foot,.mark,#files>div>div{display:flex;align-items:center;gap:16px}
-nav,footer,.foot,.mark{justify-content:space-between}
-nav{border-bottom:1px solid var(--line);font-size:14px;font-weight:600;min-height:76px}
+footer,.actions,.edition,.foot,.mark,#files>div>div{display:flex;align-items:center;gap:16px}
+footer,.foot,.mark{justify-content:space-between}
 a{color:var(--shaded);text-decoration:none;text-underline-offset:4px}
 a:hover{text-decoration:underline}
 :is(a,button,select):focus-visible{outline:3px solid var(--focus);outline-offset:4px}
-.brand{color:var(--ink);gap:10px;line-height:1.35}
-.brand b{display:block;letter-spacing:.17em;font-size:11px;color:var(--shaded)}
-nav>div>a{color:var(--muted)}
-nav [aria-current]{color:var(--shaded)}
 h1,h2,p,figure{margin:0}
 .lead{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.3fr);align-items:center;gap:5%;padding:clamp(38px,4vw,72px) 0}
 .edition,#all,#files,footer,.citation,.sub{font-size:14px}
@@ -75,7 +69,6 @@ small{color:var(--shaded);font-size:13px;font-weight:650}
   .actions{margin-top:20px}
 }
 @media(max-width:790px){
-  [data-theme] nav>div{order:3;width:100%;justify-content:space-between;gap:10px}
   .lead{grid-template-columns:100%;gap:24px;padding:28px 0}
   h1,html:is(:lang(ko),:lang(ja)) .intro h1{max-width:16em;font-size:clamp(37px,6.8vw,48px);margin:14px 0}
   .intro p{max-width:58ch}
@@ -94,13 +87,6 @@ small{color:var(--shaded);font-size:13px;font-weight:650}
   .foot a{min-height:38px}
 }
 @media(max-width:520px){
-  :root[data-theme] nav{gap:11px 5px}
-  .brand{font-size:12px;gap:7px}
-  .brand img{width:29px;height:29px}
-  .brand b{font-size:9px}
-  [data-theme] nav>div{font-size:13px}
-  .preferences #lab-language{padding:0 4px;font-size:13px}
-  .preferences #lab-theme{width:35px}
   #frames{gap:5px;margin:10px 0 4px}
   #frames button{min-height:43px;font-size:13px}
   #results,.foot{font-size:12px}
@@ -113,7 +99,6 @@ small{color:var(--shaded);font-size:13px;font-weight:650}
   #files>div>div{gap:6px 11px}
 }
 @media(max-width:363px){
-  .brand img{display:none}
   #results strong{font-size:14px}
   #frames button{font-size:12px}
   figcaption{padding:10px}

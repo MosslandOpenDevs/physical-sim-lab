@@ -20,15 +20,7 @@ input[type=file]::file-selector-button{margin-right:10px}
 button.action,#play,.pill{background:var(--a);color:var(--button);font-weight:720;border-color:var(--a)}
 button.action:hover:enabled,#play:hover:enabled,.pill:hover{filter:brightness(1.07)}
 button[aria-pressed=true]{background:var(--tint);border-color:var(--a);color:var(--a)}
-:where(nav,main){width:min(calc(100% - 72px),1420px);margin:auto}
-:where(nav,.lead,.secondary,.brand,.links,.eyebrow,.camera,.rail,.legends,.readings,.playback,.event-list,.legend,.task-meta,.options,.task-end,.evidence-links,.section-head,.coordinates,.chart-head,.status-line,.control-label,.warmup,footer){display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-nav{border-bottom:1px solid var(--line);font-size:14px}
-nav a{text-decoration:none;color:var(--ink)}
-nav a:hover{color:var(--a)}
-.brand{gap:8px}
-.brand b{color:var(--a);letter-spacing:.08em;font-size:13px}
-.brand span{border-left:1px solid var(--line);padding-left:11px;font-weight:580}
-.links{font-size:14px}
+:where(nav,.lead,.secondary,.links,.eyebrow,.camera,.rail,.legends,.readings,.playback,.event-list,.legend,.task-meta,.options,.task-end,.evidence-links,.section-head,.coordinates,.chart-head,.status-line,.control-label,.warmup,footer){display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .links .brief{display:none}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{line-height:1.13;letter-spacing:-.035em;text-wrap:balance}
@@ -191,7 +183,6 @@ footer{padding:24px 0 44px;font-size:13px;gap:9px 18px}
 footer span{margin-left:auto;color:var(--muted)}
 
 @media(max-width:1150px){
-  :where(nav,main){width:calc(100% - 40px)}
   .bench{grid-template-columns:minmax(0,1.8fr) minmax(304px,1fr);gap:12px}
   #steps button{gap:7px;padding:6px 9px}
   .scene{height:310px}
@@ -200,7 +191,6 @@ footer span{margin-left:auto;color:var(--muted)}
   .legends>div,.readings>div{gap:4px;margin-left:9px}
 }
 @media(max-width:955px){
-  [data-theme] nav .links{order:3;width:100%}
   #steps button{font-size:13px;min-height:52px}
   #steps button b{display:none}
   .scene{height:260px}
@@ -218,7 +208,6 @@ footer span{margin-left:auto;color:var(--muted)}
   .score-grid{grid-template-columns:1fr}
 }
 @media(max-width:790px){
-  :where(nav,main){width:calc(100% - 30px)}
   .bench{grid-template-columns:1fr}
   #steps{gap:4px;margin-bottom:10px}
   #steps button{display:flex;align-items:center;justify-content:center;text-align:center}
@@ -230,15 +219,10 @@ footer span{margin-left:auto;color:var(--muted)}
   .gains{grid-template-columns:1fr 1fr}
   .gains>div{flex-wrap:wrap;gap:4px 10px}
   #task>div[id] select{font-size:16px}
-  .brand span{display:none}
   #history{padding-block:10px 0}
   #teaching .secondary{gap:14px}
 }
 @media(max-width:575px){
-  :where(nav,main){width:calc(100% - 22px)}
-  [data-theme] nav{padding-block:11px;gap:8px}
-  [data-theme] nav .links{font-size:12px;gap:5px 13px}
-  .brand b{font-size:12px}
   .lead .secondary button,.rail,.rail b{font-size:13px}
   .lead{gap:9px;margin:15px 0 12px}
   h1{font-size:32px}
@@ -284,8 +268,6 @@ footer span{margin-left:auto;color:var(--muted)}
   footer span{margin:0;width:100%}
 }
 @media(max-width:370px){
-  .links a:first-child span:first-child{display:none}
-  .links .brief{display:inline}
   #time{grid-row:1}
   .playback{gap:4px}
   #clock{font-size:12px}

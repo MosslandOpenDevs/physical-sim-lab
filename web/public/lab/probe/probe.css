@@ -3,12 +3,8 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main,nav{width:min(1480px,94%);margin:auto}
-a,nav b,small{color:var(--a)}
-nav{display:flex;align-items:center;font-size:14px;border-bottom:1px solid var(--line)}
-nav a{color:var(--ink);text-decoration:none}
-nav a:hover{text-decoration:underline}
-nav b,small{letter-spacing:.12em;font-size:12px;font-weight:700}
+a,small{color:var(--a)}
+small{letter-spacing:.12em;font-size:12px;font-weight:700}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(32px,3.6vw,52px);line-height:1.12;letter-spacing:-.045em}
 h2{font-size:24px;line-height:1.25;letter-spacing:-.035em}
@@ -131,7 +127,6 @@ td button{min-height:31px;min-width:36px;padding:4px;margin-right:4px}
   .heading{margin-top:15px}
   #intro{font-size:14px;margin:8px 0 12px}
   .buttons{gap:5px}
-  nav>div>a:last-child{display:none}
   .status p{font-size:12px}
   #edit{width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px;text-align:left;padding:7px 12px;background:var(--panel)}
   #edit b{color:var(--a);white-space:nowrap}

@@ -60,6 +60,24 @@ test("all hosted pages link the preference scripts and theme relative to the sit
   }
 });
 
+test("every page starts with the same header and a way back to the catalog",()=>{
+  const files=readdirSync(root,{recursive:true}).filter(file=>file.endsWith(".html")&&file!=="index.html");
+  const hubs=["explore/index.html","research/index.html","reports/index.html","reports/03/index.html","reports/04/index.html"];
+  for (const file of files) {
+    const nav=readFileSync(join(root,file),"utf8").match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)[0];
+    const at=url=>resolve(root,dirname(file),url.split(/[?#]/)[0]);
+    const [brand,...links]=[...nav.matchAll(/<a\b[^>]*href="([^"]+)"/g)];
+    assert.match(brand[0],/class="lab-brand" data-reports/,file);
+    assert.equal(at(brand[1]),join(root,"explore"),file);
+    // Two groups after the site mark keep the links in one row on small screens.
+    assert.match(nav,/<\/a>\s*<div>\s*<a\b[\s\S]*<\/a>\s*<\/div>\s*<\/nav>$/,file);
+    if (hubs.includes(file)) continue;
+    assert.match(links[0][0],/class="catalog-return"/,file);
+    assert.match(links[0][1],/explore\/#catalog$/,file);
+    assert.equal(at(links[0][1]),join(root,"explore"),file);
+  }
+});
+
 test("the site address opens the catalog and old cable links keep working",()=>{
   const code=readFileSync(join(root,"index.html"),"utf8").match(/<script>([\s\S]*?)<\/script>/)[1];
   const open=(search,hash)=>{

@@ -1,8 +1,6 @@
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.55 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-nav,main{width:min(1150px,92%);margin:auto}
-nav,.flex,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-nav{font-size:14px;border-bottom:1px solid var(--line)}
+.flex,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 a{color:inherit;text-decoration:none}
 a:hover,b,.legend strong:first-child,header a{color:var(--shaded)}
 header{padding:38px 0 24px}

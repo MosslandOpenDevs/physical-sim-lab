@@ -4,7 +4,6 @@
   --fail:#ffac9c;--canvas:#091420;--fade:#1b2f45;--yes:#174740;--warn:#913f22;
   --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Hiragino Sans",sans-serif;
   --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-  --wrap:min(1300px,94vw);
 }
 :root[data-theme=light] {
   --page:#f2f5f8;--panel:#fff;--ink:#132237;--muted:#485e71;--line:#cad6e0;
@@ -31,14 +30,9 @@ code{font:12px/1.55 var(--mono);word-break:break-all}
 svg{display:block;flex:none}
 .skip{position:absolute;left:8px;top:-120px;padding:12px;background:var(--panel);z-index:20}
 .skip:focus{top:4px}
-header{border-bottom:1px solid var(--line)}
-nav,main,footer{width:var(--wrap);margin:auto}
-nav,footer,.brand,.section-title,.toolbar,.actions,.switch,.clock,.jumps,.intro,.controls,.chart-key,.after,
+footer,.section-title,.toolbar,.actions,.switch,.clock,.jumps,.intro,.controls,.chart-key,.after,
 .maphead,.study-top,.files,.keyline,.sensor-top,.flips,#fixture{display:flex;align-items:center;gap:12px}
-nav a,footer a{color:var(--muted);font-size:14px;font-weight:570}
-nav div{margin-right:12px}
-.brand{gap:10px;font-size:12px;letter-spacing:.015em;line-height:1.23}
-.brand strong{display:block;color:var(--ink);font-size:14px;font-weight:790;letter-spacing:.145em}
+footer a{color:var(--muted);font-size:14px;font-weight:570}
 .intro,.controls,.after,.maphead,.section-title,.study-top,.sensor-top{justify-content:space-between}
 .intro{padding:26px 0 22px;gap:20px}
 .overline{display:flex;align-items:center;gap:10px;color:var(--focus);font-size:12px;font-weight:730;text-transform:uppercase;letter-spacing:.105em}
@@ -243,11 +237,7 @@ footer{flex-wrap:wrap;gap:15px 25px;padding:24px 0 36px;border-top:1px solid var
  #grid button{font-size:15px}
 }
 @media(max-width:650px){
- :root[data-theme]{--wrap:94vw}
- body{font-size:14px}.brand img{width:29px;height:29px}.brand{gap:7px;font-size:10px}.brand strong{font-size:12px}
- [data-theme] nav{gap:9px 5px;padding-block:10px}
- nav>div{justify-content:space-between;margin:0}
- nav div>a{font-size:12px}
+ body{font-size:14px}
  .intro{gap:12px;padding:16px 0}
  .intro h1{font-size:clamp(27px,7.8vw,38px);letter-spacing:-.05em;margin:4px 0}
  .intro>div:first-child p:last-child{font-size:13px}
@@ -308,7 +298,6 @@ footer{flex-wrap:wrap;gap:15px 25px;padding:24px 0 36px;border-top:1px solid var
  .files button,.files a{font-size:12px;padding:6px 9px}
 }
 @media(max-width:400px){
- .preferences #lab-language{font-size:12px;padding-inline:6px}
  .flips svg{width:24px}.lane select{font-size:11px}.flips small{font-size:11px}
  .reading b,.reading b:first-of-type{font-size:10px}
  .lane{padding-inline:5px}
@@ -396,7 +385,6 @@ footer{flex-wrap:wrap;gap:15px 25px;padding:24px 0 36px;border-top:1px solid var
  #fast-metrics>div{gap:3px 7px}
  #fast-metrics small{width:57px}
  #fast-metrics strong{font-size:12px}
- [data-theme] nav>div{gap:8px;justify-content:flex-start}
 }
 #fast-url{width:100%;background:var(--field);border:1px solid var(--line);padding:6px}
 #lens-status:not(:empty){color:var(--focus);margin-top:7px;font-size:13px}

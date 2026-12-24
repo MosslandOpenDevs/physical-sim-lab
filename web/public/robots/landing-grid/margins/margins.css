@@ -1,5 +1,3 @@
-main,nav,footer{width:min(1392px,94%)}
-.banner nav div{display:flex;gap:12px 20px;flex-wrap:wrap}
 .case-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 15px}
 .case-row span{margin-right:4px;font-size:14px;color:var(--muted)}
 .case-row button,.scales button{font-size:13px;padding:5px 12px;min-height:35px}

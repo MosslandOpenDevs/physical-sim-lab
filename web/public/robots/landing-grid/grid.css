@@ -14,9 +14,8 @@ html{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Apple SD
 body,h1,h2,h3,p,figure,dl,dd{margin:0}
 [hidden]{display:none!important}
 body{min-width:0;overflow-wrap:break-word}
-main,nav,footer{margin:auto;width:min(1440px,93%)}
-nav,.row,.brand,.title,.bar,.wide,.player,.cut-header,footer,.progress,.telemetry,.readout{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px}
-nav,.title,.bar,footer,.cut-header,.telemetry,.readout{justify-content:space-between}
+.row,.title,.bar,.wide,.player,.cut-header,footer,.progress,.telemetry,.readout{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px}
+.title,.bar,footer,.cut-header,.telemetry,.readout{justify-content:space-between}
 a{color:var(--a);text-decoration:none;font-weight:610;text-underline-offset:4px}
 a:focus-visible,a:hover,p a{text-decoration:underline}
 button,input,select{font:inherit;letter-spacing:inherit;min-width:0}
@@ -42,12 +41,7 @@ h1,h2,h3{line-height:1.24;letter-spacing:-.032em;text-wrap:balance}
 h1{font-size:clamp(25px,2.5vw,38px);font-weight:720}
 h2{font-size:clamp(23px,2vw,32px)}
 h3{font-size:18px}
-.banner,footer{border-bottom:1px solid var(--line)}
-nav{min-height:66px;font-size:14px}
-.brand{color:var(--ink);gap:10px;font-size:15px;line-height:1.25}
-.brand b{display:block;font-size:11px;letter-spacing:.19em;color:var(--a)}
-nav div a{color:var(--muted)}
-nav div{margin-right:14px}
+footer{border-bottom:1px solid var(--line)}
 .skip{position:absolute;z-index:30;transform:translateY(-135%);background:var(--panel);padding:10px}
 .skip:focus{transform:none}
 .title{margin:26px 0 20px;gap:12px;font-size:14px}
@@ -207,7 +201,7 @@ progress{flex:1;width:30%;accent-color:var(--a)}
 #rules .row{margin-top:20px}
 footer{font-size:14px;padding:24px 0;margin:40px auto 24px;color:var(--muted);border-block:1px solid var(--line)}
 @media(max-width:1250px){
-  main,nav,footer{width:95%}.replay>.bar,.map-pane>.bar{padding:12px}
+  .replay>.bar,.map-pane>.bar{padding:12px}
   .replay>.bar{gap:7px}.readout{padding:10px 13px}.readout .name{max-width:15ch}
   .inside{padding:15px}.inset{padding:10px 12px}.viewport{height:244px}
   .release label{gap:5px}.replay>.bar :is(button,select){padding:6px}
@@ -224,9 +218,8 @@ footer{font-size:14px;padding:24px 0;margin:40px auto 24px;color:var(--muted);bo
   .analysis .panel,.submission{padding:18px}.section{height:86px}
 }
 @media(max-width:800px){
-  main,nav,footer{width:93%}nav div{margin:0}
   .title{margin:20px 0 14px}.block{margin-top:32px}
-  .analysis,.submission{grid-template-columns:1fr;gap:12px}.brand{font-size:13px}
+  .analysis,.submission{grid-template-columns:1fr;gap:12px}
   .board :is(thead){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   .board table,.board tbody{display:block}
   .board tr{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;padding:13px;gap:10px}
@@ -278,8 +271,6 @@ footer{font-size:14px;padding:24px 0;margin:40px auto 24px;color:var(--muted);bo
 }
 @media(max-width:375px){
   .readout h2{font-size:12px;gap:4px}.readout{padding:9px 8px}
-  .brand img{width:24px}.brand{gap:6px;font-size:11px}.brand b{font-size:9px}
-  [data-theme] nav>div{gap:7px 9px;font-size:12px}
   .parameters th:first-child{width:21%}#back,#next{padding-inline:5px}
   .replay .row{gap:4px}.release label{display:grid}.release label select{width:117px}
   .row.player select{font-size:12px;padding:4px}#play{min-width:59px;padding:7px}

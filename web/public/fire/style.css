@@ -15,11 +15,7 @@ body { margin: 0; }
 a { color: inherit; text-underline-offset: 0.24em; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #ebf6ff; outline-offset: 3px; }
-.shell { width: min(calc(100% - 64px), 1380px); margin-inline: auto; }
 .masthead { background: #102131; border-bottom: 1px solid var(--line); }
-.masthead nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 15px; font-size: 0.85rem; }
-.brand { font-weight: 700; text-decoration: none; }
-.masthead nav a:last-child { flex-shrink: 0; }
 main { padding-block: 33px 40px; }
 h1 { font-size: clamp(2rem, 3.8vw, 3.4rem); letter-spacing: -0.048em; line-height: 1.04; margin: 0; }
 .intro { margin: 12px 0 22px; color: var(--dim); line-height: 1.48; max-width: 75ch; }
@@ -87,11 +83,9 @@ tbody th::before { content: ""; display: inline-block; width: 7px; height: 7px; 
 .model-note summary { color: #ebf5ff; font-weight: 650; cursor: pointer; }
 
 @media (max-width: 850px) {
-  .shell { width: calc(100% - 32px); }
   .dashboard { grid-template-columns: 1fr; }
 }
 @media (max-width: 540px) {
-  .shell { width: calc(100% - 24px); }
   main { padding-top: 25px; }
   .timeline { grid-template-columns: auto 1fr; gap: 9px; }
   .scrub { grid-column: 1 / -1; grid-row: 2; }

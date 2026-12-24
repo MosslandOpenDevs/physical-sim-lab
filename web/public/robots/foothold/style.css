@@ -1,14 +1,11 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-:root{--a:#6cead0;--b:#ffb16e;--bad:#ff9096;--aux:#afa3ff;--surface:#0b1a27;--quiet:#94aabd;--selected:#27524e;--width:min(94%,1490px);--edge:16px}
+:root{--a:#6cead0;--b:#ffb16e;--bad:#ff9096;--aux:#afa3ff;--surface:#0b1a27;--quiet:#94aabd;--selected:#27524e;--edge:16px}
 :root[data-theme=light]{--bad:#ad3040;--aux:#6257ac;--surface:#f1f6f8;--quiet:#526d80;--selected:#daf2ec}
 html{scroll-padding-top:16px;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
 body{margin:0}
-main{margin:0 auto 30px;width:var(--width)}
-nav{display:flex;align-items:center;padding-inline:calc((100% - var(--width))/2);border-bottom:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:600}
+main{margin-bottom:30px}
 a{color:var(--a);text-decoration:none;font-weight:620}
-nav a{color:var(--muted)}
-nav b{letter-spacing:.09em;color:var(--ink);font-size:13px;font-weight:840}
 a:hover{color:var(--ink);text-decoration:underline}
 button,select{color:var(--ink);font-family:inherit;line-height:1.25;font-size:14px;font-weight:600;max-width:100%;min-height:36px;cursor:pointer;border:1px solid var(--line);padding:6px 11px;border-radius:8px;background:var(--field);font-variant-numeric:tabular-nums}
 select{padding-inline:7px}
@@ -154,8 +151,6 @@ td button{font-weight:600;font-size:13px;min-height:32px}
 @media(max-width:710px){
  :root{--width:calc(100% - 24px);--edge:12px}
  .mast{margin-top:16px}
- nav b{font-size:12px}
- nav,nav a{font-size:12px}
  .buttons,.controls>.buttons:first-child,.line{gap:6px}
  .prelude{margin:8px 0 12px}
  .heading{margin-top:29px}
@@ -248,7 +243,6 @@ html body #quick:enabled:hover{color:var(--ink);border-color:var(--a)}
  .side header{display:grid;align-content:space-between}
  .outcome{padding-top:2px}
  .mast .buttons{display:grid;grid-template-columns:1fr 1fr;width:100%}
- nav>a:first-child{font-size:11px}
 }
 .check,.engines{margin-top:12px}
 .engines>p{margin:10px 0 16px}
