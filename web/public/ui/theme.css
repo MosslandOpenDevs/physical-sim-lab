@@ -17,6 +17,17 @@
 }
 [data-theme] body {background:var(--page);color:var(--ink)}
 html[data-wait] body {visibility:hidden}
+html[data-wait] .lab-brand :is(img,b) {visibility:visible}
+html[data-wait] body::before {
+  content:"불러오는 중…";visibility:visible;position:fixed;inset:40vh 0 auto;text-align:center;
+  color:var(--muted);font:16px/1.5 system-ui,sans-serif;animation:wait-sign 0s .3s both;
+}
+html[data-wait]:lang(ja) body::before {content:"読み込み中…"}
+@keyframes wait-sign {from {opacity:0} to {opacity:1}}
+/* A control that cannot be used yet must not look ready. */
+:where(button,select):disabled {opacity:.5;cursor:default}
+.failed {display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px}
+[data-theme] .failed button {min-height:40px;padding:0 14px;border:1px solid currentColor;border-radius:6px;background:var(--tint);color:var(--ink);font:inherit;cursor:pointer}
 /* One header and one page edge on every page: the site mark, the title and the
    content start on the same line and stay there between pages. */
 :root {--page-edge:40px;--page-max:1400px}
@@ -108,6 +119,8 @@ html:is(:lang(ja),:lang(ko)) .hero h1 {font-size:clamp(35px,4.1vw,68px);line-hei
 @media(max-width:800px) {
   .preferences :is(#lab-language,#lab-theme) {height:40px}
   .preferences #lab-theme {width:40px}
+  /* The row is as high before the preferences arrive as after. */
+  [data-theme] nav>a.lab-brand {min-height:40px}
   [data-theme] .hero a div {flex-wrap:wrap}
   [data-theme] .hero a div span {flex:1}
 }

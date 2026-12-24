@@ -179,6 +179,28 @@
     save("theme", root.dataset.theme);
   };
   window.MossI18n = {t:translate};
+  // A lost connection must not read as an unsupported browser.
+  window.MossFailed = note => {
+    const line = document.createElement("span"), text = document.createElement("span");
+    line.className = "failed";
+    line.append(text);
+    text.textContent = "This browser cannot show the 3D views. They need WebGL 2.";
+    if (document.createElement("canvas").getContext("webgl2")) {
+      text.textContent = "The simulation could not open. Check your connection and try again.";
+      const again = document.createElement("button");
+      again.type = "button";
+      again.textContent = "Try again";
+      again.onclick = () => location.reload();
+      line.append(again);
+    }
+    note.replaceChildren(line);
+    note.hidden = false;
+  };
+  // A page script that never arrives cannot report its own failure.
+  addEventListener("error", event => {
+    const note = document.querySelector("#status,#error,#state");
+    if (note && event.target.tagName === "SCRIPT" && event.target.type === "module") window.MossFailed(note);
+  }, true);
   labels();
   if (root.lang !== "en") scan(root);
   // The catalog fills its own rows first and then ends the wait itself.

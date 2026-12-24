@@ -55,7 +55,9 @@ test("all hosted pages link the preference scripts and theme relative to the sit
     const html=readFileSync(join(root,file),"utf8");
     for (const asset of ["boot.js","theme.css","locale.js","messages.js"]) {
       const links=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1]);
-      assert.ok(links.some(url=>resolve(root,dirname(file),url)===join(root,"ui",asset)),file+" "+asset);
+      // The catalog has a smaller text file of its own, made by build-catalog-messages.js.
+      const target=file==="explore/index.html"&&asset==="messages.js"?join(root,"explore",asset):join(root,"ui",asset);
+      assert.ok(links.some(url=>resolve(root,dirname(file),url)===target),file+" "+asset);
     }
   }
 });
@@ -118,23 +120,29 @@ test("first visit, explicit preferences, invalid links and blocked storage",()=>
   assert.deepEqual(visit("",false,["ja-JP"]),["ko","light"]);
 });
 
-test("a translated page waits for its texts, but never longer than the timer",()=>{
+test("a translated page waits for its texts and ends the wait even without them",()=>{
   const open=search=>{
-    const page={dataset:{}},timers=[];
-    runInNewContext(script("boot"),{document:{documentElement:page},location:{search},URLSearchParams,
-      localStorage:null,setTimeout:(call,ms)=>timers.push([call,ms])});
-    return [page,timers];
+    const page={dataset:{}},timers=[],parsed=[];
+    runInNewContext(script("boot"),{location:{search},URLSearchParams,localStorage:null,
+      document:{documentElement:page,addEventListener:(type,call)=>{assert.equal(type,"DOMContentLoaded");parsed.push(call);}},
+      setTimeout:(call,ms)=>timers.push([call,ms])});
+    return [page,timers,parsed];
   };
   for(const lang of ["ko","ja"]){
-    const [page,[[call,ms]]]=open("?lang="+lang);
-    assert.ok("wait" in page.dataset);
-    assert.ok(ms<=4000);
-    call();
-    assert.ok(!("wait" in page.dataset));
+    // Long enough for the texts on a 400 kbit/s line, so English does not flash up.
+    for(const end of [([,[[call,ms]]])=>{assert.ok(ms>=10000&&ms<=20000);call();},([,,[call]])=>call()]){
+      const visit=open("?lang="+lang),[page]=visit;
+      assert.ok("wait" in page.dataset);
+      end(visit);
+      assert.ok(!("wait" in page.dataset));
+    }
   }
   const [page,timers]=open("?lang=en");
   assert.ok(!("wait" in page.dataset));
   assert.equal(timers.length,0);
+  const css=readFileSync(join(root,"ui/theme.css"),"utf8");
+  assert.match(css,/\[data-wait\] body::before \{\s*content:"불러오는 중…"/);
+  assert.match(css,/\[data-wait\]:lang\(ja\) body::before \{content:"読み込み中…"/);
   assert.match(script("locale"),/delete root\.dataset\.wait/);
   assert.match(readFileSync(join(root,"explore/main.js"),"utf8"),/delete document\.documentElement\.dataset\.wait/);
 });

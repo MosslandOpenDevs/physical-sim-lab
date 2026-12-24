@@ -17,10 +17,14 @@
   document.documentElement.lang = preference("lang", languages, reader);
   document.documentElement.dataset.theme = preference("theme", ["dark", "light"]);
   // On a slow line the English source used to show first and move the page when
-  // the translation arrived. locale.js ends the wait, or this timer does.
+  // the translation arrived. theme.css shows a loading sign during the wait.
+  // locale.js ends it. If a script is missing, the end of parsing does, and the
+  // timer covers a request that never answers.
   if (document.documentElement.lang !== "en" && globalThis.setTimeout) {
+    const show = () => { delete document.documentElement.dataset.wait; };
     document.documentElement.dataset.wait = "";
-    setTimeout(() => { delete document.documentElement.dataset.wait; }, 4000);
+    document.addEventListener("DOMContentLoaded", show, {once:true});
+    setTimeout(show, 20000);
   }
 })();
 

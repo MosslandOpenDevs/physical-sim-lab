@@ -77,7 +77,7 @@ Press `/` to focus search. Words can come from different languages, such as `반
 
 [![Three saved experiments in Korean, ordered by the time they were bookmarked](display/explore-list-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=g1-foothold,fr3-wrist,g1-balance#catalog)
 
-The bookmark on a row adds its catalog ID to local storage. Open **Saved** for the list. **Copy saved list link** there includes every saved ID in order, even if a filter hides some of them. It omits the search string, account details and simulation records. Anyone who receives the URL can see the IDs. Opening a [shared list](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=g1-foothold,g1-balance,g1-feedback#catalog) keeps it separate. **Add these to my list** appends only new entries. If storage is blocked the list lasts until the page closes or reloads. If clipboard access is blocked, open the displayed link and copy the address.
+The bookmark on a row adds its catalog ID to local storage. Open **Saved** for the list. **Copy saved list link** there includes every saved ID in order, even if a filter hides some of them. It omits the search string, account details and simulation records. Anyone who receives the URL can see the IDs. Opening a [shared list](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=g1-foothold,g1-balance,g1-feedback#catalog) keeps it separate. **Add these to my list** appends only new entries. A link with an unknown entry keeps its address and says that something was not found. If storage is blocked the list lasts until the page closes or reloads. If clipboard access is blocked, open the displayed link and copy the address.
 
 ### Recreate the catalog captures
 
@@ -98,7 +98,7 @@ Compare the five JSON files against [the recorded samples](../web/public/explore
 
 ## Maintain the translations
 
-The English source is the key in [messages.js](../web/public/ui/messages.js). Each entry holds Korean followed by Japanese. Keep a complete thought together when possible. Use [locale.js](../web/public/ui/locale.js) for sentences with changing values and units. It retains the source of each translated node and watches dynamic status updates. Keep machine-readable values independent of displayed text. Assign an explicit value to new options and use stable data attributes for filters. Place code, identifiers and uninterpreted user data in elements with `translate="no"` when appropriate.
+The English source is the key in [messages.js](../web/public/ui/messages.js). Each entry holds Korean followed by Japanese. Keep a complete thought together when possible. The build gives the catalog page a smaller file with only the texts it can show, see [build-catalog-messages.js](../web/build-catalog-messages.js). Use [locale.js](../web/public/ui/locale.js) for sentences with changing values and units. It retains the source of each translated node and watches dynamic status updates. Keep machine-readable values independent of displayed text. Assign an explicit value to new options and use stable data attributes for filters. Place code, identifiers and uninterpreted user data in elements with `translate="no"` when appropriate.
 
 ## Verify in a browser
 

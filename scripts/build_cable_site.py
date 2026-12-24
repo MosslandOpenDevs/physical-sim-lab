@@ -87,6 +87,7 @@ def main():
     output = parser.parse_args().output
     web = ROOT / "web"
     shutil.copytree(web / "public", output, dirs_exist_ok=True)
+    subprocess.run(["node", str(web / "build-catalog-messages.js"), str(output)], check=True)
 
     build_research_bundle(output)
     build_probe_bundle(output)

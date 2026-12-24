@@ -5,8 +5,7 @@
 <title>Experiment catalog · Mossland Physical Simulation Lab</title>
 <meta name="description" content="Replay five measured comparisons, open an experiment at the selected instant or build a reading list for your lab.">
 <script src="../ui/boot.js"></script>
-<link rel="preload" as="script" href="../ui/messages.js">
-<script defer src="../ui/messages.js"></script>
+<script defer src="messages.js"></script>
 <script defer src="../ui/locale.js"></script>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../ui/theme.css">
@@ -89,6 +88,7 @@
 </div>
 <aside id="guide" hidden>
 <strong id="listTitle"></strong><p id="note"></p>
+<p id="lost" hidden>Some entries in this link do not match any experiment. Check the link with the sender.</p>
 <div class="acts"><button id="copy">Copy saved list link</button><button id="merge" hidden>Add these to my list</button><button id="back" hidden>Back to all experiments</button><span id="copied" role="status"></span></div>
 </aside>
 <aside id="participate" hidden><h3>Submit a controller</h3>
