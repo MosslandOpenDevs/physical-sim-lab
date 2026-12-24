@@ -352,6 +352,8 @@ html body .usGrid button:is(:hover,[aria-pressed=true],:focus-visible){backgroun
 .usLoad [data-verdict="2"]{color:var(--aux)}
 .usLoad [data-verdict="3"]{color:var(--bad)}
 .usDraws button{min-width:0;padding:0;background:color-mix(in srgb,currentColor 10%,var(--panel))}
+/* The number keeps the colour of its result, so the selected tile keeps its dark surface. */
+html body .usDraws button:enabled:is(:hover,[aria-pressed=true]){border-color:currentColor;background:color-mix(in srgb,currentColor 10%,var(--panel))}
 html body .usDraws button[aria-pressed=true]{outline:2px solid var(--ink)}
 @media(max-width:1050px){.usDraws{grid-template-columns:repeat(12,1fr)}}
 @media(max-width:560px){.usDraws{grid-template-columns:repeat(6,1fr)}}

@@ -74,7 +74,7 @@ async function examine(browser,{route,width}){
     await p.goto(base+route);
     await waitForDemo(p,route);
     if(route.startsWith("lab/shapes/")&&route.includes("frame="))await p.waitForSelector("#exact:visible");
-    if(route==="explore/")for(const group of await p.locator("#cards details:not([open]) summary").all())await group.click();
+    if(route==="explore/")await p.locator("#cards summary").evaluateAll(list=>list.forEach(node=>{if(!node.parentElement.open)node.click();}));
     if(route===extra)await p.waitForSelector("#rows a");
     if(route.endsWith("checks/#e5"))await p.click("article:not([hidden]) summary");
     if(route.startsWith("classroom/")&&route.endsWith("#compare")){
@@ -108,6 +108,17 @@ async function examine(browser,{route,width}){
           return {violations,lang:root.lang,theme:root.dataset.theme,
             overflow:root.scrollWidth-window.innerWidth,passes:findings.passes.length};
         },tags);
+        // Every option can be the selected one, so its text must also be readable then.
+        detail.violations.push(...await p.evaluate(async()=>{
+          const options=[...document.querySelectorAll("[aria-pressed=false]")].filter(node=>node.checkVisibility());
+          if(!options.length)return [];
+          options.forEach(node=>node.setAttribute("aria-pressed","true"));
+          await new Promise(done=>setTimeout(done,250));
+          const {violations}=await window.axe.run({include:options},{runOnly:{type:"rule",values:["color-contrast"]},resultTypes:["violations"]});
+          options.forEach(node=>node.setAttribute("aria-pressed","false"));
+          return violations.map(x=>({rule:x.id+" when selected",impact:x.impact,count:x.nodes.length,
+            examples:x.nodes.slice(0,3).map(n=>({target:n.target,reason:n.failureSummary}))}));
+        }));
         assert.equal(detail.lang,lang);
         assert.equal(detail.theme,theme);
         results.push({route,width,...detail});
