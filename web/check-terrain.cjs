@@ -9,9 +9,29 @@ const base=process.argv[2]||"http://127.0.0.1:46502/";
  p.on("console",m=>{if(m.type()==="error")console.error(m.text().slice(0,200));});
  const ready=async()=>{
    await p.waitForSelector("main:not([aria-busy]) #play:enabled",{timeout:60000});
+   await p.waitForSelector("#ghost:enabled",{timeout:60000});
    console.log(await p.innerText("#status"),await p.innerText("#time"),await p.locator(".cap strong").allTextContents());
    assert.match(await p.innerText("#status"),/✓/);
  };
+ // Hold the model back: the archive alone must fill the page at its full height.
+ for(const [width,height] of [[1440,1030],[820,1180],[390,844]]){
+   const page=await b.newPage({viewport:{width,height}});
+   let open;const gate=new Promise(resolve=>{open=resolve;});
+   await page.route("**/g1.mjb.gz",async route=>{await gate;await route.continue();});
+   await page.goto(base+"robots/workspace/terrain.html?lang=en&theme=dark");
+   await page.waitForFunction(()=>document.querySelector(".cap strong").textContent&&document.querySelector("#time").textContent);
+   assert.deepEqual(await page.locator(".cap strong").allTextContents(),["Fall","Stopped short"]);
+   assert.equal(await page.innerText("#time"),"2422 ms");
+   assert.equal(await page.locator(".robot.still .wait:visible").count(),2);
+   assert.equal(await page.locator(".events button:disabled").count(),7);
+   const tall=()=>page.evaluate(()=>document.documentElement.scrollHeight);
+   const before=await tall();
+   open();
+   await page.waitForSelector("main:not([aria-busy]) #play:enabled",{timeout:60000});
+   assert.equal(await page.locator(".still,.wait:visible,.events button:disabled").count(),0);
+   assert.equal(await tall(),before,"Height after loading at "+width+" px");
+   await page.close();
+ }
  for(const lang of ["ko","ja","en"]){
    await p.goto(base+"reports/04/?lang="+lang+"&theme=dark");
    await p.waitForSelector("#rows .bar");
@@ -36,7 +56,7 @@ const base=process.argv[2]||"http://127.0.0.1:46502/";
  assert.equal(csv.trim().split("\n").length,8001);
  await p.click('[data-key="fall"]');assert.equal(await p.innerText("#time"),"2522 ms");
  await p.click("#before");await p.click("#presets button:nth-child(2)");await ready();
- await p.click("section:nth-child(2) button[data-key=peakMs]");
+ await p.click(".facts>div:nth-child(2) button[data-key=peakMs]");
  assert.equal(await p.innerText("#time"),"3308 ms");
  await p.selectOption("#camera","feet");await p.check("#ghost");
  await p.reload();await ready();

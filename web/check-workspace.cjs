@@ -7,9 +7,32 @@ const base=process.argv[2]||"http://127.0.0.1:46502/";
  const p=await b.newPage({viewport:{width:1400,height:1020}});
  p.on("pageerror",console.error);
  p.on("console",msg=>{if(msg.type()==="error")console.error(msg.text().slice(0,300));});
+ // Hold the model back: the archive alone must fill the page at its full height.
+ for(const [width,height] of [[1400,1020],[820,1180],[390,844]]){
+   const page=await b.newPage({viewport:{width,height}});
+   let open;const gate=new Promise(resolve=>{open=resolve;});
+   await page.route("**/g1.mjb.gz",async route=>{await gate;await route.continue();});
+   await page.goto(base+"robots/workspace/?lang=en&theme=dark");
+   await page.waitForFunction(()=>document.querySelector(".cap strong").textContent);
+   assert(await page.isDisabled("#play"));
+   assert.deepEqual(await page.locator(".cap strong").allTextContents(),["Fell +862 ms","Upright"]);
+   assert.equal(await page.innerText("#time"),"+762 ms");
+   assert.equal(await page.locator(".robot.still .wait:visible").count(),2);
+   const tall=()=>page.evaluate(()=>document.documentElement.scrollHeight);
+   const before=await tall();
+   open();
+   await page.waitForSelector("main:not([aria-busy]) #play:enabled",{timeout:60000});
+   assert.equal(await page.locator(".still,.wait:visible").count(),0);
+   assert.equal(await tall(),before,"Height after loading at "+width+" px");
+   await page.click("#play");await page.waitForTimeout(200);
+   assert(parseInt(await page.innerText("#time"))<0,"A first press starts before the push");
+   await page.close();
+ }
  await p.goto(base+"robots/workspace/?lang=en&theme=dark");
  const ready=async()=>{
    await p.waitForSelector("#play:enabled",{timeout:60000});
+   // The level walk for the overlay is computed after the pair.
+   await p.waitForSelector("#ghost:enabled",{state:"attached",timeout:60000});
    console.log(await p.innerText("#status"),await p.innerText("#time"));
    assert.match(await p.innerText("#status"),/✓/);
  };

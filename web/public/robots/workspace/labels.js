@@ -1,5 +1,12 @@
 const labels={
   title:["One stride, 50 ms apart","한 걸음, 50 ms의 차이","同じ一歩、50 msの差"],
+  lead:["The same walk is pushed with the same force, 50 ms later in B than in A. Press Play to watch from the push to the outcome.",
+    "같은 걸음을 같은 힘으로 밀되, B는 A보다 50 ms 늦게 밉니다. 재생을 누르면 미는 순간부터 결과까지 볼 수 있습니다.",
+    "同じ歩行を同じ力で押し、BだけAより50 ms遅らせます。再生すると、押す瞬間から結果まで見られます。"],
+  setup:["Conditions","실험 조건","実験条件"],
+  still:["Recorded frame","기록 화면","記録画像"],
+  preparing:["Preparing 3D","3D 준비 중","3Dを準備中"],
+  computing:["Computing 3D","3D 계산 중","3Dを計算中"],
   next:["Next reversal →","다음 판정 역전 →","次の逆転例 →"],
   share:["Copy view","화면 링크 복사","表示を共有"],
   copied:["Link copied","링크 복사 완료","コピーしました"],

@@ -4,6 +4,8 @@
 
 A walking policy commands 1 m/s on level ground. Does shifting a push by one 50 ms phase bin change which walks cross the fall threshold? This is a secondary analysis of the existing 4,096 MuJoCo runs. The browser recomputes the selected pair plus an unperturbed walk. It checks the two summaries against the archive with an absolute tolerance of 10⁻⁶ per numeric field.
 
+The archived outcomes appear before the simulation ends. The opening pair also shows two frames captured from an earlier run of the same page, labeled **Recorded frame** until the live 3D view replaces them. The unperturbed walk is only needed for the overlay, so it runs after the pair.
+
 | Push duration | Pairs | Both upright | Both fell | Only A fell | Only B fell |
 |---|---:|---:|---:|---:|---:|
 | 100 ms | 1,920 | 1,741 | 91 | 43 | 45 |
@@ -27,6 +29,12 @@ After installing the [web dependencies](../web/package.json), run from the repos
 node web/workspace-data.js
 node --test web/workspace.test.js
 git diff --exit-code -- web/public/robots/workspace/pairs.csv
+```
+
+To refresh the recorded frames of this page and the [terrain page](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html) after a change to the opening pair, the camera or the lighting, serve a built site and run the capture with Playwright and `cwebp` installed.
+
+```sh
+node web/capture-stills.cjs http://127.0.0.1:8995/ web/public/robots/workspace
 ```
 
 With Playwright available, run `node web/check-workspace.cjs https://mosslandopendevs.github.io/physical-sim-lab/` to check the deployed player. For each comparison the download button exports two synchronized traces sampled every 2 ms.

@@ -30,6 +30,7 @@ window.MossMessages = {
   "Use a public display name. Korean and Japanese are welcome. Rename the file to your lowercase GitHub handle followed by .json.": ["표시 이름은 공개됩니다. 한글이나 일본어로도 쓸 수 있습니다. 파일 이름은 GitHub 아이디를 소문자로 쓴 뒤 .json을 붙여 주세요.", "表示名は公開されます。日本語や韓国語も使えます。ファイル名はGitHubのユーザー名を小文字にして末尾に .json を付けてください。"],
   "Reports": ["보고서", "レポート"],
   "Research reports": ["연구 보고서", "研究レポート"],
+  "Report 03": ["연구 보고서 03", "研究報告 03"],
   "Read the report": ["보고서 보기", "レポートを読む"],
   "02B / SAMPLING": ["02B / 표본 구성", "02B / 標本の構成"],
   "Does the terrain mix change the leader?": ["지형에 주는 비중에 따라 순위가 달라질까?", "地形の重み付けで順位は変わるか"],

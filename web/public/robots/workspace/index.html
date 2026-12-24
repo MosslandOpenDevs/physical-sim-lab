@@ -16,8 +16,9 @@
 </head><body>
 <nav><a class="lab-brand" data-reports href="../../explore/"><img src="../../explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a><div><a class="catalog-return" href="../../explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a><a href="terrain.html" data-reports>G1 · Terrain</a><a href="../balance/" data-reports>G1 · 4,096</a><a href="../../reports/03/" data-reports>Report 03</a></div></nav>
 <main translate="no">
-<header><div><small>G1 &nbsp; / &nbsp; MUJOCO &nbsp; + &nbsp; 50 MS</small><h1 data-t="title"></h1></div>
+<header><div><small>G1 &nbsp; / &nbsp; MUJOCO &nbsp; + &nbsp; 50 MS</small><h1 data-t="title"></h1><p data-t="lead"></p></div>
 <div class="row"><button id="next" data-t="next"></button><button id="share" data-t="share"></button></div></header>
+<details class="setup" open><summary><span data-t="setup"></span> <b id="setting"></b></summary>
 <div class="row controls">
 <label><span data-t="angle"></span> <select id="angle"></select></label>
 <label><span data-t="impulse"></span> <select id="j"></select></label>
@@ -26,24 +27,24 @@
 <span id="force"></span>
 <span class="spacer"></span>
 <select id="camera" aria-label="Camera"></select>
-<label><input type="checkbox" id="ghost"> <span data-t="ghost"></span></label>
-</div>
-<div class="stage"><div class="twins"></div><div id="pending" role="status"></div></div>
+<label><input type="checkbox" id="ghost" disabled> <span data-t="ghost"></span></label>
+</div></details>
+<div class="stage"><div class="twins"></div><div id="pending" role="alert" hidden></div></div>
 <template id="card">
-<section><div class="cap"><b></b><span></span><strong></strong></div><div class="robot"></div>
+<section><div class="cap"><b></b><span></span><strong></strong></div><div class="robot"><p class="wait"><span></span><progress max="1" aria-hidden="true"></progress></p></div>
 <svg class="map" viewBox="-60 -60 120 120"><path d="M-60 0H60M0 -60V60" stroke="currentColor" opacity=".35"/>
-<polygon/><g></g><circle r="4" fill="#fc6596"/></svg>
-<div class="stats"></div></section>
+<polygon/><g></g><circle r="4" fill="#fc6596"/></svg></section>
 </template>
-<div class="row legend"><span data-t="map"></span><span data-t="feet"></span><span id="status" role="status"></span></div>
 <div class="timeline">
 <div class="row"><button id="play" disabled></button><select id="rate" aria-label="Playback speed"></select><output id="time"></output><button id="zero" data-t="zero"></button><button id="before" disabled></button><button id="fall" disabled data-t="fall"></button><span class="spacer"></span><select id="metric" aria-label="Signal"></select></div>
 <div class="plot"><svg id="graph" preserveAspectRatio="none" viewBox="0 0 1000 100"></svg><i id="cursor"></i><span id="max"></span><span id="min"></span></div>
 <input id="scrub" aria-label="Time from push (ms)" type="range" step="2" disabled>
 <div class="row ends"><span>−400 ms</span><span id="key"></span><span id="end"></span></div>
 </div>
+<div class="facts"></div>
+<div class="row legend"><span data-t="map"></span><span data-t="feet"></span><span id="status" role="status"></span></div>
 <article><div><small>01 &nbsp; / &nbsp; 3,840</small><h2 data-t="question"></h2><p data-t="summary"></p><div id="totals"></div></div>
 <div><small>02 &nbsp; / &nbsp; 15 × 50 ms</small><h2 data-t="strip"></h2><div id="strip"></div><p data-t="guide"></p></div></article>
-<details open><summary data-t="method"></summary><p data-t="notes"></p>
+<details class="notes" open><summary data-t="method"></summary><p data-t="notes"></p>
 <div class="row"><a id="source" href="../balance/" data-t="source"></a><a href="pairs.csv" download>↓ CSV · 3,840</a><a href="../balance/sweep.csv" download>↓ CSV · 4,096</a><button id="export" disabled data-t="export"></button></div></details>
 </main></body></html>

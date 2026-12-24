@@ -2,7 +2,7 @@ import {createWalker} from "../g1/physics.js";
 import {profile,ground,fields} from "./courses.js";
 export const digest="a07426c47ca3c53bd0afc6799b4cd1f8aed9d3e86365c91da5870fa948ae16da";
 export async function engine(bytes,weights){
-  let course,series,poses,contact,entry,fall,impact,hit;
+  let course,series,poses,contact,entry,fall,impact,hit,report;
   const w=await createWalker(bytes,weights,{afterStep});
   const {model:m,data:d,mujoco:mj}=w;
   const n=m.nbody,buf=new mj.DoubleBuffer(6);
@@ -10,6 +10,7 @@ export async function engine(bytes,weights){
   // Conservatively enclose every course variant in the static world's BVH.
   for(let i=0;i<7;i++)for(const axis of [0,2])m.bvh_aabb[6*i+3+axis]+=1;
   function afterStep(step){
+    if(report&&step%160===0)report(step/4000);
     const i=step-1,s=series;
     poses.set(d.xpos,i*7*n);
     poses.set(d.xquat,i*7*n+3*n);
@@ -58,7 +59,8 @@ export async function engine(bytes,weights){
     }
     if(s.clearance[i]<.5&&s.tiltDeg[i]>=45)fall??=i*2;
   }
-  function run(c){
+  function run(c,onProgress){
+    report=onProgress;
     course=c;entry=fall=impact=hit=null;
     for(const [i,p] of profile(c).entries()){
       const id=i+1;

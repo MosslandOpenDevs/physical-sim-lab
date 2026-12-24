@@ -25,7 +25,7 @@ export async function createExperiment(bytes,weights){
   const observer=createObserver(mj,model,data,feet);
   const force=new mj.DoubleBuffer(6);
   const exact={},rounded={},load={};
-  let output,disturbance,readings,stats,firstInBand,fallen,controls,targets,states;
+  let output,disturbance,readings,stats,firstInBand,fallen,controls,targets,states,report;
   function pose(i){
     const {poses,series:s}=output;
     const base=i*model.nbody*7;
@@ -82,6 +82,7 @@ export async function createExperiment(bytes,weights){
     if(targets&&i%settings.controlSteps===0)targets.set(target,i*model.nu/settings.controlSteps);
   }
   function afterStep(completed){
+    if(report&&completed%160===0)report(completed/lastStep);
     const i=completed-1;
     const {first,stop}=disturbance;
     stats.maxDrift=Math.max(stats.maxDrift,Math.abs(data.qpos[1]-model.qpos0[1]));
@@ -130,7 +131,8 @@ export async function createExperiment(bytes,weights){
       s.leftEstimateN[i]=exact.left;s.rightEstimateN[i]=exact.right;
     }
   }
-  function run(fixture,{record=false,commands=false,jointStates=false,diagnostics=false}={}){
+  function run(fixture,{record=false,commands=false,jointStates=false,diagnostics=false,onProgress}={}){
+    report=onProgress;
     if(jointStates&&!record)throw new Error("Joint states require trace recording");
     states=jointStates?new Float64Array((lastStep+1)*model.nq):null;
     disturbance=pulse(fixture);

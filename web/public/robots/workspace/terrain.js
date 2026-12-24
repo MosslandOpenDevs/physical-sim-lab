@@ -19,20 +19,43 @@ const cards=ids.map((_,i)=>{
   const select=node.querySelector("select");
   select.setAttribute("aria-label",i?"B":"A");
   select.onchange=()=>{ids[i]=select.value;load();};
-  return sel=>node.querySelector(sel);
+  const facts=document.createElement("div");
+  facts.innerHTML='<div class="stats"></div><div class="events"></div>';
+  document.querySelector(".facts").append(facts);
+  return sel=>node.querySelector(sel)??facts.querySelector(sel);
 });
 const worker=new Worker(new URL("./terrain-worker.js",import.meta.url),{type:"module"});
 const cache=new Map();
-let stage,runs,flat,first,frame,epoch,playing=false,busy=true,notice="loading",version=0;
-const archive=fetch("terrain.json").then(r=>r.json());
+const shown=["clearance","tiltDeg","loadedSpeed","leftN","rightN"];
+const share={};
+let stage,runs,rows,flat,first,frame,epoch,playing=false,busy=true,notice="loading",version=0,fresh=v.ms===null;
+const archive=fetch("terrain.json").then(r=>r.json()).then(list=>{rows=list;recorded();});
+// The two stills show the pair and the moment that open without a link.
+const opening=v.camera==="oblique"&&!v.orbit&&(v.ms===null||v.ms===examples[0][2]);
+function waiting(){
+  const still=opening&&!runs&&examples[0].slice(0,2).every((id,i)=>id===ids[i]);
+  cards.forEach((card,k)=>{
+    const done=share[ids[k]];
+    card(".robot").classList.toggle("still",still);
+    card(".robot").classList.toggle("blank",!runs);
+    card(".wait").hidden=!busy||notice==="error";
+    card(".wait span").textContent=(still?t("still")+" · ":"")+(done?t("computing")+" "+Math.round(100*done)+"%":t("preparing"));
+    if(done)card("progress").value=done;else card("progress").removeAttribute("value");
+  });
+}
 function status(k){
-  notice=k;$("status").textContent=$("pending").textContent=t(k);
-  $("pending").hidden=!["error","loading"].includes(k);
+  notice=k;$("status").textContent=t(k);
+  $("pending").hidden=k!=="error";
+  $("pending").textContent=t(k);
+  waiting();
 }
 function request(id){
   if(!cache.has(id)){
     cache.set(id,new Promise((resolve,reject)=>{
-      worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data.run??data.geometry);
+      worker.onmessage=({data})=>{
+        if(data.progress!==undefined){share[id]=data.progress;waiting();return;}
+        if(data.error)reject(Error(data.error));else resolve(data.run??data.geometry);
+      };
       worker.onerror=reject;
       worker.postMessage(id);
     }));
@@ -65,8 +88,29 @@ function labels(){
     btn.onclick=()=>{ids.splice(0,2,a,b);load(ms);};
     return btn;
   }));
-  cards.forEach((card,k)=>options(card("select"),courses.map(c=>c.id),ids[k],label));
+  cards.forEach((card,k)=>{
+    options(card("select"),courses.map(c=>c.id),ids[k],label);
+    card(".stats").innerHTML=shown.map(key=>`<span data-key="${key}">${t(key)}<strong>—</strong></span>`).join("");
+  });
+  recorded();
   status(notice);
+}
+// The archive already holds both outcomes and event times, so they appear
+// before the replay. The replay is then compared with the same records.
+function recorded(){
+  if(!rows)return;
+  cards.forEach((card,k)=>{
+    const s=rows.find(row=>row.id===ids[k]);
+    card(".cap strong").textContent=t(s.result);
+    card(".events").replaceChildren(...["entry","impact","peakMs","fall"].filter(key=>s[key]!=null)
+      .sort((a,b)=>s[a]-s[b]).map(key=>{
+        const btn=document.createElement("button");
+        btn.disabled=busy;
+        btn.dataset.key=key;btn.value=s[key];btn.innerHTML=t(key==="impact"?s.hit.body:key)+"<b>"+s[key]+" ms</b>";
+        btn.onclick=()=>{if(key==="peakMs"){v.metric="loadedSpeed";$("metric").value=v.metric;graph();}seek(s[key]);};
+        return btn;
+      }));
+  });
 }
 function graph(){
   const series=runs.map(r=>r.series[v.metric]);
@@ -81,11 +125,14 @@ function graph(){
   }).join("");
   $("max").textContent=max.toFixed(2);$("min").textContent=min.toFixed(2);
 }
-function draw(ms){
-  if(busy)return;
+function clock(ms){
   v.ms=clamp(ms);
   $("time").textContent=v.ms+" ms";$("scrub").value=v.ms;
   $("cursor").style.left=100*v.ms/7998+"%";
+}
+function draw(ms){
+  if(busy)return;
+  clock(ms);
   const i=v.ms/2;
   cards.forEach((card,k)=>{
     const r=runs[k];
@@ -99,26 +146,13 @@ function draw(ms){
 }
 function refresh(){
   labels();if(busy)return;
-  cards.forEach((card,k)=>{
-    stage.panels[k].theme(document.documentElement.dataset.theme==="light");
-    const s=runs[k].summary;
-    card(".cap strong").textContent=t(s.result);
-    card(".stats").innerHTML=["clearance","tiltDeg","loadedSpeed","leftN","rightN"].map(key=>
-      `<span data-key="${key}">${t(key)}<strong></strong></span>`).join("");
-    card(".events").replaceChildren(...["entry","impact","peakMs","fall"].filter(key=>s[key]!=null)
-      .sort((a,b)=>s[a]-s[b]).map(key=>{
-        const btn=document.createElement("button");
-        btn.dataset.key=key;btn.value=s[key];btn.innerHTML=t(key==="impact"?s.hit.body:key)+"<b>"+s[key]+" ms</b>";
-        btn.onclick=()=>{if(key==="peakMs"){v.metric="loadedSpeed";$("metric").value=v.metric;graph();}seek(s[key]);};
-        return btn;
-      }));
-  });
+  for(const panel of stage.panels)panel.theme(document.documentElement.dataset.theme==="light");
   graph();draw(v.ms);sync();
 }
 function stop(){
   playing=false;cancelAnimationFrame(frame);$("play").textContent=t("play");
 }
-function seek(ms){if(!busy){stop();draw(ms);sync();}}
+function seek(ms){if(!busy){fresh=false;stop();draw(ms);sync();}}
 function play(now){
   const ms=(now-epoch)*v.rate;
   if(ms>=7998)return seek(7998);
@@ -127,7 +161,10 @@ function play(now){
 $("play").onclick=()=>{
   if(playing)return seek(v.ms);
   playing=true;$("play").textContent=t("pause");
-  epoch=performance.now()-(v.ms===7998?0:v.ms)/v.rate;
+  // A first press starts shortly before the test surface.
+  const from=fresh?Math.max(0,Math.min(...runs.map(r=>r.summary.entry??0))-400):v.ms===7998?0:v.ms;
+  epoch=performance.now()-from/v.rate;
+  fresh=false;
   frame=requestAnimationFrame(play);
 };
 $("scrub").oninput=()=>seek(+$("scrub").value);
@@ -162,28 +199,34 @@ let queue=Promise.resolve();
 function load(ms=null){
   const id=++version;
   stop();busy=true;status("loading");labels();
+  if(runs)fresh=true;
+  for(const key of Object.keys(share))if(!cache.has(key))delete share[key];
+  $("ghost").disabled=true;
   document.querySelector("main").setAttribute("aria-busy","true");
   for(const el of document.querySelectorAll(".timeline button,.timeline select,#scrub,#share,#export"))el.disabled=true;
   queue=queue.then(async()=>{
     if(id!==version)return;
+    await archive;
+    const saved=ids.map(key=>rows.find(s=>s.id===key));
+    const falls=saved.map(s=>s.fall).filter(n=>n!==null);
+    first=falls.length?Math.min(...falls):null;
+    clock(ms??(first===null?2600:first-100));
     if(!stage)stage=await studios(cards.map(c=>c(".robot")),await request("geometry"),pos=>{v.orbit=pos;sync();},fail,courseLayer);
-    flat=await request("flat");
+    if(v.ghost)flat=await request("flat");
     const a=await request(ids[0]);if(id!==version)return;
     const b=await request(ids[1]);if(id!==version)return;
-    const rows=await archive;
-    if(id!==version)return;
     runs=[a,b];
-    status(runs.every(r=>JSON.stringify(r.summary)===JSON.stringify(rows.find(s=>s.id===r.course.id)))?"verified":"mismatch");
-    const falls=runs.map(r=>r.summary.fall).filter(n=>n!==null);
-    first=falls.length?Math.min(...falls):null;
-    v.ms=ms??(first===null?2600:first-100);
+    status(runs.every((r,i)=>JSON.stringify(r.summary)===JSON.stringify(saved[i]))?"verified":"mismatch");
     stage.panels.forEach(p=>p.orient(v.orbit??views[v.camera]));
     for(const el of document.querySelectorAll(".timeline button,.timeline select,#scrub,#share,#export"))el.disabled=false;
     $("before").disabled=first===null;
-    $("ghost").disabled=!stage.surface;if(!stage.surface)v.ghost=false;
+    if(!stage.surface)v.ghost=false;
     document.querySelector("main").removeAttribute("aria-busy");
     busy=false;refresh();
     for(const key of cache.keys())if(!["geometry","flat",...ids].includes(key))cache.delete(key);
+    // The level walk is only needed for the overlay. It runs after the pair.
+    flat??=await request("flat");
+    if(id===version)$("ghost").disabled=!stage.surface;
   }).catch(fail);
 }
 window.addEventListener("moss:display",refresh);

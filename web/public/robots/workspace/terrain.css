@@ -1,20 +1,28 @@
-#presets button{font-size:13px}
+#presets button{font-size:14px;min-height:40px}
 #presets button.active,#share{background:var(--tint);color:var(--shaded);border-color:currentColor}
-.cap select{margin-right:auto;color:var(--side);font-size:15px}
-.events{display:flex;gap:5px;padding:0 12px 12px;flex-wrap:wrap}
-.events button{padding:5px 7px;font-size:12px;line-height:1.3;flex:auto}
-.events b{display:block;color:var(--side);font:600 13px monospace;margin-top:2px}
+.robot.still{background-image:url(terrain-dark-a.webp)}
+section+section .robot.still{background-image:url(terrain-dark-b.webp)}
+[data-theme=light] .robot.still{background-image:url(terrain-light-a.webp)}
+[data-theme=light] section+section .robot.still{background-image:url(terrain-light-b.webp)}
+.cap select{margin-right:auto;color:var(--side);font-size:15px;max-width:calc(100% - 28px)}
+.facts>div{--side:var(--shaded);background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--side);border-radius:16px;overflow:hidden;min-width:0}
+.facts>div+div{--side:var(--reference)}
+.stats{grid-template-columns:repeat(5,auto);background:none;border:0;border-radius:0}
+.events{display:flex;gap:6px;padding:0 12px 12px;flex-wrap:wrap}
+.events button{padding:6px 8px;font-size:13px;line-height:1.3;flex:auto;min-height:40px}
+.events b{display:block;color:var(--side);font:600 14px monospace;margin-top:2px}
 .events button.current{background:var(--tint);border-color:var(--side)}
 .events button[data-key=fall] b{color:var(--reference)}
 #pending{pointer-events:none}
-[aria-busy=true] .cap{pointer-events:auto}
-.stats{display:grid;grid-template-columns:repeat(5,1fr)}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(3,1fr)}.cap select{font-size:12px;max-width:85%}}
-@media(max-width:650px){
- .cap,.events{padding:6px;gap:4px}
- .cap select{max-width:calc(100% - 20px);padding:4px 0;font-size:11px}
+@media(max-width:1240px){.stats{grid-template-columns:repeat(3,auto)}}
+@media(max-width:620px){
+ .cap{min-height:76px}
+ .cap strong{width:auto}
+ .cap select{order:1;width:100%;max-width:none;margin:0;padding:6px 8px;font-size:13px}
  .stats{grid-template-columns:1fr 1fr}
- .events button,#presets button{font-size:10px;padding:4px}
- .events b{font-size:11px}
+ .events{padding:0 8px 8px}
+ .events button{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left}
+ .events b{margin:0;white-space:nowrap;font-size:13px}
  #presets{display:grid;grid-template-columns:1fr 1fr}
+ #presets button{font-size:13px;line-height:1.3}
 }

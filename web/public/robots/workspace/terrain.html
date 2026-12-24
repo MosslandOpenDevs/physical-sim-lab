@@ -16,21 +16,21 @@
 </head><body>
 <nav><a class="lab-brand" data-reports href="../../explore/"><img src="../../explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a><div><a class="catalog-return" href="../../explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a><a data-reports href="./">G1 · 50 ms</a><a href="../../reports/04/" data-reports data-t="report">Report 04</a></div></nav>
 <main translate="no" aria-busy="true">
-<header><div><small>G1 &nbsp; / &nbsp; MUJOCO &nbsp; 01—17</small><h1 data-t="title"></h1></div>
+<header><div><small>G1 &nbsp; / &nbsp; MUJOCO &nbsp; 01—17</small><h1 data-t="title"></h1><p data-t="lead"></p></div>
 <div class="row"><select id="camera" aria-label="Camera"></select><label><input type="checkbox" id="ghost"> <span data-t="ghost"></span></label><button id="share" data-t="share"></button></div></header>
 <div class="row" id="presets"></div>
-<div class="stage"><div class="twins"></div><div id="pending" role="status">MuJoCo …</div></div>
+<div class="stage"><div class="twins"></div><div id="pending" role="alert" hidden></div></div>
 <template id="card">
-<section><div class="cap"><b></b><select></select><strong></strong></div><div class="robot"></div>
-<div class="stats"></div><div class="events"></div></section>
+<section><div class="cap"><b></b><select></select><strong></strong></div><div class="robot"><p class="wait"><span></span><progress max="1" aria-hidden="true"></progress></p></div></section>
 </template>
-<div class="row legend"><span data-t="note"></span><span data-t="near"></span><span id="status" role="status"></span></div>
 <div class="timeline">
 <div class="row"><button id="play" disabled></button><select id="rate" aria-label="Playback speed"></select><output id="time"></output><button id="start" data-t="start"></button><button id="before" data-t="before"></button><span class="spacer"></span><select id="metric" aria-label="Signal"></select></div>
 <div class="plot"><svg id="graph" preserveAspectRatio="none" viewBox="0 0 1000 100"></svg><i id="cursor"></i><span id="max"></span><span id="min"></span></div>
 <input id="scrub" aria-label="Time (ms)" type="range" step="2" min="0" max="7998">
 <div class="row ends"><span>0 s</span><b style="color:var(--shaded)">━ A</b><b style="color:var(--reference)">━ B</b><span>8 s</span></div>
 </div>
-<details open><summary data-t="method"></summary><p data-t="details"></p>
+<div class="facts"></div>
+<div class="row legend"><span data-t="note"></span><span data-t="near"></span><span id="status" role="status"></span></div>
+<details class="notes" open><summary data-t="method"></summary><p data-t="details"></p>
 <div class="row"><a href="../../reports/04/" data-reports data-t="report"></a><button id="export" data-t="export"></button></div></details>
 </main></body></html>

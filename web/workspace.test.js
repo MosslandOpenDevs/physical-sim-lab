@@ -5,6 +5,7 @@ import {setup,root} from "./g1-balance-files.js";
 import {key,compareReplay,parse} from "./public/robots/balance/protocol.js";
 import {fallMs,tick} from "./public/robots/balance/selection.js";
 import {hull,pairs} from "./public/robots/workspace/pairs.js";
+import {createRunner} from "./public/robots/balance/runner.js";
 
 const rows=parse(await readFile(new URL("sweep.csv",root),"utf8"));
 test("paired G1 table keeps timing, force and replay IDs aligned",async()=>{
@@ -35,7 +36,11 @@ test("diagnostics preserve the G1 summary and sample the pre-fall stance",async(
   try{
     for(const phase of [0,50]){
       const row=rows.get("100/"+phase+"/90/24");
-      const r=e.run(row,{record:true,diagnostics:true});
+      const seen=[];
+      const r=e.run(row,{record:true,diagnostics:true,onProgress:share=>seen.push(share)});
+      assert.equal(seen.length,25);
+      assert.equal(seen.at(-1),1);
+      assert(seen.every((share,i)=>!i||share>seen[i-1]));
       assert(compareReplay(r.summary,row));
       const i=tick(r,762);
       assert.equal(r.probe.contacts[i].length>0,phase===50);
@@ -44,4 +49,33 @@ test("diagnostics preserve the G1 summary and sample the pre-fall stance",async(
       assert.equal(fallMs(r.summary),phase?null:862);
     }
   }finally{e.dispose();}
+});
+
+test("the pair is ready before the no-push reference and reports its progress",async()=>{
+  const sent=[],worker=globalThis.Worker;
+  globalThis.Worker=class{
+    postMessage({id,fixture,withGeometry}){
+      sent.push(key(fixture));
+      queueMicrotask(()=>{
+        this.onmessage({data:{id,progress:.5}});
+        this.onmessage({data:{id,run:{summary:fixture},geometry:withGeometry?{}:undefined}});
+      });
+    }
+  };
+  try{
+    const shares=[],a=rows.get("100/0/90/24"),b=rows.get("100/50/90/24");
+    const request=createRunner({onProgress:(side,share)=>shares.push([side,share])});
+    const pair=await request(a,b,{baseline:false});
+    assert.deepEqual([pair.a.summary,pair.b.summary,pair.reference],[a,b,undefined]);
+    assert.deepEqual(sent,[key(a),key(b)]);
+    assert.deepEqual(shares,[[0,0],[0,.5],[0,1],[1,0],[1,.5],[1,1]]);
+    const full=await request(a,b);
+    assert.equal(full.a,pair.a);
+    assert.equal(full.reference.summary.impulseNs,0);
+    assert.equal(sent.length,3);
+    // Only the newest request may answer.
+    const stale=request(b,a),latest=request(a,b);
+    assert.equal(await stale,undefined);
+    assert.equal((await latest).a,pair.a);
+  }finally{globalThis.Worker=worker;}
 });

@@ -9,7 +9,7 @@ self.onmessage=async({data:id})=>{
   try{
     const e=await ready;
     if(id==="geometry"){self.postMessage({geometry:geometryFor(e)});return;}
-    const run=e.run(courses.find(c=>c.id===id));
+    const run=e.run(courses.find(c=>c.id===id),progress=>self.postMessage({progress}));
     self.postMessage({run},[run.poses,run.contact,...Object.values(run.series)].map(a=>a.buffer));
   }catch(error){self.postMessage({error:error.message});}
 };
