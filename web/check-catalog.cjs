@@ -202,6 +202,17 @@ async function bookmarks(browser){
   await ready(p);
   assert.equal((await values()).length,45);
   await position(p,2000);
+  // A damaged link says so and keeps its address.
+  assert.ok(await find("#note").isVisible()&&await find("#guide .acts").isHidden());
+  assert.match(new URL(p.url()).searchParams.get("list"),/^nonexistent,/);
+  await p.goto(root.href+"?lang=en&list=oscilator,g1-balance#catalog");
+  await ready(p);
+  assert.deepEqual(await values(),["g1-balance"]);
+  assert.match(await find("#lost").innerText(),/^Some entries/);
+  assert.equal(new URL(p.url()).searchParams.get("list"),"oscilator,g1-balance");
+  await find("#back").click();
+  assert.equal((await values()).length,45);
+  assert.ok(!p.url().includes("list=")&&await find("#guide").isHidden());
   await p.close();
   console.log("list order, sharing, filters, multilingual search and invalid IDs");
 }

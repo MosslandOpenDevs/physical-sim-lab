@@ -21,6 +21,10 @@ const ids=new Map(experiments.map(item=>[item.id,item]));
 export function savedIds(value){
   return [...new Set((value||"").split(",").filter(id=>ids.has(id)))];
 }
+// A cut or mistyped link names entries that do not exist. The page has to say so.
+export function unknownIds(value){
+  return (value||"").split(",").filter(id=>id.trim()&&!ids.has(id));
+}
 export function listLink(base,list){
   const link=new URL("./",base);
   link.searchParams.set("list",savedIds(list.join(",")).join(","));
@@ -31,13 +35,20 @@ export function listLink(base,list){
 // language change. NFKC also matches full-width Japanese letters and numbers.
 const words=value=>value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const aliases={
+  "go2-landing":"recovery recover robot falls 회복 낙상 넘어짐 넘어지 転倒 回復",
+  "go2-recovery":"landing recovery recover robot falls 회복 낙상 넘어짐 넘어지 転倒 回復",
+  "g1-walking-challenge":"robot falls fell 낙상 넘어짐 넘어지 転倒",
+  "g1-speed-tracking":"robot falls fell 낙상 넘어짐 넘어지 転倒",
+  "g1-low-grip-recovery":"robot falls fell slip 낙상 넘어짐 넘어지 미끄럼 転倒 滑り",
+  "go2-stair-dynamics":"robot falls fell 낙상 넘어짐 넘어지 転倒",
+  "obstacle-arena":"robot falls fell 낙상 넘어짐 넘어지 転倒",
   "go2-margins":"landing sensitivity quadruped margin threshold gap contacts rescore rerun 접촉 거리 실험 착지 재채점 간격 着地 隙間 マージン 再採点 接触",
-  "go2-grid":"quad landing margin contact PD gains 접촉 착지 고관절 여유값 接触 着地 余裕 ゲイン マージン",
+  "go2-grid":"quad landing recovery recover margin contact PD gains 접촉 착지 고관절 여유값 接触 着地 余裕 ゲイン マージン",
   "mjcf-wafer-transfer":"semiconductor cleanroom 반도체 클린룸 半導体 クリーンルーム",
   "mjcf-fixture-fit":"automotive assembly 조립 車体 組立",
   "mjcf-rack-cable":"AIDC server 서버 データセンター",
   "rack-cable-cutaway":"AIDC server 데이터센터 データセンター",
-  "g1-balance":"walking gait 보행 歩行 humanoid 휴머노이드 ヒューマノイド",
+  "g1-balance":"robot falls fell push 낙상 넘어짐 넘어지 転倒 walking gait 보행 歩行 humanoid 휴머노이드 ヒューマノイド",
   "g1-foothold":"ankle foot terrain landing 발목 지형 足首 地形",
   "g1-clocks":"ankle timing feedback support solver time step 발목 제어 주기 적분 지지 足首 制御 周期 刻み幅 支持",
   "fr3-wrist":"attention transformer 트랜스포머 トランスフォーマー",

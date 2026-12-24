@@ -1,5 +1,5 @@
 import {experiments} from "./experiments.js";
-import {choose,domains,groups,indexItems,listLink,models,protocols,savedIds} from "./catalog.js";
+import {choose,domains,groups,indexItems,listLink,models,protocols,savedIds,unknownIds} from "./catalog.js";
 import {preview} from "./preview.js";
 import {arrive,forget,press,settle} from "./place.js";
 
@@ -20,6 +20,9 @@ let active=known(domains)(params.get("domain"));
 let pins=[],temporary=false,settled=document.readyState==="complete";
 try{pins=savedIds(localStorage.getItem(storeKey));}catch{temporary=true;}
 const shared=savedIds(params.get("list"));
+const asked=params.get("list"),unknown=unknownIds(asked).length>0;
+// Nothing in the link was found. Show every experiment with a note about it.
+let lost=unknown&&!shared.length;
 let source=shared.length?"shared":params.get("saved")==="1"?"saved":"all";
 search.value=(params.get("q")??"").slice(0,100);
 method.value=known(["",...models])(params.get("method"));
@@ -27,7 +30,7 @@ function clear(){
   search.value=method.value="";active="All";
 }
 function change(next){
-  source=next;clear();render();
+  source=next;lost=false;clear();render();
 }
 const list=()=>source==="shared"?shared:source==="saved"?pins:null;
 const nothing=()=>source==="saved"&&!pins.length;
@@ -38,7 +41,7 @@ function save(values){
 function syncFilters(){
   const url=new URL(location.href);
   const next={domain:active==="All"?"":active,q:search.value.trim(),method:method.value,
-    list:source==="shared"?shared.join(","):"",saved:source==="saved"?"1":""};
+    list:source!=="shared"&&!lost?"":unknown?asked:shared.join(","),saved:source==="saved"?"1":""};
   for(const [key,value] of Object.entries(next)){
     if(value)url.searchParams.set(key,value);
     else url.searchParams.delete(key);
@@ -52,11 +55,14 @@ function showInfo(){
   copy.disabled=!(custom||pins.length);
   copy.textContent=custom?"Copy shared link":"Copy saved list link";
   status.replaceChildren();
-  get("#guide").hidden=source==="all"&&!temporary;
+  get("#guide").hidden=source==="all"&&!temporary&&!lost;
   get("#merge").hidden=!custom||shared.every(id=>pins.includes(id));
   get("#back").hidden=source==="all";
-  get("#listTitle").textContent=custom?"Shared experiments":source==="saved"?"My experiments":"Temporary list";
-  get("#note").textContent=custom?"This link opens its own list. Add all of it or save individual experiments with the bookmark.":
+  get("#listTitle").textContent=lost?"Shared list not found":custom?"Shared experiments":source==="saved"?"My experiments":"Temporary list";
+  get("#lost").hidden=!custom||!unknown;
+  get("#guide .acts").hidden=lost;
+  get("#note").textContent=lost?"No experiment matches this link, so all experiments are shown. Ask the sender for the link again.":
+    custom?"This link opens its own list. Add all of it or save individual experiments with the bookmark.":
     temporary?"Storage is unavailable. Copy your list link before leaving the page.":
     !pins.length?"Use the bookmark on an experiment to save it here. You can then share the list with a class or lab.":
     "Saved on this browser in the order you added them. Copy the link to share the full list.";

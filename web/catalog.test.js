@@ -27,7 +27,8 @@ test("Catalog routes cover the public demo table and have local assets",async()=
 
 import {runInNewContext} from "node:vm";
 import {readFileSync} from "node:fs";
-import {choose,groups,indexItems,listLink,savedIds} from "./public/explore/catalog.js";
+import {fileURLToPath} from "node:url";
+import {choose,groups,indexItems,listLink,protocols,savedIds,unknownIds} from "./public/explore/catalog.js";
 import {stories,destination,readFeature,clock,validate,restore,closest} from "./public/explore/stories.js";
 import {collections} from "./public/lab/data/library.js";
 import {pack,reopen,returns,unpack} from "./public/explore/place.js";
@@ -167,4 +168,36 @@ test("Only the return link of another page goes back to the pressed row",()=>{
   const place=pack('#cards [data-id="fr3-obstacle-reach"]',310.4,["fr3"],"?q=arm");
   assert.deepEqual(unpack(JSON.parse(JSON.stringify(place))),{at:'#cards [data-id="fr3-obstacle-reach"]',top:310,open:["fr3"],search:"?q=arm"});
   for(const bad of [null,"x",{at:"body",top:1},{at:'#cards [data-id="a"],*',top:1},{at:"#open",top:"1"}])assert.equal(unpack(bad),null);
+});
+
+test("The catalog's own text file holds every text of the page and stays small",async()=>{
+  const {catalogMessages}=await import("./build-catalog-messages.js");
+  const own=catalogMessages(fileURLToPath(new URL("./public/",import.meta.url)));
+  const html=asset("index.html").toString();
+  assert.match(html,/<script defer src="messages\.js">/);
+  const shown=[...html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g,"").matchAll(/>([^<]+)<|(?:aria-label|alt|title|placeholder)="([^"]+)"/g)]
+    .map(match=>(match[1]??match[2]).replaceAll("&amp;","&").replace(/\s+/g," ").trim());
+  for(const item of experiments)shown.push(item.title,item.description,item.domain,item.method);
+  for(const {title,about} of groups)shown.push(title,about);
+  for(const story of stories.values())shown.push(...Object.values(story).filter(value=>typeof value==="string"));
+  for(const values of Object.values(protocols))shown.push(...values);
+  for(const text of shown)if(translations[text])assert.deepEqual([...own[text]],[...translations[text]],text);
+  assert.ok(JSON.stringify(own).length<JSON.stringify(translations).length/4);
+});
+
+test("Falls and recoveries are found by the plain words for them",()=>{
+  const idx=indexItems(translations);
+  const search=q=>choose(idx,{domain:"All",method:"",q,list:null}).map(item=>item.id);
+  for(const q of ["낙상","넘어짐","넘어지","robot falls","転倒"]){
+    const found=search(q);
+    for(const id of ["g1-balance","g1-walking-challenge","go2-landing"])assert.ok(found.includes(id),q+" "+id);
+  }
+  for(const q of ["landing recovery","착지 회복"])
+    for(const id of ["go2-landing","go2-recovery"])assert.ok(search(q).includes(id),q+" "+id);
+});
+
+test("A damaged list link names its unknown entries",()=>{
+  assert.deepEqual(unknownIds("oscilator,g1-balance"),["oscilator"]);
+  assert.deepEqual(unknownIds("g1-balance,,fr3-wrist"),[]);
+  assert.deepEqual(unknownIds(null),[]);
 });
