@@ -112,6 +112,7 @@ node web/run-slip-board.js _site/robots/slip/leaderboard.json
 node web/run-contact-sweeps.js _site
 NODE_PATH="$pw/node_modules" node web/check-catalog.cjs http://127.0.0.1:8995/ "$pw/catalog"
 NODE_PATH="$pw/node_modules" node web/check-display.cjs http://127.0.0.1:8995/ "$pw/display"
+NODE_PATH="$pw/node_modules" node web/check-side-by-side.cjs http://127.0.0.1:8995/ "$pw/side-by-side"
 NODE_PATH="$pw/node_modules" node web/check-research-links.cjs http://127.0.0.1:8995/
 NODE_PATH="$pw/node_modules" node web/check-challenge-links.cjs http://127.0.0.1:8995/ "$pw/challenge-links"
 NODE_PATH="$pw/node_modules" node web/check-reports.cjs http://127.0.0.1:8995/ "$pw/reports"
@@ -133,6 +134,8 @@ NODE_PATH="$pw/node_modules" node web/check-transfer.cjs http://127.0.0.1:8995/ 
 ```
 
 The [display check](../web/check-display.cjs) uses desktop Chrome and a 390 CSS pixel touch viewport. It opens 45 routes across 41 pages, changes languages and colors, checks heading scripts and page width, and verifies that select values survive a round trip. It also exercises localized search, Go2 form errors and evaluation, data filters, FR3 playback position and shared settings, the damper cutaway and the vestibule door. It saves three screenshots when given an output folder. These are desktop browser tests with emulated touch input. They do not establish performance on a physical phone.
+
+The [side-by-side check](../web/check-side-by-side.cjs) opens the seven two-run pages at 320, 390, 820 and 1,440 CSS pixels. Both runs must start at the same height, the controls must stay in sight on phones, and neither loading nor playback may move the views.
 
 The [research link check](../web/check-research-links.cjs) opens all 15 research notes’ experiments and dataset selections. It follows three G1 courses to the sample before the fall and advances one step. It also checks four Go2 deadlines and all eight FR3 peaks in the original players. The test reads the controls at the destination, with browser storage disabled.
 
@@ -166,7 +169,7 @@ The [G1 support check](../web/check-foothold.cjs) changes terrain, angle and sen
 
 ### Audit labels, keyboard scrolling and contrast
 
-The [optional accessibility check](../web/check-accessibility.cjs) opens the same 45 routes, three additional report views (Issue 01 preview, adjusted Issue 02 parameters and exercise 5 with results open), the [FR3 physics-step replay](fr3-recording/), the four later stages of the [Go2 classroom](classroom.md) and six library states covering a filtered G1 table, four source rows and the FR3 matching tool. At widths of 320, 390, 768 and 1,440 CSS pixels it checks all six language and theme combinations, for **1,416 page states per browser**. It verifies that the G1 feedback readouts on phones have the same labels and values as the wide table. It also checks horizontal overflow and keyboard access to the FR3 results table on narrow screens. Focus the table and use Left, Right, Home or End without moving the replay cursor. It runs axe-core on the built pages using the WCAG 2.0 and 2.1 A and AA rule tags.
+The [optional accessibility check](../web/check-accessibility.cjs) opens the same 45 routes, three additional report views (Issue 01 preview, adjusted Issue 02 parameters and exercise 5 with results open), the [FR3 physics-step replay](fr3-recording/), the four later stages of the [Go2 classroom](classroom.md) and six library states covering a filtered G1 table, four source rows and the FR3 matching tool. At widths of 320, 390, 768 and 1,440 CSS pixels it checks all six language and theme combinations, for **1,416 page states per browser**. It verifies that the G1 feedback readouts on phones have the same labels and values as the wide table. It also checks horizontal overflow and keyboard access to the FR3 results table on narrow screens. Focus the table and use Left, Right, Home or End without moving the replay cursor. It repeats the contrast rule with every option selected. It runs axe-core on the built pages using the WCAG 2.0 and 2.1 A and AA rule tags.
 
 Run the commands below after building the site and generating the leaderboards and contact sweeps above. The test loads axe-core from a temporary local directory. The public pages have no dependency on the audit package.
 

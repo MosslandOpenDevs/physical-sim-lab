@@ -146,6 +146,12 @@ async function fetchAsset(name,gzip=false) {
   if (!response.ok) throw new Error(`Could not load ${name} (${response.status})`);
   return gzip?new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():response.arrayBuffer();
 }
+for (const id of ["left","right"])
+  for (const label of ["Forward speed","Forward distance","Lateral displacement","Speed RMSE"]) {
+    const term=document.createElement("dt"),value=document.createElement("dd");
+    term.textContent=label;value.textContent="—";
+    byId(`${id}-metrics`).append(term,value);
+  }
 try {
   const [compressedModel,policy]=await Promise.all([fetchAsset("g1.mjb.gz",true),fetchAsset("policy.f32")]);
   sides=await Promise.all(["left","right"].map(async(id)=>{
@@ -153,18 +159,11 @@ try {
     const viewer=createViewer(byId(`${id}-view`),{track:true});
     viewer.load(walker);
     const command=byId(`${id}-command`);
-    const metrics=byId(`${id}-metrics`);
-    for (const label of ["Forward speed","Forward distance","Lateral displacement","Speed RMSE"]) {
-      const term=document.createElement("dt");
-      term.textContent=label;
-      metrics.append(term,document.createElement("dd"));
-    }
-
     command.addEventListener("change",restart);
     return {id,walker,viewer,command};
   }));
   restart();
-  status.textContent="MuJoCo 4.1.0 · 12 actuated leg joints · 8-second test";
+  status.hidden=true;
   reset.disabled=play.disabled=evaluate.disabled=freeComparison.disabled=false;
   freeComparison.addEventListener("click",()=>{
     challenger=null;

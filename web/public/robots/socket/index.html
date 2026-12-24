@@ -11,12 +11,14 @@
 </head><body>
 <header class="masthead"><nav class="shell" aria-label="Lab navigation"><a class="lab-brand" data-reports href="../../explore/"><img src="../../explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a><div><a class="catalog-return" href="../../explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab#fr3-contact-insertion">Methods and source ↗</a><a href="../">Open Robot Bench ↗</a></div></nav></header>
 <main class="shell"><h1>FR3 contact insertion</h1><p class="intro">The articulated arm advances a 10 mm square plug into a physical 14 mm square aperture. Compare the aligned run with a selectable lateral offset.</p>
-<div class="experiment commands"><button id="play" disabled>Play both</button><button id="reset" disabled>Reset</button><label>Lateral offset<select id="condition"><option value='0'>0 mm</option><option value='1'>1 mm</option><option value='3'>3 mm</option><option value='5'>5 mm</option></select></label><label>Replay <input type="range" id="time" min="0" max="1" step="0.01" value="0" disabled></label><output id="clock">0.00 s</output></div>
-<p id="status" class="view-note" role="status">Loading MuJoCo…</p>
+<div class="trial" id="trial">
+<div class="experiment commands"><button id="play" disabled>Play both</button><button id="reset" disabled>Reset</button><label>Lateral offset<select id="condition"><option value='0'>0 mm</option><option value='1'>1 mm</option><option value='3'>3 mm</option><option value='5'>5 mm</option></select></label><label>Replay time <input type="range" id="time" min="0" max="1" step="0.01" value="0" disabled></label><output id="clock">0.00 / 4.00 s</output></div>
 <section class="compare" aria-label="Side-by-side trials">
 <article class="panel"><header><h2>Aligned</h2><span class="state" id="left-state"></span></header><div id="left-view" class="viewport"></div><dl class="readings" id="left-metrics"></dl></article>
 <article class="panel"><header><h2 id="right-title">Offset</h2><span class="state" id="right-state"></span></header><div id="right-view" class="viewport"></div><dl class="readings" id="right-metrics"></dl></article>
-</section><p class="view-note">Socket walls are translucent in the close-up. Depth is measured at the plug tip. The peak load is the largest per-step sum of plug–wall normal forces.</p>
+<p id="status" role="status">Loading MuJoCo…</p>
+</section>
+</div><p class="view-note">Socket walls are translucent in the close-up. Depth is measured at the plug tip. The peak load is the largest per-step sum of plug–wall normal forces.</p>
 <section class="panel"><header><h2>Condition sweep</h2><a href="./sweep.json" download>Download results</a></header>
 <div class="board-scroll"><table><thead><tr><th>Offset</th><th>Outcome</th><th>Final depth</th><th>Peak load</th></tr></thead><tbody id="sweep"></tbody></table></div><p id="sweep-status" class="view-note" role="status">Loading sweep…</p></section>
 </main></body></html>

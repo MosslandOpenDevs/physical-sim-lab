@@ -5,6 +5,12 @@ const byId=id=>document.getElementById(id);
 const yaw=byId("yaw"),post=byId("post"),reset=byId("reset"),status=byId("status");
 const labels=["Column clearance","Tool position error","Tool angle error","Joint 3 angle"];
 
+for (const id of ["locked","free"]) for (const label of labels) {
+  const term=document.createElement("dt"),value=document.createElement("dd");
+  term.textContent=label;value.textContent="—";
+  byId(`${id}-metrics`).append(term,value);
+}
+
 try {
   const response=await fetch("../assets/fr3-post.mjb");
   if (!response.ok) throw new Error(`FR3 model HTTP ${response.status}`);
@@ -12,11 +18,6 @@ try {
   const viewers=Object.fromEntries(["locked","free"].map(id=>{
     const viewer=createViewer(byId(`${id}-view`));
     viewer.load(reach[`${id}View`]);
-    for (const label of labels) {
-      const term=document.createElement("dt");
-      term.textContent=label;
-      byId(`${id}-metrics`).append(term,document.createElement("dd"));
-    }
     return [id,viewer];
   }));
   function update() {
@@ -46,7 +47,7 @@ try {
   reset.disabled=false;
   reset.addEventListener("click",()=>{yaw.value=0;post.value=6;update();});
   update();
-  status.textContent="MuJoCo 4.1.0 · inverse kinematics and collision distances";
+  status.hidden=true;
 } catch (error) {
   status.textContent="The FR3 simulation could not load. Try reloading in a WebGL 2 browser.";
   console.error(error);

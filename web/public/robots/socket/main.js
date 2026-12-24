@@ -1,4 +1,4 @@
-import {fetchAsset,mountReplay,seconds} from "../replay.js";
+import {fetchAsset,mountReplay,reopen,seconds} from "../replay.js";
 import {createSocket,duration,offsets} from "./model.js";
 
 const condition=document.querySelector("#condition");
@@ -6,7 +6,7 @@ const selection=Number(new URLSearchParams(location.search).get("offset")??5);
 const offset=offsets.includes(selection)?selection:5;
 const outcome=({seated,depth,contactTime})=>seated?"Seated":depth>=.024?"Outside tolerance":contactTime===null?"Not seated":"Jammed";
 condition.value=String(offset);
-condition.addEventListener("change",()=>location.assign("?offset="+condition.value));
+condition.addEventListener("change",()=>reopen("?offset="+condition.value));
 document.querySelector("#right-title").textContent=`+${offset} mm lateral offset`;
 
 async function showSweep(){

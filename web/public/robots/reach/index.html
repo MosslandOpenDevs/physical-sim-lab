@@ -15,15 +15,18 @@
 <main class="shell">
 <h1>FR3 obstacle reach</h1>
 <p class="intro">Move the target and the column. Both FR3 arms aim for the same tool position and orientation. The right arm can move joint 3 to find a pose with more clearance.</p>
-<div class="experiment">
+<div class="trial" id="trial">
+<div class="experiment commands">
 <label>Target yaw <input id="yaw" type="range" min="-20" max="20" step="1" value="0" disabled><output for="yaw" id="yaw-value">0°</output></label>
 <label>Column lateral position <input id="post" type="range" min="-16" max="24" step="1" value="6" disabled><output for="post" id="post-value">6 cm</output></label>
 <button id="reset" disabled>Reset</button>
 </div>
-<p id="status" class="view-note" role="status">Loading FR3 model…</p>
 <section class="compare" aria-label="FR3 comparison">
 <article class="panel"><header><h2>Joint 3 locked</h2><span id="locked-outcome" class="state"></span></header><div class="viewport" id="locked-view"></div><dl id="locked-metrics" class="readings"></dl></article>
 <article class="panel"><header><h2>All seven joints free</h2><span id="free-outcome" class="state"></span></header><div class="viewport" id="free-view"></div><dl id="free-metrics" class="readings"></dl></article>
+<p id="status" role="status">Loading FR3 model…</p>
 </section>
+</div>
+<p class="view-note">MuJoCo 4.1.0 · inverse kinematics and collision distances</p>
 <p class="view-note">The wireframe sphere marks the shared tool target. Negative clearance means the robot geometry overlaps the column. This study measures the final pose. Path clearance and approach dynamics require a separate evaluation.</p>
 </main></body></html>

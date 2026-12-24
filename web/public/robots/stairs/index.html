@@ -15,15 +15,17 @@
 <main class="shell">
 <h1>Go2 stair ascent</h1>
 <p class="intro">Run the same three 75 mm risers on the public Go2 model with fixed swing clearance and a lift-first gait.</p>
+<div class="trial" id="trial">
 <div class="experiment commands">
 <button type="button" id="play" disabled>Play both</button><button type="button" id="reset" disabled>Reset</button>
-<label>Replay <input id="time" type="range" min="0" max="1" step="0.01" value="0" disabled></label>
-<output id="clock">0.00 s</output>
+<label>Replay time <input id="time" type="range" min="0" max="1" step="0.01" value="0" disabled></label>
+<output id="clock">0.00 / 7.20 s</output>
 </div>
-<p id="status" class="view-note" role="status">Loading MuJoCo…</p>
 <section class="compare" aria-label="Strategy comparison">
 <article class="panel"><header><h2>Fixed swing clearance</h2><span id="left-state" class="state"></span></header><div id="left-view" class="viewport"></div><dl class="readings" id="left-metrics"></dl></article>
 <article class="panel"><header><h2>Terrain-aware lift first</h2><span id="right-state" class="state"></span></header><div id="right-view" class="viewport"></div><dl class="readings" id="right-metrics"></dl></article>
+<p id="status" role="status">Loading MuJoCo…</p>
 </section>
+</div>
 <p class="view-note">The stairs turn red during a sampled foot overlap. This kinematic study prescribes body motion and counts foot–riser overlaps; the robot continues along the path after contact.</p>
 </main></body></html>

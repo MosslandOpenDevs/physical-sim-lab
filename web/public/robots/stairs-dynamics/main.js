@@ -1,11 +1,11 @@
-import {fetchAsset,mountReplay,seconds} from "../replay.js";
+import {fetchAsset,mountReplay,reopen,seconds} from "../replay.js";
 import {courses,createDynamicStairs,duration} from "./model.js";
 
 const height=document.querySelector("#condition");
 const selection=new URLSearchParams(location.search).get("height");
 const key=Object.hasOwn(courses,selection)?selection:"medium";
 height.value=key;
-height.addEventListener("change",()=>location.assign("?height="+height.value));
+height.addEventListener("change",()=>reopen("?height="+height.value));
 const {file,rise}=courses[key];
 
 async function showSweep(){

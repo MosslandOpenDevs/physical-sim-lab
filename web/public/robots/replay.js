@@ -5,25 +5,31 @@ export async function fetchAsset(url,{gzip=false}={}) {
   if (!response.ok) throw new Error(`Asset HTTP ${response.status}`);
   return gzip?new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():response.arrayBuffer();
 }
+// A new condition reloads the page. Keep the comparison in sight if the reader
+// had already scrolled to it.
+export function reopen(query) {
+  const scrolled=document.getElementById("trial").getBoundingClientRect().top<0;
+  location.assign(query+(scrolled?"#trial":""));
+}
 export const seconds=value=>value===null?"—":`${value.toFixed(2)} s`;
 
 export async function mountReplay({duration,load,labels,describe,highlight,track=true,timeStep,onTime,decorate}) {
   const byId=id=>document.getElementById(id);
   const play=byId("play"),reset=byId("reset"),scrub=byId("time"),clock=byId("clock");
+  // The rows are in place before the model arrives, so nothing moves on load.
+  const rows=["left","right"].map(id=>labels.map(label=>{
+    const term=document.createElement("dt"),value=document.createElement("dd");
+    term.textContent=label;value.textContent="—";
+    byId(`${id}-metrics`).append(term,value);
+    return value;
+  }));
   try {
     const runs=await load();
     const views=runs.map((run,index)=>{
       const id=index?"right":"left";
       const viewer=createViewer(byId(`${id}-view`),{track,focus:run.focus,decorate});
       viewer.load(run);
-      const metrics=byId(`${id}-metrics`);
-      const values=labels.map(label=>{
-        const term=document.createElement("dt"),value=document.createElement("dd");
-        term.textContent=label;
-        metrics.append(term,value);
-        return value;
-      });
-      return {run,viewer,values,state:byId(`${id}-state`)};
+      return {run,viewer,values:rows[index],state:byId(`${id}-state`)};
     });
     scrub.max=duration;
     let time=0,frame=null,previous=null,queued;

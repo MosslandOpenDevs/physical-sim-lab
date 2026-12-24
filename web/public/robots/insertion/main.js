@@ -45,6 +45,12 @@ async function loadBoard(replay) {
   } catch {byId("board-note").textContent="Leaderboard unavailable. You can still compare routes locally.";}
 }
 
+const rows=["direct","detour"].map(id=>labels.map(label=>{
+  const term=document.createElement("dt"), value=document.createElement("dd");
+  term.textContent=label;value.textContent="—";
+  byId(`${id}-metrics`).append(term,value);
+  return value;
+}));
 try {
   const response=await fetch("../assets/fr3-post.mjb");
   if (!response.ok) throw new Error(`FR3 model HTTP ${response.status}`);
@@ -52,14 +58,7 @@ try {
   const views=["direct","detour"].map((id,index)=>{
     const viewer=createViewer(byId(`${id}-view`));
     viewer.load(index?reach.freeView:reach.lockedView);
-    const readings=byId(`${id}-metrics`);
-    const values=labels.map(label=>{
-      const term=document.createElement("dt"), value=document.createElement("dd");
-      term.textContent=label;
-      readings.append(term,value);
-      return value;
-    });
-    return {id,viewer,values};
+    return {id,viewer,values:rows[index]};
   });
   let plan,request=null,started=null,playing=false;
 
@@ -119,7 +118,7 @@ try {
     restart();
     const trial=plan.detour;
     note.textContent=`${entry.name} · ${trial.outcome} · minimum clearance ${(trial.minClearance*1000).toFixed(2)} mm`;
-    play.scrollIntoView();
+    byId("trial").scrollIntoView();
     play.focus({preventScroll:true});
     play.click();
   }
@@ -131,7 +130,7 @@ try {
   restart();
   loadBoard(replay);
   for (const control of [timeline,play,column,reset,byId("evaluate")]) control.disabled=false;
-  byId("status").textContent="MuJoCo 4.1.0 · 121 path samples · same start and socket";
+  byId("status").hidden=true;
 } catch (error) {
   byId("status").textContent="The insertion simulation could not load. Try a WebGL 2 browser.";
   console.error(error);
