@@ -71,6 +71,7 @@ function sync(){
   q.set("camera",v.camera);q.set("rate",v.rate);
   if(v.ghost)q.set("ghost","1");
   if(v.orbit)q.set("orbit",v.orbit.map(n=>n.toFixed(6)).join(","));
+  q.set("lang",document.documentElement.lang);
   history.replaceState(null,"","?"+q);
 }
 function options(el,list,value,label){
