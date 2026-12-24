@@ -11,6 +11,7 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../ui/theme.css">
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="experiments.js"><link rel="modulepreload" href="catalog.js"><link rel="modulepreload" href="preview.js"><link rel="modulepreload" href="stories.js"><link rel="modulepreload" href="place.js">
 <script type="module" src="main.js"></script>
 </head>
 <body>
@@ -19,13 +20,13 @@
 <a class="lab-brand" data-reports href="./"><img src="mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a>
 <div><a href="#catalog">Experiments</a><a href="../lab/oscillator.html" data-reports>1 Hz oscillator</a><a href="?domain=Challenges#catalog">Challenges</a><a href="../lab/data/">Data library</a><a href="../reports/" data-reports>Research reports</a><a data-reports class="workshop" href="../classroom/">Go2 workshop · 45 min</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab">GitHub ↗</a></div>
 </nav>
-<main>
+<main data-late>
 <section class="hero" aria-label="Featured comparisons">
 <div class="focus">
 <div class="article">
 <div class="eyebrow"><span id="reference">01 / 05</span><span id="subject">FR3</span><span id="category">Contact dynamics</span></div>
-<h1 id="question" aria-live="polite">What can 0.1 mm change?</h1>
-<p id="explain">At +3.2 mm the plug goes deep but finishes off centre. At +3.3 mm it catches on the rim. Both miss the seating criteria.</p>
+<div class="texts"><h1 id="question" aria-live="polite">What can 0.1 mm change?</h1>
+<p id="explain">At +3.2 mm the plug goes deep but finishes off centre. At +3.3 mm it catches on the rim. Both miss the seating criteria.</p></div>
 </div>
 <div class="links">
 <a id="open" class="enter" href="../lab/">Open in 3D →</a>
@@ -55,9 +56,22 @@
 </div>
 <div id="features" role="group" aria-label="Featured comparisons"></div>
 </section>
+<section id="picks" aria-labelledby="picksTitle">
+<h2 id="picksTitle">New here? Start with a question</h2>
+<div>
+<article data-id="g1-balance"><a href="../robots/workspace/"><picture><source media="(max-width:960px)" srcset="thumbs/g1-balance.webp"><img src="art/g1-balance.webp" width="540" height="300" alt=""></picture><span><strong>Does pushing 50 ms later keep a robot on its feet?</strong><span>Two robots get the same push at different moments of a step.</span></span></a></article>
+<article data-id="humanoid-cart-delivery"><a href="../robots/cart/"><picture><source media="(max-width:960px)" srcset="thumbs/humanoid-cart-delivery.webp"><img src="art/humanoid-cart-delivery.webp" width="540" height="300" alt=""></picture><span><strong>Can a loaded cart clear the doorway if it slows down?</strong><span>One cart holds its speed. The other slows and centers first.</span></span></a></article>
+<article data-id="barista-compare"><a href="../barista/"><picture><source media="(max-width:960px)" srcset="thumbs/barista-compare.webp"><img src="art/barista-compare.webp" width="540" height="300" alt=""></picture><span><strong>How much coffee misses a cup that is 34 mm off?</strong><span>One robot pours as is. The other finds the cup first.</span></span></a></article>
+<article data-id="go2-margins"><a href="../robots/landing-grid/margins/"><picture><source media="(max-width:960px)" srcset="thumbs/go2-margins.webp"><img src="art/go2-margins.webp" width="540" height="300" alt=""></picture><span><strong>How close to the floor counts as touching it?</strong><span>Lower the limit from 1 mm to 0.95 mm and the verdict on a landing splits.</span></span></a></article>
+<article data-id="fr3-obstacle-reach"><a href="../robots/reach/"><picture><source media="(max-width:960px)" srcset="thumbs/fr3-obstacle-reach.webp"><img src="art/fr3-obstacle-reach.webp" width="540" height="300" alt=""></picture><span><strong>Can an arm reach around a column?</strong><span>Move the column. One arm keeps joint 3 locked, the other turns it.</span></span></a></article>
+<article data-id="cable-retry-compare"><a href="../retry/"><picture><source media="(max-width:960px)" srcset="thumbs/cable-retry-compare.webp"><img src="art/cable-retry-compare.webp" width="540" height="300" alt=""></picture><span><strong>Does pulling back and trying again seat the plug?</strong><span>Both plugs start with the same offset. Only one tries again.</span></span></a></article>
+<article data-id="building-self-shadow"><a href="../solar/"><picture><source media="(max-width:960px)" srcset="thumbs/building-self-shadow.webp"><img src="art/building-self-shadow.webp" width="540" height="300" alt=""></picture><span><strong>How much cooling does a building’s own shadow save?</strong><span>Follow one summer day with the shadow left out and included.</span></span></a></article>
+<article data-id="oscillator"><a href="../lab/oscillator.html"><picture><source media="(max-width:960px)" srcset="thumbs/oscillator.webp"><img src="art/oscillator.webp" width="540" height="300" alt=""></picture><span><strong>Can a sensor miss the top of a vibration?</strong><span>Read the same motion at two timings and see the height each one loses.</span></span></a></article>
+</div>
+</section>
 <section id="catalog" tabindex="-1">
 <div class="heading">
-<h2><span>Experiments</span> <output id="count" role="status"></output></h2>
+<h2><span>All experiments</span> <output id="count" role="status"></output></h2>
 <div class="actions">
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 5.8 5.8"/></svg>
 <input type="search" placeholder="Search by robot or task" aria-label="Search experiments" maxlength="100" aria-keyshortcuts="/"></label>
@@ -71,11 +85,11 @@
 <div class="row">
 <details id="types"><summary>How to read the model labels</summary>
 <p><b>Dynamics</b> advances physical states and contacts. <b>Kinematics</b> evaluates poses and geometry. <b>Analytical</b> uses simplified equations. <b>Rules</b> uses scripted events and thresholds. See individual protocols for assumptions. Building examples are educational illustrations only.</p></details>
-<div id="shareArea"><a href="../research/" data-reports id="research" translate="no">Research &amp; reproducibility →</a><button id="copy" hidden>Copy list link</button><span id="copied" role="status"></span></div>
+<a href="../research/" data-reports id="research" translate="no">Research &amp; reproducibility →</a>
 </div>
 <aside id="guide" hidden>
 <strong id="listTitle"></strong><p id="note"></p>
-<button id="merge" hidden>Add these to my list</button><button id="back" hidden>Back to all experiments</button>
+<div class="acts"><button id="copy">Copy saved list link</button><button id="merge" hidden>Add these to my list</button><button id="back" hidden>Back to all experiments</button><span id="copied" role="status"></span></div>
 </aside>
 <aside id="participate" hidden><h3>Submit a controller</h3>
 <p>Choose a task and evaluate a controller in the browser. Download its JSON, use your GitHub handle as the filename and open a pull request in the task’s entry directory. CI scores the entry. The public leaderboard updates after merge.</p></aside>

@@ -1,18 +1,23 @@
 import {experiments} from "./experiments.js";
-import {choose,domains,indexItems,listLink,models,protocols,savedIds} from "./catalog.js";
+import {choose,domains,groups,indexItems,listLink,models,protocols,savedIds} from "./catalog.js";
 import {preview} from "./preview.js";
+import {arrive,forget,press,settle} from "./place.js";
 
 const get=selector=>document.querySelector(selector);
 const node=(tag,text="")=>Object.assign(document.createElement(tag),{textContent:text});
 const tr=text=>window.MossI18n?.t(text)??text;
+const place=arrive();
 const params=new URLSearchParams(location.search);
 const storeKey="moss.experiments";
 const search=get("#catalog input"),method=get("#catalog select"),cards=get("#cards");
 const saved=get("#saved"),copy=get("#copy"),status=get("#copied");
+// Phones and tablets start with the group names only. Wider screens have room for the rows.
+const unfolded=new Set(place?.open??history.state?.open??
+  (matchMedia("(min-width:961px)").matches?groups.map(group=>group.id):[]));
 const known=items=>value=>items.includes(value)?value:items[0];
 const index=indexItems(window.MossMessages);
 let active=known(domains)(params.get("domain"));
-let pins=[],temporary=false;
+let pins=[],temporary=false,settled=document.readyState==="complete";
 try{pins=savedIds(localStorage.getItem(storeKey));}catch{temporary=true;}
 const shared=savedIds(params.get("list"));
 let source=shared.length?"shared":params.get("saved")==="1"?"saved":"all";
@@ -44,7 +49,7 @@ function showInfo(){
   const custom=source==="shared";
   saved.setAttribute("aria-pressed",source==="saved");
   get("#saved .count").textContent=pins.length;
-  copy.hidden=!(custom||pins.length);
+  copy.disabled=!(custom||pins.length);
   copy.textContent=custom?"Copy shared link":"Copy saved list link";
   status.replaceChildren();
   get("#guide").hidden=source==="all"&&!temporary;
@@ -62,41 +67,44 @@ function labelBookmark(button,item){
   button.title=tr(selected?"Remove from my list":"Save experiment")+" · "+tr(item.title);
   button.setAttribute("aria-label",button.title);
 }
-function cardFor(item){
-  const card=node("a"),group=node("article");
-  group.dataset.id=item.id;
-  card.href=item.url;
-  const img=new Image();
-  img.loading="lazy";img.decoding="async";img.alt="";
-  img.src=item.art||"art/"+item.id+".webp";
-  const key=node("div");key.className="classify";
-  key.append(node("small",item.domain),node("span",item.method));
-  if(item.challenge)key.append(node("em","Challenge"));
-  const title=node("h3",item.title);
-  title.append(node("span",item.art?"→":"↗"));
-  card.append(img,key,title,node("p",item.description));
+// A shorter list must not pull the page out from under the pressed control.
+// Keep enough height below it for the current scroll position.
+function hold(change){
+  const y=scrollY,height=cards.offsetHeight;
+  cards.style.minHeight=height+"px";
+  const rest=document.documentElement.scrollHeight-height;
+  change();
+  cards.style.minHeight=Math.max(0,Math.ceil(y+innerHeight-rest))+"px";
+}
+function rowFor(item,level){
+  const row=node("article"),link=node("a"),text=node("span");
+  row.dataset.id=item.id;
+  link.href=item.url;
+  const img=new Image(216,144);
+  img.loading=settled?"eager":"lazy";img.decoding="async";img.alt="";
+  img.src="thumbs/"+item.id+".webp";
+  const title=node(level,item.title),about=node("p",item.description),facts=node("small");
+  facts.append(node("span",item.method));
+  if(item.challenge)facts.append(node("em","Challenge"));
   if(!item.art){
-    const viewer=node("small","MuJoCo Live · MJCF ↗");
-    if(card.hostname==="live.mujoco.org"){
-      const hint=node("span","External viewer · Landscape recommended");
-      hint.className="viewer-hint";
-      viewer.append(hint);
-    }
-    card.append(viewer);
+    facts.append(node("span","MuJoCo Live · MJCF ↗"));
+    const hint=node("span","External viewer · Landscape recommended");
+    hint.className="viewer-hint";facts.append(hint);
   }
+  text.append(title,about,facts);link.append(img,text);
   const button=node("button");
   button.type="button";button.className="pin";
   button.append(saved.querySelector("svg").cloneNode(true));labelBookmark(button,item);
   button.onclick=()=>{
     save(pins.includes(item.id)?pins.filter(id=>id!==item.id):[...pins,item.id]);
     if(source==="saved"){
-      const i=[...cards.children].indexOf(group);
+      const i=[...cards.querySelectorAll("article")].indexOf(row);
       render();
       const after=cards.querySelectorAll(".pin");
       (after[i]||after[i-1]||saved).focus({preventScroll:true});
     }else{labelBookmark(button,item);showInfo();}
   };
-  group.append(card,button);
+  row.append(link,button);
   if(active==="Challenges"){
     const [path,trial,settings,metric]=protocols[item.title];
     const values=node("dl");
@@ -105,27 +113,52 @@ function cardFor(item){
     }
     const entry=node("a","Entry format and example ↗");
     entry.href="https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/web/"+path+"-entries";
-    group.append(values,entry);
+    row.append(values,entry);
   }
+  return row;
+}
+function rowsOf(items,level){
+  const rows=node("div");
+  rows.className="rows";
+  rows.append(...items.map(item=>rowFor(item,level)));
+  return rows;
+}
+function groupFor({id,title,about,items}){
+  const group=node("details"),summary=node("summary"),name=node("h3",title);
+  group.dataset.group=id;group.open=unfolded.has(id);
+  const count=node("span",String(items.length));
+  count.className="count";
+  summary.append(name,node("span",about),count);
+  summary.onclick=event=>{
+    event.preventDefault();
+    hold(()=>{group.open=!group.open;});
+    if(group.open)unfolded.add(id);else unfolded.delete(id);
+    history.replaceState({...history.state,open:[...unfolded]},"");
+  };
+  group.append(summary,rowsOf(items.map(key=>experiments.find(item=>item.id===key)),"h4"));
   return group;
 }
 function render(){
-  syncFilters();showInfo();
-  const criteria={domain:active,q:search.value,method:method.value,list:list()};
-  for(const button of get("#filters").children){
-    const domain=button.dataset.key;
-    button.setAttribute("aria-pressed",String(domain===active));
-    button.lastChild.textContent=choose(index,{...criteria,domain}).length;
-  }
-  get("#participate").hidden=active!=="Challenges";
-  const items=choose(index,criteria);
-  cards.replaceChildren(...items.map(cardFor));
-  get("#count").textContent=items.length+" / "+(criteria.list?.length??experiments.length);
-  if(!items.length&&!nothing()){
-    const reset=node("button","No matches · Clear filters");
-    reset.onclick=()=>{clear();render();search.focus();};
-    cards.append(reset);
-  }
+  hold(()=>{
+    syncFilters();showInfo();
+    const criteria={domain:active,q:search.value,method:method.value,list:list()};
+    for(const button of get("#filters").children){
+      const domain=button.dataset.key;
+      button.setAttribute("aria-pressed",String(domain===active));
+      button.lastChild.textContent=choose(index,{...criteria,domain}).length;
+    }
+    get("#participate").hidden=active!=="Challenges";
+    const items=choose(index,criteria);
+    // A search, a filter or a list shows its rows at once. Groups are for browsing.
+    const browse=!criteria.list&&active==="All"&&!method.value&&!search.value.trim();
+    cards.replaceChildren(...browse?groups.map(groupFor):[rowsOf(items,"h3")]);
+    get("#count").textContent=items.length+" / "+(criteria.list?.length??experiments.length);
+    if(!items.length&&!nothing()){
+      const reset=node("button","No matches · Clear filters");
+      reset.onclick=()=>{clear();render();search.focus();};
+      cards.replaceChildren(reset);
+    }
+  });
 }
 for(const domain of domains){
   const button=node("button");
@@ -158,8 +191,8 @@ function researchLink(){
 researchLink();
 window.addEventListener("moss:display",()=>{
   researchLink();
-  for(const group of cards.querySelectorAll("article"))
-    labelBookmark(group.querySelector(".pin"),experiments.find(x=>x.id===group.dataset.id));
+  for(const row of cards.querySelectorAll("article"))
+    labelBookmark(row.querySelector(".pin"),experiments.find(x=>x.id===row.dataset.id));
 });
 window.addEventListener("storage",e=>{
   if(e.key!==storeKey&&e.key!==null)return;
@@ -170,5 +203,21 @@ document.addEventListener("keydown",e=>{
   e.preventDefault();search.focus();search.select();
 });
 search.oninput=method.onchange=render;
+document.addEventListener("click",event=>{
+  const link=event.target.closest("a");
+  if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  const row=link.closest("article"),area=row?.closest("#picks")?"#picks":"#cards";
+  if(row?.firstElementChild===link)press(area+' [data-id="'+row.dataset.id+'"]',row,[...unfolded]);
+  else if(link.id==="open")press("#open",link,[...unfolded]);
+  else forget();
+});
+// The pictures in folded groups are about 2 kB each. Fetch them after the page.
+function fetchRest(){
+  settled=true;
+  for(const img of cards.querySelectorAll("img"))img.loading="eager";
+}
+if(!settled)addEventListener("load",fetchRest,{once:true});
 render();
 preview();
+delete document.documentElement.dataset.wait;
+if(place)settle(place);

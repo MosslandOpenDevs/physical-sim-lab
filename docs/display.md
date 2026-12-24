@@ -67,13 +67,17 @@ The 213 captures come from live browser runs. Each sample stores the original co
 
 Only the posters and selected trace are needed initially. The larger WebP sheet loads on demand when you reach the playback controls. The catalog does not start a physics engine. The small MJCF thumbnails are local renders from the corresponding scene files. Their external viewer has its own controls.
 
+### Find an experiment
+
+Eight questions under the featured comparison each open one experiment. All 45 experiments follow in seven groups by robot or topic. Phones and tablets show the group names first. Press a name to see its rows. A search, a filter or a saved list shows matching rows without groups. Going back from an experiment, or pressing **All experiments** there, returns to the pressed row with the same groups and filter.
+
 ### Prepare a lab session
 
 Press `/` to focus search. Words can come from different languages, such as `반도체 wafer`. Choose a domain and model type or select **Challenges** to see the trial, tunable settings and score for each task.
 
 [![Three saved experiments in Korean, ordered by the time they were bookmarked](display/explore-list-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&list=g1-foothold,fr3-wrist,g1-balance#catalog)
 
-The bookmark on a card adds its catalog ID to local storage. **Copy saved list link** includes every saved ID in order, even if a filter hides some of them. It omits the search string, account details and simulation records. Anyone who receives the URL can see the IDs. Opening a [shared list](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=g1-foothold,g1-balance,g1-feedback#catalog) keeps it separate. **Add these to my list** appends only new entries. If storage is blocked the list lasts until the page closes or reloads. If clipboard access is blocked, open the displayed link and copy the address.
+The bookmark on a row adds its catalog ID to local storage. Open **Saved** for the list. **Copy saved list link** there includes every saved ID in order, even if a filter hides some of them. It omits the search string, account details and simulation records. Anyone who receives the URL can see the IDs. Opening a [shared list](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=g1-foothold,g1-balance,g1-feedback#catalog) keeps it separate. **Add these to my list** appends only new entries. If storage is blocked the list lasts until the page closes or reloads. If clipboard access is blocked, open the displayed link and copy the address.
 
 ### Recreate the catalog captures
 
@@ -86,6 +90,8 @@ NODE_PATH="$pw/node_modules" node web/capture-catalog.cjs "$site" "$out/reels"
 NODE_PATH="$pw/node_modules" node web/capture-cards.cjs "$site" "$out/art"
 python3 scripts/render_catalog.py "$out/art"
 ```
+
+The rows use small crops of these pictures. Run `python3 scripts/build_catalog_thumbs.py` after changing a file in `web/public/explore/art` or a poster in `reels`. It writes all crops to `web/public/explore/thumbs`.
 
 Compare the five JSON files against [the recorded samples](../web/public/explore/reels/). Encoded pixels can vary with the renderer or compression version. The catalog check repeats all five experiments and compares all 426 displayed measurements with the new runs. It also checks deep links, list sharing, malformed URLs, keyboard navigation, touch, and missing preview data.
 

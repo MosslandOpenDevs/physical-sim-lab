@@ -22,8 +22,8 @@ function listen(p) {
 async function checkPages(browser) {
   const pages = await hostedRoutes(base);
   assert.ok(pages.has("research/"));
-  assert.equal(pages.size,45);
-  assert.equal(new Set([...pages].map(u=>u.split(/[?#]/)[0])).size,41);
+  assert.equal(pages.size,46);
+  assert.equal(new Set([...pages].map(u=>u.split(/[?#]/)[0])).size,42);
   const context = await browser.newContext({viewport:{width:390,height:844},...mobile(true)});
   for (const url of pages) {
     const p = await context.newPage();

@@ -2,6 +2,21 @@ import {experiments} from "./experiments.js";
 
 export const domains=["All","Robotics","Industry","Buildings","Fundamentals","Challenges"];
 export const models=["Dynamics","Kinematics","Analytical","Rules"];
+// The plain names say what a robot code stands for. Every experiment is in one group.
+export const groups=[
+  ["fr3","FR3 robot arm","Plugs, sockets and reaching around a column",
+    "fr3-shapes,fr3-wrist,fr3-step,transfer,probe,microscope,policy,atlas,fr3-column-insertion,fr3-obstacle-reach,fr3-contact-insertion,open-robot-bench"],
+  ["g1","G1 humanoid","Walking, pushes and slippery ground",
+    "g1-balance,g1-feedback,g1-walking-challenge,g1-low-grip-recovery,g1-speed-tracking,g1-foothold,g1-clocks"],
+  ["go2","Go2 four-legged robot","Landing, foot contact and stairs",
+    "go2-landing,go2-recovery,go2-grid,go2-margins,go2-stair-dynamics,go2-stair-ascent"],
+  ["work","Cables, carts and assembly","Rack cables, loaded carts, parcels and wafers",
+    "rack-cable-cutaway,cable-retry-compare,mjcf-rack-cable,mjcf-interactive,humanoid-cart-delivery,parcel-dock,mjcf-robot-tray,mjcf-wafer-transfer,mjcf-fixture-fit"],
+  ["service","Service robots","A hotel room, coffee and a hurdle course","housekeeping,barista-compare,obstacle-arena"],
+  ["building","Sun, air and smoke in buildings","Shade, cooling, doors and dampers",
+    "building-self-shadow,overhang-daylight,vestibule-door,hvac-smoke-control"],
+  ["basics","First physics","A drop, a stack, a slope and a vibration","mjcf-drop-test,mjcf-stack-test,mjcf-ramp-test,oscillator"],
+].map(([id,title,about,items])=>({id,title,about,items:items.split(",")}));
 const ids=new Map(experiments.map(item=>[item.id,item]));
 export function savedIds(value){
   return [...new Set((value||"").split(",").filter(id=>ids.has(id)))];

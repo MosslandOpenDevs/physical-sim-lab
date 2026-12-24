@@ -145,8 +145,8 @@ async function check(browser,width){
   await find("#files summary").first().click();
   await noOverflow();
   await page.goto(base+"explore/");
-  await find("#cards a").first().waitFor();
-  assert.equal(await find("#cards a").count(),44);
+  await find("#cards article").first().waitFor({state:"attached"});
+  assert.equal(await find("#cards article").count(),45);
   await noOverflow();
   await page.evaluate(async()=>{
     for(const img of document.images){
@@ -163,7 +163,7 @@ async function check(browser,width){
   if(width===1440)await capture(page,"fr3-challenges",{fullPage:true});
   await find("#catalog input").fill("Go2");
   assert.equal(await find("#cards article").count(),2);
-  await page.reload();await find("#cards a").first().waitFor();
+  await page.reload();await find("#cards article").first().waitFor();
   assert.equal(await find("#cards article").count(),2);
   assert.deepEqual(errors,[]);
   await page.close();

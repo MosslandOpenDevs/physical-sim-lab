@@ -7,11 +7,9 @@ const accent={
   ko:{wrist:"한 번",sun:"햇빛"},
   ja:{wrist:"1回",sun:"日差し"},
 };
-function heading(story){
-  const node=$("question");
+function heading(story,node=$("question"),paragraph=$("explain")){
   const title=t(story.title);
   const focus=accent[document.documentElement.lang]?.[story.id]||story.accent;
-  const paragraph=$("explain");
   paragraph.translate=false;
   paragraph.textContent=t(story.text).replace(/(\d) (mm|ms|cm|m²|s)/g,"$1\u00a0$2");
   node.translate=false;
@@ -20,6 +18,22 @@ function heading(story){
   const em=document.createElement("em");
   em.textContent=focus;
   node.replaceChildren(title.slice(0,cut),em,title.slice(cut+focus.length));
+}
+// The five texts differ by a line or two. Reserve the tallest one, so that the
+// picture and the buttons below stay under the finger.
+function reserve(){
+  const title=$("question"),text=$("explain"),article=title.parentElement;
+  const probe=document.createElement("div");
+  probe.className="probe";probe.setAttribute("aria-hidden","true");
+  probe.append(document.createElement("h1"),document.createElement("p"));
+  article.append(probe);
+  let tallest=0;
+  for(const story of stories.values()){
+    heading(story,...probe.children);
+    tallest=Math.max(tallest,probe.offsetHeight);
+  }
+  probe.remove();
+  article.style.setProperty("--texts",tallest+"px");
 }
 function drawTraces(frames){
   const values=frames.flatMap(row=>[parseFloat(row[1]),parseFloat(row[2])]);
@@ -72,7 +86,7 @@ function addTabs(choose){
     button.dataset.key=item.id;
     button.setAttribute("aria-controls","film");
     const frame=document.createElement("i");
-    frame.style.backgroundImage="url('reels/"+item.id+".webp')";
+    frame.style.backgroundImage="url('thumbs/tab-"+item.id+".webp')";
     const model=document.createElement("small");
     model.textContent=item.subject;
     const title=document.createElement("span");
@@ -228,9 +242,12 @@ export function preview(){
   }
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing){pause();save();}});
   window.addEventListener("moss:display",()=>{
-    heading(session.story);pressed(playing);
+    heading(session.story);reserve();pressed(playing);
     if(session.data&&Number.isInteger(session.current))show(session,session.current);
   });
   addTabs(choose);
+  reserve();
+  let width=innerWidth;
+  addEventListener("resize",()=>{if(innerWidth!==width){width=innerWidth;reserve();}});
   choose(readFeature(new URLSearchParams(location.search)),true);
 }

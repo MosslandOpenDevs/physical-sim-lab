@@ -21,7 +21,7 @@ button:disabled{cursor:default;opacity:.55}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 h1,h2,h3,p,figure,dl,dd{margin:0}
 svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.eyebrow,.links,.heading,.actions,.tools,.row,#filters,.classify,figcaption,.bar,.side,.readings,footer{display:flex;align-items:center}
+.eyebrow,.links,.heading,.actions,.tools,.row,#filters,figcaption,.bar,.side,.readings,footer{display:flex;align-items:center}
 .skip{position:fixed;left:8px;top:-90px;background:var(--panel);padding:12px;z-index:5}
 .skip:focus{top:8px}
 footer a:hover,.links a:not(.enter):hover,details summary:hover{color:var(--a)}
@@ -43,6 +43,9 @@ main{padding-top:20px}
 #reference{font:12px var(--numeric);color:var(--muted);padding-right:12px;border-right:1px solid var(--line)}
 #category{display:inline-flex;align-items:center;gap:10px}
 #category:before{content:"";height:4px;width:4px;border-radius:50%;background:currentColor}
+/* The script measures --texts. The fallback is the usual height at each width. */
+.texts{position:relative;min-height:var(--texts,210px)}
+.probe{position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none;display:flow-root}
 .hero h1{font-size:clamp(43px,4.5vw,72px);letter-spacing:-.05em;line-height:1.02;margin:20px 0 18px;text-wrap:balance;font-weight:670}
 html:is(:lang(ja),:lang(ko)) .hero h1{font-size:clamp(38px,3.9vw,64px);line-height:1.16;letter-spacing:-.045em}
 h1 em{font-style:normal;white-space:nowrap;color:var(--a)}
@@ -81,31 +84,30 @@ h1 em{font-style:normal;white-space:nowrap;color:var(--a)}
 #cursor:before{content:"";position:absolute;left:-4px;top:-1px;width:10px;height:8px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
 #seek{position:absolute;width:calc(100% + 16px);height:100%;inset:0 -8px;opacity:0;cursor:ew-resize;touch-action:pan-y}
 #signal:focus-within{outline:2px solid var(--focus);outline-offset:5px}
-.read{text-align:right;width:100px;line-height:1.1}
+.read{text-align:right;width:130px;line-height:1.1;white-space:nowrap}
 .read span{font-size:12px;color:var(--muted)}
 #readTime{display:block;font:600 16px var(--numeric);margin-top:5px}
 #hint{text-wrap:balance}
-figcaption{justify-content:space-between;gap:14px;margin-top:5px;font-size:13px;color:var(--muted);min-height:34px}
-#mark,#copy,#copied a{padding:6px 0;border:none;color:var(--a);font-size:13px;font-weight:570}
-#mark,#copy{background:transparent}
+figcaption{justify-content:space-between;gap:14px;margin-top:5px;font-size:13px;color:var(--muted);min-height:36px}
+#mark,#copied a{padding:6px 0;border:none;color:var(--a);font-size:13px;font-weight:570}
+#mark{background:transparent}
 #mark{flex:none}
 #mark:before{content:"◆ ";font-size:9px}
-#mark:hover,#copy:hover,#copied a:hover{text-decoration:underline}
-#features{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--frame)}
+#mark:hover,#copied a:hover{text-decoration:underline}
+#features{min-height:67px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);border-top:1px solid var(--frame)}
 #features button{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;align-items:center;gap:4px 13px;padding:16px clamp(10px,1.75vw,26px);text-align:left;border-radius:0;border:0;border-right:1px solid var(--frame);line-height:1.1;font-size:15px;font-weight:620}
 #features button:last-child{border-right:0}
 #features button:focus-visible{outline-offset:-5px}
 #features button[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 3px var(--a)}
 #features button[aria-pressed=true] small{color:var(--a)}
 #features button:hover{background:var(--soft)}
-#features i{grid-row:1/3;display:block;width:clamp(44px,4.2vw,70px);aspect-ratio:1.52;border-radius:7px;background-size:200% auto;background-repeat:no-repeat;background-position:left center;background-color:#13232e;box-shadow:inset 0 0 0 1px #dceffd25}
-#features [data-key=wrist] i{background-position:right center}
+#features i{grid-row:1/3;display:block;width:clamp(44px,4.2vw,70px);aspect-ratio:1.52;border-radius:7px;background-size:cover;background-color:#13232e;box-shadow:inset 0 0 0 1px #dceffd25}
 #features small{font-size:12px;color:var(--muted);letter-spacing:.06em;font-weight:550}
 /* Catalog and shared reading lists. */
 #catalog{padding-block:38px 74px;outline:0}
-.heading,.tools,.row,.actions,#filters,footer{gap:10px;flex-wrap:wrap}
+.heading,.tools,.row,.actions,#filters,.acts,footer{gap:10px;flex-wrap:wrap}
 .heading,.tools,.row{justify-content:space-between}
-h2{font-size:30px;letter-spacing:-.035em;line-height:1.2}
+h2{font-size:27px;letter-spacing:-.035em;line-height:1.2}
 #count{display:inline-block;font:14px var(--numeric);color:var(--muted);letter-spacing:-.03em;margin-left:9px;vertical-align:middle}
 .heading input,.heading select{background-color:var(--panel);height:44px;font-size:14px;border-color:var(--frame);padding:0 12px;min-width:0}
 .heading select{background-color:var(--panel)}
@@ -125,38 +127,59 @@ h2{font-size:30px;letter-spacing:-.035em;line-height:1.2}
 .row{margin:18px 0;align-items:flex-start;font-size:13px;color:var(--muted)}
 summary{width:fit-content}
 details p{max-width:80ch;margin-top:9px;font-size:14px}
-#shareArea{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#copy,#copied a{padding:0}
 aside{margin:0 0 20px;border-radius:12px;padding:17px 21px;border:1px solid var(--frame);background:var(--panel)}
 aside p{color:var(--muted);margin-top:4px;font-size:14px;max-width:100ch}
-aside button{font-size:14px;margin:12px 10px 0 0}
-#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:21px 18px}
-#cards article{position:relative;display:flex;flex-direction:column;border:1px solid var(--frame);background:var(--panel);border-radius:15px;overflow:hidden}
-#cards article:hover,#cards article:focus-within{border-color:var(--a);box-shadow:0 4px 20px #06172516}
-#cards article>a:first-child{display:flex;flex-direction:column;flex:1;padding-bottom:19px}
-#cards article a:focus-visible{outline-offset:-4px}
-#cards article>a:last-child{color:var(--a);font-weight:600;padding:6px 18px 19px;font-size:14px}
-#cards article>a:last-child:hover{text-decoration:underline}
-#cards img{display:block;aspect-ratio:1.80;width:100%;object-fit:cover;background:var(--soft);border-bottom:1px solid var(--frame)}
+aside button{font-size:14px;min-height:40px}
+.acts{display:flex;align-items:center;margin-top:12px}
+#copied{font-size:14px;color:var(--a)}
+/* The first choice for a new visitor: one plain question on each card. */
+#picks{padding-top:34px}
+#picks>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+#picks article{border:1px solid var(--frame);background:var(--panel);border-radius:14px;overflow:hidden}
+#picks a{display:flex;flex-direction:column;height:100%}
+#picks img{display:block;width:100%;height:auto;aspect-ratio:2.1;object-fit:cover;background:var(--soft)}
+#picks a>span{display:grid;gap:6px;padding:13px 16px 16px}
+#picks strong{font-size:17px;font-weight:650;line-height:1.32;letter-spacing:-.02em}
+#picks a>span>span{font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+/* Every experiment is one row: a small picture, a title and what it shows. */
+#cards details{border-top:1px solid var(--line)}
+#cards details:last-child{border-bottom:1px solid var(--line)}
+#cards summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto 14px;align-items:baseline;gap:4px 14px;width:100%;padding:16px 0;list-style:none}
+#cards summary::-webkit-details-marker{display:none}
+#cards summary::after{content:"";width:9px;height:9px;margin:0 3px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);align-self:center}
+#cards details[open]>summary::after{transform:translateY(4px) rotate(-135deg)}
+#cards summary:hover h3{color:var(--a)}
+#cards h3{font-size:18px;letter-spacing:-.02em;line-height:1.3}
+#cards summary>span{font-size:14px;color:var(--muted)}
+#cards summary .count{font:13px var(--numeric)}
+#cards details>.rows{padding-bottom:20px}
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#cards article{position:relative;border:1px solid var(--frame);background:var(--panel);border-radius:12px;overflow:hidden}
+#cards article>a:first-child{display:grid;grid-template-columns:108px minmax(0,1fr);gap:13px;height:100%;padding:10px 12px 10px 10px;align-items:start}
+#cards article:has(dl)>a:first-child{height:auto}
+#cards img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:8px;background:var(--soft)}
+#cards article :is(h3,h4){margin:0;padding-right:32px;font-size:16px;font-weight:650;letter-spacing:-.02em;line-height:1.3}
+#cards article p{margin-top:4px;font-size:14px;line-height:1.45;color:var(--muted);text-wrap:pretty}
+#cards article small{display:flex;flex-wrap:wrap;gap:1px 9px;margin-top:6px;font-size:12px;line-height:1.5;color:var(--a)}
+#cards article em{font-style:normal;font-weight:600;color:var(--b)}
+:is(#picks,#cards) article:is(:hover,:focus-within){border-color:var(--a)}
+:is(#picks,#cards) article[data-last]{border-color:var(--a);background:var(--tint)}
+:is(#picks,#cards) article a:focus-visible{outline-offset:-4px;border-radius:12px}
+html:lang(ja) :is(#picks,#cards){word-break:auto-phrase}
+:is(#picks strong,#cards article :is(h3,h4)){text-wrap:balance}
 .viewer-hint{display:none}
 @media(max-width:730px) and (orientation:portrait){
-  .viewer-hint{display:block;color:var(--muted);margin-top:4px;line-height:1.5}
+  .viewer-hint{display:inline;color:var(--muted)}
 }
-#cards article>a>small{display:block;font-size:12px;color:var(--a);padding:14px 18px 0;margin-top:auto}
-.pin{position:absolute;right:10px;top:10px;color:#f2f9fd;background:#0b1b27de;border:1px solid #90a4b388;width:37px;height:37px;display:grid;place-items:center;padding:0}
-.pin:hover,.pin[aria-pressed=true]{background:#153d42;color:#85f1de;border-color:#85f1de}
+.pin{position:absolute;right:1px;top:1px;width:40px;height:40px;padding:0;display:grid;place-items:center;border:0;color:var(--muted)}
+.pin:is(:hover,[aria-pressed=true]){color:var(--a)}
+:root[data-theme=light] .pin{background:none;color:var(--muted)}
+:root[data-theme=light] .pin:is(:hover,[aria-pressed=true]){color:var(--a)}
 .pin[aria-pressed=true] svg,#saved[aria-pressed=true] svg{fill:currentColor}
-.classify{gap:7px;margin:16px 18px 8px;color:var(--muted);font-size:12px;flex-wrap:wrap}
-.classify small{font-size:12px;letter-spacing:.045em;color:var(--a);font-weight:610}
-.classify span:before{content:" / ";padding-right:5px}
-.classify em{margin-left:auto;font-style:normal;color:var(--b)}
-#cards h3{display:flex;justify-content:space-between;align-items:baseline;gap:5px;padding:0 18px;font-size:20px;letter-spacing:-.028em;line-height:1.25}
-#cards h3 span{font-size:16px;color:var(--muted);font-weight:500}
-#cards p{font-size:14px;line-height:1.55;color:var(--muted);margin:9px 18px 0;text-wrap:pretty}
-#cards dl{padding:2px 0 12px;border-top:1px solid var(--frame);margin:0 18px;flex:1}
-#cards article:has(dl)>a:first-child{flex:none}
-#cards dt{font-size:12px;font-weight:600;color:var(--a);margin:12px 0 2px}
-#cards dd{font-size:14px}
+#cards dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:0 12px;padding:10px 0 4px;border-top:1px solid var(--frame);font-size:14px;line-height:1.45}
+#cards dt{font-weight:600;color:var(--a)}
+#cards article>a:last-child{display:inline-flex;align-items:center;min-height:40px;margin:0 12px 4px;color:var(--a);font-weight:600;font-size:14px}
+#cards article>a:last-child:hover{text-decoration:underline}
 footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;gap:20px;color:var(--muted)}
 @media(min-width:961px){
   .focus{grid-template-rows:auto auto}
@@ -164,19 +187,26 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;gap:2
   .links{padding-bottom:30px}
 }
 @media(max-width:1160px){
-  #cards{grid-template-columns:repeat(3,minmax(0,1fr))}
   .focus{gap:16px 3%}
   #features button{font-size:14px;gap:3px 9px}
   #filters button,#saved{padding-inline:9px}
 }
 @media(max-width:960px){
+  .texts{min-height:var(--texts,110px)}
+  #features{min-height:95px}
   .focus{grid-template-areas:"intro links" "film film";grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:18px;padding:24px 4% 10px}
   .hero h1,html:is(:lang(ja),:lang(ko)) .hero h1{margin:12px 0;font-size:clamp(32px,4.9vw,43px)}
+  html:lang(ja) .hero h1{font-size:clamp(30px,4.1vw,39px)}
   .hero p{font-size:15px;max-width:56ch}
   .links{display:grid;align-self:center;justify-items:center;gap:6px}
   #features button{grid-template-columns:1fr;grid-template-rows:auto auto auto;justify-items:center;padding:13px 4px;text-align:center}
   #features i{grid-row:1;aspect-ratio:1.6;height:auto;width:58px;margin-bottom:4px}
-  #cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #picks>div,.rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #picks a{display:grid;grid-template-columns:116px minmax(0,1fr);gap:13px;padding:10px}
+  #picks img{aspect-ratio:1.5;border-radius:8px}
+  #picks a>span{padding:0;align-content:start;gap:4px}
+  #picks strong{font-size:16px}
+  #picks a>span>span{line-height:1.45}
   .tools{justify-content:flex-start}
   .tools,#filters{gap:4px}
   #filters{display:contents}
@@ -208,16 +238,26 @@ footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;gap:2
   #features small{font-size:11px}
   #features i{width:min(55px,13.2vw);margin-bottom:2px}
   #catalog{padding-top:25px}
-  h2{font-size:26px}
+  h2{font-size:23px}
   .actions{width:100%;gap:7px}
   .search{flex:1;min-width:0}
   .heading input{width:100%}
   .tools{margin-top:12px;padding-top:11px}
   .row{margin:14px 0 17px}
-  #cards{gap:14px}
+  #picks{padding-top:26px}
+  #picks>div{gap:8px;margin-top:12px}
+  .rows{gap:8px}
+  #cards summary{grid-template-columns:minmax(0,1fr) auto 14px;padding-block:13px}
+  #cards summary h3{grid-column:1}
+  #cards summary>span:not(.count){grid-area:2/1}
+  #cards summary .count{grid-area:1/2}
+  #cards summary::after{grid-area:1/3}
 }
 @media(max-width:560px){
-  #cards{grid-template-columns:minmax(0,1fr)}
+  #copied{flex:1 0 100%;min-height:33px}
+  .texts{min-height:var(--texts,154px)}
+  #picks>div,.rows{grid-template-columns:minmax(0,1fr)}
+  #cards article>a:first-child{grid-template-columns:96px minmax(0,1fr);gap:12px}
   .heading select{font-size:14px;padding-inline:6px}
   .heading input{padding-left:33px;font-size:16px}
   .search svg{left:9px;width:16px}

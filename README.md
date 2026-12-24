@@ -492,7 +492,7 @@ Drag the graph in any of the five previews. Each stop pairs an actual screen cap
 
 [Contact and sensing](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=microscope,probe,transfer,fr3-step,fr3-wrist#catalog) · [Gait and support](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=g1-foothold,g1-clocks,g1-balance,g1-feedback,g1-low-grip-recovery#catalog) · [Handling objects](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=rack-cable-cutaway,cable-retry-compare,parcel-dock,barista-compare#catalog) · [Building models](https://mosslandopendevs.github.io/physical-sim-lab/explore/?list=building-self-shadow,overhang-daylight,hvac-smoke-control,vestibule-door#catalog)
 
-Use the bookmark on each experiment. **Saved** keeps your order in this browser. **Copy saved list link** shares just the experiment IDs. A shared list opens separately and leaves each reader’s bookmarks intact. [Saved list screenshot](docs/display/explore-list-ko.webp) · [Challenge briefs](docs/display/explore-challenges-ja.webp) · [How the previews were recorded](docs/display.md#catalog-previews)
+Use the bookmark on each experiment. **Saved** keeps your order in this browser and has **Copy saved list link**, which shares just the experiment IDs. A shared list opens separately and leaves each reader’s bookmarks intact. [Saved list screenshot](docs/display/explore-list-ko.webp) · [Challenge briefs](docs/display/explore-challenges-ja.webp) · [How the previews were recorded](docs/display.md#catalog-previews)
 
 ### Browser links
 

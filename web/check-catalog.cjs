@@ -91,6 +91,7 @@ async function features(browser,stories,lang,theme,width,initial){
   await screen(p,"explore-"+lang);
   assert.equal(sheets,0);
   const options=[...stories.values()];
+  let place;
   const requireText=lang==="ko"?/[가-힣]/:lang==="ja"?/[ぁ-んァ-ン一-龯]/:/[A-Za-z]+/;
   for(const story of options){
     const key=story.id;
@@ -100,6 +101,9 @@ async function features(browser,stories,lang,theme,width,initial){
     if(width<=430)await button.tap();else await button.click();
     await ready(p);
     assert.equal(await button.getAttribute("aria-pressed"),"true");
+    const tops=await p.evaluate(()=>["#film","#features","#picks"].map(id=>Math.round(document.querySelector(id).getBoundingClientRect().top+scrollY)));
+    place??=tops;
+    assert.deepEqual(tops,place,"A featured comparison moves the page · "+lang+" · "+key);
     assert.match(await find("h1").innerText(),requireText);
     assert.match(await find("#explain").innerText(),requireText);
     assert.equal(await find("#leftValue").innerText(),frames[index][1]);
@@ -201,6 +205,90 @@ async function bookmarks(browser){
   await p.close();
   console.log("list order, sharing, filters, multilingual search and invalid IDs");
 }
+// The catalog on a phone: folded groups, filters that keep the pressed control
+// in place, and a return to the pressed row by Back and by the return link.
+async function browse(browser){
+  const top=(p,css)=>p.locator(css).first().evaluate(node=>Math.round(node.getBoundingClientRect().top));
+  const near=(a,b,text)=>assert.ok(Math.abs(a-b)<=2,text+": "+a+" → "+b);
+  for(const [lang,width,height] of [["ko",390,844],["en",390,844],["ja",320,640]]){
+    const context=await browser.newContext({viewport:{width,height},...mobile(true)});
+    const p=await context.newPage();
+    listen(p);
+    await p.goto(root.href+"?lang="+lang);await ready(p);
+    const find=css=>p.locator(css);
+    const full=await p.evaluate(()=>document.documentElement.scrollHeight);
+    if(width===390)assert.ok(full<=4500,"Folded catalog is "+full+" px");
+    assert.equal(await find("#picks article").count(),8);
+    assert.equal(await find("#cards details").count(),7);
+    assert.equal(await find("#cards details[open]").count(),0);
+    assert.equal(await find("#cards article").count(),45);
+    await screen(p,"explore-phone-"+lang);
+    const steady=async(css,act,text)=>{
+      const before=await top(p,css);
+      await act();await p.waitForTimeout(80);
+      near(before,await top(p,css),lang+" "+text);
+    };
+    const press=css=>()=>find(css).first().tap();
+    // Open and close the last group from the end of the page.
+    const last='#cards [data-group="basics"] summary';
+    await find(last).scrollIntoViewIfNeeded();
+    await steady(last,press(last),"open the last group");
+    await p.evaluate(()=>scrollTo(0,1e6));
+    await find(last).evaluate(node=>node.scrollIntoView({block:"start"}));
+    await steady(last,press(last),"close the last group");
+    // A filter with few results at the deepest position that still shows it.
+    for(const [name,css] of [["Challenges",'#filters [data-key="Challenges"]'],["All",'#filters [data-key="All"]'],["Fundamentals",'#filters [data-key="Fundamentals"]']]){
+      await find(css).evaluate(node=>node.scrollIntoView({block:"start"}));
+      await steady(css,press(css),"filter "+name);
+    }
+    assert.equal(await find("#cards article").count(),4);
+    await find('#filters [data-key="All"]').tap();
+    const input="#catalog input";
+    await find(input).evaluate(node=>node.scrollIntoView({block:"start"}));
+    await steady(input,()=>find(input).fill("wafer"),"search");
+    assert.equal(await find("#cards article").count(),1);
+    assert.equal(await find("#cards details").count(),0);
+    await steady(input,()=>find(input).fill(""),"clear search");
+    // Two presses to a known experiment, a bookmark, then both ways back.
+    const group='#cards [data-group="fr3"]',row=group+' [data-id="fr3-obstacle-reach"]';
+    await find(group+" summary").tap();
+    await find(row).evaluate(node=>node.scrollIntoView({block:"center"}));
+    await steady(row,press(row+" .pin"),"bookmark");
+    const at=await top(p,row);
+    await find(row+">a").tap();await p.waitForURL("**/robots/reach/**");
+    await p.goBack();await ready(p);await p.waitForTimeout(150);
+    near(at,await top(p,row),lang+" Back returns to the row");
+    await find(row+">a").tap();await p.waitForURL("**/robots/reach/**");
+    await p.locator(".catalog-return").tap();await p.waitForURL("**/explore/**");await ready(p);await p.waitForTimeout(150);
+    near(at,await top(p,row),lang+" return link goes to the row");
+    assert.equal(await find("#cards details[open]").count(),1);
+    assert.equal(await find("article[data-last]").getAttribute("data-id"),"fr3-obstacle-reach");
+    // The return keeps a filter and a question card too.
+    await find('#filters [data-key="Industry"]').tap();
+    const entry='#cards [data-id="parcel-dock"]';
+    await find(entry).evaluate(node=>node.scrollIntoView({block:"center"}));
+    const spot=await top(p,entry);
+    await find(entry+">a").first().tap();await p.waitForURL("**/parcel/**");
+    await p.locator(".catalog-return").tap();await p.waitForURL("**/explore/**");await ready(p);await p.waitForTimeout(150);
+    assert.equal(new URL(p.url()).searchParams.get("domain"),"Industry");
+    near(spot,await top(p,entry),lang+" return to a filtered row");
+    const card='#picks [data-id="oscillator"]';
+    await find(card).evaluate(node=>node.scrollIntoView({block:"center"}));
+    const seen=await top(p,card);
+    await find(card+" a").tap();await p.waitForURL("**/oscillator.html**");
+    await p.locator(".catalog-return").tap();await p.waitForURL("**/explore/**");await ready(p);await p.waitForTimeout(150);
+    near(seen,await top(p,card),lang+" return to a question");
+    // A visitor who came from another page starts at the head of the list.
+    await find("footer a").nth(2).tap();await p.waitForURL("**/lab/data/**");
+    await p.locator(".catalog-return").tap();await p.waitForURL("**/explore/**");await ready(p);await p.waitForTimeout(150);
+    near(await top(p,"#catalog"),16,lang+" list after another page");
+    for(const img of await find("#picks img,#cards img").all())
+      assert.ok(await img.evaluate(async node=>{node.loading="eager";await node.decode();return node.naturalWidth;})>0);
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+    await context.close();
+    console.log(lang,width,"folded catalog of",full,"px, steady presses, both returns");
+  }
+}
 async function fallback(browser){
   const p=await browser.newPage({viewport:{width:360,height:790},...mobile(true)});
   p.on("pageerror",e=>errors.push(e.message));
@@ -212,6 +300,7 @@ async function fallback(browser){
   await p.route("**/sun.json",r=>r.abort());
   await p.goto(root.href);
   await ready(p);await layout(p);
+  await p.locator("#cards summary").first().click();
   await p.locator(".pin").first().click();await p.locator("#copy").click();
   assert.ok((await p.locator("#copied a").getAttribute("href")).includes("?list="));
   await p.locator("#mark").tap();
@@ -220,7 +309,7 @@ async function fallback(browser){
   await p.locator('[data-key="sun"]').tap();
   await p.waitForSelector('#film[data-state="unavailable"]');
   assert.ok((await p.locator("#open").getAttribute("href")).includes("/daylight/"));
-  assert.equal(await p.locator("#cards>article").count(),45);
+  assert.equal(await p.locator("#cards article").count(),45);
   await p.close();
   console.log("blocked storage, missing clipboard and missing preview assets");
 }
@@ -232,7 +321,7 @@ async function check(){
     for(const row of [["en","dark",1440,"insert"],["ko","light",390,"balance"],["ja","dark",768,"ankle"]]){
       await features(browser,stories,...row);
     }
-    await bookmarks(browser);await fallback(browser);
+    await bookmarks(browser);await browse(browser);await fallback(browser);
     assert.deepEqual(errors,[]);
   }finally{await browser.close();}
 }

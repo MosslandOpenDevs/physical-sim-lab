@@ -74,6 +74,7 @@ async function examine(browser,{route,width}){
     await p.goto(base+route);
     await waitForDemo(p,route);
     if(route.startsWith("lab/shapes/")&&route.includes("frame="))await p.waitForSelector("#exact:visible");
+    if(route==="explore/")for(const group of await p.locator("#cards details:not([open]) summary").all())await group.click();
     if(route===extra)await p.waitForSelector("#rows a");
     if(route.endsWith("checks/#e5"))await p.click("article:not([hidden]) summary");
     if(route.startsWith("classroom/")&&route.endsWith("#compare")){

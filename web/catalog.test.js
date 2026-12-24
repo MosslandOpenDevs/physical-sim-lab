@@ -27,9 +27,10 @@ test("Catalog routes cover the public demo table and have local assets",async()=
 
 import {runInNewContext} from "node:vm";
 import {readFileSync} from "node:fs";
-import {choose,indexItems,listLink,savedIds} from "./public/explore/catalog.js";
+import {choose,groups,indexItems,listLink,savedIds} from "./public/explore/catalog.js";
 import {stories,destination,readFeature,clock,validate,restore,closest} from "./public/explore/stories.js";
 import {collections} from "./public/lab/data/library.js";
+import {pack,reopen,returns,unpack} from "./public/explore/place.js";
 const site=new URL("https://mosslandopendevs.github.io/physical-sim-lab/explore/");
 const asset=path=>readFileSync(new URL("./public/explore/"+path,import.meta.url));
 const context={window:{}};
@@ -109,4 +110,61 @@ test("Bookmark links keep selection order and only accept catalog IDs",()=>{
   assert.deepEqual(search("유니트리 착지","Challenges"),["go2-landing","go2-grid"]);
   assert.deepEqual(search("go2","Challenges",null,"Kinematics"),[]);
   assert.equal(search("","Challenges").length,5);
+});
+
+test("Every experiment is in one group and has a small picture with a reserved size",()=>{
+  const members=groups.flatMap(group=>group.items);
+  assert.equal(members.length,experiments.length);
+  assert.deepEqual(new Set(members),new Set(experiments.map(item=>item.id)));
+  assert.equal(new Set(groups.map(group=>group.id)).size,groups.length);
+  for(const {title,about} of groups)for(const text of [title,about])assert.ok(translations[text],text);
+  const webp=path=>{
+    const file=asset(path);
+    assert.equal(file.subarray(8,12).toString(),"WEBP",path);
+    assert.equal(file.subarray(12,16).toString(),"VP8 ",path);
+    return [file.readUInt16LE(26)&0x3fff,file.readUInt16LE(28)&0x3fff,file.length];
+  };
+  let bytes=0;
+  for(const {id} of experiments){
+    const [width,height,size]=webp("thumbs/"+id+".webp");
+    assert.deepEqual([width,height],[216,144],id);
+    bytes+=size;
+  }
+  assert.ok(bytes<100*1024,bytes+" bytes of small pictures");
+  for(const id of stories.keys())assert.deepEqual(webp("thumbs/tab-"+id+".webp").slice(0,2),[140,92],id);
+});
+
+test("The opening questions name catalog experiments, open a page and are translated",()=>{
+  const html=asset("index.html").toString().match(/<section id="picks"[\s\S]*?<\/section>/)[0];
+  const cards=[...html.matchAll(/<article data-id="([^"]+)"><a href="([^"]+)">([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length,8);
+  assert.equal(new Set(cards.map(card=>card[1])).size,8);
+  for(const [,id,url,body] of cards){
+    assert.ok(experiments.some(item=>item.id===id),id);
+    assert.ok(asset(url.endsWith("/")?url+"index.html":url).length,url);
+    assert.ok(body.includes('srcset="thumbs/'+id+'.webp"')&&body.includes('src="art/'+id+'.webp" width="540" height="300"'),id);
+    const [,question,line]=body.match(/<strong>([^<]+)<\/strong><span>([^<]+)<\/span>/);
+    assert.match(question,/\?$/);
+    for(const text of [question,line])assert.equal(translations[text]?.length,2,text);
+    assert.match(translations[question][0],/\?$/);
+    assert.match(translations[question][1],/？$/);
+  }
+  assert.ok(translations[html.match(/<h2[^>]*>([^<]+)</)[1]]);
+});
+
+test("Only the return link of another page goes back to the pressed row",()=>{
+  const list=new URL("?lang=ko#catalog",site);
+  const page=new URL("../robots/reach/?lang=ko",site).href;
+  assert.equal(returns(list,page),true);
+  assert.equal(returns(new URL("?lang=ko",site),page),false);
+  assert.equal(returns(new URL("?domain=Challenges#catalog",site),page),false);
+  assert.equal(returns(new URL("?list=oscillator#catalog",site),page),false);
+  assert.equal(returns(list,""),false);
+  assert.equal(returns(list,"https://example.org/robots/reach/"),false);
+  assert.equal(returns(list,site.href+"?lang=en"),false);
+  assert.equal(returns(list,site.href+"index.html"),false);
+  assert.equal(reopen(list,"?domain=Industry&q=wafer&theme=dark&lang=en"),site.href+"?lang=ko&domain=Industry&q=wafer");
+  const place=pack('#cards [data-id="fr3-obstacle-reach"]',310.4,["fr3"],"?q=arm");
+  assert.deepEqual(unpack(JSON.parse(JSON.stringify(place))),{at:'#cards [data-id="fr3-obstacle-reach"]',top:310,open:["fr3"],search:"?q=arm"});
+  for(const bad of [null,"x",{at:"body",top:1},{at:'#cards [data-id="a"],*',top:1},{at:"#open",top:"1"}])assert.equal(unpack(bad),null);
 });
