@@ -135,7 +135,7 @@ async function check(browser,width){
   assert.equal(await find("#files article").count(),17);
   if(width===1440){
     await capture(page,"fr3-data");
-    const [bundle]=await Promise.all([page.waitForEvent("download"),find(".primary").click()]);
+    const [bundle]=await Promise.all([page.waitForEvent("download"),find("#download").click()]);
     const digest=require("node:crypto").createHash("sha256").update(await fs.readFile(await bundle.path())).digest("hex");
     const expected=await (await page.request.get(base+"lab/data/SHA256SUMS")).text();
     assert.equal(digest,expected.split(" ")[0]);
