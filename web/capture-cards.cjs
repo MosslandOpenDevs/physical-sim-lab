@@ -16,6 +16,8 @@ const views={
     "#bands{display:grid;gap:10px;background:#13232e;padding:21px 22px 23px}#bands .band{height:100%}#bands .plot-title{display:none}"],
   "parcel-dock":["parcel/",".viewport canvas",[[".viewport",640]],".dock-tag{display:none!important}"],
   "vestibule-door":["door/","#operable-view canvas",[["#operable-view",640]],".zone-tag{display:none!important}"],
+  "overhang-daylight":["daylight/",".viewport canvas",[[".viewport",640]],""],
+  "building-self-shadow":["solar/","#shaded-view canvas",[["#shaded-view",640]],""],
 };
 async function capture(){
   const [base,out,...only]=process.argv.slice(2);
@@ -33,7 +35,7 @@ async function capture(){
         await page.goto(target.href);
         await page.waitForSelector(ready,{timeout:60000});
         if(button)await page.locator(button).click();
-        await page.addStyleTag({content:css});
+        if(css)await page.addStyleTag({content:css});
         await page.evaluate(async list=>{
           await document.fonts.ready;
           let left=0;
