@@ -79,6 +79,30 @@ test("first visit, explicit preferences, invalid links and blocked storage",()=>
   assert.deepEqual(visit(""),["ko","light"]);
 });
 
+test("a 3D view takes the wheel only after a press, with a modifier or from a pinch",()=>{
+  const listeners={};
+  runInNewContext(script("boot"),{document:{documentElement:{dataset:{}}},location:{search:""},
+    URLSearchParams,localStorage:null,addEventListener:(type,call)=>{listeners[type]=call;}});
+  const view={tagName:"CANVAS"},other={tagName:"CANVAS"},text={tagName:"P"};
+  const zooms=(target,keys={})=>{
+    let reaches=true;
+    listeners.wheel({target,...keys,stopPropagation(){reaches=false;}});
+    return reaches;
+  };
+  assert.equal(zooms(view),false);
+  assert.equal(zooms(text),true);
+  assert.equal(zooms(view,{ctrlKey:true}),true);
+  assert.equal(zooms(view,{metaKey:true}),true);
+  listeners.pointerdown({target:view});
+  assert.equal(zooms(view),true);
+  assert.equal(zooms(other),false);
+  listeners.pointerout({target:text});
+  assert.equal(zooms(view),true);
+  listeners.pointerout({target:view});
+  assert.equal(zooms(view),false);
+  assert.match(readFileSync(join(root,"ui/theme.css"),"utf8"),/^canvas \{touch-action:pan-y !important\}$/m);
+});
+
 test("oscillator embeds the verified sampling model without changes",()=>{
   const html=readFileSync(join(root,"lab/oscillator.html"),"utf8");
   const model=readFileSync(join(root,"../../experiments/seismic/sampling.js"),"utf8");

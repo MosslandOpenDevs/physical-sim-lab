@@ -20,7 +20,7 @@
 .over .clockTag{color:var(--tone)}
 #twins #quick{top:40%}
 #sample{grid-template-columns:minmax(0,1.5fr) minmax(445px,1fr)}
-#history{height:128px;touch-action:none}
+#history{height:128px;touch-action:pan-y}
 #clock{min-width:70px}
 #metric{max-width:min(222px,68vw)}
 #back,#next{min-width:35px;font-weight:770}

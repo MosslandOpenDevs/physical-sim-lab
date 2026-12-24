@@ -65,7 +65,7 @@ button:disabled{cursor:default;opacity:.55}
 figure{min-width:0;background:var(--field);display:flex;flex-direction:column;border-left:1px solid var(--line)}
 #stage{position:relative;min-height:330px;flex:1;background:#173041;overflow:hidden;isolation:isolate}
 #viewport,#viewport canvas,#still{display:block;position:absolute;inset:0;width:100%;height:100%}
-#viewport canvas{cursor:grab;touch-action:none}
+#viewport canvas{cursor:grab;touch-action:pan-y}
 #viewport canvas:active{cursor:grabbing}
 #still{object-fit:cover}
 .tag,.stamp,#orbit button{color:#f3fcff;background:#071522de;border:1px solid #7397a680;border-radius:7px;padding:6px 10px}

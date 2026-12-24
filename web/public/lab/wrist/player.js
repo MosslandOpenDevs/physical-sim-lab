@@ -8,7 +8,7 @@ import {controls,names} from "./view.js";
 const phases={Explore:"Exploring contact",Withdraw:"Withdrawing",Shift:"Correcting aim"};
 const views={
   cut:"The front wall is hidden. A red dot marks the strongest contact. The scale reads depth in mm.",
-  arm:"Drag to orbit both arms. Use the wheel or pinch to zoom.",
+  arm:"Drag to orbit both arms. Pinch to zoom, or click a view and use the wheel.",
   section:"The solid outline covers the inserted part. A dot marks the nearest wall. Above the rim, a dashed line shows the tip.",
 };
 function measure(ui,depth,gap,force){
