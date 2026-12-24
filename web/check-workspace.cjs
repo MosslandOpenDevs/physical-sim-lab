@@ -10,10 +10,12 @@ const base=process.argv[2]||"http://127.0.0.1:46502/";
  // Hold the model back: the archive alone must fill the page at its full height.
  for(const [width,height] of [[1400,1020],[820,1180],[390,844]]){
    const page=await b.newPage({viewport:{width,height}});
-   let open;const gate=new Promise(resolve=>{open=resolve;});
-   await page.route("**/g1.mjb.gz",async route=>{await gate;await route.continue();});
+   let open,held=0;const gate=new Promise(resolve=>{open=resolve;});
+   await page.route("**/g1.mjb.gz",async route=>{held++;await gate;await route.continue();});
    await page.goto(base+"robots/workspace/?lang=en&theme=dark");
    await page.waitForFunction(()=>document.querySelector(".cap strong").textContent);
+   await page.waitForTimeout(1500);
+   assert.equal(held,1);
    assert(await page.isDisabled("#play"));
    assert.deepEqual(await page.locator(".cap strong").allTextContents(),["Fell +862 ms","Upright"]);
    assert.equal(await page.innerText("#time"),"+762 ms");
@@ -26,6 +28,18 @@ const base=process.argv[2]||"http://127.0.0.1:46502/";
    assert.equal(await tall(),before,"Height after loading at "+width+" px");
    await page.click("#play");await page.waitForTimeout(200);
    assert(parseInt(await page.innerText("#time"))<0,"A first press starts before the push");
+   await page.close();
+ }
+ {
+   // Without the model the page keeps the archive, labels the still and says what failed.
+   const page=await b.newPage({viewport:{width:390,height:844}});
+   await page.route("**/g1.mjb.gz",route=>route.abort());
+   await page.goto(base+"robots/workspace/?lang=en&theme=dark");
+   await page.waitForSelector("#pending:visible");
+   assert.deepEqual(await page.locator(".wait:visible span").allTextContents(),["Recorded frame","Recorded frame"]);
+   assert.equal(await page.locator(".wait progress:visible").count(),0);
+   assert.deepEqual(await page.locator(".cap strong").allTextContents(),["Fell +862 ms","Upright"]);
+   assert(await page.isDisabled("#play"));
    await page.close();
  }
  await p.goto(base+"robots/workspace/?lang=en&theme=dark");

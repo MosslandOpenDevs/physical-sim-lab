@@ -38,8 +38,11 @@ function waiting(){
     const done=share[ids[k]];
     card(".robot").classList.toggle("still",still);
     card(".robot").classList.toggle("blank",!runs);
-    card(".wait").hidden=!busy||notice==="error";
-    card(".wait span").textContent=(still?t("still")+" · ":"")+(done?t("computing")+" "+Math.round(100*done)+"%":t("preparing"));
+    // If the replay fails, the still stays and keeps its label.
+    const failed=notice==="error";
+    card(".wait").hidden=!busy||(failed&&!still);
+    card("progress").hidden=failed;
+    card(".wait span").textContent=failed?t("still"):(still?t("still")+" · ":"")+(done?t("computing")+" "+Math.round(100*done)+"%":t("preparing"));
     if(done)card("progress").value=done;else card("progress").removeAttribute("value");
   });
 }

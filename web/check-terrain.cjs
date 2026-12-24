@@ -16,8 +16,8 @@ const base=process.argv[2]||"http://127.0.0.1:46502/";
  // Hold the model back: the archive alone must fill the page at its full height.
  for(const [width,height] of [[1440,1030],[820,1180],[390,844]]){
    const page=await b.newPage({viewport:{width,height}});
-   let open;const gate=new Promise(resolve=>{open=resolve;});
-   await page.route("**/g1.mjb.gz",async route=>{await gate;await route.continue();});
+   let open,held=0;const gate=new Promise(resolve=>{open=resolve;});
+   await page.route("**/g1-slip.mjb.gz",async route=>{held++;await gate;await route.continue();});
    await page.goto(base+"robots/workspace/terrain.html?lang=en&theme=dark");
    await page.waitForFunction(()=>document.querySelector(".cap strong").textContent&&document.querySelector("#time").textContent);
    assert.deepEqual(await page.locator(".cap strong").allTextContents(),["Fall","Stopped short"]);
@@ -26,10 +26,25 @@ const base=process.argv[2]||"http://127.0.0.1:46502/";
    assert.equal(await page.locator(".events button:disabled").count(),7);
    const tall=()=>page.evaluate(()=>document.documentElement.scrollHeight);
    const before=await tall();
+   await page.waitForTimeout(1500);
+   assert.equal(held,1);
+   assert(await page.isDisabled("#play"));
    open();
    await page.waitForSelector("main:not([aria-busy]) #play:enabled",{timeout:60000});
    assert.equal(await page.locator(".still,.wait:visible,.events button:disabled").count(),0);
    assert.equal(await tall(),before,"Height after loading at "+width+" px");
+   await page.close();
+ }
+ {
+   // Without the model the page keeps the archive, labels the still and says what failed.
+   const page=await b.newPage({viewport:{width:390,height:844}});
+   await page.route("**/g1-slip.mjb.gz",route=>route.abort());
+   await page.goto(base+"robots/workspace/terrain.html?lang=en&theme=dark");
+   await page.waitForSelector("#pending:visible");
+   assert.deepEqual(await page.locator(".wait:visible span").allTextContents(),["Recorded frame","Recorded frame"]);
+   assert.equal(await page.locator(".wait progress:visible").count(),0);
+   assert.deepEqual(await page.locator(".cap strong").allTextContents(),["Fall","Stopped short"]);
+   assert(await page.isDisabled("#play"));
    await page.close();
  }
  for(const lang of ["ko","ja","en"]){

@@ -37,6 +37,7 @@ section+section .robot.still{background-image:url(still-dark-b.webp)}
 .wait{position:absolute;z-index:1;inset:auto 0 0;margin:0;padding:9px 12px 11px;background:color-mix(in srgb,var(--page) 84%,transparent);color:var(--ink);font-size:13px;line-height:1.35;text-align:center}
 .wait span{display:block;font-variant-numeric:tabular-nums}
 .wait progress{display:block;width:100%;height:4px;margin-top:7px;border:0;border-radius:2px;overflow:hidden;background:var(--line);accent-color:var(--side)}
+.wait progress[hidden]{display:none}
 .wait progress::-webkit-progress-bar{background:var(--line)}
 .wait progress::-webkit-progress-value{background:var(--side)}
 .wait progress::-moz-progress-bar{background:var(--side)}
