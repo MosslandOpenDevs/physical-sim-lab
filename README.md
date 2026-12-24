@@ -737,7 +737,7 @@ python3 -m http.server 8000 --directory "$site_dir"
 
 #### Automatic cable retry
 
-**[Open the same-condition 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/retry/).** Select one of the 437 measured heatmap settings to start both simulations. The colors come from the original sweep. The two panes show live phase, insertion depth, retries and final seating on a shared 8-second clock.
+**[Open the same-condition 3D comparison](https://mosslandopendevs.github.io/physical-sim-lab/retry/).** Select one of the 437 simulated heatmap settings to start both simulations. The colors come from the original sweep. The two panes show live phase, insertion depth, retries and final seating on a shared 8-second clock.
 
 [![The same initial misalignment in both views. The straight run is blocked and the automatic run is seated after one retry.](docs/cable-retry-compare.png)](https://mosslandopendevs.github.io/physical-sim-lab/retry/)
 

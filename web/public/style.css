@@ -22,7 +22,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset:
 main { padding-block: 36px 48px; }
 h1 { font-size: clamp(2rem, 4vw, 3.35rem); letter-spacing: -0.042em; margin: 0; line-height: 1.05; }
 .intro { color: var(--muted); margin: 13px 0 25px; }
-.layout { display: grid; grid-template-columns: minmax(420px, 0.73fr) minmax(0, 1.27fr); gap: 18px; align-items: start; }
+.layout { display: grid; grid-template-columns: minmax(420px, 0.73fr) minmax(0, 1.27fr); grid-template-areas: "map stage" "map details"; grid-template-rows: auto 1fr; column-gap: 18px; align-items: start; }
+.heatmap { grid-area: map; }
+.simulation { grid-area: stage; }
+.details { grid-area: details; }
 .panel { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 16px; border-bottom: 1px solid var(--line); }
 h2, h3 { margin: 0; font-size: 1rem; }
@@ -36,7 +39,6 @@ h2, h3 { margin: 0; font-size: 1rem; }
 .case-picker button, .contact-button { border: 1px solid var(--line); background: transparent; padding: 6px 10px; border-radius: 4px; font-size: 0.81rem; }
 #choose-a[aria-pressed="true"] { background: #283f65; border-color: #8aacff; }
 #choose-b[aria-pressed="true"] { background: #57381c; border-color: #ffbc7c; }
-.view-comparison { display: none; margin-left: auto; font-size: 0.8rem; }
 
 .chart-scroll { overflow-x: auto; }
 .chart {
@@ -72,7 +74,7 @@ td { padding: 0; }
 .scale { width: min(220px, 60%); height: 8px; border-radius: 10px; background: linear-gradient(90deg, hsl(264 52% 27%), hsl(212 61% 34%), hsl(160 69% 41%), hsl(108 78% 48%), hsl(56 86% 55%)); }
 
 .views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.case-view + .case-view { border-left: 1px solid var(--line); }
+.case-view + .case-view, .selection + .selection { border-left: 1px solid var(--line); }
 .case-heading { display: flex; align-items: center; gap: 9px; padding: 11px 12px; }
 .case-tag { display: grid; place-content: center; flex: 0 0 24px; height: 24px; border-radius: 4px; font-size: 0.82rem; font-weight: 750; }
 [data-case="A"] .case-tag { background: #283f65; color: #c8d9ff; }
@@ -98,25 +100,35 @@ dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; 
 dt { font-size: 0.75rem; color: var(--muted); }
 dd { margin: 3px 0 0; font-size: 1.04rem; font-weight: 680; font-variant-numeric: tabular-nums; }
 .outcome { margin: 0; font-size: 0.81rem; }
-.outcome:empty { display: none; }
+.case-heading .outcome { margin-left: auto; }
 .contact-button:hover:enabled { background: #2e4455; }
 .contact-button[aria-pressed="true"] { border-color: #ffcf7d; color: #ffda9c; }
 .contact-note, .hint { color: var(--muted); font-size: 0.74rem; margin: 7px 0 0; }
 .hint { border-top: 1px solid var(--line); margin-top: 8px; padding: 12px; }
 .error { border: 1px solid #d18a7c; border-radius: 7px; padding: 12px; }
 
+@media (min-width: 1081px) {
+  .simulation { border-bottom: 0; border-radius: 12px 12px 0 0; }
+  .details { border-top: 0; border-radius: 0 0 12px 12px; }
+}
+/* The 3D views come first and stay in sight while a cell below is chosen. */
 @media (max-width: 1080px) {
-  .layout { grid-template-columns: 1fr; }
-  #simulation-heading { scroll-margin-top: 12px; }
-  .view-comparison { display: inline; }
+  .layout { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+  .simulation { order: -1; }
   .viewport { height: clamp(185px, 44vw, 300px); }
 }
 @media (max-width: 480px) {
   main { padding-top: 26px; }
   .panel-header, .selection { padding-inline: 11px; }
   .chart { min-width: 352px; padding-right: 9px; }
-  .case-heading { padding-inline: 9px; gap: 6px; }
+  .case-heading { flex-wrap: wrap; align-content: start; padding-inline: 9px; gap: 6px; }
+  /* Two lines, so a longer outcome does not move the map. */
+  .case-heading .outcome { width: 100%; min-height: 2.8em; margin: 0; line-height: 1.4; }
   .case-heading h3 { font-size: 0.85rem; }
   dd { font-size: 0.88rem; }
+}
+@media (max-width: 1080px) and (min-height: 600px) {
+  .simulation { position: sticky; top: -64px; z-index: 2; }
+  .cell { scroll-margin-top: 440px; }
 }
 .header-inner{flex-wrap:wrap}

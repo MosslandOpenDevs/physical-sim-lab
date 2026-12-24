@@ -1,7 +1,13 @@
 .retry-note, .retry-setting { color: var(--muted); font-size: 0.79rem; padding: 0 14px; }
 .retry-note { margin: 0 0 13px; }
 .retry-setting { margin: 9px 0; }
-.run-status { font-size: 0.82rem; margin: 0; font-weight: 670; }
+.run-status { font-size: 0.82rem; margin: 0 0 0 auto; font-weight: 670; }
 .run-status[data-seated="true"] { color: #acf3dd; }
 .run-status[data-seated="false"] { color: #ffca98; }
 .cell[aria-pressed="true"]::after { content: "•"; }
+@media (max-width: 480px) {
+  .run-status { width: 100%; }
+}
+@media (max-width: 359px) {
+  .retry-setting { min-height: 3em; }
+}

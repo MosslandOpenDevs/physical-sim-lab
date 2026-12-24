@@ -142,6 +142,15 @@ test("a 3D view takes the wheel only after a press, with a modifier or from a pi
   assert.match(readFileSync(join(root,"ui/theme.css"),"utf8"),/^canvas \{touch-action:pan-y !important\}$/m);
 });
 
+test("simulated cable results are not called measurements",()=>{
+  for(const page of ["cable","retry"]){
+    const html=readFileSync(join(root,page,"index.html"),"utf8").replace(/href="[^"]*"/g,"");
+    assert.doesNotMatch(html,/\bmeasure(d|ments)\b|unclassified</i,page);
+    for(const [,text] of html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g))assert.ok(Object.hasOwn(labels,text),text);
+    assert.match(html,/<h2[^>]*>Simulat/);
+  }
+});
+
 test("oscillator embeds the verified sampling model without changes",()=>{
   const html=readFileSync(join(root,"lab/oscillator.html"),"utf8");
   const model=readFileSync(join(root,"../../experiments/seismic/sampling.js"),"utf8");

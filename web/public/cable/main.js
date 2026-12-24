@@ -14,23 +14,24 @@ const outcomes = {
   seated: "Seated",
   "blocked-at-mouth": "Blocked at socket mouth",
   "taut-before-stop": "Cable taut before backstop",
-  unclassified: "Unclassified",
+  unclassified: "Partly inserted",
 };
 
-function createSlot(label, defaultOffset) {
-  const card = byId("case-view").content.firstElementChild.cloneNode(true);
+function createSlot(label, start) {
+  const [card, details] = byId("case-view").content.cloneNode(true).children;
   card.setAttribute("aria-label", `Case ${label}`);
   card.dataset.case = label;
   const picker = byId(`choose-${label.toLowerCase()}`);
-  const contact = card.querySelector(".contact-button");
-  const note = card.querySelector(".contact-note");
+  const contact = details.querySelector(".contact-button");
+  const note = details.querySelector(".contact-note");
   card.querySelector(".case-tag").textContent = label;
   contact.setAttribute("aria-label", `First contact for case ${label}`);
   byId("views").append(card);
-  return { label, defaultOffset, card, picker, contact, note };
+  byId("details").append(details);
+  return { label, start, card, details, picker, contact, note };
 }
 
-const slots = [createSlot("A", 15), createSlot("B", 20)];
+const slots = [createSlot("A", "15_0"), createSlot("B", "20_0")];
 let active = slots[0];
 let tabStop, frameID, lastFrame, section, sharedCamera;
 let ready = false;
@@ -126,12 +127,19 @@ function assign(slot, cell, button) {
   updateCellBadge(button);
   slot.card.querySelector(".case-offset").textContent = `${displayMM(cell.offset)} offset`;
   slot.card.querySelector(".case-slack").textContent = `${displayMM(cell.slack)} slack change`;
-  slot.card.querySelector(".case-depth").textContent = `${cell.depth.toFixed(1)} mm`;
-  slot.card.querySelector(".case-available").textContent = displayMM(cell.availableSlack);
+  slot.details.querySelector(".case-depth").textContent = `${cell.depth.toFixed(1)} mm`;
+  slot.details.querySelector(".case-available").textContent = displayMM(cell.availableSlack);
   const outcome = slot.card.querySelector(".outcome");
   outcome.className = `outcome ${cell.outcome}`;
-  outcome.textContent = outcomes[cell.outcome];
+  outcome.textContent = outcomes[cell.outcome]
+    + (cell.outcome === "unclassified" ? ` · ${cell.depth.toFixed(1)} mm` : "");
   contactNote(slot);
+}
+
+function remember() {
+  const url = new URL(location.href);
+  for (const { label, cell } of slots) url.searchParams.set(label.toLowerCase(), `${cell.offset}_${cell.slack}`);
+  history.replaceState(null, "", url);
 }
 
 function inspect(slot) {
@@ -172,7 +180,13 @@ for (const slot of slots) {
 function drawHeatmap(cells) {
   const offsets = [...new Set(cells.map(cell => cell.offset))].sort((a, b) => a - b);
   const slacks = [...new Set(cells.map(cell => cell.slack))].sort((a, b) => b - a);
-  const lookup = new Map(cells.map(cell => [`${cell.offset},${cell.slack}`, cell]));
+  const lookup = new Map(cells.map(cell => [`${cell.offset}_${cell.slack}`, cell]));
+  // The address keeps both chosen cells as offset_slack.
+  const params = new URLSearchParams(location.search);
+  for (const slot of slots) {
+    const wanted = params.get(slot.label.toLowerCase());
+    if (lookup.has(wanted)) slot.start = wanted;
+  }
   const header = heatmap.tHead.insertRow();
   header.insertCell();
   function addLabel(row, scope, value, show) {
@@ -188,7 +202,7 @@ function drawHeatmap(cells) {
     const row = heatmap.tBodies[0].insertRow();
     addLabel(row, "row", slack, slack % 20 === 0);
     buttons[y] = offsets.map((offset, x) => {
-      const cell = lookup.get(`${offset},${slack}`);
+      const cell = lookup.get(`${offset}_${slack}`);
       const button = document.createElement("button");
       button.type = "button";
       button.tabIndex = -1;
@@ -201,6 +215,7 @@ function drawHeatmap(cells) {
       button.addEventListener("click", () => {
         clearSection();
         assign(active, cell, button);
+        remember();
         setTabStop(button);
         setActive(slots.find(slot => slot !== active));
         if (ready) run();
@@ -216,10 +231,9 @@ function drawHeatmap(cells) {
         next.focus();
       });
       row.insertCell().append(button);
-      const initial = slack === 0 && slots.find(slot => slot.defaultOffset === offset);
-      if (initial) {
-        assign(initial, cell, button);
-        if (initial === active) setTabStop(button);
+      for (const slot of slots) if (slot.start === `${offset}_${slack}`) {
+        assign(slot, cell, button);
+        if (slot === active) setTabStop(button);
       }
       return button;
     });
@@ -255,6 +269,7 @@ async function get(path) {
   return response;
 }
 
+let loaded = false;
 try {
   const data = await (await get("../sweep.json")).json();
   drawHeatmap(data.cells);
@@ -262,6 +277,7 @@ try {
   await Promise.all(slots.map(async slot => {
     slot.experiment = await createExperiment(xml, data);
   }));
+  loaded = true;
   for (const slot of slots) {
     const other = slots.find(item => item !== slot);
     slot.view = createView(slot.card.querySelector(".viewport"), slot.experiment, slot.label,
@@ -284,6 +300,7 @@ try {
   console.error(error);
   phase.textContent = "Simulation unavailable";
   const notice = byId("error");
-  notice.textContent = "The 3D simulation could not load. Reload using a browser with WebGL 2 support.";
+  notice.textContent = loaded ? "The 3D simulation could not load. Reload using a browser with WebGL 2 support."
+    : "The simulation data could not be loaded. Reload the page to try again.";
   notice.hidden = false;
 }

@@ -6,10 +6,11 @@ const replay = get("replay");
 const pause = get("pause");
 const duration = 8;
 const slots = ["Straight insertion", "Automatic retry"].map((name, index) => {
-  const card = get("case").content.firstElementChild.cloneNode(true);
+  const [card, details] = get("case").content.cloneNode(true).children;
   card.querySelector("h3").textContent = name;
   get("views").append(card);
-  return { card, name, retry: index === 1 };
+  get("details").append(details);
+  return { card, details, name, retry: index === 1 };
 });
 const signed = value => (value > 0 ? "+" : "") + value;
 let selected, activeButton, tabStop, ready = false, pending = false;
@@ -27,8 +28,8 @@ function display() {
     if (status.textContent !== message) status.textContent = message;
     if (time === duration) status.dataset.seated = result.seated;
     else delete status.dataset.seated;
-    slot.card.querySelector(".count").textContent = result.retries;
-    slot.card.querySelector(".depth").textContent = result.depth.toFixed(1) + " mm";
+    slot.details.querySelector(".count").textContent = result.retries;
+    slot.details.querySelector(".depth").textContent = result.depth.toFixed(1) + " mm";
   }
 }
 
@@ -75,6 +76,9 @@ function choose(cell, button, start) {
   selected = cell;
   get("setting").textContent = "Initial alignment " + signed(cell.offset) + " mm · Slack change " + signed(cell.slack) + " mm";
   if (start) {
+    const url = new URL(location.href);
+    url.searchParams.set("cell", cell.offset + "_" + cell.slack);
+    history.replaceState(null, "", url);
     if (ready) run();
     else pending = true;
   }
@@ -83,7 +87,9 @@ function choose(cell, button, start) {
 function makeHeatmap(cells) {
   const offsets = [...new Set(cells.map(cell => cell.offset))].sort((a, b) => a - b);
   const slacks = [...new Set(cells.map(cell => cell.slack))].sort((a, b) => b - a);
-  const lookup = new Map(cells.map(cell => [cell.offset + "," + cell.slack, cell]));
+  const lookup = new Map(cells.map(cell => [cell.offset + "_" + cell.slack, cell]));
+  const wanted = new URLSearchParams(location.search).get("cell");
+  const initial = lookup.get(lookup.has(wanted) ? wanted : "30_0");
   const table = get("heatmap");
   const top = table.tHead.insertRow();
   top.insertCell();
@@ -100,7 +106,7 @@ function makeHeatmap(cells) {
     const row = table.tBodies[0].insertRow();
     label(row, slack, "row", slack % 20 === 0);
     buttons[y] = offsets.map((offset, x) => {
-      const cell = lookup.get(offset + "," + slack);
+      const cell = lookup.get(offset + "_" + slack);
       const button = document.createElement("button");
       button.type = "button";
       button.tabIndex = -1;
@@ -117,7 +123,7 @@ function makeHeatmap(cells) {
         if (next) { setTabStop(next); next.focus(); }
       });
       row.insertCell().append(button);
-      if (offset === 30 && slack === 0) choose(cell, button, false);
+      if (cell === initial) choose(cell, button, false);
       return button;
     });
   });
@@ -140,6 +146,7 @@ async function load(path) {
   return response;
 }
 
+let loaded = false;
 try {
   const [data, xml] = await Promise.all([
     load("../sweep.json").then(response => response.json()),
@@ -151,6 +158,7 @@ try {
       ...data, insertionSeconds: duration - data.setupSeconds, retry: slot.retry,
     });
   }));
+  loaded = true;
   slots.forEach((slot, index) => {
     slot.view = createView(slot.card.querySelector(".viewport"), slot.experiment, slot.name,
       pose => slots[1 - index].view?.syncCamera(pose));
@@ -162,5 +170,8 @@ try {
   else { display(); status("Ready"); }
 } catch (error) {
   console.error(error);
+  status("Simulation unavailable");
+  get("error").textContent = loaded ? "The 3D simulation could not load. Reload using a browser with WebGL 2 support."
+    : "The simulation data could not be loaded. Reload the page to try again.";
   get("error").hidden = false;
 }
