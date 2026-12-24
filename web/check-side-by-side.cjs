@@ -84,7 +84,7 @@ async function check(browser,route,width,height,lang,theme){
   const browser=await launch();
   try{
     for(const route of Object.keys(pages)){
-      for(const [width,height,lang,theme] of [[390,844,"ko","dark"],[320,640,"en","light"],[390,844,"ja","light"],[820,1180,"ko","light"],[1440,900,"en","dark"]])
+      for(const [width,height,lang,theme] of [[390,844,"ko","dark"],[320,640,"en","light"],[320,640,"ja","dark"],[390,844,"ja","light"],[820,1180,"ko","light"],[1440,900,"en","dark"]])
         await check(browser,route,width,height,lang,theme).then(()=>console.log(route,width,lang),
           e=>{errors.push(e.message.slice(0,400));console.error(route,width,lang,e.message.slice(0,400));});
     }

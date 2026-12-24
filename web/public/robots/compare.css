@@ -13,6 +13,11 @@
 .compare>#status { position:absolute; inset:0 0 auto; margin:96px auto 0; width:fit-content; max-width:88%; padding:8px 14px;
   border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); font-size:14px; text-align:center; }
 .trial #play { min-width:92px; }
+.trial .readings { align-items:baseline; }
+/* Tables and forms below the comparison line up with their own headings. */
+.view-note+.panel.controller,.panel.controller+.panel.controller { margin-top:14px; }
+.panel:has(>.board-scroll)>.view-note,.panel.controller>.view-note { padding-inline:13px; }
+.panel.controller :is(th,td):first-child { padding-left:13px; }
 /* On phones both runs stand side by side. The controls stay above them while the page scrolls. */
 @media(max-width:730px) {
   .compare { gap:0 8px; }
@@ -25,16 +30,19 @@
   .trial dt { font-size:13px; line-height:1.4; }
   .trial dd { margin:1px 0 0; font-size:15px; line-height:1.4; }
   .trial dd+dt { margin-top:7px; }
-  .trial>.experiment { gap:6px 10px; margin:0 calc(-1*var(--page-edge)); padding:8px var(--page-edge); background:var(--page); font-size:14px; }
+  .trial>.experiment { gap:6px; margin:0 calc(-1*var(--page-edge)); padding:8px var(--page-edge); background:var(--page); font-size:14px; }
   .trial>.experiment :is(button,select) { min-height:40px; font-size:14px; }
   /* Play, Reset and the clock come first, then the settings, then the slider. */
   .trial>.experiment label { order:1; }
   .trial>.experiment :is(#free-comparison,label~#reset) { order:3; }
   .trial>.experiment label:has([type=range]) { order:2; flex:1 1 130px; min-width:0; }
-  .trial>.experiment label:has([type=range]~output) { flex-basis:210px; }
+  .trial>.experiment label:has([type=range]~output) { flex-basis:250px; }
   .trial>.experiment label output { min-width:5ch; text-align:right; }
   .trial>.experiment [type=range] { flex:1; min-width:0; width:0; height:36px; margin:0; }
   .trial>.experiment>output { margin-left:auto; }
+  .trial>.experiment #free-comparison~output { order:4; }
+  .trial>.experiment button { padding-inline:9px; }
+  .trial>.experiment label { gap:7px; }
 }
 /* A phone held sideways has no height to spare for controls that stay. */
 @media(max-width:730px) and (min-height:480px) { .trial>.experiment { position:sticky; top:0; z-index:3; } }
