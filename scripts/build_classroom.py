@@ -45,7 +45,7 @@ SITE_FILES = (
 
 def offline_index(raw):
     page = raw.decode().replace("<body>", '<body data-package="1">').replace('id="offline" hidden', 'id="offline"')
-    page = re.sub(r'href="\.\./(explore/|robots/landing-grid/(?:margins/)?|lab/data/[^"]*)"',
+    page = re.sub(r'href="\.\./(explore/(?:#catalog)?|robots/landing-grid/(?:margins/)?|lab/data/[^"]*)"',
                   r'href="'+ORIGIN+r'\1"', page)
     package = '<a href="go2-workshop.zip" download class="pill">Class kit ↓ ZIP</a><a href="SHA256SUMS" download>SHA-256</a>'
     if package not in page or 'data-package="1"' not in page:

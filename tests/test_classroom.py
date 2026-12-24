@@ -92,6 +92,9 @@ class ClassroomTest(unittest.TestCase):
         self.assertIn('data-package="1"', portable)
         self.assertNotIn('href="go2-workshop.zip"', portable)
         self.assertNotRegex(portable, r'href="\.\./(?:robots|lab)/')
+        # The kit holds only the mark from the catalog folder, not its page.
+        self.assertNotRegex(portable, r'href="\.\./explore/(?!mark\.svg")')
+        self.assertIn('href="https://mosslandopendevs.github.io/physical-sim-lab/explore/#catalog"', portable)
         self.assertIn('src="main.js"', portable)
         self.assertIn('href="../vendor/mujoco.wasm"', portable)
         body = {"classroom/index.html": portable.encode(), "payload.csv": b"a,b\n1,2\n"}
