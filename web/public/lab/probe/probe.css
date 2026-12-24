@@ -66,7 +66,7 @@ dd.negative{color:var(--bad)}
 .a,#valueA,.a.peak{color:var(--a)}
 .b,#valueB,.b.peak{color:var(--b)}
 .square{margin:3px 0 4px;display:grid;grid-template-columns:24px 1fr;grid-template-rows:1fr auto;gap:5px}
-.xaxis,.yaxis{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:var(--muted)}
+.xaxis,.yaxis{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:var(--muted);white-space:nowrap}
 .xaxis{grid-column:2}
 .yaxis{flex-direction:column}
 #cells{display:grid;grid-template-columns:repeat(17,1fr);aspect-ratio:1;gap:2px}

@@ -30,7 +30,9 @@
 .preferences :is(#lab-language,#lab-theme):hover {background:var(--tint);border-color:var(--focus)}
 [data-theme="dark"] .moon,[data-theme="light"] .sun {display:none}
 .preferences :focus-visible {outline:2px solid var(--focus);outline-offset:3px}
-html:lang(ko) {word-break:keep-all;overflow-wrap:anywhere}
+/* break-word keeps the longest word in a column's minimum width. The value
+   "anywhere" let narrow table cells shrink until numbers split into digits. */
+html:lang(ko) {word-break:keep-all;overflow-wrap:break-word}
 html:is(:lang(ja),:lang(ko)) :is(h1,h2,h3,small) {letter-spacing:-.025em;line-height:1.3;text-wrap:balance}
 html:is(:lang(ja),:lang(ko)) :is(p,dd,dt,summary,td,th) {line-height:1.6}
 html:is(:lang(ja),:lang(ko)) .hero h1 {font-size:clamp(35px,4.1vw,68px);line-height:1.18}

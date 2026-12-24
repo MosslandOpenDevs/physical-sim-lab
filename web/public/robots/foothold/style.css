@@ -210,7 +210,7 @@ td button{font-weight:600;font-size:13px;min-height:32px}
 .shiftGrid{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:4px;align-items:center}
 .shiftGrid>span{color:var(--muted);font-weight:600;font-size:12px;text-align:center}
 .shiftGrid>strong{grid-column:span 6;font-size:16px;text-align:center;margin:0 0 10px}
-html body .shiftGrid button{background-color:var(--cell);color:var(--letter);border:1px solid transparent;padding-inline:1px;border-radius:5px;font-size:13px}
+html body .shiftGrid button{background-color:var(--cell);color:var(--letter);border:1px solid transparent;padding-inline:1px;border-radius:5px;font-size:13px;white-space:nowrap}
 html body .shiftGrid button:hover,html body .shiftGrid button[aria-pressed=true]{background-color:var(--cell);color:var(--letter);border-color:var(--page);outline:2px solid var(--ink);outline-offset:0}
 html body .shiftGrid button[data-coord=selected]:not([aria-pressed=true]){border-color:var(--page);outline:1px dashed var(--ink)}
 .shiftHeading{margin:20px 0 12px}
@@ -222,7 +222,7 @@ html body .shiftGrid button[data-coord=selected]:not([aria-pressed=true]){border
  .shiftGrid{grid-template-columns:27px repeat(5,minmax(0,1fr));gap:3px}
  .shiftGrid>span{font-size:11px}
 }
-@media(max-width:815px){
+@media(max-width:900px){
  #matrices{grid-template-columns:repeat(2,minmax(0,1fr))}
  .shiftGrid:last-child{grid-column:1/3;justify-self:center;width:50%}
  html body .shiftGrid button{font-size:13px}
