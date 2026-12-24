@@ -118,6 +118,27 @@ test("first visit, explicit preferences, invalid links and blocked storage",()=>
   assert.deepEqual(visit("",false,["ja-JP"]),["ko","light"]);
 });
 
+test("a translated page waits for its texts, but never longer than the timer",()=>{
+  const open=search=>{
+    const page={dataset:{}},timers=[];
+    runInNewContext(script("boot"),{document:{documentElement:page},location:{search},URLSearchParams,
+      localStorage:null,setTimeout:(call,ms)=>timers.push([call,ms])});
+    return [page,timers];
+  };
+  for(const lang of ["ko","ja"]){
+    const [page,[[call,ms]]]=open("?lang="+lang);
+    assert.ok("wait" in page.dataset);
+    assert.ok(ms<=4000);
+    call();
+    assert.ok(!("wait" in page.dataset));
+  }
+  const [page,timers]=open("?lang=en");
+  assert.ok(!("wait" in page.dataset));
+  assert.equal(timers.length,0);
+  assert.match(script("locale"),/delete root\.dataset\.wait/);
+  assert.match(readFileSync(join(root,"explore/main.js"),"utf8"),/delete document\.documentElement\.dataset\.wait/);
+});
+
 test("a 3D view takes the wheel only after a press, with a modifier or from a pinch",()=>{
   const listeners={};
   runInNewContext(script("boot"),{document:{documentElement:{dataset:{}}},location:{search:""},

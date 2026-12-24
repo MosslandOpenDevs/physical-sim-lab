@@ -16,6 +16,12 @@
     .map(tag => tag.toLowerCase().split("-")[0]).find(tag => languages.includes(tag));
   document.documentElement.lang = preference("lang", languages, reader);
   document.documentElement.dataset.theme = preference("theme", ["dark", "light"]);
+  // On a slow line the English source used to show first and move the page when
+  // the translation arrived. locale.js ends the wait, or this timer does.
+  if (document.documentElement.lang !== "en" && globalThis.setTimeout) {
+    document.documentElement.dataset.wait = "";
+    setTimeout(() => { delete document.documentElement.dataset.wait; }, 4000);
+  }
 })();
 
 // Camera controls claim the wheel, so a page used to stop scrolling whenever the

@@ -16,6 +16,7 @@
   --reference:#984418; --shaded:#00685b; --focus:#00685b;
 }
 [data-theme] body {background:var(--page);color:var(--ink)}
+html[data-wait] body {visibility:hidden}
 /* One header and one page edge on every page: the site mark, the title and the
    content start on the same line and stay there between pages. */
 :root {--page-edge:40px;--page-max:1400px}

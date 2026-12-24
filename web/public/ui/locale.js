@@ -181,5 +181,7 @@
   window.MossI18n = {t:translate};
   labels();
   if (root.lang !== "en") scan(root);
+  // The catalog fills its own rows first and then ends the wait itself.
+  if (!document.querySelector("main[data-late]")) delete root.dataset.wait;
   observe();
 })();
