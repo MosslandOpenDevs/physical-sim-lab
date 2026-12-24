@@ -78,6 +78,7 @@ function options(el,list,value,label){
   el.replaceChildren(...list.map(k=>new Option(label(k),k)));el.value=value;
 }
 function labels(){
+  document.title=t("title")+" · Mossland Lab";
   for(const el of document.querySelectorAll("[data-t]"))el.textContent=t(el.dataset.t);
   options($("camera"),Object.keys(views),v.camera,k=>t(k==="feet"?"feetView":k));
   options($("rate"),[.1,.25,.5,1],v.rate,k=>k+"×");

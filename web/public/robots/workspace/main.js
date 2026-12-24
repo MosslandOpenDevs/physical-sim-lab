@@ -72,6 +72,7 @@ function select(id,list,label){
   $(id).value=v[id];
 }
 function controls(){
+  document.title=t("title")+" · Mossland Lab";
   for(const node of document.querySelectorAll("[data-t]"))node.textContent=t(node.dataset.t);
   select("angle",angles,x=>x+"°");
   select("width",durations,x=>x+" ms");
