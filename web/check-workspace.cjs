@@ -42,6 +42,21 @@ const base=process.argv[2]||"http://127.0.0.1:46502/";
    assert(await page.isDisabled("#play"));
    await page.close();
  }
+ // Changing the push timing on a small screen keeps both robots and outcomes in sight.
+ for(const [width,height] of [[320,640],[390,844],[820,1180]]){
+   const page=await b.newPage({viewport:{width,height}});
+   await page.goto(base+"robots/workspace/?lang=en&theme=dark");
+   await page.waitForSelector("main:not([aria-busy]) #play:enabled",{timeout:60000});
+   const button=page.locator("#strip button").nth(12);
+   await button.evaluate(e=>e.scrollIntoView({block:"center"}));
+   await button.click();
+   assert.deepEqual(await page.locator(".cap strong").allTextContents(),["Upright","Fell +728 ms"]);
+   for(const node of await page.locator(".cap,.robot").all()){
+     const box=await node.boundingBox();
+     assert(box.y>=0&&box.y+box.height<=height,"Robots at "+width+" px: "+box.y);
+   }
+   await page.close();
+ }
  await p.goto(base+"robots/workspace/?lang=en&theme=dark");
  const ready=async()=>{
    await p.waitForSelector("#play:enabled",{timeout:60000});
