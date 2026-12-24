@@ -21,7 +21,7 @@ export function createBuildingView(container, withShadow, limit, onRoom, onOrbit
   container.append(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color("#e9f0f2");
+  scene.background = new THREE.Color();
   const camera = new THREE.OrthographicCamera(-14, 14, 8, -8, 0.1, 125);
   camera.position.set(15, 14, 28);
   const controls = new OrbitControls(camera, renderer.domElement);
@@ -57,9 +57,12 @@ export function createBuildingView(container, withShadow, limit, onRoom, onOrbit
 
   const base = box({ min: [-13.8, -0.37, -6.7], max: [11.5, -0.01, 13.0] }, "#c1d1d3");
   base.castShadow = false;
-  const groundGrid = new THREE.GridHelper(62, 62, "#b9cacc", "#d6e0e1");
-  groundGrid.position.y = -0.41;
-  scene.add(groundGrid);
+  const grids = { light: ["#b9cacc", "#d6e0e1"], dark: ["#3b5368", "#2b4052"] };
+  for (const [theme, lines] of Object.entries(grids)) {
+    grids[theme] = new THREE.GridHelper(62, 62, ...lines);
+    grids[theme].position.y = -0.41;
+    scene.add(grids[theme]);
+  }
   box({ min: [-6, 0, -4], max: [6, frameHeight, facade] }, "#d8e2e1");
   box(westWing, "#8ea6af");
   for (const overhang of overhangs) box(overhang, "#a5b8bd");
@@ -94,6 +97,15 @@ export function createBuildingView(container, withShadow, limit, onRoom, onOrbit
   });
 
   const render = () => renderer.render(scene, camera);
+  function paint() {
+    const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    scene.background.set(theme === "dark" ? "#142331" : "#e9f0f2");
+    base.material.color.set(theme === "dark" ? "#71889a" : "#c1d1d3");
+    for (const [name, grid] of Object.entries(grids)) grid.visible = name === theme;
+    render();
+  }
+  paint();
+  window.addEventListener("moss:display", paint);
   let syncing = false;
   controls.addEventListener("change", () => {
     if (!syncing) onOrbit({ position: camera.position.clone(), target: controls.target.clone(), zoom: camera.zoom });
@@ -102,7 +114,7 @@ export function createBuildingView(container, withShadow, limit, onRoom, onOrbit
   new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = container;
     if (!width || !height) return;
-    const halfWidth = Math.max(13.4, 7.9 * width / height);
+    const halfWidth = Math.max(14.2, 8.3 * width / height);
     const halfHeight = halfWidth * height / width;
     Object.assign(camera, { left: -halfWidth, right: halfWidth, top: halfHeight, bottom: -halfHeight });
     camera.updateProjectionMatrix();

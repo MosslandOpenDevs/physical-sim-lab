@@ -109,7 +109,7 @@ export function createDock(container, label, onOrbit) {
   new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = container;
     if (!width || !height) return;
-    const halfWidth = Math.max(5.85, 3.34 * width / height);
+    const halfWidth = Math.max(6.4, 3.75 * width / height);
     const halfHeight = halfWidth * height / width;
     Object.assign(camera, { left: -halfWidth, right: halfWidth, top: halfHeight, bottom: -halfHeight });
     camera.updateProjectionMatrix();

@@ -13,9 +13,9 @@ export function createBed(container, label, onOrbit) {
   light.position.set(-2, 5, 2);
   scene.add(light);
   const camera = new THREE.OrthographicCamera(-2.8, 2.8, 2.2, -2.2, 0.1, 40);
-  camera.position.set(4.1, 4.8, 5.8);
+  camera.position.set(4.1, 4.33, 5.8);
   const orbit = new OrbitControls(camera, renderer.domElement);
-  orbit.target.set(0, 0.45, 0);
+  orbit.target.set(0, -0.02, 0);
   orbit.minZoom = 0.75;
   orbit.maxZoom = 3;
   orbit.update();
@@ -54,7 +54,7 @@ export function createBed(container, label, onOrbit) {
   new ResizeObserver(() => {
     const width = container.clientWidth, height = container.clientHeight;
     if (!width || !height) return;
-    const halfWidth = Math.max(2.4, 1.85 * width / height);
+    const halfWidth = Math.max(2.4, 1.9 * width / height);
     Object.assign(camera,{left:-halfWidth,right:halfWidth,top:halfWidth*height/width,bottom:-halfWidth*height/width});
     camera.updateProjectionMatrix();
     renderer.setSize(width,height,false);

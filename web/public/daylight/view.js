@@ -11,9 +11,10 @@ export function createSection(container, depth, onOrbit) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#142331");
   const camera = new THREE.OrthographicCamera(-6, 6, 4, -4, 0.1, 80);
-  camera.position.set(10, 10, -13);
+  // Aimed at the middle of the room, so the shade above the window stays in the picture.
+  camera.position.set(10, 10.9, -13);
   const orbit = new OrbitControls(camera, renderer.domElement);
-  orbit.target.set(0, 0.7, 0);
+  orbit.target.set(0, 1.6, 0);
   orbit.minZoom = 0.75;
   orbit.maxZoom = 2.7;
   orbit.update();
@@ -66,7 +67,7 @@ export function createSection(container, depth, onOrbit) {
   new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = container;
     if (!width || !height) return;
-    const halfWidth = Math.max(5.25, 4.15 * width / height);
+    const halfWidth = Math.max(5.4, 4.4 * width / height);
     const halfHeight = halfWidth * height / width;
     Object.assign(camera, { left: -halfWidth, right: halfWidth, top: halfHeight, bottom: -halfHeight });
     camera.updateProjectionMatrix();

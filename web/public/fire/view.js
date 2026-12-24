@@ -21,9 +21,11 @@ export function createFloorView(container, onOrbit, onSelect, showDoor = false) 
   key.position.set(-6, 12, 9);
   scene.add(key);
   const camera = new THREE.OrthographicCamera(-13, 13, 7, -7, 0.1, 100);
-  camera.position.set(9, 12.8, 17.5);
+  // Aimed so that the exhaust duct at the top and the room names at the bottom both fit.
+  const home = { position: new THREE.Vector3(9, 13.3, 17.5), target: new THREE.Vector3(0, 2.1, 0) };
+  camera.position.copy(home.position);
   const orbit = new OrbitControls(camera, renderer.domElement);
-  orbit.target.set(0, 1.6, 0);
+  orbit.target.copy(home.target);
   orbit.minZoom = 0.72;
   orbit.maxZoom = 2.2;
   orbit.maxPolarAngle = 1.29;
@@ -140,7 +142,7 @@ export function createFloorView(container, onOrbit, onSelect, showDoor = false) 
   new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = container;
     if (!width || !height) return;
-    const halfWidth = Math.max(10.9, 5.7 * width / height);
+    const halfWidth = Math.max(10.9, 6 * width / height);
     const halfHeight = halfWidth * height / width;
     Object.assign(camera, { left: -halfWidth, right: halfWidth, top: halfHeight, bottom: -halfHeight });
     camera.updateProjectionMatrix();
@@ -197,8 +199,8 @@ export function createFloorView(container, onOrbit, onSelect, showDoor = false) 
       returnDuct.material.clippingPlanes = enabled ? [new THREE.Plane(new THREE.Vector3(0, 0, -1), 1.8)] : null;
       for (const { tag } of zoneTags) tag.hidden = enabled;
       orbit.maxZoom = enabled ? 7 : 2.2;
-      const target = enabled ? new THREE.Vector3(-2.83, 3.58, 1.8) : new THREE.Vector3(0, 1.6, 0);
-      const position = enabled ? target.clone().add(new THREE.Vector3(8, 6, 12)) : new THREE.Vector3(9, 12.8, 17.5);
+      const target = enabled ? new THREE.Vector3(-2.83, 3.58, 1.8) : home.target;
+      const position = enabled ? target.clone().add(new THREE.Vector3(8, 6, 12)) : home.position;
       this.syncCamera({ position, target, zoom: enabled ? 6 : 1 });
     },
     update(state, time, selected) {

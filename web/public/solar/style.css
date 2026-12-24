@@ -41,6 +41,7 @@ h2, h3 { margin: 0; font-size: 1.02rem; }
 .scenario header, .panel header { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .case-reading { color: var(--series); font-size: 0.77rem; }
 .viewport { height: clamp(186px, 22.8vw, 330px); background: #e9f0f2; }
+[data-theme="dark"] .viewport { background: #142331; }
 .viewport canvas { display: block; width: 100%; height: 100%; cursor: grab; }
 .viewport canvas:active { cursor: grabbing; }
 .readings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 11px 14px; margin: 0; }
