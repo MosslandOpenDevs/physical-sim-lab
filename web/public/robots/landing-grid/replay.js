@@ -148,7 +148,7 @@ export async function setupReplay(state,bytes,tables){
     let cursor=state.ms,previous=performance.now();
     el("play").textContent="Pause";
     const tick=now=>{
-      cursor+=Math.min(100,now-previous)*Number(el("speed").value);
+      cursor+=Math.max(0,Math.min(100,now-previous))*Number(el("speed").value);
       previous=now;state.ms=Math.min(lastMs,Math.round(cursor/stepMs)*stepMs);
       draw();
       if(state.ms===lastMs)stop();

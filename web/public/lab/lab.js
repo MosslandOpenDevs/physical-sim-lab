@@ -258,7 +258,7 @@ function seekEvent(seconds,index){
   }else seek(target,true);
 }
 function tick(now){
-  frame=Math.min(visible.hi,startFrame+Math.floor((now-previous)*timing.speed/2));
+  frame=Math.min(visible.hi,startFrame+Math.max(0,Math.floor((now-previous)*timing.speed/2)));
   draw();
   if(frame===visible.hi)pause();
   else animation=requestAnimationFrame(tick);

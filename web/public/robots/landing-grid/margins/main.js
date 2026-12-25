@@ -61,7 +61,7 @@ function play(){
   let mark=performance.now(),cursor=state.ms;
   el("play").textContent="Pause";
   const tick=now=>{
-    cursor+=Math.min(100,now-mark)*Number(el("speed").value);
+    cursor+=Math.max(0,Math.min(100,now-mark))*Number(el("speed").value);
     mark=now;state.ms=Math.min(lastMs,Math.round(cursor/stepMs)*stepMs);
     draw();
     if(state.ms===lastMs){stop();sync();}
