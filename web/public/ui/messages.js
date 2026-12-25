@@ -1892,6 +1892,7 @@ window.MossMessages = {
   "Scale": ["배율", "倍率"],
   "Offset (rad)": ["오프셋(rad)", "オフセット（rad）"],
   "Evaluate here": ["여기서 평가", "ここで評価"],
+  "Show the replay ↑": ["재생 화면 보기 ↑", "再生画面を見る ↑"],
   "Download entry": ["제출 파일 다운로드", "提出ファイルをダウンロード"],
   "Submit your downloaded JSON by pull request to publish a score.": ["점수를 공개하려면 내려받은 JSON 파일로 풀 리퀘스트를 보내세요.", "スコアを公開するには、ダウンロードしたJSONをプルリクエストで提出してください。"],
   "Robot experiments": ["로봇 실험", "ロボット実験"],

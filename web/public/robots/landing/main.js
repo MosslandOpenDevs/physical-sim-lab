@@ -81,6 +81,7 @@ function draw() {
   get("clock").textContent=metrics.time.toFixed(2)+" s / "+protocol.duration.toFixed(2)+" s";
   get("feet").textContent=metrics.support+" / 4";
   get("tilt").textContent=metrics.tilt.toFixed(1)+"°";
+  get("settle").textContent=!metrics.complete?"—":metrics.failure?"Failed":metrics.score.toFixed(3)+" s";
   if (metrics.complete) state.textContent=metrics.failure ? "Failed · "+metrics.failure
     : "Stabilized · "+metrics.score.toFixed(3)+" s";
 }
@@ -136,8 +137,12 @@ get("controller").addEventListener("submit",event=>{
     setupDownload(entry);
     get("form-note").textContent="Local run · download the entry to submit via GitHub";
     select(entry,true);
+    get("watch").disabled=false;
   } catch(error) {get("form-note").textContent=error.message;}
 });
+
+const showReplay=()=>document.querySelector(".workbench").scrollIntoView();
+get("watch").addEventListener("click",showReplay);
 
 function renderBoard(entries) {
   for (const item of entries) {
@@ -151,6 +156,7 @@ function renderBoard(entries) {
       fill(item.entry);
       get("form-note").textContent="Replaying "+item.entry.name;
       select(item.entry,true);
+      showReplay();
     });
     row.insertCell().append(button);
     row.insertCell().textContent=item.source==="reference"?"Reference":"Community · "+item.id;

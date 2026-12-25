@@ -91,10 +91,15 @@ function replay(entry) {
   challenger=entry;
   restart();
   entryNote.textContent=`Evaluating ${entry.name} at ${protocol.command.toFixed(2)} m/s…`;
-  byId("replay").scrollIntoView();
-  play.focus({preventScroll:true});
+  byId("watch").disabled=false;
   play.click();
 }
+
+function showReplay() {
+  byId("replay").scrollIntoView();
+  play.focus({preventScroll:true});
+}
+byId("watch").addEventListener("click",showReplay);
 
 const form=byId("entry-form");
 form.addEventListener("submit",event=>{
@@ -128,7 +133,7 @@ async function loadBoard() {
       button.type="button";
       button.textContent=result.entry.name;
       button.disabled=true;
-      button.addEventListener("click",()=>{showEntry(result.entry);replay(result.entry);});
+      button.addEventListener("click",()=>{showEntry(result.entry);replay(result.entry);showReplay();});
       row.insertCell().append(button);
       row.insertCell().textContent=result.source==="reference"?"Reference":result.id;
       row.insertCell().textContent=result.rmse?.toFixed(protocol.scoreDecimals)??"—";

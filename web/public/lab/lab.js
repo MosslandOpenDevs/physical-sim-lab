@@ -288,7 +288,9 @@ function recordFor(selection){
   if(policy)return policy.lookup(selection);
   return report.rows.find(r=>r.timeMs===selection.timeMs&&r.offset===selection.offset&&r.controller===selection.controller);
 }
+let markPreset=()=>{};
 function refresh(){
+  markPreset();
   pause();
   ready=false;
   id("saved").value="";
@@ -425,6 +427,16 @@ if(!policy){
     if(report)renderMap();
   };
   id("layer").onchange=id("target").onchange=()=>{if(report)renderMap();};
+  // The filled button is the example on screen. None is filled once a setting has been changed by hand.
+  const presets={edge:[3.2,"Direct"],trade:[2.1,"Search"],retry:[3.3,"Search"]};
+  markPreset=()=>{
+    for(const [key,[offset,controller]] of Object.entries(presets)){
+      const wanted=[{offset,controller:"Direct"},{offset:controller==="Direct"?3.3:offset,controller}];
+      const shown=!directions.active&&wanted.every((one,i)=>
+        settings[i].offset===one.offset&&settings[i].controller===one.controller&&settings[i].timeMs===20);
+      id(key).setAttribute("aria-pressed",String(shown));
+    }
+  };
   function preset(offset,controller){
     directions.clear();
     Object.assign(settings[0],{offset,timeMs:20,controller:"Direct"});
@@ -433,8 +445,7 @@ if(!policy){
     id("layer").value=controller;
     refresh();
   }
-  id("edge").onclick=()=>preset(3.2,"Direct");
-  id("trade").onclick=()=>preset(2.1,"Search");
+  for(const [key,value] of Object.entries(presets))id(key).onclick=()=>preset(...value);
   document.addEventListener("keydown",e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches("input,select,button,a"))return;
     if(!directions.active&&["a","b"].includes(e.key.toLowerCase())){
@@ -442,7 +453,6 @@ if(!policy){
       if(report)renderMap();
     }
   });
-  id("retry").onclick=()=>preset(3.3,"Search");
 }
 id("share").onclick=async()=>{
   const url=new URL(location.href);

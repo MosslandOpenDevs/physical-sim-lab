@@ -87,7 +87,7 @@ html:is(:lang(ja),:lang(ko)) .hero h1 {font-size:clamp(35px,4.1vw,68px);line-hei
 [data-theme="light"] :is(#filters button,#cutaway,.case-picker button)[aria-pressed=true] {
   background:var(--tint);color:var(--a);border-color:var(--a);
 }
-[data-theme="light"] :is(#play,#retry,.enter,.primary,header .tag) {background:var(--tone,var(--a));color:white}
+[data-theme="light"] :is(#play,.actions button[aria-pressed=true],.enter,.primary,header .tag) {background:var(--tone,var(--a));color:white}
 [data-theme="light"] :is(.run-status[data-seated="true"],.contact-button[aria-pressed="true"]) {color:var(--normal,var(--a))}
 [data-theme="light"] :is(.run-status[data-seated="false"],.events .fault-text,td.mismatch) {color:var(--fault)}
 [data-theme="light"] :is(.playback-status,.controls) {background:var(--panel);color:var(--ink)}
