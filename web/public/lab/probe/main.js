@@ -240,8 +240,8 @@ document.addEventListener("keydown",event=>{
 el("share").onclick=async()=>{
   const url=link(state);
   history.replaceState(null,"",url);
-  try{await navigator.clipboard.writeText(url);el("note").textContent="View link copied.";}
-  catch{el("note").textContent="Copy the updated URL from the address bar.";}
+  try{await navigator.clipboard.writeText(url);mossSay("View link copied.");}
+  catch{mossSay("Copy the updated URL from the address bar.");}
 };
 el("csv").onclick=()=>download(downloadName+".csv","text/csv",traceCsv(state,runs));
 el("json").onclick=()=>download(downloadName+".json","application/json",runJson(state,runs));

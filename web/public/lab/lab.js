@@ -451,8 +451,8 @@ id("share").onclick=async()=>{
   url.search=params;
   url.hash="";
   history.replaceState(null,"",url);
-  try{await navigator.clipboard.writeText(url.href);id("note").textContent="View link copied.";}
-  catch{id("note").textContent="Copy the updated URL from the address bar.";}
+  try{await navigator.clipboard.writeText(url.href);mossSay("View link copied.");}
+  catch{mossSay("Copy the updated URL from the address bar.");}
 };
 function download(blob,name){
   const url=URL.createObjectURL(blob);

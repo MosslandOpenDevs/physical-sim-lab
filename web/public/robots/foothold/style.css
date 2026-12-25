@@ -24,7 +24,7 @@ h3{font-size:18px;letter-spacing:-.015em}
 .buttons{justify-content:flex-start;gap:7px}
 .mast{margin-top:24px;align-items:flex-end}
 .prelude{margin:12px 0 18px}
-#lead{font-size:16px;color:var(--ink);max-width:76ch}
+#lead{min-height:3.2em;font-size:16px;color:var(--ink);max-width:76ch}
 #state{font-size:13px;color:var(--muted);font-weight:560}
 #state[data-state=error],#state[data-state=mismatch]{color:var(--bad)}
 #stage,.panel,.method>div{border:1px solid var(--line);background:var(--panel);border-radius:var(--edge);min-width:0}
@@ -149,6 +149,7 @@ td button{font-weight:600;font-size:13px;min-height:32px}
  .tableScroll{max-width:100%}
 }
 @media(max-width:710px){
+ #lead{min-height:4.8em}
  :root{--width:calc(100% - 24px);--edge:12px}
  .mast{margin-top:16px}
  .buttons,.controls>.buttons:first-child,.line{gap:6px}

@@ -91,8 +91,10 @@ tbody th::before { content: ""; display: inline-block; width: 7px; height: 7px; 
 @media (max-width: 540px) {
   main { padding-top: 25px; }
   .timeline { grid-template-columns: auto 1fr; gap: 9px; }
-  .scrub { grid-column: 1 / -1; grid-row: 2; }
-  .current { border: 0; padding: 0; justify-self: end; text-align: right; }
+  .commands { grid-column: 1 / -1; }
+  .scrub { grid-column: 1 / -1; grid-row: 3; }
+  /* The time and the stage share one row, so a longer stage name moves nothing. */
+  .current { display: flex; grid-column: 1 / -1; grid-row: 2; align-items: baseline; justify-content: space-between; gap: 12px; border: 0; padding: 0; }
   .scenarios { gap: 7px; }
   .scenario header { min-height: 69px; align-items: start; flex-direction: column; padding-inline: 8px; }
   .scenario h2 { font-size: 0.88rem; }

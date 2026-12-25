@@ -247,8 +247,8 @@ id("link").onclick=async()=>{
   for(const [k,v] of Object.entries({height,roll,frame:index,front:+front,collision:+collision}))url.searchParams.set(k,v);
   url.hash="";
   history.replaceState(null,"",url);
-  try{await navigator.clipboard.writeText(url.href);id("note").textContent="View link copied.";}
-  catch{id("note").textContent="Copy the updated URL from the address bar.";}
+  try{await navigator.clipboard.writeText(url.href);mossSay("View link copied.");}
+  catch{mossSay("Copy the updated URL from the address bar.");}
 };
 id("trace").onclick=()=>{
   if(!ready)return;

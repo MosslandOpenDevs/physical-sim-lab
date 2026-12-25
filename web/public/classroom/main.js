@@ -379,7 +379,7 @@ el("copy").onclick=async()=>{
   const url=lessonURL(shareBase(),v,...labels());
   try{
     await navigator.clipboard.writeText(url.href);
-    notice("Experiment link copied. Answers stay on this device.");
+    mossSay("Experiment link copied. Answers stay on this device.");
   }catch{
     notice("Copy this experiment link.");
     const box=part("input");box.setAttribute("aria-label","Experiment link");box.readOnly=true;

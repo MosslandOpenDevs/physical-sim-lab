@@ -140,7 +140,7 @@ export function bindLens(time,link,pose,compare){
     url.searchParams.set("us",instant());url.searchParams.set("frame",instant());url.searchParams.set("ms",Math.floor(instant()/2000)*2);url.hash="sampling";
     history.replaceState(null,"",url);
     try{
-      await navigator.clipboard.writeText(url.href);$("lens-status").textContent="Scene link copied";
+      await navigator.clipboard.writeText(url.href);mossSay("Scene link copied");
     }catch{
       const el=$("fast-url");el.value=url.href;el.hidden=false;el.focus();el.select();
       $("lens-status").textContent="Copy the selected link";

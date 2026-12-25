@@ -426,7 +426,7 @@ $("share").onclick=async()=>{
   const url=target.href;
   try{
     await navigator.clipboard.writeText(url);
-    $("status").textContent="Scene link copied";
+    mossSay("Scene link copied");
   }catch{
     const field=$("url");field.value=url;field.hidden=false;field.focus();field.select();
     $("status").textContent="Copy the selected link";

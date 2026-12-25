@@ -294,7 +294,7 @@ function bindCase() {
     url.hash="";
     try {
       await navigator.clipboard.writeText(url.href);
-      $("copied").textContent=t("copied");
+      mossSay(t("copied"));
     } catch {
       $("link").hidden=false;
       $("link").value=url.href;

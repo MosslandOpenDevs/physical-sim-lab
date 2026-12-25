@@ -271,8 +271,8 @@ function register(){
     const root=document.documentElement;
     const url=permalink(location.href,state,root.lang,root.dataset.theme);
     history.replaceState(null,"",url);
-    try{await navigator.clipboard.writeText(url.href);message("View copied. The link includes the controls and pose. Names and local scores stay private.");}
-    catch{message("Copy the address bar to share this pose and controller.");}
+    try{await navigator.clipboard.writeText(url.href);mossSay("View copied. The link includes the controls and pose. Names and local scores stay private.");}
+    catch{mossSay("Copy the address bar to share this pose and controller.");}
   };
   window.addEventListener("moss:display",()=>{
     controlsForRun();score();map.render();

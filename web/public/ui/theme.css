@@ -135,3 +135,10 @@ html:is(:lang(ja),:lang(ko)) .hero h1 {font-size:clamp(35px,4.1vw,68px);line-hei
 }
 [data-theme] nav a.catalog-return:is(:hover,:focus-visible) {border-color:currentColor}
 [data-theme] nav :is(.catalog-return,.lab-brand) span {color:inherit;font:inherit;border:0;padding:0}
+#moss-say:not(:empty) {
+  position:fixed; bottom:20px; left:50%; z-index:30; transform:translateX(-50%);
+  box-sizing:border-box; width:max-content; max-width:min(520px,calc(100vw - 24px)); margin:0; padding:11px 18px;
+  border:1px solid var(--line); border-radius:10px; background:var(--field); color:var(--ink);
+  box-shadow:0 6px 30px #0004; font-size:14px; line-height:1.5; text-align:center;
+}
+@media print {#moss-say {display:none}}

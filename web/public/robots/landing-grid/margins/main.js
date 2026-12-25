@@ -213,8 +213,8 @@ function select(){
   el("link").onclick=async()=>{
     stop();
     const url=sync();
-    try{await navigator.clipboard.writeText(url);message("View link copied.");}
-    catch{message("Copy the updated URL from the address bar.");}
+    try{await navigator.clipboard.writeText(url);mossSay("View link copied.");}
+    catch{mossSay("Copy the updated URL from the address bar.");}
   };
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&ready){stop();sync();}});
   window.addEventListener("moss:display",()=>{if(ready){review();draw();sync();}});

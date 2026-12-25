@@ -89,7 +89,7 @@ async function fallback(b){
   assert.ok(await p.locator("#warning").isVisible());
   assert.equal(await p.locator(".scene canvas").count(),0);
   assert.equal(await p.innerText("#new-min"),"0.949766 mm");
-  await p.click("#link");assert.ok(await p.innerText("#message"));
+  await p.click("#link");await p.locator("#moss-say:not(:empty)").waitFor();
   await p.route(root+"native.csv",r=>r.fulfill({body:"invalid\n",contentType:"text/csv"}));
   await p.goto(root+"?lang=en");
   await p.waitForSelector("#status[data-error=true]");

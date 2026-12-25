@@ -41,3 +41,24 @@
     if (view.tagName === "CANVAS" && view !== pressed && !event.ctrlKey && !event.metaKey) event.stopPropagation();
   }, {capture:true, passive:true});
 })();
+
+// Say for a few seconds that a link was copied. The message lies over the lower
+// edge of the window, so nothing on the page moves.
+(() => {
+  if (!globalThis.document?.createElement) return;
+  let box, timer;
+  globalThis.mossSay = text => {
+    if (!box) {
+      box = document.createElement("p");
+      box.id = "moss-say";
+      box.setAttribute("role", "status");
+      document.body.append(box);
+    }
+    clearTimeout(timer);
+    // A screen reader announces a change in a region it already knows.
+    timer = setTimeout(() => {
+      box.textContent = text;
+      timer = setTimeout(() => { box.textContent = ""; }, Math.max(4000, text.length * 65));
+    }, 60);
+  };
+})();
