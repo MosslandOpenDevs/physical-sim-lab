@@ -115,7 +115,7 @@ function jump(frame){
   seek(frame);
 }
 function tick(now){
-  state.frame=Math.min(span()[1],startFrame+Math.floor((now-started)*state.speed/2));
+  state.frame=Math.min(span()[1],startFrame+Math.max(0,Math.floor((now-started)*state.speed/2)));
   draw();
   if(state.frame===span()[1])pause();
   else animation=requestAnimationFrame(tick);
