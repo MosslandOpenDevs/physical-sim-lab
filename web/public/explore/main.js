@@ -10,6 +10,22 @@ const place=arrive();
 const params=new URLSearchParams(location.search);
 const storeKey="moss.experiments";
 const search=get("#catalog input"),method=get("#catalog select"),cards=get("#cards");
+const compact=get("#compact");
+const smallList=matchMedia("(max-width:730px)");
+let listChoice;
+try{listChoice=sessionStorage.getItem("moss.catalog.compact");}catch{}
+function density(){
+  const on=listChoice==null?smallList.matches:listChoice==="yes";
+  cards.classList.toggle("compact",on);
+  compact.setAttribute("aria-pressed",String(on));
+}
+compact.onclick=()=>{
+  listChoice=cards.classList.contains("compact")?"no":"yes";
+  try{sessionStorage.setItem("moss.catalog.compact",listChoice);}catch{}
+  hold(density);
+};
+smallList.addEventListener("change",density);
+density();
 const saved=get("#saved"),copy=get("#copy"),status=get("#copied");
 // Phones and tablets start with the group names only. Wider screens have room for the rows.
 const unfolded=new Set(place?.open??history.state?.open??

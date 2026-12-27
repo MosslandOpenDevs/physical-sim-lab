@@ -299,6 +299,7 @@ window.MossMessages = {
   "Pause preview": ["미리보기 일시 정지", "プレビューを一時停止"],
   "Preview time": ["미리보기 재생 시점", "プレビューの再生位置"],
   "Preview unavailable. Open the 3D experiment to replay it.": ["미리보기를 불러올 수 없습니다. 3D 실험에서 재생해 주세요.", "プレビューを読み込めません。3D実験を開いて再生してください。"],
+  "Compact list": ["간단히 보기", "コンパクト表示"],
   "Filter experiments": ["실험 범위 선택", "実験を絞り込む"],
   "Saved": ["저장함", "保存済み"],
   "My experiments": ["저장한 실험", "保存した実験"],

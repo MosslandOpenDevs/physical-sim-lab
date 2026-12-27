@@ -287,3 +287,21 @@ nav .workshop{color:var(--a);font-weight:640}
 @media(max-width:515px){
   footer{gap:12px 18px}
 }
+
+#compact{min-height:44px;border-color:var(--line)}
+#compact[aria-pressed=true]{color:var(--a);background:var(--tint);border-color:var(--a)}
+#cards.compact .rows{grid-template-columns:minmax(0,1fr);gap:0}
+#cards.compact article{border:none;border-bottom:1px solid var(--frame);border-radius:0;background:none}
+#cards.compact article>a:first-child{grid-template-columns:54px minmax(0,1fr);align-items:center;padding:8px 48px 8px 0;min-height:56px;gap:12px}
+#cards.compact article :is(h3,h4){font-size:15px;padding:0;text-wrap:pretty}
+#cards.compact article p{display:none}
+#cards.compact article small{margin:2px 0 0}
+#cards.compact .pin{width:44px;height:44px;top:6px}
+#cards.compact img{border-radius:5px}
+#cards.compact article:focus-within,#cards.compact article:hover{background:var(--tint)}
+@media(max-width:560px){
+  #cards.compact summary>span:not(.count){display:none}
+  #cards.compact summary{min-height:48px;align-items:center}
+  #cards.compact summary h3{font-size:16px}
+  #compact{font-size:14px;padding:8px 11px}
+}
