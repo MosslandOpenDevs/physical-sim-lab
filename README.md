@@ -14,6 +14,10 @@ Run robot control experiments, inspect contact failures and download simulation 
 
 **[Explore 45 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [FR3 contact comparison](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [Research & reproducibility](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en) · [45-minute lab](https://mosslandopendevs.github.io/physical-sim-lab/classroom/) · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Report 02](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en#p9) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce) · [03 · What changes the verdict?](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=en)
 
+Switch to **Compact list** to browse by experiment family. Search for a task, save a row and open **Saved** to compare your shortlist. Switching back to cards keeps the filter and selection.
+
+<img src="docs/catalog-mobile.png" width="292" alt="Compact experiment catalog with robot tasks and a bookmark on each row">
+
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
 
