@@ -110,6 +110,11 @@ async function features(browser,stories,lang,theme,width,initial){
     await layout(p);
     const data=new URL(await find("#data").getAttribute("href"),root);
     assert.equal(data.origin,root.origin);
+    const gaps=frames.map(([,a,b])=>Math.round(Math.abs(parseFloat(a)-parseFloat(b))*1e6));
+    const peak=frames[gaps.indexOf(Math.max(...gaps))][0];
+    await find("#gapJump").click();
+    await position(p,peak);
+    assert.equal(await find("#gapJump").getAttribute("aria-pressed"),"true");
     await find("#mark").click();
     await position(p,mark);
     await find("#seek").press("ArrowRight");

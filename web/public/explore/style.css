@@ -105,6 +105,8 @@ figcaption{justify-content:space-between;gap:14px;margin-top:5px;font-size:13px;
 #features small{font-size:12px;color:var(--muted);letter-spacing:.06em;font-weight:550}
 /* Catalog and shared reading lists. */
 #catalog{padding-block:38px 74px;outline:0}
+/* Even the compact, collapsed list needs space to reach its return anchor. */
+#catalog:target{min-height:calc(100dvh - 16px)}
 .heading,.tools,.row,.actions,#filters,.acts,footer{gap:10px;flex-wrap:wrap}
 .heading,.tools,.row{justify-content:space-between}
 h2{font-size:27px;letter-spacing:-.035em;line-height:1.2}
@@ -305,3 +307,11 @@ nav .workshop{color:var(--a);font-weight:640}
   #cards.compact summary h3{font-size:16px}
   #compact{font-size:14px;padding:8px 11px}
 }
+
+#separation[aria-hidden]{visibility:hidden}
+#separation{display:flex;gap:5px 12px;align-items:center;justify-content:space-between;min-height:48px;padding:4px 0;font-variant-numeric:tabular-nums}
+#gapValue{font-size:14px;font-weight:650}
+#gapJump{font-size:13px;min-height:40px;padding:5px 10px;border:1px solid currentColor;border-radius:9px;background:transparent;color:var(--a)}
+#gapJump[aria-pressed=true]{background:color-mix(in srgb,var(--a) 12%,transparent)}
+@media(max-width:410px){#gapValue,#gapJump{font-size:12px}#separation{gap:4px}#gapJump{padding-inline:6px}}
+@media(max-width:365px){#separation{min-height:56px}#gapValue,#gapJump{line-height:1.2;text-wrap:balance}}

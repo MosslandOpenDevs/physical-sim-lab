@@ -100,6 +100,22 @@ export function preview(){
   const film=$("film"),poster=$("poster"),canvas=film.querySelector("canvas");
   const ctx=canvas.getContext("2d",{alpha:false}),seek=$("seek"),run=$("run"),mark=$("mark");
   let session,animation=0,playing=false;
+  const widest=$("gapJump");
+  function separation(s,i){
+    const [,a,b]=s.data.frames[i];
+    const figure=value=>parseFloat(value);
+    const unit=a.slice(a.indexOf(" ")+1);
+    const precision=a.split(" ")[0].split(".")[1]?.length||0;
+    const gap=Math.abs(figure(a)-figure(b)).toFixed(precision);
+    const [label,action]=({
+      ko:["현재 차이","최대 차이 시점"],
+      ja:["現在の差","差が最大の時点"],
+      en:["Gap now","Largest gap"],
+    })[document.documentElement.lang]||["Gap now","Largest gap"];
+    $("gapValue").textContent=label+"  "+gap+" "+unit;
+    widest.textContent=action+" · "+clock(s.story,s.data.frames[s.peak][0]);
+    widest.setAttribute("aria-pressed",String(i===s.peak));
+  }
   function pressed(value){
     playing=value;
     const label=value?"Pause preview":"Play preview";
@@ -133,6 +149,7 @@ export function preview(){
     $("cursor").style.left=fraction*100+"%";
     launchLinks(story,time);
     film.dataset.sample=time;
+    separation(s,i);
     s.current=i;
   }
   async function decode(s){
@@ -155,6 +172,7 @@ export function preview(){
     if(s.error){
       pause();
       run.disabled=seek.disabled=mark.disabled=true;
+      widest.disabled=true;
       show(s,s.data.index);
       $("hint").textContent="Preview unavailable. Open the 3D experiment to replay it.";
       save();
@@ -192,6 +210,8 @@ export function preview(){
   async function choose(story,initial=false){
     pause();
     const s={story};session=s;
+    $("separation").setAttribute("aria-hidden","true");
+    widest.disabled=true;
     run.disabled=mark.disabled=seek.disabled=true;
     poster.classList.remove("covered");canvas.hidden=true;
     film.dataset.state="loading";delete film.dataset.sample;
@@ -205,6 +225,10 @@ export function preview(){
       if(session!==s)return;
       const {frames,index}=s.data;
       seek.min=frames[0][0];seek.max=frames.at(-1)[0];
+      const delta=([,a,b])=>Math.abs(parseFloat(a)-parseFloat(b));
+      s.peak=frames.reduce((at,row,i)=>delta(row)>delta(frames[at])+1e-9?i:at,0);
+      $("separation").removeAttribute("aria-hidden");
+      widest.disabled=false;
       drawTraces(frames);
       $("signal").style.visibility="";
       film.setAttribute("aria-busy","false");
@@ -237,7 +261,8 @@ export function preview(){
   };
   run.onclick=play;
   mark.onclick=()=>jump(session.data.frames.findIndex(row=>row[0]===session.story.mark));
-  for(const element of [run,seek,mark]){
+  widest.onclick=()=>jump(session.peak);
+  for(const element of [run,seek,mark,widest]){
     element.onpointerenter=element.onfocus=()=>load(session);
   }
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing){pause();save();}});

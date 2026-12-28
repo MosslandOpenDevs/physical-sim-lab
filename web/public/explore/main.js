@@ -94,9 +94,12 @@ function labelBookmark(button,item){
 function hold(change){
   const y=scrollY,height=cards.offsetHeight;
   cards.style.minHeight=height+"px";
-  const rest=document.documentElement.scrollHeight-height;
   change();
+  // The challenge instructions above the cards can disappear in this
+  // update. Measure the remaining page after the filter has settled.
+  const rest=document.documentElement.scrollHeight-cards.offsetHeight;
   cards.style.minHeight=Math.max(0,Math.ceil(y+innerHeight-rest))+"px";
+  if(scrollY!==y)scrollTo({top:y,behavior:"instant"});
 }
 function rowFor(item,level){
   const row=node("article"),link=node("a"),text=node("span");
