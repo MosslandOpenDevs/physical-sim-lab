@@ -75,3 +75,12 @@ test("paired splits use the first shared elapsed sample after contact",()=>{
   assert.deepEqual(splitFrames(a,b.slice(1)),{...expected,depth:null});
   assert.deepEqual(splitFrames(a,a),{contact:null,gap:null,depth:null});
 });
+
+import {limits} from "./public/lab/rails.js";
+test("both rails include withdrawal, seating depth and a one-sample load peak",()=>{
+  const a=[{depth:-.0031,load:0},{depth:.0248,load:14.9}];
+  const b=[{depth:0,load:0},{depth:.0006,load:148.7},{depth:0,load:0}];
+  assert.deepEqual(limits([a,b]),{min:-4,max:25,load:149});
+  assert.deepEqual(limits([b,a]),limits([a,b]));
+  assert.deepEqual(limits([[b[0]]]),{min:0,max:24,load:1});
+});

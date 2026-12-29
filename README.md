@@ -176,6 +176,12 @@ The [release archive](https://github.com/MosslandOpenDevs/physical-sim-lab/relea
 
 Select **Only one in contact** to pause both 3D views at 2.434 s. Step forward 2 ms and the depth gap grows from 0.826 to 1.030 mm. Select **Only one ≥ 24 mm** to inspect the depth plot at 3.170 s. Each jump shows ±40 ms around the selected sample. Reaching 24 mm alone does not establish seating.
 
+Select **Focus comparison** above the 3D views to pause at the current sample. Both views, charts and event buttons fit together on a phone. Rotate the phone for controls on the right. **Back to experiment** or Esc keeps the selected time and trial settings.
+
+<img src="docs/insertion-comparison.png" width="1024" alt="Two insertion trials with shared depth and normal load scales at 3.170 seconds">
+
+The two charts under each 3D view share scales across trials for the visible window. Read depth above normal load. The strip below marks samples above 0.05 N. Tap or drag either chart, or focus it and use the arrow keys. At 2.434 s, A has lost contact (0.0 N) while B still bears 148.7 N at just 0.60 mm depth. The plots show load magnitude only.
+
 [![FR3 direct insertion at 4 seconds. The left plug is deep but off-center. The right plug stalls at the entrance. Both miss the seating criteria.](docs/fr3-loop.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/)
 
 The loop shows simulation time from 1.50 to 4.00 s at half speed. [View the full still with load traces](docs/fr3-lab.png).

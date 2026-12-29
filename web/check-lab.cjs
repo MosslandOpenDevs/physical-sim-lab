@@ -41,6 +41,46 @@ async function checkSplits(browser,width,height,lang){
     await page.locator("#splitNext").click();
     assert.equal(await time(),stamp(ms));
   }
+  const rails=page.locator(".inspect");
+  assert.equal(await rails.count(),2);
+  assert.equal(await rails.first().getAttribute("aria-valuetext"),"3.170 s, 24.00 mm, 14.9 N");
+  assert.equal(await rails.last().getAttribute("aria-valuetext"),"3.170 s, 0.58 mm, 150.8 N");
+  if(width<1000)await rails.last().tap({position:{x:22,y:40}});
+  else await rails.last().press("ArrowLeft");
+  const position=await rails.first().inputValue();
+  assert.ok(Number(position)<1585);
+  assert.equal(await rails.last().inputValue(),position);
+  assert.equal(await page.locator("#scrub").inputValue(),position);
+  assert.deepEqual(await size(),before);
+  const offsets=()=>page.locator(".offset").evaluateAll(inputs=>inputs.map(input=>input.value));
+  const initial=await offsets();
+  await page.locator("#focusOpen").click();
+  assert.equal(await rails.first().inputValue(),position);
+  const inView=async()=>assert.ok(await page.locator("#focusView").evaluate(dialog=>{
+    const nodes=dialog.querySelectorAll(".viewport canvas,.rail,#split-contact,#split-depth,#focusClose");
+    return nodes.length===7&&Array.from(nodes).every(node=>{
+      const r=node.getBoundingClientRect();
+      return r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;
+    });
+  }));
+  await inView();
+  if(width===390){
+    await page.locator("#split-contact").tap();
+    await page.setViewportSize({width:height,height:width});
+    await inView();
+    assert.equal(await rails.first().inputValue(),"1217");
+    await page.locator("#split-depth").tap();
+    await page.setViewportSize({width,height});
+    await inView();
+    await page.locator("#focusClose").tap();
+  }else{
+    await page.locator("#split-depth").click();
+    await page.keyboard.press("Escape");
+  }
+  await page.waitForFunction(()=>!document.querySelector("#focusView #compare"));
+  assert.equal(await rails.first().inputValue(),"1585");
+  assert.deepEqual(await offsets(),initial);
+  assert.equal(await page.evaluate(()=>document.activeElement.id),"focusOpen");
   console.log(width,lang,"split frames verified, height",before[0]);
   await page.close();
 }

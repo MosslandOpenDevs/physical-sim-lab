@@ -1,3 +1,5 @@
+import {limits,rail} from "./rails.js";
+let scale;
 import {splitFrames} from "./splits.js";
 import {align,clamp,events,last,relative,settingsFrom,windowFor} from "./timing.js";
 import {colorsForPlot,indexAt,tracePlot} from "./trace-plot.js";
@@ -170,6 +172,7 @@ id("rate").value=timing.speed;
 function range(){
   timing.center=clamp(timing.center,clock.start,clock.end);
   visible=windowFor(clock,timing.spanMs,timing.center);
+  scale=limits(runs().map((run,i)=>run.trace.slice(visible.lo+i*clock.delta,visible.hi+i*clock.delta+1)));
   frame=clamp(frame,visible.lo,visible.hi);
   id("scrub").min=visible.lo;
   id("scrub").max=visible.hi;
@@ -230,6 +233,7 @@ function draw(){
     panel.select("phase").textContent=(row.attempt?"Retry "+row.attempt+" · ":"")+(row.load>.05?"Contact":"Free");
     panel.select("stamp").hidden=!relativeTime;
     if(relativeTime)panel.select("stamp").textContent=panel.letter+" "+(index*.002).toFixed(3)+" s";
+    rail(panel,index,i*clock.delta,visible,scale,language(),seek);
     panel.view?.draw(panel.run,index,cutaway,clearance);
   }
   plot();
@@ -311,7 +315,7 @@ for(const [key,step] of [["splitBack",-1],["splitNext",1]])id(key).onclick=()=>{
   seek(frame+step,frame+step<visible.lo||frame+step>visible.hi);
   id("splitNotice").textContent=id("clock").textContent+" · "+id("splitValue").textContent;
 };
-window.addEventListener("moss:display",()=>{splitLabels();if(ready)updateDifference();});
+window.addEventListener("moss:display",()=>{splitLabels();if(ready)draw();});
 splitLabels();
 function signal(){
   timing.signal=id("signal").value;
@@ -344,6 +348,7 @@ function refresh(){
   pause();
   ready=false;
   splits=null;splitLabels();
+  for(const p of panels)p.select("inspect").disabled=true;
   id("saved").value="";
   id("checked").textContent="";
   for(const panel of panels){
@@ -390,7 +395,7 @@ function refresh(){
   if(runner) compute();
 }
 let revision=0;
-const replayControls=["play","scrub","export","figure","traceCsv","saved","span"];
+const replayControls=["focusOpen","play","scrub","export","figure","traceCsv","saved","span"];
 async function compute(){
   const token=++revision;
   id("sync").disabled=true;
@@ -628,3 +633,36 @@ try{
   console.error(error);
 }
 window.addEventListener("moss:display",()=>{plotColors=colorsForPlot();plot();});
+
+new ResizeObserver(()=>{if(ready)draw()}).observe(id("compare"));
+
+// Reuse the live canvases and controls, including their current camera and clock.
+const focusView=id("focusView");
+function focusLabels(){
+  id("focusTitle").textContent=id("focusOpen").textContent=["Focus comparison","비교 집중 보기","比較表示"][language()];
+  id("focusClose").textContent=["Back to experiment","실험으로 돌아가기","実験に戻る"][language()];
+}
+focusLabels();
+window.addEventListener("moss:display",focusLabels);
+const splitAnchor=document.createComment("split controls");
+id("splits").before(splitAnchor);
+id("focusOpen").onclick=()=>{
+  pause();
+  id("compare").classList.remove("stack");
+  for(const panel of panels){
+    const {offset,timeMs}=panel.selection;
+    if(!policy)panel.select("tag").textContent=panel.letter+" · "+offset.toFixed(1)+" mm · "+timeMs+" ms";
+  }
+  focusView.append(id("compare"),id("splits"));
+  focusView.showModal();
+  draw();
+};
+id("focusClose").onclick=()=>focusView.close();
+focusView.onclose=()=>{
+  for(const panel of panels)panel.select("tag").textContent=panel.letter;
+  focusView.after(id("compare"));
+  splitAnchor.after(id("splits"));
+  stack(id("stack").getAttribute("aria-pressed")==="true");
+  draw();
+  id("focusOpen").focus({preventScroll:true});
+};

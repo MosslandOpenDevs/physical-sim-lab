@@ -37,6 +37,8 @@
     <span id="pairsSummary"><span>Different outcomes</span> <b id="differenceCount"></b> · <span>Only one side seated</span> <b id="seatCount"></b></span>
   </div>
 </section>
+<button id="focusOpen" translate="no" aria-haspopup="dialog" disabled></button>
+<dialog id="focusView" aria-labelledby="focusTitle"><strong id="focusTitle" translate="no"></strong><button id="focusClose" translate="no" autofocus></button></dialog>
 <section id="compare"></section>
 <template id="card">
 <article>
@@ -45,6 +47,7 @@
 <select class="policy"><option value="Direct">Direct</option><option value="Search">Search</option><option value="Continuous">Continuous</option></select></header>
 <div class="stage"><div class="viewport"></div><span class="result"></span><span class="scale">14 mm aperture</span><span class="phase"></span></div>
 <dl><div><dt>Tip depth</dt><dd></dd></div><div><dt>Lateral error</dt><dd></dd></div><div><dt>Normal load</dt><dd></dd></div></dl>
+<div class="rail" translate="no"><canvas class="history" aria-hidden="true"></canvas><input class="inspect" type="range" disabled></div>
 <div class="events"><output class="stamp" hidden></output><button class="first"></button><button class="peak"></button></div>
 </article>
 </template>
