@@ -1,6 +1,6 @@
 import {limits,rail} from "./rails.js";
 let scale;
-import {splitFrames} from "./splits.js";
+import {largestLoadGap,splitFrames} from "./splits.js";
 import {align,clamp,eventFrame,events,last,relative,settingsFrom,windowFor} from "./timing.js";
 import {colorsForPlot,indexAt,tracePlot} from "./trace-plot.js";
 import {comparisonFigure} from "./print.js";
@@ -278,7 +278,7 @@ const splitNames={
   gap:["Depth gap ≥ 1 mm","깊이 차 ≥ 1 mm","深さの差 ≥ 1 mm"],
   depth:["Only one ≥ 24 mm","한쪽만 ≥ 24 mm","片側のみ ≥ 24 mm"]
 };
-let splits=null;
+let splits=null,loadGap=null;
 const language=()=>({ko:1,ja:2})[document.documentElement.lang]||0;
 function splitLabels(){
   const lang=language();
@@ -299,6 +299,10 @@ function updateDifference(){
   const elapsed=clock.event==="elapsed";
   id("splitValue").textContent=elapsed?"|Δx| "+(Math.abs(a.depth-b.depth)*1000).toFixed(3)+" mm":
     ["Event alignment","이벤트 기준","イベント基準"][language()];
+  if(id("focusView").open){
+    id("loadGap").setAttribute("aria-current",String(elapsed&&loadGap?.gap>0&&frame===loadGap.index));
+    if(elapsed&&loadGap)id("splitValue").textContent+=" · |ΔF| "+Math.abs(a.load-b.load).toFixed(1)+" N";
+  }
   id("splitBack").disabled=frame<=clock.start;
   id("splitNext").disabled=frame>=clock.end;
   for(const key of Object.keys(splitNames)){
@@ -314,6 +318,17 @@ function inspectSample(index,quantity){
   signal();seek(index,true);
 }
 function anchorLabels(){
+  const button=id("loadGap"),lang=language();
+  button.disabled=!loadGap.gap;
+  button.textContent=!loadGap.gap?["Equal loads","하중 차이 없음","荷重差なし"][lang]:
+    ["Max load gap","최대 하중 차이","最大荷重差"][lang];
+  const detail=document.createElement("b");
+  detail.textContent=loadGap.gap?(loadGap.index*.002).toFixed(3)+" s · "+loadGap.gap.toFixed(1)+" N":"0 N";
+  button.append(detail);
+  button.onclick=()=>{
+    inspectSample(loadGap.index,"load");
+    id("splitNotice").textContent=button.innerText+" · "+panels.map(p=>p.letter+" "+p.run.trace[frame].load.toFixed(1)+" N").join(" · ");
+  };
   for(const panel of panels){
     for(const [event,names] of [["contact",["First contact","첫 접촉","初回接触"]],["peak",["Peak load","최대 하중","最大荷重"]]]){
       const button=panel.select("at-"+event);
@@ -447,6 +462,11 @@ async function compute(){
         Math.abs(row.peakN-summary.peak)>1e-5||(row.state==="Seated")!==summary.seated){
         throw new Error("Replay does not match the recorded trial");
       }
+    }
+    loadGap=largestLoadGap(...runs().map(r=>r.trace));
+    if(!loadGap){
+      id("note").textContent=["Incomplete load or time series. Replay unavailable.","하중 또는 시간 기록이 불완전해 재생할 수 없습니다.","荷重または時刻の記録に欠損があるため再生できません。"][language()];
+      return;
     }
     for(const [index,panel] of panels.entries()){
       const {select}=panel;

@@ -13,3 +13,19 @@ export function splitFrames(a,b){
   }
   return result;
 }
+
+// A maximum over a partial or shifted series would misrepresent the full trial.
+export function largestLoadGap(a,b){
+  if(a?.length!==2001||b?.length!==2001)return null;
+  let index=0,gap=0;
+  for(let i=0;i<a.length;i++){
+    const x=a[i],y=b[i];
+    for(const row of [x,y]){
+      if(!Number.isFinite(row?.load)||!Number.isFinite(row.time)||
+         Math.abs(row.time-i*.002)>1e-8)return null;
+    }
+    const difference=Math.abs(x.load-y.load);
+    if(difference>gap){gap=difference;index=i;}
+  }
+  return {index,gap};
+}

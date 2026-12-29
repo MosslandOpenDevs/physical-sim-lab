@@ -180,6 +180,8 @@ Select **Focus comparison** above the 3D views to pause at the current sample. B
 
 In focus view, select **First contact** or **Peak load** under either trace. Both views switch to elapsed time and show the same sample in a ±40 ms load window, clipped at the recording boundaries. In the default pair A peaks at 2.416 s (146.5 N). B reaches its highest recorded load at the last sample (4.000 s, 160.1 N), when A carries 16.0 N.
 
+**Max load gap** pauses both 3D views and load plots at the earliest maximum of |A − B| across 2,001 simultaneous samples (0–4 s inclusive, 2 ms apart). The default simulation reaches 153.7 N at 2.490 s (A 0.0 N, B 153.7 N). Identical traces show 0 N and disable the jump. Missing loads or misaligned timestamps block replay. These simulated samples cannot establish physical loads or peaks between samples or beyond the recording.
+
 <img src="docs/insertion-comparison.png" width="1024" alt="Two insertion trials with shared depth and normal load scales at 3.170 seconds">
 
 The two charts under each 3D view share scales across trials for the visible window. Read depth above normal load. The strip below marks samples above 0.05 N. Tap or drag either chart, or focus it and use the arrow keys. At 2.434 s, A has lost contact (0.0 N) while B still bears 148.7 N at just 0.60 mm depth. The plots show load magnitude only.

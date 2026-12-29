@@ -84,3 +84,19 @@ test("both rails include withdrawal, seating depth and a one-sample load peak",(
   assert.deepEqual(limits([b,a]),limits([a,b]));
   assert.deepEqual(limits([[b[0]]]),{min:0,max:24,load:1});
 });
+
+import {largestLoadGap} from "./public/lab/splits.js";
+test("same-time load gaps include the last frame and keep the first tie",()=>{
+  const a=Array.from({length:2001},(_,i)=>({time:i*.002,load:4}));
+  const b=a.slice();
+  assert.deepEqual(largestLoadGap(a,b),{index:0,gap:0});
+  b[2000]={time:4,load:1};
+  assert.deepEqual(largestLoadGap(a,b),{index:2000,gap:3});
+  b[20]={time:.04,load:7};
+  assert.deepEqual(largestLoadGap(b,a),{index:20,gap:3});
+  assert.equal(largestLoadGap(a,b.slice(1)),null);
+  for(const row of [undefined,{time:0,load:4},{time:.04,load:null},{time:.04,load:NaN}]){
+    b[20]=row;
+    assert.equal(largestLoadGap(a,b),null);
+  }
+});

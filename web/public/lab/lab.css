@@ -260,3 +260,14 @@ body:has(#focusView[open]){overflow:hidden}
 #focusView .anchors button{padding:2px;min-height:44px;font-size:12px;line-height:1.35}
 .anchors b{display:block;font-variant-numeric:tabular-nums}
 .anchors [aria-current=true]{border-color:var(--tone);color:var(--tone);box-shadow:inset 0 -3px var(--tone)}
+#focusView #focusTitle{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.focus-tools{display:flex;justify-content:space-between;align-items:center;gap:4px}
+#loadGap{min-height:44px;font-size:13px;padding:3px 8px;line-height:1.3}
+#loadGap b{display:block;font-variant-numeric:tabular-nums}
+#loadGap[aria-current=true]{border-color:var(--a);box-shadow:inset 0 -3px var(--a)}
+#focusView #splitValue{font-size:12px}
+@media(orientation:landscape) and (max-height:620px){
+  #focusClose{font-size:0;width:44px;padding:0}
+  #focusClose::after{content:"×";font-size:22px}
+  #loadGap{flex:1;font-size:12px;padding:2px}
+}

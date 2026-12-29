@@ -57,13 +57,23 @@ async function checkSplits(browser,width,height,lang){
   await page.locator("#focusOpen").click();
   assert.equal(await rails.first().inputValue(),position);
   const inView=async()=>assert.ok(await page.locator("#focusView").evaluate(dialog=>{
-    const nodes=dialog.querySelectorAll(".viewport canvas,.rail,.anchors button,#split-contact,#split-depth,#focusClose");
-    return nodes.length===11&&Array.from(nodes).every(node=>{
+    const nodes=dialog.querySelectorAll(".viewport canvas,.rail,.anchors button,#split-contact,#split-depth,#focusClose,#loadGap");
+    return nodes.length===12&&Array.from(nodes).every(node=>{
       const r=node.getBoundingClientRect();
       return r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;
     });
   }));
   await inView();
+  const gapButton=page.locator("#loadGap");
+  if(width<1000)await gapButton.tap();else await gapButton.press("Enter");
+  assert.equal(await gapButton.getAttribute("aria-current"),"true");
+  assert.equal(await page.locator("#signal").inputValue(),"load");
+  assert.equal(await page.locator("#span").inputValue(),"40");
+  assert.equal(await rails.first().getAttribute("aria-valuetext"),"2.490 s, 9.34 mm, 0.0 N");
+  assert.equal(await rails.last().getAttribute("aria-valuetext"),"2.490 s, 0.62 mm, 153.7 N");
+  assert.match(await page.locator("#splitValue").textContent(),/153\.7 N$/);
+  await page.locator("#splitNext").click();
+  assert.equal(await gapButton.getAttribute("aria-current"),"false");
   const anchors=page.locator(".anchors button");
   for(const [i,time,a,b] of [
     [0,"1.864","21.4","21.4"],[1,"2.416","146.5","146.5"],
