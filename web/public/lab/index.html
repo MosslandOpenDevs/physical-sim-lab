@@ -50,6 +50,16 @@
 </template>
 <section class="transport">
 <div class="actions"><button id="play" disabled>Play</button><output id="clock"></output><select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option><option value="0.1">0.1×</option></select><input type="range" id="scrub" min="0" max="2000" step="1" value="2000" aria-label="Simulation time" disabled><button id="cut" aria-pressed="true">Cutaway</button><button id="home">Fit view</button><button id="stack" aria-pressed="false" aria-controls="compare">Stack views</button></div>
+<div id="splits" translate="no">
+<strong id="splitTitle"></strong>
+<div class="split-list">
+<button disabled id="split-contact"><span></span><b>—</b></button>
+<button disabled id="split-gap"><span></span><b>—</b></button>
+<button disabled id="split-depth"><span></span><b>—</b></button>
+</div>
+<div class="split-step"><button id="splitBack" disabled>−2 ms</button><span id="splitValue">—</span><button id="splitNext" disabled>+2 ms</button></div>
+<span role="status" id="splitNotice"></span>
+</div>
 <div class="plot-title">
   <div class="trace-controls">
     <label><span>Plot</span><select id="signal">

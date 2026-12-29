@@ -63,3 +63,15 @@ test("Local replay rejects unapproved study names, conditions and model identifi
   await assert.rejects(replay("seeds",inputs.map(s=>({...s,controller:"Flow 999"})),query),/Unsupported controller/);
   await assert.rejects(replay("policy",inputs.map(s=>({...s,controller:"Fixed",bias:5})),query),/Unknown centroid/);
 });
+
+import {splitFrames} from "./public/lab/splits.js";
+test("paired splits use the first shared elapsed sample after contact",()=>{
+  const point=(load,depth)=>({load,depth});
+  const a=[point(.05,.025),point(.06,0),point(0,.001),point(0,.024)];
+  const b=a.map(()=>point(0,0));
+  const expected={contact:1,gap:2,depth:3};
+  assert.deepEqual(splitFrames(a,b),expected);
+  assert.deepEqual(splitFrames(b,a),expected);
+  assert.deepEqual(splitFrames(a,b.slice(1)),{...expected,depth:null});
+  assert.deepEqual(splitFrames(a,a),{contact:null,gap:null,depth:null});
+});

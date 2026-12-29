@@ -174,6 +174,8 @@ The [release archive](https://github.com/MosslandOpenDevs/physical-sim-lab/relea
 
 **[Why does 0.1 mm change the failure?](https://mosslandopendevs.github.io/physical-sim-lab/lab/)** At +3.2 mm the FR3 plug reaches 24.80 mm depth but misses the lateral tolerance. At +3.3 mm it stops just 0.54 mm inside the socket. **Both trials fail** with a 20 ms contact time constant.
 
+Select **Only one in contact** to pause both 3D views at 2.434 s. Step forward 2 ms and the depth gap grows from 0.826 to 1.030 mm. Select **Only one ≥ 24 mm** to inspect the depth plot at 3.170 s. Each jump shows ±40 ms around the selected sample. Reaching 24 mm alone does not establish seating.
+
 [![FR3 direct insertion at 4 seconds. The left plug is deep but off-center. The right plug stalls at the entrance. Both miss the seating criteria.](docs/fr3-loop.webp)](https://mosslandopendevs.github.io/physical-sim-lab/lab/)
 
 The loop shows simulation time from 1.50 to 4.00 s at half speed. [View the full still with load traces](docs/fr3-lab.png).

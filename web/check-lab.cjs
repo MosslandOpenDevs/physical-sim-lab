@@ -9,6 +9,41 @@ const ready=page=>page.locator("#play:enabled").waitFor({timeout:35000});
 const capture=async (page,name,options={})=>{
   if(output) await page.screenshot({path:path.join(output,name+".png"),...options});
 };
+async function checkSplits(browser,width,height,lang){
+  const page=await browser.newPage({viewport:{width,height},...mobile(width<1000),reducedMotion:"reduce"});
+  let release;
+  const gate=new Promise(resolve=>{release=resolve});
+  await page.route("**/fr3-socket.mjb",async r=>{await gate;await r.fallback()});
+  await page.goto(base+"lab/?lang="+lang,{waitUntil:"domcontentloaded"});
+  await page.locator(".row button").first().waitFor({timeout:8000});
+  const size=()=>page.evaluate(()=>[document.documentElement.scrollHeight,document.querySelector("#splits").offsetHeight,document.documentElement.scrollWidth]);
+  const before=await size();
+  release();
+  await ready(page);
+  assert.deepEqual(await size(),before,"Height after loading at "+width);
+  assert.equal(before[2],width);
+  assert.equal(await page.locator(".viewport canvas").count(),2);
+  assert.equal(await page.locator("html").getAttribute("lang"),lang);
+  await page.locator("#sync").selectOption("peak");
+  for(const [key,ms,gap] of [["contact",2434,"0.826"],["gap",2436,"1.030"],["depth",3170,"23.424"]]){
+    const button=page.locator("#split-"+key);
+    if(width<1000)await button.tap();
+    else await button.press("Enter");
+    const stamp=t=>(t/1000).toFixed(3)+" s";
+    const time=()=>page.locator("#clock").textContent();
+    assert.equal(await time(),stamp(ms));
+    assert.equal(await page.locator("#signal").inputValue(),key==="contact"?"load":"depth");
+    assert.equal(await page.locator("#sync").inputValue(),"elapsed");
+    assert.equal(await page.locator("#span").inputValue(),"40");
+    assert.equal(await page.locator("#splitValue").textContent(),"|Δx| "+gap+" mm");
+    await page.locator("#splitBack").click();
+    assert.equal(await time(),stamp(ms-2));
+    await page.locator("#splitNext").click();
+    assert.equal(await time(),stamp(ms));
+  }
+  console.log(width,lang,"split frames verified, height",before[0]);
+  await page.close();
+}
 async function check(browser,width){
   const page=await browser.newPage({viewport:{width,height:width===1440?1100:860},
     ...mobile(width===390),acceptDownloads:true});
@@ -17,7 +52,7 @@ async function check(browser,width){
   const find=selector=>page.locator(selector);
   const noOverflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   const start=Date.now();
-  await page.goto(base+"lab/");
+  await page.goto(base+"lab/?lang=en");
   await ready(page);
   console.log(width,"px, ready after",Date.now()-start,"ms");
   await noOverflow();
@@ -172,6 +207,7 @@ async function check(browser,width){
   if(output) await fs.mkdir(output,{recursive:true});
   const browser=await launch();
   try{
+    for(const args of [[1440,900,"en"],[820,1180,"ja"],[390,844,"ko"]])await checkSplits(browser,...args);
     for(const width of [1440,390,768])await check(browser,width);
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

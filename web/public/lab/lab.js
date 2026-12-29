@@ -1,3 +1,4 @@
+import {splitFrames} from "./splits.js";
 import {align,clamp,events,last,relative,settingsFrom,windowFor} from "./timing.js";
 import {colorsForPlot,indexAt,tracePlot} from "./trace-plot.js";
 import {comparisonFigure} from "./print.js";
@@ -213,6 +214,7 @@ function plot(){
 }
 function draw(){
   if(!ready)return;
+  updateDifference();
   const relativeTime=clock.event!=="elapsed";
   const stamp=relativeTime?relative(frame,clock):(frame*.002).toFixed(3)+" s";
   id("scrub").value=frame;
@@ -263,6 +265,54 @@ function tick(now){
   if(frame===visible.hi)pause();
   else animation=requestAnimationFrame(tick);
 }
+const splitNames={
+  contact:["Only one in contact","한쪽만 접촉","片側のみ接触"],
+  gap:["Depth gap ≥ 1 mm","깊이 차 ≥ 1 mm","深さの差 ≥ 1 mm"],
+  depth:["Only one ≥ 24 mm","한쪽만 ≥ 24 mm","片側のみ ≥ 24 mm"]
+};
+let splits=null;
+const language=()=>({ko:1,ja:2})[document.documentElement.lang]||0;
+function splitLabels(){
+  const lang=language();
+  id("splitTitle").textContent=["First differences after contact · elapsed time","접촉 후 첫 차이 · 시작 기준","接触後に初めて差が出た時刻 · 開始時基準"][lang];
+  for(const [key,names] of Object.entries(splitNames)){
+    const button=id("split-"+key),index=splits?.[key];
+    button.disabled=index==null;
+    button.firstElementChild.textContent=names[lang];
+    button.lastElementChild.textContent=index!=null?index*2+" ms":splits?["None","없음","なし"][lang]:"—";
+  }
+  if(!splits){
+    id("splitBack").disabled=id("splitNext").disabled=true;
+    id("splitValue").textContent=id("splitNotice").textContent="";
+  }
+}
+function updateDifference(){
+  const [a,b]=panels.map((p,i)=>p.run.trace[frame+i*clock.delta]);
+  const elapsed=clock.event==="elapsed";
+  id("splitValue").textContent=elapsed?"|Δx| "+(Math.abs(a.depth-b.depth)*1000).toFixed(3)+" mm":
+    ["Event alignment","이벤트 기준","イベント基準"][language()];
+  id("splitBack").disabled=frame<=clock.start;
+  id("splitNext").disabled=frame>=clock.end;
+  for(const key of Object.keys(splitNames)){
+    id("split-"+key).classList.toggle("at-split",elapsed&&frame===splits?.[key]);
+  }
+}
+for(const key of Object.keys(splitNames))id("split-"+key).onclick=()=>{
+  if(!ready||splits?.[key]==null)return;
+  timing.event="elapsed";
+  timing.spanMs=40;
+  id("span").value="40";
+  configureTime();
+  id("signal").value=key==="contact"?"load":"depth";
+  signal();seek(splits[key],true);
+  id("splitNotice").textContent=splitNames[key][language()]+" · "+id("clock").textContent+" · "+id("splitValue").textContent;
+};
+for(const [key,step] of [["splitBack",-1],["splitNext",1]])id(key).onclick=()=>{
+  seek(frame+step,frame+step<visible.lo||frame+step>visible.hi);
+  id("splitNotice").textContent=id("clock").textContent+" · "+id("splitValue").textContent;
+};
+window.addEventListener("moss:display",()=>{splitLabels();if(ready)updateDifference();});
+splitLabels();
 function signal(){
   timing.signal=id("signal").value;
   id("threshold").textContent=timing.signal==="load"?"":timing.signal==="depth"?"≥ 24 mm":"≤ 2 mm";
@@ -293,6 +343,7 @@ function refresh(){
   markPreset();
   pause();
   ready=false;
+  splits=null;splitLabels();
   id("saved").value="";
   id("checked").textContent="";
   for(const panel of panels){
@@ -376,6 +427,7 @@ async function compute(){
       maximum.onclick=()=>seekEvent(peakTime,index);
     }
     configureTime();
+    splits=splitFrames(...runs().map(r=>r.trace));splitLabels();
     ready=true;
     pause();
     id("compare").classList.remove("pending","preview");
