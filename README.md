@@ -29,6 +29,8 @@ Switch to **Compact list** to browse by experiment family. Search for a task, sa
 
 [**Compare 9 and 12 cm steps**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=en&a=stairs3&b=stairs4&ms=2398) · [Low grip](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=en&a=flat&b=slick4&ms=3308&metric=loadedSpeed) · [After the exit](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=en&a=ramp4&b=dip4&ms=4424) · [04 · Still upright. Did it get through?](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=en)
 
+Use **First difference** to pause both G1 replays at 2,040 ms on the 9 cm and 12 cm steps. Right-foot loads are 257.5 N and 0.0 N. The shaded bands mark different support patterns that persist for at least ten 2 ms samples before either robot falls. A foot counts as loaded above 20 N. Use **Previous** and **Next** to compare all three intervals. The timing alone cannot establish the cause of a fall. A dash (—) means the foot loads are unavailable. A count of 0 means the replay finished with no qualifying intervals.
+
 [![G1 · Compare 9 and 12 cm steps](web/public/reports/04/en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=en&ms=2422)
 
 The same policy tackled 17 simulated courses. On 9 cm steps the right shin link touched the edge 124 ms before the fall. On 12 cm steps the robot avoided the fall threshold but never cleared the course. Select a contact to locate it in 3D or drag the graph to compare both walks.

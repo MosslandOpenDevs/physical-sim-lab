@@ -34,6 +34,8 @@
 
 [**9 cm와 12 cm 계단 비교**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko&a=stairs3&b=stairs4&ms=2398) · [저마찰 구간](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko&a=flat&b=slick4&ms=3308&metric=loadedSpeed) · [출구를 지난 뒤](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko&a=ramp4&b=dip4&ms=4424) · [04 · 넘어지지 않으면 통과일까?](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=ko)
 
+9 cm와 12 cm 계단 비교에서 **첫 차이**를 누르면 두 G1이 2,040 ms에 멈춥니다. 오른발 하중은 각각 257.5 N과 0.0 N입니다. 발 하중이 20 N을 넘으면 지지 발로 봅니다. 그래프의 음영은 어느 한쪽이 낙상하기 전에 서로 다른 지지 발 조합이 2 ms 간격으로 10회 이상 연속 관측된 구간입니다. **이전**과 **다음**으로 세 구간을 비교하세요. 이 시간 차이만으로 낙상 원인을 단정할 수는 없습니다. 구간 수가 ‘—’이면 아직 하중을 확인할 수 없습니다. 0이면 재생 계산이 끝났고 조건에 맞는 구간이 없다는 뜻입니다.
+
 [![G1 · 9 cm와 12 cm 계단 비교](web/public/reports/04/ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko&ms=2422)
 
 같은 제어기로 17개 지형 조건을 시뮬레이션했습니다. 9 cm 계단에서는 오른쪽 정강이 링크가 모서리에 닿은 뒤 124 ms 만에 넘어졌습니다. 12 cm에서는 낙상 판정이 없었지만 통과하지 못했습니다. 접촉 시점을 눌러 3D에서 위치를 확인하거나 그래프를 드래그해 두 보행을 비교하세요.

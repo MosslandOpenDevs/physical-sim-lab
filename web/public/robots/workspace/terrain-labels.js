@@ -1,5 +1,13 @@
 import {t as common} from "./labels.js";
 const words={
+ support:["Foot loads before the first fall · >20 N","첫 낙상 전 발 하중 · 20 N 초과","最初の転倒前の足荷重 · 20 N 超"],
+ diffFirst:["First difference","첫 차이","最初の差"],
+ diffNext:["Next","다음","次へ"],
+ diffPrev:["Previous","이전","前へ"],
+ diffRule:["Different support patterns for ≥20 ms","지지 발 조합이 20 ms 이상 다른 구간","支持足の組み合わせが20 ms以上異なる区間"],
+ foot0:["Neither","양쪽 모두 기준 이하","両足とも閾値以下"],
+ foot1:["Left","왼발","左足"],foot2:["Right","오른발","右足"],foot3:["Both","양발","両足"],
+ outside:["After fall threshold","낙상 판정 이후","転倒判定以降"],
  right_knee_link:["Right shin contact","오른쪽 정강이 링크 접촉","右すねリンクの接触"],
  pelvis:["Pelvis contact","골반 접촉","骨盤の接触"],
  right_hip_pitch_link:["Right hip link contact","오른쪽 고관절 링크 접촉","右股関節リンクの接触"],

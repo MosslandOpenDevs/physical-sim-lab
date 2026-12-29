@@ -32,3 +32,19 @@ test("issue 04 distinguishes falls from incomplete crossings and links real even
   assert.equal(get("slick4").peakMs,3308);
   assert(get("dip4").x>3.2&&get("dip4").fall);
 });
+
+import {supportWindows} from "./public/robots/workspace/support.js";
+
+test("support windows require a fixed mismatch and exclude the first fall sample",()=>{
+  const run=(leftN,rightN,fall=null)=>({series:{leftN,rightN},summary:{fall}});
+  const loads=(n,x)=>Array(n).fill(x);
+  const b=run(loads(21,20),loads(21,0));
+  const a=run([...loads(9,21),...loads(12,0)],[...loads(9,0),...loads(12,21)],38);
+  assert.deepEqual(supportWindows(a,b),[{start:18,end:38,left:2,right:0}]);
+  assert.deepEqual(supportWindows(b,a),[{start:18,end:38,left:0,right:2}]);
+  a.summary.fall=36;
+  assert.deepEqual(supportWindows(a,b),[]);
+  assert.deepEqual(supportWindows(b,b),[]);
+  a.summary.fall=null;
+  assert.equal(supportWindows(a,b)[0].end,42);
+});

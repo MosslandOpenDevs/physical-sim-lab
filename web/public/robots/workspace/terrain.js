@@ -1,3 +1,4 @@
+import {supportAt,supportWindows} from "./support.js";
 import {studios,views as defaults} from "../balance/studio.js";
 import {parseSelection} from "../balance/selection.js";
 import {courseLayer} from "./terrain-view.js";
@@ -117,11 +118,41 @@ function recorded(){
       }));
   });
 }
+let windows=[];
+function supportText(){
+  const ms=v.ms;
+  const index=windows.findIndex(w=>ms>=w.start&&ms<w.end);
+  const now=windows[index];
+  $("windowCount").textContent=(now?(index+1)+"/":"")+windows.length;
+  for(const [k,id] of ["loadA","loadB"].entries()){
+    const series=runs[k].series,i=ms/2;
+    const [pattern,left,right]=$(id).children;
+    pattern.textContent=(k?"B · ":"A · ")+t("foot"+supportAt(series,i));
+    left.textContent=t("foot1")+" "+series.leftN[i].toFixed(1)+" N";
+    right.textContent=t("foot2")+" "+series.rightN[i].toFixed(1)+" N";
+  }
+  $("jumpFeedback").textContent=now?now.start+"–"+(now.end-2)+" ms · "+(now.end-now.start)/2+" × 2 ms":
+    first!==null&&ms>=first?t("outside"):"";
+  $("diffFirst").disabled=!windows.length;
+  $("diffPrev").disabled=!windows.some(w=>w.end<=ms);
+  $("diffNext").disabled=!windows.some(w=>w.start>ms);
+}
+function jump(w){
+  if(!w||busy)return;
+  v.metric=((w.left^w.right)&1)?"leftN":"rightN";
+  $("metric").value=v.metric;
+  graph();seek(w.start);
+  $("jumpNotice").textContent=[$("windowCount"),$("jumpFeedback"),$("loadA"),$("loadB")].map(el=>el.textContent).join(" · ");
+}
+$("diffFirst").onclick=()=>jump(windows[0]);
+$("diffPrev").onclick=()=>jump(windows.findLast(w=>w.end<=v.ms));
+$("diffNext").onclick=()=>jump(windows.find(w=>w.start>v.ms));
 function graph(){
   const series=runs.map(r=>r.series[v.metric]);
   const max=Math.max(...series[0],...series[1]),min=Math.min(...series[0],...series[1]);
   const y=n=>95-90*(n-min)/(max-min||1);
-  $("graph").innerHTML=series.map((s,i)=>{
+  const bands=windows.map(w=>`<rect x="${1000*w.start/8000}" width="${1000*(w.end-w.start)/8000}" height="100" fill="currentColor" opacity=".14"/>`).join("");
+  $("graph").innerHTML=bands+series.map((s,i)=>{
     const color=i?"var(--reference)":"var(--shaded)";
     const points=Array.from(s,(n,j)=>(1000*j/3999).toFixed(2)+","+y(n).toFixed(2)).join(" ");
     const x=runs[i].summary.fall*1000/7998;
@@ -137,7 +168,7 @@ function clock(ms){
 }
 function draw(ms){
   if(busy)return;
-  clock(ms);
+  clock(ms);supportText();
   const i=v.ms/2;
   cards.forEach((card,k)=>{
     const r=runs[k];
@@ -203,6 +234,9 @@ function fail(error){stop();status("error");console.error(error);}
 let queue=Promise.resolve();
 function load(ms=null){
   const id=++version;
+  $("jumpNotice").textContent="";$("windowCount").textContent="—";
+  $("jumpFeedback").textContent="";
+  for(const cell of document.querySelectorAll(".loads>span>*"))cell.textContent="—";
   stop();busy=true;status("loading");labels();
   if(runs)fresh=true;
   for(const key of Object.keys(share))if(!cache.has(key))delete share[key];
@@ -220,7 +254,7 @@ function load(ms=null){
     if(v.ghost)flat=await request("flat");
     const a=await request(ids[0]);if(id!==version)return;
     const b=await request(ids[1]);if(id!==version)return;
-    runs=[a,b];
+    runs=[a,b];windows=supportWindows(a,b);
     status(runs.every((r,i)=>JSON.stringify(r.summary)===JSON.stringify(saved[i]))?"verified":"mismatch");
     stage.panels.forEach(p=>p.orient(v.orbit??views[v.camera]));
     for(const el of document.querySelectorAll(".timeline button,.timeline select,#scrub,#share,#export"))el.disabled=false;

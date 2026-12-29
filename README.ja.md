@@ -32,6 +32,8 @@
 
 [**9 cmと12 cmの階段を比較**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja&a=stairs3&b=stairs4&ms=2398) · [低摩擦区間](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja&a=flat&b=slick4&ms=3308&metric=loadedSpeed) · [出口を過ぎた後](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja&a=ramp4&b=dip4&ms=4424) · [04 · 転ばなければ通過なのか](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=ja)
 
+9 cmと12 cmの段差を比較する画面で **最初の差** を押すと、両方のG1が2,040 msで停止します。右足の荷重はそれぞれ257.5 Nと0.0 Nです。荷重が20 Nを超えた足を支持足とします。グラフの帯は、どちらかが転倒する前に、支持足の組み合わせの違いが2 ms間隔で10回以上続いた区間です。**前へ** と **次へ** で3区間を比較できます。時刻の差だけでは転倒の原因を特定できません。 区間数が「—」のときは荷重を確認できません。0は再生用の計算が完了し、該当する区間がなかったことを示します。
+
 [![G1 · 9 cmと12 cmの階段を比較](web/public/reports/04/ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja&ms=2422)
 
 同じ制御器で17条件をシミュレーションしました。9 cmの階段では右すねのリンクが角に触れた124 ms後に転倒。12 cmでは転倒の判定はありませんでしたが、通過できませんでした。接触時点を選んで3Dで位置を確認したり、グラフをドラッグして両方の歩行を比較したりできます。
