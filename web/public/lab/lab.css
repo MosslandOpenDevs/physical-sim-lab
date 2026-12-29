@@ -239,13 +239,13 @@ body:has(#focusView[open]){overflow:hidden}
 @media(orientation:landscape) and (max-height:620px){#focusTitle{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 #focusView #compare :is(.events,.hold,header>*:not(.tag)){display:none}
 #focusView #compare header{display:flex;padding:4px 8px}
-#focusView #compare .viewport{height:clamp(156px,calc(100dvh - 500px),350px)}
+#focusView #compare .viewport{height:clamp(156px,calc(100dvh - 550px),350px)}
 #focusView #splits{margin:0;padding:0;border:none}
 #focusView #splits button{min-height:44px}
 @media(orientation:landscape) and (max-height:620px){
   #focusView[open]{grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:auto 1fr;padding:5px}
   #focusView #compare{grid-area:1/1/3/2;gap:4px}
-  #focusView #compare .viewport{height:clamp(120px,calc(100dvh - 205px),340px)}
+  #focusView #compare .viewport{height:clamp(120px,calc(100dvh - 255px),340px)}
   #focusView #compare :is(.result,.scale,dt,dl>div:nth-child(2)){display:none}
   #focusView #compare dl{display:flex;flex-wrap:wrap;justify-content:space-between;padding:4px 6px}
   #focusView #compare dd{font-size:12px;margin:0}
@@ -254,3 +254,9 @@ body:has(#focusView[open]){overflow:hidden}
   #focusView .split-step{grid-template-columns:1fr 1fr}
   #focusView #splitValue{grid-area:2/1/3/3}
 }
+
+.anchors{display:none}
+#focusView .anchors{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 5px 5px}
+#focusView .anchors button{padding:2px;min-height:44px;font-size:12px;line-height:1.35}
+.anchors b{display:block;font-variant-numeric:tabular-nums}
+.anchors [aria-current=true]{border-color:var(--tone);color:var(--tone);box-shadow:inset 0 -3px var(--tone)}

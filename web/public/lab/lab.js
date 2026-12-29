@@ -1,7 +1,7 @@
 import {limits,rail} from "./rails.js";
 let scale;
 import {splitFrames} from "./splits.js";
-import {align,clamp,events,last,relative,settingsFrom,windowFor} from "./timing.js";
+import {align,clamp,eventFrame,events,last,relative,settingsFrom,windowFor} from "./timing.js";
 import {colorsForPlot,indexAt,tracePlot} from "./trace-plot.js";
 import {comparisonFigure} from "./print.js";
 import {compareSaved,makeBundle,tracesCsv} from "./traces.js";
@@ -228,6 +228,10 @@ function draw(){
   for(const [i,panel] of panels.entries()){
     const index=frame+i*clock.delta;
     const row=panel.run.trace[index];
+    if(id("focusView").open)for(const event of ["contact","peak"]){
+      const active=!relativeTime&&frame===eventFrame(panel.run,event);
+      panel.select("at-"+event).setAttribute("aria-current",String(active));
+    }
     const values=[(row.depth*1000).toFixed(2)+" mm",(row.lateral*1000).toFixed(3)+" mm",row.load.toFixed(1)+" N"];
     panel.values.forEach((el,j)=>{el.textContent=values[j];});
     panel.select("phase").textContent=(row.attempt?"Retry "+row.attempt+" · ":"")+(row.load>.05?"Contact":"Free");
@@ -301,14 +305,38 @@ function updateDifference(){
     id("split-"+key).classList.toggle("at-split",elapsed&&frame===splits?.[key]);
   }
 }
-for(const key of Object.keys(splitNames))id("split-"+key).onclick=()=>{
-  if(!ready||splits?.[key]==null)return;
+function inspectSample(index,quantity){
   timing.event="elapsed";
   timing.spanMs=40;
   id("span").value="40";
   configureTime();
-  id("signal").value=key==="contact"?"load":"depth";
-  signal();seek(splits[key],true);
+  id("signal").value=quantity;
+  signal();seek(index,true);
+}
+function anchorLabels(){
+  for(const panel of panels){
+    for(const [event,names] of [["contact",["First contact","첫 접촉","初回接触"]],["peak",["Peak load","최대 하중","最大荷重"]]]){
+      const button=panel.select("at-"+event);
+      const index=eventFrame(panel.run,event);
+      const label=names[language()];
+      const stamp=index===null?"—":(index*.002).toFixed(3)+" s";
+      button.disabled=index===null;
+      button.textContent=label;
+      const time=document.createElement("b");
+      time.textContent=stamp;
+      button.append(time);
+      button.setAttribute("aria-label",panel.letter+" · "+label+" · "+stamp);
+      button.onclick=()=>{
+        inspectSample(index,"load");
+        const values=panels.map(p=>p.letter+" "+p.run.trace[index].load.toFixed(1)+" N");
+        id("splitNotice").textContent=button.getAttribute("aria-label")+" · "+values.join(" · ");
+      };
+    }
+  }
+}
+for(const key of Object.keys(splitNames))id("split-"+key).onclick=()=>{
+  if(!ready||splits?.[key]==null)return;
+  inspectSample(splits[key],key==="contact"?"load":"depth");
   id("splitNotice").textContent=splitNames[key][language()]+" · "+id("clock").textContent+" · "+id("splitValue").textContent;
 };
 for(const [key,step] of [["splitBack",-1],["splitNext",1]])id(key).onclick=()=>{
@@ -639,6 +667,7 @@ new ResizeObserver(()=>{if(ready)draw()}).observe(id("compare"));
 // Reuse the live canvases and controls, including their current camera and clock.
 const focusView=id("focusView");
 function focusLabels(){
+  if(focusView.open)anchorLabels();
   id("focusTitle").textContent=id("focusOpen").textContent=["Focus comparison","비교 집중 보기","比較表示"][language()];
   id("focusClose").textContent=["Back to experiment","실험으로 돌아가기","実験に戻る"][language()];
 }
@@ -654,6 +683,7 @@ id("focusOpen").onclick=()=>{
     if(!policy)panel.select("tag").textContent=panel.letter+" · "+offset.toFixed(1)+" mm · "+timeMs+" ms";
   }
   focusView.append(id("compare"),id("splits"));
+  anchorLabels();
   focusView.showModal();
   draw();
 };

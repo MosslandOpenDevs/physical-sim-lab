@@ -57,13 +57,32 @@ async function checkSplits(browser,width,height,lang){
   await page.locator("#focusOpen").click();
   assert.equal(await rails.first().inputValue(),position);
   const inView=async()=>assert.ok(await page.locator("#focusView").evaluate(dialog=>{
-    const nodes=dialog.querySelectorAll(".viewport canvas,.rail,#split-contact,#split-depth,#focusClose");
-    return nodes.length===7&&Array.from(nodes).every(node=>{
+    const nodes=dialog.querySelectorAll(".viewport canvas,.rail,.anchors button,#split-contact,#split-depth,#focusClose");
+    return nodes.length===11&&Array.from(nodes).every(node=>{
       const r=node.getBoundingClientRect();
       return r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;
     });
   }));
   await inView();
+  const anchors=page.locator(".anchors button");
+  for(const [i,time,a,b] of [
+    [0,"1.864","21.4","21.4"],[1,"2.416","146.5","146.5"],
+    [2,"1.864","21.4","21.4"],[3,"4.000","16.0","160.1"]
+  ]){
+    const button=anchors.nth(i);
+    if(width<1000)await button.tap();else await button.press("Enter");
+    assert.equal(await button.getAttribute("aria-current"),"true");
+    assert.equal(await page.locator("#signal").inputValue(),"load");
+    assert.equal(await page.locator("#sync").inputValue(),"elapsed");
+    assert.equal(await page.locator("#span").inputValue(),"40");
+    assert.equal(await page.locator("#clock").textContent(),time+" s");
+    for(const [j,load] of [a,b].entries()){
+      const values=(await rails.nth(j).getAttribute("aria-valuetext")).split(", ");
+      assert.deepEqual([values[0],values[2]],[time+" s",load+" N"]);
+    }
+  }
+  await page.locator("#splitBack").click();
+  assert.equal(await anchors.last().getAttribute("aria-current"),"false");
   if(width===390){
     await page.locator("#split-contact").tap();
     await page.setViewportSize({width:height,height:width});
