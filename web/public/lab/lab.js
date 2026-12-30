@@ -298,13 +298,13 @@ function tick(now){
 const splitNames={
   contact:["Only one in contact","한쪽만 접촉","片側のみ接触"],
   gap:["Depth gap ≥ 1 mm","깊이 차이 1 mm 이상","深さの差 ≥ 1 mm"],
-  depth:["Only one ≥ 24 mm","한쪽만 깊이 24 mm 이상","片側のみ ≥ 24 mm"]
+  depth:["Only one ≥ 24 mm","한쪽만 24 mm 이상","片側のみ ≥ 24 mm"]
 };
 let splits=null,loadGap=null;
 const language=()=>({ko:1,ja:2})[document.documentElement.lang]||0;
 function splitLabels(){
   const lang=language();
-  id("splitTitle").textContent=["First differences after contact · elapsed time","접촉 후 처음 차이가 난 시각 · 실험 시작 기준","接触後に初めて差が出た時刻 · 開始時基準"][lang];
+  id("splitTitle").textContent=["First differences after contact · elapsed time","접촉 후 처음 차이가 난 순간 · 실험 시작부터 잰 시간","接触後に初めて差が出た時刻 · 開始時基準"][lang];
   for(const [key,names] of Object.entries(splitNames)){
     const button=id("split-"+key),index=splits?.[key];
     button.disabled=index==null;
@@ -763,9 +763,9 @@ threshold.value="140";
 duration.value="100";
 function overLabels(){
   id("overToggle").textContent=overlays?local("Back","돌아가기","戻る"):local("Load limit","하중 기준","荷重しきい値");
-  if(overlays)id("splitTitle").textContent=local("Simulation · outline before excess\nTap the total to jump to 50%","모의시험 · 점선은 기준을 넘기 직전의 위치\n누적값을 누르면 절반에 이른 시점으로 이동합니다","模擬試験 · 破線は超過直前の位置\n累積値を選ぶと50%の時点に移動します");
+  if(overlays)id("splitTitle").textContent=local("Simulation · outline before excess\nTap the total to jump to 50%","모의실험 · 점선은 하중이 기준을 넘기 직전의 위치\n누적값을 누르면 절반에 이른 시점으로 이동합니다","模擬試験 · 破線は超過直前の位置\n累積値を選ぶと50%の時点に移動します");
   threshold.setAttribute("aria-label",local("Load limit","하중 기준","荷重しきい値"));
-  duration.setAttribute("aria-label",local("Minimum duration","지속으로 분류할 최소 시간","最短継続時間"));
+  duration.setAttribute("aria-label",local("Minimum duration","기준을 넘어야 하는 최소 시간","最短継続時間"));
   list.setAttribute("aria-label",local("Intervals above limit","초과 구간","超過区間"));
 }
 function jumpOver(key){
