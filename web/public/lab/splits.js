@@ -48,3 +48,18 @@ export function loadIntervals(trace,limit,minimumMs){
   }
   return intervals;
 }
+
+// Both traces have already passed the shared 2 ms clock check.
+export function intervalContext(item,a,b){
+  const last=Math.min(a.length,b.length)-1;
+  const before=item.start-1;
+  const recovery=item.end<last?item.end+1:null;
+  let divergence=null;
+  for(let i=item.start;i<=Math.min(last,item.end+20);i++){
+    if((a[i].load>.05)!==(b[i].load>.05)){
+      divergence=i;
+      break;
+    }
+  }
+  return {...item,before,recovery,divergence};
+}

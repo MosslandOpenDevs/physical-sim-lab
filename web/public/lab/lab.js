@@ -1,6 +1,6 @@
 import {limits,rail} from "./rails.js";
 let scale;
-import {largestLoadGap,loadIntervals,splitFrames} from "./splits.js";
+import {intervalContext,largestLoadGap,loadIntervals,splitFrames} from "./splits.js";
 import {align,clamp,eventFrame,events,last,relative,settingsFrom,windowFor} from "./timing.js";
 import {colorsForPlot,indexAt,tracePlot} from "./trace-plot.js";
 import {comparisonFigure} from "./print.js";
@@ -13,7 +13,15 @@ import {createRunner} from "./runner.js";
 import {setupDirections} from "./directions.js";
 
 const id=name=>document.getElementById(name);
-const query=new URLSearchParams(location.search);
+// Resume only a reload of this tab. Explicitly opened links keep their own settings.
+const resumeKey="fr3-interval:"+location.pathname;
+let resume=null;
+try{
+  const saved=JSON.parse(sessionStorage.getItem(resumeKey));
+  sessionStorage.removeItem(resumeKey);
+  if(saved?.search===location.search&&performance.getEntriesByType("navigation")[0]?.type==="reload")resume=saved;
+}catch{/* Storage may be disabled. */}
+const query=new URLSearchParams(resume?.params??location.search);
 let zoom=query.get("zoom")==="1";
 const colors={"Seated":"#63d9bd","Blocked":"#ff876e","Outside tolerance":"#ffcc71","Partial":"#ac9aff"};
 const icons={"Seated":"●","Partial":"◆","Outside tolerance":"▲","Blocked":"×"};
@@ -220,7 +228,9 @@ function draw(){
   updateDifference();
   if(overlays){
     const item=episodes[list.selectedIndex];
-    for(const key of ["start","peak","end"]){
+    const [a,b]=panels.map(p=>p.run.trace[frame]);
+    id("overDelta").textContent=clock.event==="elapsed"?"|Δx| "+(Math.abs(a.depth-b.depth)*1000).toFixed(3)+" mm":"—";
+    for(const key of ["before","start","peak","end","recovery","divergence"]){
       id("over"+key[0].toUpperCase()+key.slice(1)).setAttribute("aria-current",String(clock.event==="elapsed"&&frame===item?.[key]));
     }
   }
@@ -244,7 +254,7 @@ function draw(){
     panel.select("stamp").hidden=!relativeTime;
     if(relativeTime)panel.select("stamp").textContent=panel.letter+" "+(index*.002).toFixed(3)+" s";
     rail(panel,index,i*clock.delta,visible,scale,language(),seek,overlays?.[i]);
-    panel.view?.draw(panel.run,index,cutaway,clearance);
+    panel.view?.draw(panel.run,index,cutaway,clearance,overlays?episodes[list.selectedIndex]?.before:null);
   }
   plot();
 }
@@ -493,6 +503,20 @@ async function compute(){
     for(const name of replayControls) id(name).disabled=false;
     id("note").textContent=panels.every(p=>p.view)?"Drag to rotate both views. Select a contact or peak to align the timeline.":"WebGL unavailable. Both calculated traces and downloads are available.";
     draw();
+    if(resume){
+      const saved=resume;
+      resume=null;
+      id("focusOpen").click();
+      threshold.value=saved.limit;
+      duration.value=saved.duration;
+      refreshOver(false);
+      if(list.options[saved.index])list.selectedIndex=saved.index;
+      describeOver();
+      id("overPanel").hidden=false;
+      id("overToggle").setAttribute("aria-expanded","true");
+      overLabels();
+      draw();
+    }
   }catch(error){
     if(token!==revision)return;
     id("note").textContent="Replay unavailable. Use the recorded results and CSV below.";
@@ -733,7 +757,7 @@ threshold.value="140";
 duration.value="100";
 function overLabels(){
   id("overToggle").textContent=overlays?local("Back","돌아가기","戻る"):local("Load limit","하중 기준","荷重しきい値");
-  if(overlays)id("splitTitle").textContent=local("Simulation · duration","모의시험 · 지속 기준","模擬試験 · 継続条件");
+  if(overlays)id("splitTitle").textContent=local("Simulation · dashed outline: before","모의시험 · 점선 윤곽은 초과 직전","模擬試験 · 破線の輪郭は超過直前");
   threshold.setAttribute("aria-label",local("Load limit","하중 기준","荷重しきい値"));
   duration.setAttribute("aria-label",local("Minimum duration","최소 지속 시간","最短継続時間"));
   list.setAttribute("aria-label",local("Intervals above limit","초과 구간","超過区間"));
@@ -746,11 +770,15 @@ function jumpOver(key){
 }
 function describeOver(){
   const item=episodes[list.selectedIndex];
-  for(const [key,label] of [["start",local("First","시작","開始")],["peak",local("Peak","최대","最大")],["end",local("Last","끝","終了")]]){
+  for(const [key,label] of [["before",local("Before","직전","直前")],["start",local("Above","초과","超過")],["peak",local("Peak","최대","最大")],["end",local("Last","마지막","最終")],["recovery",local("≤ limit","기준 이하","基準以下")],["divergence",local("One in contact","한쪽만 접촉","片側のみ接触")]]){
     const button=id("over"+key[0].toUpperCase()+key.slice(1));
-    button.disabled=!item;
+    button.hidden=key==="recovery"&&item?.recovery==null;
+    button.disabled=item?.[key]==null;
     const caption=key==="end"&&item?.end===last?local("Record end","기록 끝","記録末尾"):label;
-    button.textContent=caption+(item?" "+(item[key]*.002).toFixed(3)+" s":"");
+    button.textContent=caption;
+    const stamp=document.createElement("b");
+    stamp.textContent=button.disabled?"—":(item[key]*.002).toFixed(3)+" s";
+    button.append(stamp);
     button.onclick=()=>jumpOver(key);
   }
 }
@@ -758,7 +786,7 @@ function refreshOver(jump){
   const previous=overlays&&episodes[list.selectedIndex];
   const limit=Number(threshold.value);
   overlays=panels.map(p=>({limit,intervals:loadIntervals(p.run.trace,limit,Number(duration.value))}));
-  episodes=overlays.flatMap(({intervals},i)=>intervals.map(v=>({...v,letter:panels[i].letter}))).sort((a,b)=>a.start-b.start);
+  episodes=overlays.flatMap(({intervals},i)=>intervals.map(v=>({...intervalContext(v,...runs().map(r=>r.trace)),letter:panels[i].letter}))).sort((a,b)=>a.start-b.start);
   list.replaceChildren();
   for(const item of episodes){
     const kind=item.sustained?local("Sustained","지속","継続"):local("Brief","순간","短時間");
@@ -787,3 +815,13 @@ duration.onchange=()=>refreshOver(false);
 list.onchange=()=>{describeOver();jumpOver("start");};
 window.addEventListener("moss:display",()=>{overLabels();if(overlays)refreshOver(false);});
 overLabels();
+
+window.addEventListener("pagehide",()=>{
+  if(!focusView.open||!overlays||!ready)return;
+  const params=panelParams();
+  if(id("stack").getAttribute("aria-pressed")==="true")params.set("stack","1");
+  try{
+    sessionStorage.setItem(resumeKey,JSON.stringify({search:location.search,params:params.toString(),
+      limit:threshold.value,duration:duration.value,index:list.selectedIndex}));
+  }catch{/* The existing copy-link action still works without storage. */}
+});

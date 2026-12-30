@@ -287,3 +287,18 @@ body:has(#focusView[open]){overflow:hidden}
 }
 
 .over-actions [aria-current=true]{border-color:var(--a);color:var(--a)}
+#overPanel:not([hidden]){grid-template-columns:1fr 1fr}
+#overPanel .over-actions button{padding:1px;font-size:11px;line-height:1.25}
+.over-actions b{display:block;font-size:11px;font-variant-numeric:tabular-nums}
+#overDivergence b{margin-left:5px}
+#overDelta{align-self:center;text-align:center;font:12px monospace}
+#overDivergence[aria-current=true]{border-color:var(--a);color:var(--a)}
+@media(min-height:621px){
+  #focusView:has(#overToggle[aria-expanded=true]) #compare .viewport{height:clamp(145px,calc(100dvh - 638px),350px)}
+}
+@media(orientation:landscape) and (max-height:620px){
+  #overPanel .over-actions{display:grid;grid-template-columns:repeat(3,1fr)}
+  #overPanel .over-actions button{min-height:39px}
+  #overDivergence b{display:block;margin:0}
+  #overDelta{font-size:11px}
+}

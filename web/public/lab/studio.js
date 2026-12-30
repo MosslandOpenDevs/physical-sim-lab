@@ -108,7 +108,17 @@ export function studio(container,onOrbit){
         new THREE.LineBasicMaterial({color:plug?0xffdb9a:0x9bcfd5,transparent:true,opacity:.68}));
       mesh.add(outline);
       socket.add(mesh);
-      parts.push({i,mesh,front:name==="socket-wall-1-1"});
+      let prior;
+      if(plug){
+        prior=new THREE.LineSegments(outline.geometry,new THREE.LineDashedMaterial({
+          color:0x77efff,dashSize:1.2,gapSize:.8,transparent:true,opacity:.84,depthTest:false
+        }));
+        prior.computeLineDistances();
+        prior.matrixAutoUpdate=false;
+        prior.renderOrder=3;
+        socket.add(prior);
+      }
+      parts.push({i,mesh,prior,front:name==="socket-wall-1-1"});
     }
     const grid=new THREE.GridHelper(86,43,0x7098a5,0x5c7486);
     grid.position.y=-30.1;
@@ -133,7 +143,7 @@ export function studio(container,onOrbit){
     syncing=false;
     render();
   }
-  function draw(run,frame,cutaway,clearance){
+  function draw(run,frame,cutaway,clearance,before){
     const data=poseAt(run,frame);
     load(run,data);
     // Both close-ups widen in sync until the approaching plug comes into view.
@@ -146,7 +156,14 @@ export function studio(container,onOrbit){
       mesh.matrix.copy(transform(data,i,1));
       mesh.matrixWorldNeedsUpdate=true;
     }
-    for(const {mesh,i,front} of parts){
+    for(const {mesh,i,front,prior} of parts){
+      if(prior){
+        prior.visible=before!=null&&before!==frame;
+        if(prior.visible){
+          prior.matrix.copy(transform(poseAt(run,before),i));
+          prior.matrixWorldNeedsUpdate=true;
+        }
+      }
       mesh.visible=!front||!cutaway;
       mesh.matrix.copy(transform(data,i));
       mesh.matrixWorldNeedsUpdate=true;

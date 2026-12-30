@@ -75,7 +75,17 @@ async function checkSplits(browser,width,height,lang){
   assert.ok((await intervals.locator("option").first().textContent()).includes(({en:"Brief",ja:"短時間",ko:"순간"})[lang]));
   assert.deepEqual((await intervals.locator("option").allTextContents()).map(v=>v.split(" · ").at(-1)),["52 ms","1636 ms"]);
   assert.equal(await rails.first().inputValue(),"1208");
+  for(const [key,ms,load] of [["Before",2364,"139.728"],["Start",2366,"140.011"],["Peak",2416,"146.491"],["Recovery",2418,"65.416"],["Divergence",2434,"0.000"]]){
+    await activate("#over"+key);
+    assert.equal(await rails.first().inputValue(),String(ms/2));
+    assert.equal(await rails.last().inputValue(),String(ms/2));
+    assert.ok((await rails.first().getAttribute("aria-valuetext")).endsWith(load+" N"));
+    assert.equal(await page.locator("#over"+key).getAttribute("aria-current"),"true");
+  }
+  assert.equal(await page.locator("#overDelta").textContent(),"|Δx| 0.826 mm");
+  assert.ok((await rails.last().getAttribute("aria-valuetext")).endsWith("148.683 N"));
   await intervals.selectOption({index:1});
+  assert.ok(await page.locator("#overRecovery").isHidden());
   assert.equal(await rails.last().inputValue(),"1183");
   await activate("#overEnd");
   assert.equal(await rails.first().inputValue(),"2000");
@@ -86,6 +96,15 @@ async function checkSplits(browser,width,height,lang){
   assert.equal(await intervals.evaluate(el=>el.selectedIndex),1);
   assert.equal(await rails.first().inputValue(),"1183");
   assert.ok((await intervals.locator("option").first().textContent()).includes(({en:"Sustained",ja:"継続",ko:"지속"})[lang]));
+  if(width===390){
+    await page.reload();
+    await ready(page);
+    await page.locator("#overPanel").waitFor({timeout:5000});
+    assert.equal(await intervals.evaluate(el=>el.selectedIndex),1);
+    assert.equal(await rails.first().inputValue(),"1183");
+    assert.equal(await page.locator("#overDuration").inputValue(),"20");
+    assert.ok(await page.locator("#overRecovery").isHidden());
+  }
   await page.locator("#overLimit").selectOption("200");
   assert.ok(await intervals.isDisabled());
   assert.ok(await page.locator("#overPeak").isDisabled());

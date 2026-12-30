@@ -111,3 +111,17 @@ test("strict overload runs count completed steps and stop at gaps or the last sa
   ]);
   assert.deepEqual(loadIntervals(trace,145,2),[]);
 });
+
+import {intervalContext} from "./public/lab/splits.js";
+test("a load return need not mean separation; the final frame never invents a return",()=>{
+  const a=Array.from({length:30},()=>({load:1}));
+  const b=a.slice();
+  b[23]={load:.05};
+  const result=intervalContext({start:1,end:3},a,b);
+  assert.equal(result.before,0);
+  assert.equal(result.recovery,4);
+  assert.equal(result.divergence,23);
+  assert.equal(intervalContext({start:1,end:2},a,b).divergence,null);
+  assert.equal(intervalContext({start:1,end:29},a,a).recovery,null);
+  assert.equal(intervalContext({start:1,end:29},a,a).divergence,null);
+});
