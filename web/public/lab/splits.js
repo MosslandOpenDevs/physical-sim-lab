@@ -63,3 +63,23 @@ export function intervalContext(item,a,b){
   }
   return {...item,before,recovery,divergence};
 }
+
+// Step-end normal loads, in N. The initial pose contributes no impulse.
+export function excessHistory(trace,limit){
+  const cumulative=new Float64Array(trace.length);
+  let steps=0,entries=0,above=false;
+  for(let i=1;i<trace.length;i++){
+    const load=trace[i]?.load;
+    if(!Number.isFinite(load))return null;
+    const excess=Math.max(0,load-limit);
+    cumulative[i]=cumulative[i-1]+excess*.002;
+    if(excess>0){
+      steps++;
+      if(!above)entries++;
+    }
+    above=excess>0;
+  }
+  const total=cumulative.at(-1);
+  return {total,cumulative,ms:steps*2,reentries:Math.max(0,entries-1),
+    halfway:total>0?cumulative.findIndex(value=>value>=total/2):null};
+}

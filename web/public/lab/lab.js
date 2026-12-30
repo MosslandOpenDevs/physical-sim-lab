@@ -1,6 +1,6 @@
 import {limits,rail} from "./rails.js";
 let scale;
-import {intervalContext,largestLoadGap,loadIntervals,splitFrames} from "./splits.js";
+import {excessHistory,intervalContext,largestLoadGap,loadIntervals,splitFrames} from "./splits.js";
 import {align,clamp,eventFrame,events,last,relative,settingsFrom,windowFor} from "./timing.js";
 import {colorsForPlot,indexAt,tracePlot} from "./trace-plot.js";
 import {comparisonFigure} from "./print.js";
@@ -253,6 +253,12 @@ function draw(){
     panel.select("phase").textContent=(row.attempt?"Retry "+row.attempt+" · ":"")+(row.load>.05?"Contact":"Free");
     panel.select("stamp").hidden=!relativeTime;
     if(relativeTime)panel.select("stamp").textContent=panel.letter+" "+(index*.002).toFixed(3)+" s";
+    if(overlays){
+      const {total,cumulative,halfway}=overlays[i].history;
+      const button=panel.select("excess");
+      button.style.setProperty("--progress",(total?100*cumulative[index]/total:0)+"%");
+      button.setAttribute("aria-current",String(index===halfway));
+    }
     rail(panel,index,i*clock.delta,visible,scale,language(),seek,overlays?.[i]);
     panel.view?.draw(panel.run,index,cutaway,clearance,overlays?episodes[list.selectedIndex]?.before:null);
   }
@@ -291,14 +297,14 @@ function tick(now){
 }
 const splitNames={
   contact:["Only one in contact","한쪽만 접촉","片側のみ接触"],
-  gap:["Depth gap ≥ 1 mm","깊이 차 ≥ 1 mm","深さの差 ≥ 1 mm"],
-  depth:["Only one ≥ 24 mm","한쪽만 ≥ 24 mm","片側のみ ≥ 24 mm"]
+  gap:["Depth gap ≥ 1 mm","깊이 차이 1 mm 이상","深さの差 ≥ 1 mm"],
+  depth:["Only one ≥ 24 mm","한쪽만 깊이 24 mm 이상","片側のみ ≥ 24 mm"]
 };
 let splits=null,loadGap=null;
 const language=()=>({ko:1,ja:2})[document.documentElement.lang]||0;
 function splitLabels(){
   const lang=language();
-  id("splitTitle").textContent=["First differences after contact · elapsed time","접촉 후 첫 차이 · 시작 기준","接触後に初めて差が出た時刻 · 開始時基準"][lang];
+  id("splitTitle").textContent=["First differences after contact · elapsed time","접촉 후 처음 차이가 난 시각 · 실험 시작 기준","接触後に初めて差が出た時刻 · 開始時基準"][lang];
   for(const [key,names] of Object.entries(splitNames)){
     const button=id("split-"+key),index=splits?.[key];
     button.disabled=index==null;
@@ -481,7 +487,7 @@ async function compute(){
     }
     loadGap=largestLoadGap(...runs().map(r=>r.trace));
     if(!loadGap){
-      id("note").textContent=["Incomplete load or time series. Replay unavailable.","하중 또는 시간 기록이 불완전해 재생할 수 없습니다.","荷重または時刻の記録に欠損があるため再生できません。"][language()];
+      id("note").textContent=["Incomplete load or time series. Replay unavailable.","하중이나 시각 기록이 빠져 있어 재생할 수 없습니다.","荷重または時刻の記録に欠損があるため再生できません。"][language()];
       return;
     }
     for(const [index,panel] of panels.entries()){
@@ -757,9 +763,9 @@ threshold.value="140";
 duration.value="100";
 function overLabels(){
   id("overToggle").textContent=overlays?local("Back","돌아가기","戻る"):local("Load limit","하중 기준","荷重しきい値");
-  if(overlays)id("splitTitle").textContent=local("Simulation · dashed outline: before","모의시험 · 점선 윤곽은 초과 직전","模擬試験 · 破線の輪郭は超過直前");
+  if(overlays)id("splitTitle").textContent=local("Simulation · outline before excess\nTap the total to jump to 50%","모의시험 · 점선은 기준을 넘기 직전의 위치\n누적값을 누르면 절반에 이른 시점으로 이동합니다","模擬試験 · 破線は超過直前の位置\n累積値を選ぶと50%の時点に移動します");
   threshold.setAttribute("aria-label",local("Load limit","하중 기준","荷重しきい値"));
-  duration.setAttribute("aria-label",local("Minimum duration","최소 지속 시간","最短継続時間"));
+  duration.setAttribute("aria-label",local("Minimum duration","지속으로 분류할 최소 시간","最短継続時間"));
   list.setAttribute("aria-label",local("Intervals above limit","초과 구간","超過区間"));
 }
 function jumpOver(key){
@@ -785,8 +791,27 @@ function describeOver(){
 function refreshOver(jump){
   const previous=overlays&&episodes[list.selectedIndex];
   const limit=Number(threshold.value);
-  overlays=panels.map(p=>({limit,intervals:loadIntervals(p.run.trace,limit,Number(duration.value))}));
+  overlays=panels.map(p=>({limit,history:excessHistory(p.run.trace,limit),intervals:loadIntervals(p.run.trace,limit,Number(duration.value))}));
   episodes=overlays.flatMap(({intervals},i)=>intervals.map(v=>({...intervalContext(v,...runs().map(r=>r.trace)),letter:panels[i].letter}))).sort((a,b)=>a.start-b.start);
+  for(const [i,panel] of panels.entries()){
+    const {total,halfway,ms,reentries}=overlays[i].history;
+    const button=panel.select("excess");
+    button.hidden=false;
+    button.disabled=halfway===null;
+    const amount=total>0&&total<.001?"<0.001":total.toFixed(3);
+    const summary=local("Above","초과","超過")+" "+ms+" ms · "+local("Re-entries "+reentries,"다시 초과 "+reentries+"회","再超過 "+reentries+"回");
+    const action=halfway===null?"":local("Half at","절반","半分")+" "+(halfway*.002).toFixed(3)+" s";
+    button.querySelector("b").textContent=local("Excess","누적","累積")+" "+amount+" N·s";
+    button.querySelector("span").textContent=summary;
+    button.title=action;
+    button.setAttribute("aria-label",[panel.letter,button.firstChild.textContent,summary,action].join(" · "));
+    button.onclick=()=>{
+      list.selectedIndex=episodes.findIndex(v=>v.letter===panel.letter&&v.start<=halfway&&halfway<=v.end);
+      describeOver();
+      inspectSample(halfway,"load");
+      id("splitNotice").textContent=button.getAttribute("aria-label");
+    };
+  }
   list.replaceChildren();
   for(const item of episodes){
     const kind=item.sustained?local("Sustained","지속","継続"):local("Brief","순간","短時間");
@@ -797,7 +822,7 @@ function refreshOver(jump){
     if(same>=0)list.selectedIndex=same;
   }
   list.disabled=!episodes.length;
-  if(list.disabled)list.add(new Option(local("No samples above limit","초과 구간 없음","超過なし")));
+  if(list.disabled)list.add(new Option(local("No samples above limit","기준을 넘은 구간이 없습니다","超過なし")));
   describeOver();
   if(jump&&episodes.length)jumpOver("peak");
   else draw();
@@ -806,7 +831,7 @@ function setOver(open){
   id("overToggle").setAttribute("aria-expanded",String(open));
   id("overPanel").hidden=!open;
   if(open)refreshOver(true);
-  else{overlays=null;splitLabels();if(ready)draw();}
+  else{overlays=null;for(const panel of panels)panel.select("excess").hidden=true;splitLabels();if(ready)draw();}
   overLabels();
 }
 id("overToggle").onclick=()=>setOver(!overlays);

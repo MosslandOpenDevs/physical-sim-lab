@@ -4,7 +4,7 @@ const labels = {
   checks:["Verification","검증 자료","検証資料"],
   notes:["Research notes","연구 메모","研究ノート"],
   roadmap:["Roadmap","연구 로드맵","研究計画"],
-  g1Label:["After the exit","이탈 후 낙상","退出後の転倒"],
+  g1Label:["After the exit","구간을 벗어난 뒤 낙상","退出後の転倒"],
   go2Label:["Time to settle","착지 후 안정화","着地後の安定"],
   fr3Label:["Peak load","최대 하중","最大荷重"],
   g1Measure:["G1 · Pelvis height","G1 · 골반 높이","G1 · 骨盤の高さ"],

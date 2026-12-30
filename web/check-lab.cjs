@@ -84,6 +84,16 @@ async function checkSplits(browser,width,height,lang){
   }
   assert.equal(await page.locator("#overDelta").textContent(),"|Δx| 0.826 mm");
   assert.ok((await rails.last().getAttribute("aria-valuetext")).endsWith("148.683 N"));
+  const totals=page.locator(".excess");
+  for(const [i,total,index] of [[0,"0.173","1201"],[1,"22.916","1670"]]){
+    const button=totals.nth(i);
+    assert.ok((await button.innerText()).includes(total+" N·s"));
+    if(width<1000)await button.tap();else await button.press("Enter");
+    assert.equal(await button.getAttribute("aria-current"),"true");
+    assert.equal(await rails.first().inputValue(),index);
+    assert.equal(await rails.last().inputValue(),index);
+    assert.equal(await intervals.evaluate(el=>el.selectedIndex),i);
+  }
   await intervals.selectOption({index:1});
   assert.ok(await page.locator("#overRecovery").isHidden());
   assert.equal(await rails.last().inputValue(),"1183");
@@ -105,7 +115,13 @@ async function checkSplits(browser,width,height,lang){
     assert.equal(await page.locator("#overDuration").inputValue(),"20");
     assert.ok(await page.locator("#overRecovery").isHidden());
   }
+  await page.locator("#overLimit").selectOption("20");
+  assert.match(await totals.first().innerText(),/45\.316 N·s.*796 ms.*29/s);
+  assert.match(await totals.last().innerText(),/254\.118 N·s.*2138 ms.*0/s);
+  assert.ok(await totals.evaluateAll(nodes=>nodes.every(el=>el.scrollWidth<=el.clientWidth)));
   await page.locator("#overLimit").selectOption("200");
+  assert.ok(await totals.first().isDisabled());
+  assert.ok(await totals.last().isDisabled());
   assert.ok(await intervals.isDisabled());
   assert.ok(await page.locator("#overPeak").isDisabled());
   await activate("#overToggle");

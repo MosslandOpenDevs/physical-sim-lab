@@ -125,3 +125,19 @@ test("a load return need not mean separation; the final frame never invents a re
   assert.equal(intervalContext({start:1,end:29},a,a).recovery,null);
   assert.equal(intervalContext({start:1,end:29},a,a).divergence,null);
 });
+
+import {excessHistory} from "./public/lab/splits.js";
+test("excess impulse uses step ends, counts returns across equality and keeps the first half crossing",()=>{
+  const trace=[999,11,13,10,9,14].map(load=>({load}));
+  const result=excessHistory(trace,10);
+  assert.equal(result.total,.016);
+  assert.equal(result.halfway,2);
+  assert.equal(result.ms,6);
+  assert.equal(result.reentries,1);
+  assert.equal(result.cumulative[4],.008);
+  const none=excessHistory(trace,14);
+  assert.equal(none.total,0);
+  assert.equal(none.halfway,null);
+  assert.equal(none.reentries,0);
+  assert.equal(excessHistory([...trace,undefined],10),null);
+});

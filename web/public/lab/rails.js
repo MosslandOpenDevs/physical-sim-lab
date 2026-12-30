@@ -80,7 +80,7 @@ export function rail(panel,index,delta,visible,scale,lang,seek,overlay){
   ctx.fillText(time,w-6-ctx.measureText(time).width,12);
   slider.min=lo;slider.max=hi;slider.value=index-delta;
   slider.disabled=false;
-  slider.setAttribute("aria-label",panel.letter+" · "+["Depth and normal load · seek","깊이와 접촉 하중 · 시점 이동","深さと垂直抗力のグラフで時刻を選択"][lang]);
+  slider.setAttribute("aria-label",panel.letter+" · "+["Depth and normal load · seek","삽입 깊이와 접촉 하중 그래프에서 시점 선택","深さと垂直抗力のグラフで時刻を選択"][lang]);
   slider.setAttribute("aria-valuetext",time+", "+(row.depth*1000).toFixed(2)+" mm, "+row.load.toFixed(overlay?3:1)+" N");
   slider.oninput=()=>seek(Number(slider.value));
 }

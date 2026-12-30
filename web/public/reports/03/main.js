@@ -17,7 +17,7 @@ function copy(){
       "780개 자세 중 Hip39는 754개, Reference PD는 752개에서 안정화됐습니다. 둘 다 성공한 752개 중 Reference PD가 452번, Hip39가 36번 더 빨랐고 264번은 동률이었습니다.",
       "780姿勢のうち、Hip39は754姿勢、Reference PDは752姿勢で安定しました。両方が成功した752姿勢では、Reference PDが452回、Hip39が36回先に安定し、264回は同時でした。"),
       t("Height × roll · Time to stability. A non-foot impact counts as failure even if the robot gets back up.","높이 × 좌우 기울기 · 안정화 시간. 다시 일어서도 발 이외의 부위가 바닥에 닿으면 실패입니다.","高さ × ロール角 · 安定までの時間。立ち直っても足以外が床に触れると失敗です。")],
-    g1:["G1",t("Foot support","발 지지 안정성","足元の安定性"),t("MLP prediction","MLP 예측","MLP予測"),t("48 loads","하중 48개 결과","48荷重の結果"),
+    g1:["G1",t("Foot support","발 지지 안정성","足元の安定性"),t("MLP prediction","MLP 예측","MLP予測"),t("48 loads","하중 조건 48개의 결과","48荷重の結果"),
       t("One prediction, two very different footholds","같은 예측값, 전혀 다른 두 발판","予測は同じでも、足場には大きな差"),
       t("The model predicted 12% support at both sites. Site 505 held 48 of 48 loads and 489 held just 3. With equal weight per site, the MLP beats the linear model on Brier loss (0.0796 vs 0.0962). Weight six terrains equally and the order reverses (0.1868 vs 0.1778). Lower is better.",
       "두 지점 모두 지지 확률을 12%로 예측했습니다. 505번은 하중 48개를 모두 버텼지만 489번은 3개만 버텼습니다. 지점별로 평균을 내면 MLP의 브라이어 점수가 선형 모델보다 낮지만(0.0796 대 0.0962), 지형 6종에 같은 가중치를 주면 역전됩니다(0.1868 대 0.1778). 낮을수록 좋은 점수입니다.",

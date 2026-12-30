@@ -35,12 +35,12 @@
     }
     if ((m = s.match(/^(.+), (.+ mm) inserted$/))) return phrase(m[1])+(ko?", 삽입 깊이 ":"、挿入深さ ")+m[2];
     if ((m = s.match(/^Peak time for Level (\d+) · (East|West) · (.*)$/))) {
-      return phrase("Level "+m[1])+" "+phrase(m[2])+(ko?" 최대 부하 시각":" 最大負荷の時刻")+" · "+m[3];
+      return phrase("Level "+m[1])+" "+phrase(m[2])+(ko?" 부하가 가장 큰 시각":" 最大負荷の時刻")+" · "+m[3];
     }
     if ((m = s.match(/^(\d[\d,]* \/ 5) held$/))) return m[1]+(ko?" 유지":" 維持");
     if ((m = s.match(/^(\w+) must contain (three|six) numbers between ([-.\d]+) and ([-.\d]+?)\.?$/))) {
       const count = m[2] === "three" ? 3 : 6;
-      return m[1]+(ko?" 값은 "+m[3]+"~"+m[4]+" 사이의 숫자 "+count+"개로 입력하세요.":
+      return m[1]+(ko?"에 "+m[3]+"~"+m[4]+" 범위의 숫자 "+count+"개를 입력하세요.":
         "には"+m[3]+"〜"+m[4]+"の数値を"+count+"個入力してください。");
     }
     if ((m = s.match(/^Replaying (.+)$/))) return phrase(m[1])+" "+phrase("Replaying");
@@ -87,7 +87,7 @@
       return phrase(course[m[1]])+" · "+phrase(m[2])+(m[3]?(ko?" (최저 성적)":"（最低成績）"):"");
     }
     if ((m = s.match(/^(.+ cm) (moved|min height)$/))) return phrase(m[2])+" "+m[1];
-    if ((m = s.match(/^(.+) feet at end$/))) return (ko?"종료 시 접지 ":"終了時の接地 ")+m[1];
+    if ((m = s.match(/^(.+) feet at end$/))) return (ko?"마지막에 바닥에 닿은 발 수 ":"終了時の接地 ")+m[1];
     return s;
   }
 

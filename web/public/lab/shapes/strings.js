@@ -49,7 +49,7 @@ Object.assign(window.MossMessages, {
   "Where do the results flip?": ["어떤 조건에서 결과가 갈릴까?","どの条件で結果が分かれるか"],
   "Back to replay": ["재생 화면으로","再生画面に戻る"],
   "Back to replay ↑": ["재생 화면으로 ↑","再生画面に戻る ↑"],
-  "Pick a cell to replay both controllers at that offset. Each row uses models trained on the other two socket shapes.": ["칸을 선택하면 해당 오차로 두 제어기를 재생합니다. 각 행에서는 나머지 두 소켓 형상으로 학습한 모델을 씁니다.","マスを選ぶと、そのずれで両方の動きを再生します。各行で使うモデルは、ほかの2つの形状で学習しています。"],
+  "Pick a cell to replay both controllers at that offset. Each row uses models trained on the other two socket shapes.": ["칸을 누르면 선택한 오차에서 두 제어기가 어떻게 움직이는지 볼 수 있습니다. 각 행에서는 나머지 두 소켓 형상으로 학습한 모델을 씁니다.","マスを選ぶと、そのずれで両方の動きを再生します。各行で使うモデルは、ほかの2つの形状で学習しています。"],
   "Evaluation path & step": ["평가 동작과 적분 간격","評価時の動作と積分刻み"],
   "Wall clearance": ["벽면 여유 간격","壁面のクリアランス"],
   "Wrist stream": ["손목 센서 입력","手首のセンサー入力"],

@@ -101,7 +101,7 @@ function load(j){
 
 function fail(){
   stop();el("play").disabled=true;
-  set("status",t("3D unavailable. Showing native records.","3D 재생 불가 · 원본 기록을 표시합니다.","3Dを表示できません。記録値を表示しています。"));
+  set("status",t("3D unavailable. Showing native records.","3D로 재생할 수 없어 원본 기록을 보여 줍니다.","3Dを表示できません。記録値を表示しています。"));
 }
 async function start(){
   const csv=async name=>{const r=await fetch("pilot/"+name+".csv");if(!r.ok)throw Error(name);return r.text();};
@@ -118,7 +118,7 @@ async function start(){
     runs=data.runs.map(r=>({...r,geometry:data.geometry}));
     if(!stages.every(Boolean)){fail();return;}
     stages.forEach((s,i)=>{el("scene"+i).style.visibility="visible";});draw();el("play").disabled=false;
-    set("status",t("3D verified · drag to rotate both views","3D 판정 대조 완료 · 드래그하면 두 화면이 함께 회전합니다.","3D判定を照合済み · ドラッグで両画面を回転"));
+    set("status",t("3D verified · drag to rotate both views","3D 재생 결과가 기록과 일치합니다. 드래그하면 두 화면이 함께 회전합니다.","3D判定を照合済み · ドラッグで両画面を回転"));
   };
   stages=[0,1].map(i=>createStage(el("scene"+i),i,(x,y)=>{
     orbit.yaw-=x*.009;orbit.pitch=Math.max(-1.4,Math.min(1.4,orbit.pitch+y*.009));draw();

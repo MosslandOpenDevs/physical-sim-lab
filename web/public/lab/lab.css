@@ -294,11 +294,23 @@ body:has(#focusView[open]){overflow:hidden}
 #overDelta{align-self:center;text-align:center;font:12px monospace}
 #overDivergence[aria-current=true]{border-color:var(--a);color:var(--a)}
 @media(min-height:621px){
-  #focusView:has(#overToggle[aria-expanded=true]) #compare .viewport{height:clamp(145px,calc(100dvh - 638px),350px)}
+  #focusView:has(#overToggle[aria-expanded=true]) #compare .viewport{height:clamp(140px,calc(100dvh - 688px),350px)}
 }
 @media(orientation:landscape) and (max-height:620px){
   #overPanel .over-actions{display:grid;grid-template-columns:repeat(3,1fr)}
   #overPanel .over-actions button{min-height:39px}
   #overDivergence b{display:block;margin:0}
   #overDelta{font-size:11px}
+}
+
+#focusView .excess{
+  width:calc(100% - 10px);margin:0 5px 4px;padding:3px 2px 6px;
+  min-height:46px;line-height:1.35;font-size:11px;font-variant-numeric:tabular-nums;
+  background:linear-gradient(to right,var(--tone) var(--progress),var(--line) 0) bottom/100% 3px no-repeat;
+}
+.excess b{display:block;font-size:12px;color:var(--tone)}
+.excess[aria-current=true]{border-color:var(--tone)}
+#focusView #splitTitle{white-space:pre-line}
+@media(orientation:landscape) and (max-height:620px){
+  #focusView:has(#overToggle[aria-expanded=true]) #compare .viewport{height:clamp(95px,calc(100dvh - 298px),340px)}
 }

@@ -50,7 +50,7 @@ export async function unseen(data,read,choose){
     document.querySelectorAll(".holdoutRate").forEach((link,i)=>{
       const row=rows[(i?context.b:context.a)-4];
       link.hidden=!paired||!row;
-      if(!link.hidden)link.textContent=l("Unseen terrain","미학습 지형","未知の地形")+" · MLP "+seed+" → "+percent(row[k]);
+      if(!link.hidden)link.textContent=l("Unseen terrain","학습에 쓰지 않은 지형","未知の地形")+" · MLP "+seed+" → "+percent(row[k]);
     });
     const buttons=names.map(name=>`<button data-family="${name}" aria-pressed="${name===r.fold}">${tr(terrainName[name])} <small>${group(name).length}</small></button>`).join("");
     const metrics=(scope,weighted)=>keys.filter(m=>!m.startsWith("mlp")||m===k).map(m=>{
