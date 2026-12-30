@@ -1,6 +1,6 @@
 import {limits,rail} from "./rails.js";
 let scale;
-import {largestLoadGap,splitFrames} from "./splits.js";
+import {largestLoadGap,loadIntervals,splitFrames} from "./splits.js";
 import {align,clamp,eventFrame,events,last,relative,settingsFrom,windowFor} from "./timing.js";
 import {colorsForPlot,indexAt,tracePlot} from "./trace-plot.js";
 import {comparisonFigure} from "./print.js";
@@ -218,6 +218,12 @@ function plot(){
 function draw(){
   if(!ready)return;
   updateDifference();
+  if(overlays){
+    const item=episodes[list.selectedIndex];
+    for(const key of ["start","peak","end"]){
+      id("over"+key[0].toUpperCase()+key.slice(1)).setAttribute("aria-current",String(clock.event==="elapsed"&&frame===item?.[key]));
+    }
+  }
   const relativeTime=clock.event!=="elapsed";
   const stamp=relativeTime?relative(frame,clock):(frame*.002).toFixed(3)+" s";
   id("scrub").value=frame;
@@ -232,12 +238,12 @@ function draw(){
       const active=!relativeTime&&frame===eventFrame(panel.run,event);
       panel.select("at-"+event).setAttribute("aria-current",String(active));
     }
-    const values=[(row.depth*1000).toFixed(2)+" mm",(row.lateral*1000).toFixed(3)+" mm",row.load.toFixed(1)+" N"];
+    const values=[(row.depth*1000).toFixed(2)+" mm",(row.lateral*1000).toFixed(3)+" mm",row.load.toFixed(overlays?3:1)+" N"];
     panel.values.forEach((el,j)=>{el.textContent=values[j];});
     panel.select("phase").textContent=(row.attempt?"Retry "+row.attempt+" · ":"")+(row.load>.05?"Contact":"Free");
     panel.select("stamp").hidden=!relativeTime;
     if(relativeTime)panel.select("stamp").textContent=panel.letter+" "+(index*.002).toFixed(3)+" s";
-    rail(panel,index,i*clock.delta,visible,scale,language(),seek);
+    rail(panel,index,i*clock.delta,visible,scale,language(),seek,overlays?.[i]);
     panel.view?.draw(panel.run,index,cutaway,clearance);
   }
   plot();
@@ -709,6 +715,7 @@ id("focusOpen").onclick=()=>{
 };
 id("focusClose").onclick=()=>focusView.close();
 focusView.onclose=()=>{
+  setOver(false);
   for(const panel of panels)panel.select("tag").textContent=panel.letter;
   focusView.after(id("compare"));
   splitAnchor.after(id("splits"));
@@ -716,3 +723,67 @@ focusView.onclose=()=>{
   draw();
   id("focusOpen").focus({preventScroll:true});
 };
+
+let overlays=null,episodes=[];
+const local=(en,ko,ja)=>[en,ko,ja][language()];
+const threshold=id("overLimit"),duration=id("overDuration"),list=id("overList");
+for(const n of [20,50,100,120,140,150,160,200])threshold.add(new Option("> "+n+" N",n));
+for(const n of [10,20,50,100,200])duration.add(new Option("≥ "+n+" ms",n));
+threshold.value="140";
+duration.value="100";
+function overLabels(){
+  id("overToggle").textContent=overlays?local("Back","돌아가기","戻る"):local("Load limit","하중 기준","荷重しきい値");
+  if(overlays)id("splitTitle").textContent=local("Simulation · duration","모의시험 · 지속 기준","模擬試験 · 継続条件");
+  threshold.setAttribute("aria-label",local("Load limit","하중 기준","荷重しきい値"));
+  duration.setAttribute("aria-label",local("Minimum duration","최소 지속 시간","最短継続時間"));
+  list.setAttribute("aria-label",local("Intervals above limit","초과 구간","超過区間"));
+}
+function jumpOver(key){
+  const item=episodes[list.selectedIndex];
+  if(!item)return;
+  inspectSample(item[key],"load");
+  id("splitNotice").textContent=list.selectedOptions[0].text+" · "+id("clock").textContent;
+}
+function describeOver(){
+  const item=episodes[list.selectedIndex];
+  for(const [key,label] of [["start",local("First","시작","開始")],["peak",local("Peak","최대","最大")],["end",local("Last","끝","終了")]]){
+    const button=id("over"+key[0].toUpperCase()+key.slice(1));
+    button.disabled=!item;
+    const caption=key==="end"&&item?.end===last?local("Record end","기록 끝","記録末尾"):label;
+    button.textContent=caption+(item?" "+(item[key]*.002).toFixed(3)+" s":"");
+    button.onclick=()=>jumpOver(key);
+  }
+}
+function refreshOver(jump){
+  const previous=overlays&&episodes[list.selectedIndex];
+  const limit=Number(threshold.value);
+  overlays=panels.map(p=>({limit,intervals:loadIntervals(p.run.trace,limit,Number(duration.value))}));
+  episodes=overlays.flatMap(({intervals},i)=>intervals.map(v=>({...v,letter:panels[i].letter}))).sort((a,b)=>a.start-b.start);
+  list.replaceChildren();
+  for(const item of episodes){
+    const kind=item.sustained?local("Sustained","지속","継続"):local("Brief","순간","短時間");
+    list.add(new Option(item.letter+" · "+(item.start*.002).toFixed(3)+" s · "+kind+" · "+item.ms+" ms"));
+  }
+  if(previous){
+    const same=episodes.findIndex(v=>v.letter===previous.letter&&v.start===previous.start);
+    if(same>=0)list.selectedIndex=same;
+  }
+  list.disabled=!episodes.length;
+  if(list.disabled)list.add(new Option(local("No samples above limit","초과 구간 없음","超過なし")));
+  describeOver();
+  if(jump&&episodes.length)jumpOver("peak");
+  else draw();
+}
+function setOver(open){
+  id("overToggle").setAttribute("aria-expanded",String(open));
+  id("overPanel").hidden=!open;
+  if(open)refreshOver(true);
+  else{overlays=null;splitLabels();if(ready)draw();}
+  overLabels();
+}
+id("overToggle").onclick=()=>setOver(!overlays);
+threshold.onchange=()=>refreshOver(true);
+duration.onchange=()=>refreshOver(false);
+list.onchange=()=>{describeOver();jumpOver("start");};
+window.addEventListener("moss:display",()=>{overLabels();if(overlays)refreshOver(false);});
+overLabels();

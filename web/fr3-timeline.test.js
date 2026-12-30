@@ -100,3 +100,14 @@ test("same-time load gaps include the last frame and keep the first tie",()=>{
     assert.equal(largestLoadGap(a,b),null);
   }
 });
+
+import {loadIntervals} from "./public/lab/splits.js";
+test("strict overload runs count completed steps and stop at gaps or the last sample",()=>{
+  const trace=[200,140,142,140,141,142,142,NaN,145].map(load=>({load}));
+  assert.deepEqual(loadIntervals(trace,140,6),[
+    {start:2,peak:2,end:2,ms:2,sustained:false},
+    {start:4,peak:5,end:6,ms:6,sustained:true},
+    {start:8,peak:8,end:8,ms:2,sustained:false}
+  ]);
+  assert.deepEqual(loadIntervals(trace,145,2),[]);
+});

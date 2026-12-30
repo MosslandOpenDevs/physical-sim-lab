@@ -239,7 +239,7 @@ body:has(#focusView[open]){overflow:hidden}
 @media(orientation:landscape) and (max-height:620px){#focusTitle{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
 #focusView #compare :is(.events,.hold,header>*:not(.tag)){display:none}
 #focusView #compare header{display:flex;padding:4px 8px}
-#focusView #compare .viewport{height:clamp(156px,calc(100dvh - 550px),350px)}
+#focusView #compare .viewport{height:clamp(156px,calc(100dvh - 590px),350px)}
 #focusView #splits{margin:0;padding:0;border:none}
 #focusView #splits button{min-height:44px}
 @media(orientation:landscape) and (max-height:620px){
@@ -271,3 +271,19 @@ body:has(#focusView[open]){overflow:hidden}
   #focusClose::after{content:"×";font-size:22px}
   #loadGap{flex:1;font-size:12px;padding:2px}
 }
+#overToggle{display:none}
+#focusView #overToggle{display:block;color:var(--a);border-color:var(--a)}
+#focusView .split-head{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px}
+#overPanel:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}
+#overPanel:not([hidden])~:is(.split-list,.split-step){display:none}
+#overPanel select,#overPanel button{min-width:0;width:100%;font-size:12px;padding:3px;min-height:44px}
+#overList,.over-actions{grid-column:1/-1}
+.over-actions{display:flex;gap:4px}
+@media(orientation:landscape) and (max-height:620px){
+  #focusView #splits .split-list{gap:3px;margin-top:3px}
+  #focusView #splits .split-step{margin-top:3px}
+  #focusView #splits .split-list button{padding:1px}
+  #focusView #overToggle{flex-shrink:0}
+}
+
+.over-actions [aria-current=true]{border-color:var(--a);color:var(--a)}

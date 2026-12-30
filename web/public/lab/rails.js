@@ -9,7 +9,8 @@ export function limits(traces){
   return {min,max,load};
 }
 
-export function rail(panel,index,delta,visible,scale,lang,seek){
+export function rail(panel,index,delta,visible,scale,lang,seek,overlay){
+  if(overlay)scale={...scale,load:Math.max(scale.load,Math.ceil(overlay.limit*1.1))};
   const canvas=panel.select("history"),slider=panel.select("inspect");
   const {lo,hi}=visible,start=lo+delta,end=hi+delta;
   const trace=panel.run.trace,row=trace[index];
@@ -46,6 +47,24 @@ export function rail(panel,index,delta,visible,scale,lang,seek){
     ctx.globalAlpha=.22;
     ctx.fill();
     ctx.globalAlpha=1;
+    if(overlay&&base===82){
+      for(const interval of overlay.intervals){
+        if(interval.end<start||interval.start>end)continue;
+        const left=x(Math.max(start,interval.start));
+        const right=x(Math.min(end,interval.end));
+        ctx.fillStyle=interval.sustained?"#ff665e":"#ffce58";
+        ctx.globalAlpha=.36;
+        ctx.fillRect(left-1,59,right-left+2,23);
+        ctx.globalAlpha=1;
+        if(interval.sustained)ctx.fillRect(left-1,59,right-left+2,3);
+      }
+      ctx.strokeStyle=ink;
+      ctx.setLineDash([4,3]);
+      ctx.lineWidth=1;
+      const line=y({load:overlay.limit});
+      ctx.beginPath();ctx.moveTo(6,line);ctx.lineTo(w-6,line);ctx.stroke();
+      ctx.setLineDash([]);
+    }
     ctx.fillStyle=ink;
     ctx.beginPath();
     ctx.arc(x(index),y(row),3.5,0,Math.PI*2);
@@ -62,6 +81,6 @@ export function rail(panel,index,delta,visible,scale,lang,seek){
   slider.min=lo;slider.max=hi;slider.value=index-delta;
   slider.disabled=false;
   slider.setAttribute("aria-label",panel.letter+" · "+["Depth and normal load · seek","깊이와 접촉 하중 · 시점 이동","深さと垂直抗力のグラフで時刻を選択"][lang]);
-  slider.setAttribute("aria-valuetext",time+", "+(row.depth*1000).toFixed(2)+" mm, "+row.load.toFixed(1)+" N");
+  slider.setAttribute("aria-valuetext",time+", "+(row.depth*1000).toFixed(2)+" mm, "+row.load.toFixed(overlay?3:1)+" N");
   slider.oninput=()=>seek(Number(slider.value));
 }

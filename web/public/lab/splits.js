@@ -29,3 +29,22 @@ export function largestLoadGap(a,b){
   }
   return {index,gap};
 }
+
+// Loads belong to completed 2 ms steps. Frame zero is the initial pose.
+export function loadIntervals(trace,limit,minimumMs){
+  const intervals=[];
+  let active=null;
+  for(let i=1;i<trace.length;i++){
+    const load=trace[i]?.load;
+    if(!Number.isFinite(load)||load<=limit){active=null;continue;}
+    if(!active){
+      active={start:i,peak:i};
+      intervals.push(active);
+    }
+    if(load>trace[active.peak].load)active.peak=i;
+    active.end=i;
+    active.ms=(i-active.start+1)*2;
+    active.sustained=active.ms>=minimumMs;
+  }
+  return intervals;
+}

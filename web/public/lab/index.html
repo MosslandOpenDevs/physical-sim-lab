@@ -55,7 +55,12 @@
 <section class="transport">
 <div class="actions"><button id="play" disabled>Play</button><output id="clock"></output><select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option><option value="0.1">0.1×</option></select><input type="range" id="scrub" min="0" max="2000" step="1" value="2000" aria-label="Simulation time" disabled><button id="cut" aria-pressed="true">Cutaway</button><button id="home">Fit view</button><button id="stack" aria-pressed="false" aria-controls="compare">Stack views</button></div>
 <div id="splits" translate="no">
-<strong id="splitTitle"></strong>
+<div class="split-head"><strong id="splitTitle"></strong><button id="overToggle" aria-expanded="false" aria-controls="overPanel"></button></div>
+<div id="overPanel" hidden>
+  <select id="overLimit"></select><select id="overDuration"></select>
+  <select id="overList"></select>
+  <div class="over-actions"><button id="overStart"></button><button id="overPeak"></button><button id="overEnd"></button></div>
+</div>
 <div class="split-list">
 <button disabled id="split-contact"><span></span><b>—</b></button>
 <button disabled id="split-gap"><span></span><b>—</b></button>

@@ -182,6 +182,10 @@ In focus view, select **First contact** or **Peak load** under either trace. Bot
 
 **Max load gap** pauses both 3D views and load plots at the earliest maximum of |A − B| across 2,001 simultaneous samples (0–4 s inclusive, 2 ms apart). The default simulation reaches 153.7 N at 2.490 s (A 0.0 N, B 153.7 N). Identical traces show 0 N and disable the jump. Missing loads or misaligned timestamps block replay. These simulated samples cannot establish physical loads or peaks between samples or beyond the recording.
 
+**Focus comparison → Load limit** draws a dashed reference on both load traces. Choose an interval to inspect its first sample, peak or last sample. With the default simulated pair, A exceeds 140 N for **52 ms** (amber, brief). B stays above it for **1,636 ms** through the end of the recording (red with a solid top edge, sustained). Change the duration from 100 to 20 ms to classify both as sustained.
+
+Each consecutive step strictly above the limit counts for 2 ms. Timestamps mark step ends. The initial pose is excluded and equality breaks the interval. The thresholds are adjustable analysis settings for synthetic trials, not equipment ratings. The record ends at 4 s and cannot establish when B unloads.
+
 <img src="docs/insertion-comparison.png" width="1024" alt="Two insertion trials with shared depth and normal load scales at 3.170 seconds">
 
 The two charts under each 3D view share scales across trials for the visible window. Read depth above normal load. The strip below marks samples above 0.05 N. Tap or drag either chart, or focus it and use the arrow keys. At 2.434 s, A has lost contact (0.0 N) while B still bears 148.7 N at just 0.60 mm depth. The plots show load magnitude only.
