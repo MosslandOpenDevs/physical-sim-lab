@@ -1,4 +1,9 @@
 const messages={
+ stopReading:['분석 취소','Cancel analysis','解析を中止'],
+ returnScene:['예제 다시 보기','Return to example','サンプルに戻る'],
+ needModels:['분석 모델을 불러오지 못했습니다. 인터넷 연결을 확인하거나 아래 예제를 선택하세요.','The tracking models could not be loaded. Check your connection or select an example below.','解析モデルを読み込めません。接続を確認するか、下のサンプルを選んでください。'],
+ cameraWait:['카메라를 준비하고 있습니다.','Starting the camera…','カメラを準備しています。'],
+ readFrames:['영상을 분석하지 못했습니다. 다른 영상이나 예제를 선택하세요.','Could not analyse the recording. Try another video or example.','解析できません。別の動画かサンプルを選んでください。'],
  nextPair:['다시 잡힌 순간','Next pair','2人を再検出'],
  partial:['다른 한 명 미확인','Other track missing','もう1人は未検出'],
  restored:['손 {n}개 · 확대 검출 포함','{n} hands incl. close-ups','手 {n}（拡大検出を含む）'],

@@ -258,3 +258,11 @@ details summary{padding-block:8px;line-height:1.45}
  #crop #dual{order:0;flex:1 1 auto}
  #missing{min-width:8em}
 }
+
+#readState{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 14px;padding:18px clamp(14px,2vw,22px);background:var(--card);border-radius:14px;border:1px solid var(--border)}
+#readState>div{flex:1 1 270px;min-width:0}
+#readState #notice{padding:0;background:none;font-size:1rem;color:var(--text);margin:0;font-weight:600;line-height:1.6}
+#readProgress{display:block;height:8px;width:min(100%,34rem);margin-top:12px;accent-color:var(--hot)}
+#returnScene{color:var(--heat);background:var(--tint);border-color:transparent;min-height:40px}
+#readState:not([hidden])~:is(.board,.playhead,#analysis,.settings,#videoOnly,#crop){display:none}
+main[data-swap] :is(.board,.playhead,#analysis){visibility:hidden}

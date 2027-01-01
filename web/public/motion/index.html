@@ -33,7 +33,12 @@
   <button id="find" class="action" data-ic="target" data-msg="find"></button>
   </div>
  </div>
- <div id="notice" role="status"></div>
+ <section id="readState" hidden>
+  <div><p id="notice" role="status"></p>
+   <progress id="readProgress" max="100" aria-labelledby="notice" hidden></progress>
+  </div>
+  <button type="button" id="returnScene"></button>
+ </section>
  <div id="crop" hidden>
   <select id="split" data-hint="strategy"><option value="contact-consensus" data-msg="consensus"></option><option value="contact-group" data-msg="crop"></option><option value="contact" data-msg="single"></option></select>
   <output id="dual" for="split"></output>
