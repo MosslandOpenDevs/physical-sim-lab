@@ -315,3 +315,9 @@ nav .workshop{color:var(--a);font-weight:640}
 #gapJump[aria-pressed=true]{background:color-mix(in srgb,var(--a) 12%,transparent)}
 @media(max-width:410px){#gapValue,#gapJump{font-size:12px}#separation{gap:4px}#gapJump{padding-inline:6px}}
 @media(max-width:365px){#separation{min-height:56px}#gapValue,#gapJump{line-height:1.2;text-wrap:balance}}
+
+.review-entry{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0;padding:16px;border:1px solid var(--frame);border-radius:16px;background:var(--surface)}
+.review-entry div{flex:1 1 360px;font-size:14px}
+.review-entry strong{font-size:16px}
+.review-entry a{font-weight:650;padding:10px;border:1px solid var(--frame);border-radius:10px}
+.review-entry a:first-of-type{background:var(--a);color:var(--a-text)}

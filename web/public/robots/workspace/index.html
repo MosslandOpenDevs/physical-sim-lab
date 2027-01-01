@@ -16,8 +16,31 @@
 </head><body>
 <nav><a class="lab-brand" data-reports href="../../explore/"><img src="../../explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a><div><a class="catalog-return" href="../../explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a><a href="terrain.html" data-reports>G1 · Terrain</a><a href="../balance/" data-reports>G1 · 4,096</a><a href="../../reports/03/" data-reports>Report 03</a></div></nav>
 <main translate="no">
+<div class="review-menu"><a data-reports data-review="back" href="./"></a><a data-reports data-review="job" href="?review=job"></a><a data-reports data-review="archive" href="?review=archive"></a></div>
 <header><div><small>G1 &nbsp; / &nbsp; MUJOCO &nbsp; + &nbsp; 50 MS</small><h1 data-t="title"></h1><p data-t="lead"></p></div>
-<div class="row"><button id="next" data-t="next"></button><button id="share" data-t="share"></button></div></header>
+<div class="row"><a class="entry" data-review="job" data-reports href="?review=job"></a><a class="entry" data-review="archive" data-reports href="?review=archive"></a><button id="next" data-t="next"></button><button id="share" data-t="share"></button></div></header>
+<div id="audit" hidden>
+<fieldset id="auditTools" disabled>
+<div class="audit-row"><label id="targetLabel"><span data-review="target"></span><select id="target"></select></label>
+<label><span data-review="scenario"></span><select id="scenario"></select></label>
+<button id="resetReview" data-review="reset"></button><button id="restore" data-review="restore"></button>
+<div role="status"><strong id="verdict">…</strong><div id="reason"></div></div></div>
+<div id="guideReview"></div>
+<div id="legendReview"></div><div id="proof"></div>
+<div id="runLimits"></div>
+<div id="bundleTools" hidden>
+<strong data-review="bundleTitle"></strong>
+<div class="audit-row"><button id="saveBundle" data-review="saveBundle"></button>
+<button id="openBundle" data-review="openBundle"></button><input id="bundleFile" type="file" accept=".json" hidden></div>
+<small data-review="localOnly"></small>
+</div>
+<div class="audit-row"><button id="inspectReview" data-review="stage"></button>
+<button id="saveReview" data-review="receipt" disabled></button><button id="readReview" data-review="verify"></button>
+<input id="receiptFile" type="file" accept=".json" hidden><span id="recheck" role="status"></span></div>
+</fieldset>
+<details><summary data-review="method"></summary><p data-review="methodText"></p><div class="sources"><strong data-review="inputs"></strong><span><a rel="noreferrer" target="_blank" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/cbce35fbc18fbd322473b3d098ef43fdda290242/web/public/robots/workspace/pairs.csv">3,840 · pairs.csv ↗</a> · <a rel="noreferrer" target="_blank" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/cbce35fbc18fbd322473b3d098ef43fdda290242/web/public/robots/balance/sweep.csv">4,096 · sweep.csv ↗</a> · <a rel="noreferrer" target="_blank" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/cbce35fbc18fbd322473b3d098ef43fdda290242/LICENSE">Apache 2.0 ↗</a> · <a rel="noreferrer" target="_blank" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/cbce35fbc18fbd322473b3d098ef43fdda290242/web/public/robots/g1/UNITREE-LICENSE.txt">Unitree · BSD-3-Clause ↗</a></span><small data-review="rebuild"></small></div><code id="digest"></code><pre id="detailReview" tabindex="0"></pre></details>
+<div class="audit-row"><span>G1 · 247.5° · 24 N·s / 100 ms · A 0 → B 50 ms</span><span data-review="scope"></span></div>
+</div>
 <details class="setup" open><summary><span data-t="setup"></span> <b id="setting"></b></summary>
 <div class="row controls">
 <label><span data-t="angle"></span> <select id="angle"></select></label>
@@ -30,16 +53,27 @@
 <label><input type="checkbox" id="ghost" disabled> <span data-t="ghost"></span></label>
 </div></details>
 <div>
-<div class="stage"><div class="twins"></div><div id="pending" role="alert" hidden></div></div>
+<div class="examples" role="group"><strong data-t="choosePair"></strong>
+<button data-pair="247.5/0">247.5°<br>0 → 50 ms</button>
+<button data-pair="247.5/50">247.5°<br>50 → 100 ms</button>
+<button data-pair="225/50">225°<br>50 → 100 ms</button>
+<button data-pair="225/100">225°<br>100 → 150 ms</button></div>
+<div class="stage"><span id="elapsed"></span><div class="twins"></div><div id="pending" role="alert" hidden></div></div>
 <template id="card">
 <section><div class="cap"><b></b><span></span><strong></strong></div><div class="robot"><p class="wait"><span></span><progress max="1" aria-hidden="true"></progress></p></div>
 <svg class="map" viewBox="-60 -60 120 120"><path d="M-60 0H60M0 -60V60" stroke="currentColor" opacity=".35"/>
-<polygon/><g></g><circle r="4" fill="#fc6596"/></svg></section>
+<polygon/><g></g><circle r="4" fill="#fc6596"/></svg>
+<div class="loads"><span></span><span></span></div></section>
 </template>
+<div class="checkpoint">
+<button id="backReview" type="button" data-review="toReview" hidden></button>
+<button id="watch" disabled></button><button id="stance" disabled></button>
+<span id="explain" role="status"></span></div>
 <div class="timeline">
 <div class="row"><button id="play" disabled></button><select id="rate" aria-label="Playback speed"></select><output id="time"></output><button id="zero" data-t="zero"></button><button id="before" disabled></button><button id="fall" disabled data-t="fall"></button><span class="spacer"></span><select id="metric" aria-label="Signal"></select></div>
-<div class="plot"><svg id="graph" preserveAspectRatio="none" viewBox="0 0 1000 100"></svg><i id="cursor"></i><span id="max"></span><span id="min"></span></div>
+<div class="plot"><svg id="graph" preserveAspectRatio="none" viewBox="0 0 1000 100"></svg><i id="cursor"></i><i class="pin" id="footPin" hidden>◆</i><i class="pin" id="fallPin" hidden>▼</i><span id="max"></span><span id="min"></span></div>
 <input id="scrub" aria-label="Time from push (ms)" type="range" step="2" disabled>
+<div class="pinKey"><b id="footKey"></b><b id="fallKey"></b></div>
 <div class="row ends"><span>−400 ms</span><span id="key"></span><span id="end"></span></div>
 </div>
 <div class="facts"></div>

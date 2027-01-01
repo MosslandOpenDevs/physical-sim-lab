@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-initial-palette="system"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel relay · Mossland</title><script src="../../ui/boot.js"></script>
+<script defer src="../../ui/messages.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<link rel="preload" as="style" href="../../ui/theme.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<nav>
+ <a class="lab-brand" data-reports href="../../explore/"><img src="../../explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a>
+ <div><a class="catalog-return" href="../../explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a>
+ </div>
+</nav>
+<main translate="no">
+<header><b>PX-17 <em>/</em> RELAY 01</b></header><h1 data-t="title"></h1>
+<p data-t="lead"></p>
+<div id="cases"></div>
+<div class="layout">
+<section class="stage">
+<div class="line"><strong>▣ PX-17</strong><span id="activity"></span></div>
+<svg id="scene" viewBox="0 0 720 332" role="img" aria-labelledby="alt">
+<title id="alt"></title>
+<defs>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#122439"/><stop offset="1" stop-color="#23465a"/></linearGradient>
+ <linearGradient id="shell" x2=".2" y2="1"><stop stop-color="#f2fcff"/><stop offset="1" stop-color="#94b3c7"/></linearGradient>
+ <pattern id="tiles" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 40 0 80 20 40 40Z" fill="none" stroke="#89c5df" opacity=".17"/></pattern>
+ <g id="box">
+ <path d="M-25 -27 0 -40 25 -27 0 -14Z" fill="#ffdb8e"/>
+ <path d="M-25 -27 0 -14V12L-25 -1Z" fill="#db8047"/>
+ <path d="M0 -14 25 -27V-1L0 12Z" fill="#ffb459"/>
+ <path d="M-16 -32 9 -19V-8L15 -11V-22L-10 -35Z" fill="#fff2ca"/>
+ <path d="M-20 -17 -7 -10V-3L-20 -10Z" fill="#603928"/>
+ </g>
+ <g id="rack">
+ <path d="M0 8V112L128 48V-56Z" fill="#101f33"/>
+ <path d="M0 113 128 49 172 71 44 135Z" fill="#506f81"/>
+ <use href="#box" x="47" y="101"/><use href="#box" x="99" y="75"/>
+ <path d="M0 62 128 -2 172 20 44 84Z" fill="#49657b"/>
+ <use href="#box" x="47" y="50"/><use href="#box" x="99" y="24"/>
+ <path d="M0 8 128 -56 172 -34 44 30Z" fill="#324e65"/>
+ <path d="M0 8V113M44 30V135M172 -34V71M108 -2V103" stroke="#6492aa" stroke-width="6"/>
+ <path d="M44 135 172 71M44 84 172 20" stroke="#f1a85f" stroke-width="5"/>
+ </g>
+ <g id="cart">
+ <ellipse cx="2" cy="12" rx="54" ry="20" fill="#040e1c" opacity=".54"/>
+ <path d="M-46 -13 0 -36 46 -13V5L0 28 -46 5Z" fill="#14283f"/>
+ <ellipse cx="-29" cy="11" rx="9" ry="11" fill="#051220"/><ellipse cx="29" cy="11" rx="9" ry="11" fill="#051220"/>
+ <path d="M-46 -22 0 -45 46 -22V-2L0 21 -46 -2Z" fill="url(#shell)"/>
+ <path d="M0 1 46 -22V-2L0 21Z" fill="#537a95"/>
+ <path d="M-46 -22 0 -45 46 -22 0 1Z" fill="#e1f2ff"/>
+ <path d="M-34 -22 0 -39 34 -22 0 -5Z" fill="#213e53"/>
+ <path d="M8 6 36 -8" stroke="#0b1b30" stroke-width="8"/><path d="M9 6 20 0M26 -3 35 -8" stroke="#56fadd" stroke-width="4"/>
+ </g>
+</defs>
+<rect width="720" height="332" fill="url(#floor)"/><rect width="720" height="332" fill="url(#tiles)"/>
+<g opacity=".67"><use href="#rack" transform="translate(-32 25) scale(.78)"/><use href="#rack" transform="translate(208 -19) scale(.7)"/><use href="#rack" transform="translate(431 -15) scale(.67)"/><use href="#rack" transform="translate(596 2) scale(.78)"/></g>
+<path d="M-20 164 66 121 265 220 461 122 680 231 745 199" fill="none" stroke="#789bb0" stroke-width="3" stroke-dasharray="12 8"/>
+<path d="M-15 242 63 203 265 304 461 206 680 315 734 288" fill="none" stroke="#789bb0" stroke-width="3" stroke-dasharray="12 8"/>
+<path d="M65 163 215 238H315L411 190H511L561 215 661 265" fill="none" stroke="#081928" stroke-width="13" stroke-linejoin="round"/>
+<path id="trail" d="M65 163 215 238H315L411 190H511L561 215 661 265" pathLength="600" fill="none" stroke="#78efdb" stroke-width="4"/>
+<g transform="translate(661 265)"><path d="M-50 -24 0 -49 50 -24V0L0 25 -50 0Z" fill="#466477"/><path d="M-50 -24 0 -49 50 -24 0 1Z" fill="#8eacc3"/><path d="M-38 -24 0 -43 38 -24 0 -5Z" fill="#263c52"/><text y="49">D4</text></g>
+<g id="r0"><use href="#cart"/><text y="51">R1</text></g>
+<g id="r1"><use href="#cart"/><text y="51">R2</text></g>
+<g id="r2"><use href="#cart"/><text y="51">R3</text></g>
+<ellipse id="handoff" fill="#ffe692" opacity=".22" rx="84" ry="28"/>
+<g id="package"><use href="#box"/><ellipse cy="-13" rx="34" ry="35" fill="none" stroke="#ffe799" stroke-dasharray="4 6" stroke-width="2"/></g>
+</svg>
+<div class="controls"><button id="play"></button><input id="time" type="range" min="0" max="25" step=".1" value="25"><output id="clock"></output><button id="end"></button></div>
+<div class="line"><span data-t="sum"></span><strong id="total"></strong></div>
+<div class="line compare"><strong id="focus"></strong><button id="jump"></button></div>
+<svg id="plot" role="img"></svg>
+</section>
+<section class="review">
+<div class="line"><strong data-t="proof"></strong><span id="count" role="status"></span></div>
+<div id="legs"></div>
+<p id="note"></p><button id="download" data-t="download"></button>
+</section>
+</div>
+<footer data-t="scope"></footer>
+</main><script src="model.js"></script><script src="app.js"></script></body></html>

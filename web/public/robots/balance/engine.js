@@ -23,6 +23,7 @@ export function geometryFor({mujoco:mj,model}){
 export async function simulate(fixture,withGeometry,diagnostics=false,onProgress){
   const engine=await (experiment??=initialize().catch(error=>{experiment=null;throw error;}));
   const run=engine.run(fixture,{record:true,diagnostics,onProgress});
+  run.engine="MuJoCo WASM "+engine.mujoco.mj_versionString();
   const geometry=withGeometry?geometryFor(engine):undefined;
   return {run,geometry};
 }

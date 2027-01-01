@@ -45,7 +45,9 @@ test("each English exercise and answer choice has two classroom translations",()
 
 test("all hosted pages link the preference scripts and theme relative to the site",()=>{
   const files=readdirSync(root,{recursive:true}).filter(file=>file.endsWith(".html"));
-  assert.equal(files.length,50);
+  assert.equal(files.length,52);
+  assert.ok(files.includes("robots/charge/index.html"));
+  assert.ok(files.includes("robots/relay/index.html"));
   assert.ok(files.includes("motion/index.html"));
   assert.ok(files.includes("motion/transfer.html"));
   assert.ok(files.includes("why-ja.html"));

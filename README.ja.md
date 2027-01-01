@@ -16,7 +16,7 @@
 
 [2人の動きの比較](https://mosslandopendevs.github.io/physical-sim-lab/motion/?clip=contact&lang=ja)で**腕を選択**すると、映像と3D表示、角度グラフで同じ腕を追えます。**腕の未検出区間**で追跡が途切れた箇所に移動します。他の腕が見えていてもグラフは空白のままです。動画ファイルの解析中に場面の切り替わりを検出すると、追跡番号を新しく割り当てます。
 
-[47件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [FR3 の接触比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [研究と再現性](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja) · [45分実習](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [第2号](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja#p9) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja) · [03 · 何が判定を変えるのか](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=ja)
+[49件の実験を見る](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja) · [FR3 の接触比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ja&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [研究と再現性](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ja) · [45分実習](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ja) · [研究レポート](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ja) · [第2号](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ja#p9) · [G1の足元の安定性](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ja) · [G1の制御周期の実験](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ja) · [手首センサーの実験](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ja) · [推論回数の比較](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ja) · [公開チャレンジ](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja&domain=Challenges#catalog) · [研究データ](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ja) · [03 · 何が判定を変えるのか](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=ja)
 
 スマートフォンでは実験を一覧から探せます。気になる実験を保存してカード表示に切り替えても、検索条件と選択は維持されます。
 
@@ -36,6 +36,16 @@
 
 カードのしおりを押すと、選んだ順に**保存済み**に並びます。**保存リストのリンクをコピー**で一覧を共有できます。受け取った人の保存リストには影響しません。[タブレットでの表示](docs/display/explore-ja.webp) · [スマートフォンでの表示](docs/display/phone-ja.webp) · [チャレンジの参加条件](docs/display/explore-challenges-ja.webp)
 
+## 実際に充電した量と請求書の数字は一致するでしょうか。
+
+[充電記録](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/?case=mismatch&lang=ja)でメーターの値と請求量を比べます。[荷物の受け渡し](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=ja)では、荷物が届いた時刻と受領が記録された時刻の違いを確かめてください。どちらも架空の記録を使い、機器の操作や実際の請求は行いません。
+
+[充電量の計算](web/public/robots/charge/NOTES.md) · [受け渡しの条件](web/public/robots/relay/NOTES.md)
+
+| [充電量と請求量を比較](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/?case=mismatch&lang=ja) | [ロボット間の荷物の受け渡し](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=ja) |
+| --- | --- |
+| [![充電量と請求量を比較](web/public/explore/art/robot-energy.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/?case=mismatch&lang=ja) | [![ロボット間の荷物の受け渡し](web/public/explore/art/parcel-relay.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=ja) |
+
 ## Research Workspace · G1 — 地形情報なしで歩く
 
 [**9 cmと12 cmの階段を比較**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja&a=stairs3&b=stairs4&ms=2398) · [低摩擦区間](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja&a=flat&b=slick4&ms=3308&metric=loadedSpeed) · [出口を過ぎた後](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ja&a=ramp4&b=dip4&ms=4424) · [04 · 転ばなければ通過なのか](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=ja)
@@ -49,6 +59,22 @@
 ## Research Workspace · G1 — 同じ一歩、50 msの差
 
 [**転倒の100 ms前を3Dで見る**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&ms=762) · [遅く押すと逆に転倒する例](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&angle=112.5&j=28&a=0&width=100&ms=932) · [比較表 CSV · 3,840](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/pairs.csv) · [研究手法](docs/workspace.md)
+
+**50 ms遅く押すと結果が逆転するでしょうか。** [247.5° · 0 → 50 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&width=100&angle=247.5&j=24&a=0&ms=864) と [247.5° · 50 → 100 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&width=100&angle=247.5&j=24&a=50&ms=848) を比較してください。どちらも240 Nで100 ms押す模擬実験です（24 N·s）。最初の例では、押し始めから864 ms後にAの左足に346.8 Nがかかり、Bは両足とも20 N以下です。892 ms後にBだけが転倒します。次の例ではAだけが転倒します。225°でも [50 → 100 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&width=100&angle=225&j=24&a=50&ms=1012) と [100 → 150 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&width=100&angle=225&j=24&a=100&ms=1024) で結果が逆転します。
+
+**G1 · [仮想報酬の審査](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&review=job) · [記録の復元](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&review=archive)**
+
+![G1の4時点の姿勢と提出した荷重が一致しない場面](docs/g1-review-ja.png)
+
+審査役としてMuJoCo WASM 4.1.0でG1の2試行を再現します。247.5°の方向に100 msで24 N·sの力積を与え、開始時刻を50 msずらします。+864 msを選ぶとAの左足は346.8 N、Bは両足とも0 Nです。Bは+892 msで転倒します。提出値に80 Nを加えると再生内容は変わらず、仮の100ポイントが保留になります。保存した試行の要約、設定、単位、転倒時刻に加え、+0・100・864・892 msの両足の荷重（±0.01 N）、20 N超の判定、骨盤高（±0.00001 m）を照合します。
+
+4つの時刻ボタンには、ブラウザで再計算した姿勢が左にA、右にBの順で並びます。提出値を変更しても元の姿勢は変わりません。時刻を選んでその瞬間を3Dで確かめ、「検証に戻る」から別の提出値を試せます。
+
+設定・利用条件・A・Bのいずれかを削除または変更し、予備のSHA-256が基準値と一致する場合だけ復元できます。記録を保存し、同じモードで再検証してください。保留の再現は承認を意味しません。対象はメモリ上のJSONのみで、モデル本体の復元、作成者の認証、推論の証明、実機認証、決済は行いません。
+
+Δは各時点でA・Bの左右の足について、再実行と保存値の荷重差の絶対値の最大を示します（µN）。小数第6位への丸め誤差を含みます。**一式を保存**で原本と予備をUTF-8のJSONファイルにまとめます（g1-bundle-v1、上限64 KiB）。キーの順番や数値表記を保ったままoriginal.Bを削除し、**ファイルを点検**から復元して再保存できます。各記録を余分な空白なしで直列化し、内蔵のSHA-256と照合します。予備が一致した原本だけを復元し、片方でも破損していれば保留します。点検対象はファイルの内容だけで、3Dには基準試行が表示されます。リセットすると別の審査記録の検証に戻ります。
+
+「比較点まで再生」を押すと、押し終わってから最初の転倒までに、異なる支持足の組み合わせが20 ms以上続く最後の区間の中央付近で止まります。破線はその区間、◆は比較時点、▼は最初の転倒時点です。丸印は荷重が20 Nを超えた足を示し、バーの上限は600 Nです。視差効果を減らす設定では直接その時点に移動します。この比較だけで実機の転倒原因は特定できません。
 
 [![G1の全身歩行を同期し、重心と足の荷重、骨盤高を比較](docs/workspace-ja.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ja&ms=762)
 
@@ -410,3 +436,5 @@
 ---
 
 Authoring: **AI-assisted · human-reviewed** (the December 2026 header badges) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+AIによる執筆補助・AI翻訳、いずれも人が確認済み（充電・荷物の受け渡し・G1の時点比較と記録の検証・実験一覧） · [コンテンツ表示方針](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

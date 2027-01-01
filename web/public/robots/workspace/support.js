@@ -15,3 +15,18 @@ export function supportWindows(a,b){
   }
   return windows;
 }
+
+// Compare relative push times, not the two simulations' absolute frame indices.
+export function lastSupportDifference(runs,tick,start,stop){
+  let latest=null,begin=start,previous;
+  for(let ms=start;ms<stop;ms+=2){
+    const masks=runs.map(run=>supportAt(run.series,tick(run,ms)));
+    const code=masks[0]*4+masks[1];
+    if(code!==previous)begin=ms;
+    previous=code;
+    if(masks[0]!==masks[1]&&ms+2-begin>=20){
+      latest={begin,end:ms+2,ms:begin+2*Math.floor((ms-begin)/4),masks};
+    }
+  }
+  return latest;
+}

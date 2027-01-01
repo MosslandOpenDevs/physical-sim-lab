@@ -2,6 +2,8 @@ const robot="Robotics", industry="Industry", building="Buildings", basics="Funda
 const dynamics="Dynamics", pose="Kinematics", rules="Rules", energy="Analytical";
 
 const local=[
+  [robot,energy,"Robot charging","Compare delivered energy with the billed amount in four simulated charging sessions.","robots/charge/","robot-energy"],
+  [robot,rules,"Parcel relay","Replay three handoffs and check when a delivery receipt permits payment.","robots/relay/","parcel-relay"],
   [robot,pose,"SO-101 pick and place","Follow the block from lift to release. Switch between fixed and wrist cameras.","motion/transfer.html","so101-pick"],
   [robot,pose,"Motion transfer","Track two people through overlap. Test how a robot elbow limit changes the reach.","motion/?clip=contact","motion-transfer"],
   [robot,dynamics,"Go2 landing","How fast can the quadruped recover from a tilted drop?","robots/landing/","go2-landing",true],

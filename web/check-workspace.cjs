@@ -4,6 +4,38 @@ const base=process.argv[2]||"http://127.0.0.1:46502/";
 (async()=>{
  const b=await launch();
  try{
+ for(const [width,height,lang,pair,ms,force] of [
+   [1440,900,"en","247.5/0",864,"346.8"],
+   [820,1180,"ja","225/50",1012,"351.1"],
+   [390,844,"ko","247.5/50",848,"332.2"],
+   [844,390,"ko","225/100",1024,"489.2"]
+ ]){
+   const touch=width<1000;
+   const page=await b.newPage({viewport:{width,height},hasTouch:touch,reducedMotion:touch?"reduce":"no-preference"});
+   await page.goto(base+"robots/workspace/?rate=1&lang="+lang);
+   const activate=selector=>touch?page.tap(selector):page.press(selector,"Enter");
+   await page.waitForSelector("#play:enabled",{timeout:60000});
+   await activate('[data-pair="'+pair+'"]');
+   await page.waitForSelector("#watch:enabled",{timeout:60000});
+   assert.match(await page.innerText("#status"),/✓/);
+   assert.equal(await page.innerText("#time"),"+"+ms+" ms");
+   assert.match(await page.innerText("#footKey"),new RegExp("◆.*"+ms+" ms"));
+   assert.match(await page.innerText("#fallKey"),new RegExp("▼.*"+(pair.startsWith("225")?1056:892)+" ms"));
+   assert.ok(await page.isVisible("#footPin")&&await page.isVisible("#fallPin"));
+   assert.ok((await page.innerText("#elapsed")).includes("+"+ms+" ms"));
+   assert.ok((await page.locator(".loads .loaded").allTextContents()).some(text=>text.includes(force)));
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&
+     [...document.querySelectorAll(".examples,.robot,.loads,#watch")].every(n=>{
+       const r=n.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;
+     })),lang+" "+width+" comparison in view");
+   await activate("#zero");
+   await activate("#watch");
+   await page.waitForFunction(ms=>document.querySelector("#time").textContent==="+"+ms+" ms"&&
+     new URL(location.href).searchParams.get("ms")===String(ms),ms);
+   assert.equal(await page.inputValue("#rate"),"1");
+   console.log(width,lang,pair,ms,force);
+   await page.close();
+ }
  const p=await b.newPage({viewport:{width:1400,height:1020}});
  p.on("pageerror",console.error);
  p.on("console",msg=>{if(msg.type()==="error")console.error(msg.text().slice(0,300));});
@@ -47,6 +79,7 @@ const base=process.argv[2]||"http://127.0.0.1:46502/";
    const page=await b.newPage({viewport:{width,height}});
    await page.goto(base+"robots/workspace/?lang=en&theme=dark");
    await page.waitForSelector("main:not([aria-busy]) #play:enabled",{timeout:60000});
+   assert.ok(await page.evaluate(()=>document.querySelector("#watch").getBoundingClientRect().bottom<=innerHeight),"First action on screen: "+width);
    const button=page.locator("#strip button").nth(12);
    await button.evaluate(e=>e.scrollIntoView({block:"center"}));
    await button.click();
@@ -102,6 +135,7 @@ const base=process.argv[2]||"http://127.0.0.1:46502/";
  if(!process.argv[2])await p.screenshot({path:"../output/ws-mobile.png",fullPage:true});
  await p.selectOption("#j","4");await ready();
  assert(await p.isDisabled("#fall"));
+ assert(await p.isHidden("#fallPin"));
  console.log("OK",p.url());
  }finally{await b.close();}
 })();

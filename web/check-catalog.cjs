@@ -187,7 +187,7 @@ async function bookmarks(browser){
   await find("#merge").click();
   assert.deepEqual(await values(),[...marks.slice(1),marks[0]]);
   await find("#saved").click();
-  assert.equal((await values()).length,45);
+  assert.equal((await values()).length,49);
   await p.keyboard.press("Tab");
   await find("#catalog").focus();await p.keyboard.press("/");
   assert.ok(await find("#catalog input").evaluate(node=>node===document.activeElement));
@@ -197,7 +197,7 @@ async function bookmarks(browser){
   }
   await find("#catalog input").fill("invalid-xyz");
   await find("#cards>button").click();
-  assert.equal((await values()).length,45);
+  assert.equal((await values()).length,49);
   await find("#filters button").last().click();
   assert.equal(await find("#cards dl").count(),5);
   await p.selectOption("#lab-language","ja");
@@ -205,7 +205,7 @@ async function bookmarks(browser){
   await screen(p,"explore-challenges-ja");
   await p.goto(root.href+"?feature=__proto__&sample=1e6&list=nonexistent,https://example.org/");
   await ready(p);
-  assert.equal((await values()).length,45);
+  assert.equal((await values()).length,49);
   await position(p,2000);
   // A damaged link says so and keeps its address.
   assert.ok(await find("#note").isVisible()&&await find("#guide .acts").isHidden());
@@ -216,7 +216,7 @@ async function bookmarks(browser){
   assert.match(await find("#lost").innerText(),/^Some entries/);
   assert.equal(new URL(p.url()).searchParams.get("list"),"oscilator,g1-balance");
   await find("#back").click();
-  assert.equal((await values()).length,45);
+  assert.equal((await values()).length,49);
   assert.ok(!p.url().includes("list=")&&await find("#guide").isHidden());
   await p.close();
   console.log("list order, sharing, filters, multilingual search and invalid IDs");
@@ -235,9 +235,9 @@ async function browse(browser){
     const full=await p.evaluate(()=>document.documentElement.scrollHeight);
     if(width===390)assert.ok(full<=4500,"Folded catalog is "+full+" px");
     assert.equal(await find("#picks article").count(),8);
-    assert.equal(await find("#cards details").count(),7);
+    assert.equal(await find("#cards details").count(),9);
     assert.equal(await find("#cards details[open]").count(),0);
-    assert.equal(await find("#cards article").count(),45);
+    assert.equal(await find("#cards article").count(),49);
     await screen(p,"explore-phone-"+lang);
     const steady=async(css,act,text)=>{
       const before=await top(p,css);
@@ -325,7 +325,7 @@ async function fallback(browser){
   await p.locator('[data-key="sun"]').tap();
   await p.waitForSelector('#film[data-state="unavailable"]');
   assert.ok((await p.locator("#open").getAttribute("href")).includes("/daylight/"));
-  assert.equal(await p.locator("#cards article").count(),45);
+  assert.equal(await p.locator("#cards article").count(),49);
   await p.close();
   console.log("blocked storage, missing clipboard and missing preview assets");
 }

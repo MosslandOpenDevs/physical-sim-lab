@@ -79,3 +79,36 @@ test("the pair is ready before the no-push reference and reports its progress",a
     assert.equal((await latest).a,pair.a);
   }finally{globalThis.Worker=worker;}
 });
+
+import {lastSupportDifference} from "./public/robots/workspace/support.js";
+test("adjacent 24 N·s pushes reverse both ways in the archive and MuJoCo",async()=>{
+  const engine=await setup();
+  try{
+    for(const [angle,a,falls,ms,masks,load] of [
+      [247.5,0,[null,892],864,[1,0],346.771],
+      [247.5,50,[892,null],848,[0,2],332.167],
+      [225,50,[null,1056],1012,[1,0],351.134],
+      [225,100,[1056,null],1024,[0,2],489.159]
+    ]){
+      const runs=[a,a+50].map(phase=>{
+        const row=rows.get("100/"+phase+"/"+angle+"/24");
+        const run=engine.run(row,{record:true,diagnostics:true});
+        assert(compareReplay(run.summary,row));
+        return run;
+      });
+      assert.deepEqual(runs.map(r=>fallMs(r.summary)),falls);
+      const point=lastSupportDifference(runs,tick,100,falls[0]??falls[1]);
+      assert.equal(point.ms,ms);
+      assert.deepEqual(point.masks,masks);
+      const k=masks[0]?0:1;
+      assert(Math.abs(runs[k].series[k?"rightN":"leftN"][tick(runs[k],ms)]-load)<.01);
+    }
+  }finally{engine.dispose();}
+});
+test("a shorter mismatch or a sample at the fall cannot create a checkpoint",()=>{
+  const run=n=>({series:{leftN:Array(10).fill(n),rightN:Array(10).fill(0)}});
+  const index=(_,ms)=>ms/2;
+  assert.equal(lastSupportDifference([run(20),run(21)],index,0,18),null);
+  assert.equal(lastSupportDifference([run(20),run(20)],index,0,20),null);
+  assert.equal(lastSupportDifference([run(20),run(21)],index,0,20).ms,8);
+});

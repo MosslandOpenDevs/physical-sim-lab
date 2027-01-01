@@ -20,7 +20,7 @@ Choose **Scan video** to locate the red block again from the fixed and wrist vie
 
 In [Motion Transfer](https://mosslandopendevs.github.io/physical-sim-lab/motion/?clip=contact&lang=en), choose **Inspect arm** to follow one elbow in the video, 3D view and angle plot. **Next arm gap** moves to a missing observation. The chart leaves a gap even if another arm is visible. When processing a file, a detected scene cut starts new track numbers.
 
-**[Explore 47 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [FR3 contact comparison](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [Research & reproducibility](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en) · [45-minute lab](https://mosslandopendevs.github.io/physical-sim-lab/classroom/) · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Report 02](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en#p9) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce) · [03 · What changes the verdict?](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=en)
+**[Explore 49 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [FR3 contact comparison](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [Research & reproducibility](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en) · [45-minute lab](https://mosslandopendevs.github.io/physical-sim-lab/classroom/) · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Report 02](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en#p9) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce) · [03 · What changes the verdict?](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=en)
 
 Choose **Largest gap** to pause where the displayed values differ most, then open the 3D experiment at that instant. For the FR3 insertion replay at 4.000 s the two tip depths differ by 24.26 mm. Both attempts fail the seating criteria. The comparison uses the rounded preview samples and selects the earliest tie. A larger difference alone does not establish success.
 
@@ -32,6 +32,18 @@ Switch to **Compact list** to browse by experiment family. Search for a task, sa
 
 [![OpenUSD physics experiments](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/drop-test.yml)
 [![Publish browser demos](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml/badge.svg)](https://github.com/MosslandOpenDevs/physical-sim-lab/actions/workflows/cable-sweep-pages.yml)
+
+## How much energy did the robot receive?
+
+Open the [delivery robot charging meter](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/?case=mismatch&lang=en). Compare a full session, a short session, a disputed bill and a missing end record. Export a trace to check the simulated bill separately. The model uses constant power, a fixed efficiency and a synthetic battery. It connects to no charging equipment. See the [meter assumptions and trace format](web/public/robots/charge/NOTES.md).
+
+### Which robot delivered the parcel?
+
+[Replay the three handoffs](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=en) of parcel PX-17. Compare a late receipt with an unrelated parcel, a missing acknowledgement and a retry. A delivery in the illustration is not evidence of receipt. The right-hand panel follows the log. [Fixed inputs and checks](web/public/robots/relay/NOTES.md).
+
+| [Charging meter and bill](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/?case=mismatch&lang=en) | [Parcel handoffs](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=en) |
+| --- | --- |
+| [![Charging meter and bill](web/public/explore/art/robot-energy.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/?case=mismatch&lang=en) | [![Parcel handoffs](web/public/explore/art/parcel-relay.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=en) |
 
 ## Research Workspace · G1 — Walking without a terrain map
 
@@ -46,6 +58,22 @@ The same policy tackled 17 simulated courses. On 9 cm steps the right shin link 
 ## Research Workspace · G1 — One stride, 50 ms apart
 
 [**Inspect the last 100 ms before a fall**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&ms=762) · [Try a later push that causes a fall](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&angle=112.5&j=28&a=0&width=100&ms=932) · [Paired CSV · 3,840](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/pairs.csv) · [Method](docs/workspace.md)
+
+**Can a 50 ms delay reverse the result?** Try [247.5° · 0 → 50 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&width=100&angle=247.5&j=24&a=0&ms=864) and [247.5° · 50 → 100 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&width=100&angle=247.5&j=24&a=50&ms=848). The simulated push stays at 240 N for 100 ms (24 N·s). In the first pair, 864 ms after each push starts, A carries 346.8 N on its left foot and B has no foot above 20 N. Only B falls (+892 ms). In the second pair only A falls. At 225° the direction of the reversal also depends on when you start. Compare [50 → 100 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&width=100&angle=225&j=24&a=50&ms=1012) with [100 → 150 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&width=100&angle=225&j=24&a=100&ms=1024).
+
+**G1 · [Review a simulated fee](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&review=job) · [Restore a record](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&review=archive)**
+
+![The G1 poses at four times and a conflicting submitted foot load](docs/g1-review.png)
+
+As reviewer, rerun two G1 pushes in MuJoCo WASM 4.1.0 (247.5°, 24 N·s over 100 ms, offsets 0/50 ms). Select +864 ms to inspect A’s 346.8 N left-foot load and B’s unloaded feet. B falls at +892 ms. Adding 80 N to the submission holds all 100 demo points without changing the replay. Checks cover the sweep summary, settings, units, exact fall timing, both feet (±0.01 N and matching support above 20 N) and pelvis height (±0.00001 m) at +0/100/864/892 ms.
+
+The four time buttons show A on the left and B on the right, rendered from the two local 3D runs. A flagged submission never changes these poses. Select a time to inspect its original scene, then return to the review to try another claim.
+
+Remove or modify one of four JSON records (settings, usage terms, A, B). Restore only from a copy matching its pinned SHA-256. Save and recheck the receipt in the same mode against a matching local run. A reproducible hold remains a hold. These in-memory exercises do not restore model binaries, authenticate authors, prove inference, certify hardware or transfer funds.
+
+The Δ labels show the largest absolute difference in foot load across both runs and both feet at each sample (µN), including rounding of saved values to six decimal places. **Save bundle** exports the current originals and backups as one UTF-8 JSON file (g1-bundle-v1, ≤64 KiB). Remove original.B, then use **Inspect local file**, restore and save again. Preserve JSON key order and number formatting. Each record is hashed after compact serialization. The app checks both copies against built-in digests, repairs only originals with a matching backup and keeps the bundle on hold if any copy fails. Local inspection checks content only. The 3D view always shows the reference simulation. Reset returns to the separate receipt exercise.
+
+**Play, then pause** stops near the midpoint of the last interval after the pulse and before the first fall where the two support patterns differ and remain fixed for at least 20 ms. A dot marks a foot above 20 N. Bars saturate at 600 N. With reduced motion the control jumps directly there. The dashed band marks the interval, ◆ the comparison time and ▼ the first fall. This is a timing comparison, not evidence of what caused a real robot to fall.
 
 [![Two synchronized G1 walks with projected centers of mass, contact loads and pelvis height](docs/workspace-en.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=en&ms=762)
 
@@ -540,6 +568,8 @@ Browse by [robotics](https://mosslandopendevs.github.io/physical-sim-lab/explore
 
 | Browser demo | What to watch | Source | Browser model or results |
 | --- | --- | --- | --- |
+| [Robot charging](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/) | [Wh](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/?case=mismatch) | [JavaScript](web/public/robots/charge/) | [Meter](web/public/robots/charge/meter.js) |
+| [Parcel relay](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/) | [PX-17](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late) | [JavaScript](web/public/robots/relay/) | [Replay](web/public/robots/relay/model.js) |
 | [SO-101](https://mosslandopendevs.github.io/physical-sim-lab/motion/transfer.html) | [01](https://mosslandopendevs.github.io/physical-sim-lab/motion/transfer.html?trial=1) · [02](https://mosslandopendevs.github.io/physical-sim-lab/motion/transfer.html?trial=2) · [03](https://mosslandopendevs.github.io/physical-sim-lab/motion/transfer.html?trial=3) · [04](https://mosslandopendevs.github.io/physical-sim-lab/motion/transfer.html?trial=4) | [Z0217](https://huggingface.co/datasets/Z0217/so101-pick-cube-dataset/tree/b9561855e37f51239ef81539744063e2039aacea) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [grasp-model.mjs](web/public/motion/grasp-model.mjs) |
 | [Motion Transfer](https://mosslandopendevs.github.io/physical-sim-lab/motion/?clip=contact) | [3D](https://mosslandopendevs.github.io/physical-sim-lab/motion/?clip=contact) · [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker) | [Docktor No](https://commons.wikimedia.org/wiki/File:Weng_Chun_Throw_Combination.webm) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [kinetics.mjs](web/public/motion/kinetics.mjs) |
 | [G1 timing lab](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/) | Hold the physics step fixed. [Choose a sample](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/#sample), [compare all seven settings](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/#grid) or [inspect the rounding test](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/#precision). | [Experiment](scripts/run_g1_clocks.py) | [869,568 drops](docs/g1-clocks.md) |
@@ -1202,3 +1232,5 @@ Repository source code is licensed under the [Apache License 2.0](LICENSE). Thir
 ---
 
 Authoring: **AI-assisted · human-reviewed** (the December 2026 badges, lifecycle and license notes) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+AI-assisted · human-reviewed (charging, parcel relay, the G1 timing and record checks, and catalog links) · [AI content labelling policy](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

@@ -22,7 +22,7 @@
 
 [두 사람의 동작 비교](https://mosslandopendevs.github.io/physical-sim-lab/motion/?clip=contact&lang=ko)에서 **분석할 팔**을 선택하면 영상과 3D 화면, 각도 그래프가 같은 팔을 따라갑니다. **팔 미확인 구간**을 눌러 추적이 끊긴 지점을 찾아보세요. 그 구간은 다른 사람의 측정값으로 채우지 않습니다. 파일 분석 중 큰 장면 전환을 감지하면 추적 번호를 새로 부여합니다.
 
-[실험 47개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [FR3 접촉 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [연구와 재현성](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko) · [45분 실습](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [보고서 2호](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko#p9) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko) · [03 · 무엇이 판정을 바꿀까?](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=ko)
+[실험 49개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [FR3 접촉 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [연구와 재현성](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko) · [45분 실습](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [보고서 2호](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko#p9) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko) · [03 · 무엇이 판정을 바꿀까?](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=ko)
 
 브라우저에서 로봇을 움직이고 두 제어기의 결과를 같은 시점에 비교할 수 있습니다. 상단에서 언어를 고르고 해나 달 아이콘으로 테마를 전환하세요. 처음 방문하면 브라우저 언어에 맞춰 한국어, 영어, 일본어 가운데 하나로 열리고 다크 테마가 적용됩니다. 위 링크는 한국어로 열립니다.
 
@@ -38,6 +38,16 @@
 
 카드의 책갈피를 누르면 고른 순서대로 **저장함**에 모입니다. **저장 목록 링크 복사**로 공유해 보세요. 상대방의 저장함은 그대로 유지됩니다. [휴대폰 화면](docs/display/explore-ko.webp) · [저장함 예시](docs/display/explore-list-ko.webp)
 
+## 로봇이 받은 전력량과 청구서가 일치할까요?
+
+[충전 기록](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/?case=mismatch&lang=ko)에서 계량기가 기록한 전력량과 청구량을 비교하세요. [배송 인계](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=ko)에서는 소포가 도착한 시각과 인수 확인이 남은 시각을 구분해 보세요. 두 실험은 가상 기록을 사용하며 장비를 제어하거나 실제 비용을 청구하지 않습니다.
+
+[충전 계산식](web/public/robots/charge/NOTES.md) · [인계 기준](web/public/robots/relay/NOTES.md)
+
+| [충전량과 청구량 비교](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/?case=mismatch&lang=ko) | [로봇 간 배송 인계](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=ko) |
+| --- | --- |
+| [![충전량과 청구량 비교](web/public/explore/art/robot-energy.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/?case=mismatch&lang=ko) | [![로봇 간 배송 인계](web/public/explore/art/parcel-relay.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=ko) |
+
 ## Research Workspace · G1 — 지형 정보 없이 걷기
 
 [**9 cm와 12 cm 계단 비교**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko&a=stairs3&b=stairs4&ms=2398) · [저마찰 구간](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko&a=flat&b=slick4&ms=3308&metric=loadedSpeed) · [출구를 지난 뒤](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/terrain.html?lang=ko&a=ramp4&b=dip4&ms=4424) · [04 · 넘어지지 않으면 통과일까?](https://mosslandopendevs.github.io/physical-sim-lab/reports/04/?lang=ko)
@@ -51,6 +61,22 @@
 ## Research Workspace · G1 — 한 걸음, 50 ms의 차이
 
 [**낙상 100 ms 전을 3D로 보기**](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&ms=762) · [늦게 밀었을 때 오히려 넘어지는 사례](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&angle=112.5&j=28&a=0&width=100&ms=932) · [비교표 CSV · 3,840](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/pairs.csv) · [연구 방법](docs/workspace.md)
+
+**50 ms 늦게 밀면 결과가 뒤집힐까요?** [247.5° · 0 → 50 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&width=100&angle=247.5&j=24&a=0&ms=864)와 [247.5° · 50 → 100 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&width=100&angle=247.5&j=24&a=50&ms=848)를 비교해 보세요. 두 모의실험 모두 240 N으로 100 ms 동안 밉니다(24 N·s). 첫 사례에서 각각 밀기 시작한 뒤 864 ms가 지나면 A의 왼발에는 346.8 N이 실리고 B는 두 발 모두 20 N 이하입니다. 892 ms에 B만 넘어집니다. 다음 사례에서는 A만 넘어집니다. 225°에서도 [50 → 100 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&width=100&angle=225&j=24&a=50&ms=1012)와 [100 → 150 ms](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&width=100&angle=225&j=24&a=100&ms=1024)의 결과가 반대입니다.
+
+**G1 · [가상 비용 심사](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&review=job) · [자료 복구](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&review=archive)**
+
+![네 시점의 G1 자세와 제출한 하중이 일치하지 않는 시각](docs/g1-review-ko.png)
+
+검증자가 되어 MuJoCo WASM 4.1.0에서 G1을 두 번 밀어 보세요. 방향은 247.5°, 충격량은 24 N·s, 지속 시간은 100 ms로 같고 미는 시점만 50 ms 다릅니다. +864 ms를 누르면 A의 왼발에는 346.8 N이 실리고 B는 양발 모두 0 N입니다. B는 +892 ms에 넘어집니다. 제출한 하중에 80 N을 더하면 원래 장면은 그대로이고 가상 100점 지급이 보류됩니다. 저장된 실험 요약과 설정, 단위, 낙상 시각을 대조하고 +0·100·864·892 ms에 양발 하중(±0.01 N), 20 N 초과 여부, 골반 높이(±0.00001 m)를 확인합니다.
+
+시각 버튼 네 개에는 브라우저에서 다시 계산한 두 로봇의 자세가 나란히 보입니다. 왼쪽은 A, 오른쪽은 B입니다. 제출값을 바꿔도 원래 자세는 유지됩니다. 시각을 누르면 그 순간의 3D 장면이 열립니다. ‘검증으로’ 버튼으로 돌아와 다른 제출값도 비교하세요.
+
+실험 설정·이용 조건·A·B 중 하나를 누락하거나 바꿔 보세요. 사본의 SHA-256이 기준값과 같아야 복구됩니다. 영수증을 저장하고 같은 모드에서 다시 검산할 수 있습니다. 보류 판정을 재현해도 지급되지는 않습니다. 브라우저 메모리의 JSON 기록만 다루며 모델 파일 복구, 작성자 인증, 추론 증명, 실물 장비 인증, 실제 결제는 지원하지 않습니다.
+
+Δ는 시점마다 A·B의 양발 하중 중 재실행값과 저장값의 차이가 가장 큰 값입니다(µN). 소수점 여섯째 자리 반올림 오차도 포함됩니다. **묶음 저장**으로 원본과 사본을 UTF-8 JSON 한 파일로 받으세요(g1-bundle-v1, 최대 64 KiB). 키 순서와 숫자 표기를 유지한 채 original.B를 지운 뒤 **파일 열어 점검**을 눌러 복구하고 다시 저장해 보세요. 각 항목을 공백 없이 직렬화한 뒤 앱에 고정된 SHA-256과 대조합니다. 사본이 일치하는 원본만 복구하며 어느 한쪽이라도 손상돼 있으면 보류합니다. 파일 검사는 내용만 대조하고 3D에는 기준 실험을 표시합니다. 초기화하면 별도의 영수증 실험으로 돌아갑니다.
+
+**비교 지점까지 재생**을 누르면 ◆에서 멈춥니다. 밀기가 끝난 뒤 처음 넘어지기 전까지, 힘이 실린 발이 두 로봇에서 20 ms 이상 서로 달랐던 마지막 구간의 중간입니다. ▼는 처음 넘어진 시점입니다. 점은 20 N 넘게 실린 발을 나타내고 막대는 600 N에서 가득 찹니다. 동작 줄이기를 켜면 바로 이동합니다. 모의실험에서 관찰한 차이만으로 실제 로봇의 낙상 원인을 판단할 수는 없습니다.
 
 [![G1 전신 보행 두 장면과 무게중심, 발 접촉 하중, 골반 높이 그래프](docs/workspace-ko.webp)](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/?lang=ko&ms=762)
 
@@ -416,3 +442,5 @@
 ---
 
 작성 방식: **AI 보조 · 사람 검토** (2026년 12월 배지·상태·라이선스 안내) · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+AI 보조 · 사람 검토 / AI 번역 · 사람 검토 (충전·배송 인계·G1 시점 비교와 기록 검증·실험 목록) · [AI 생성 콘텐츠 표시 정책](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

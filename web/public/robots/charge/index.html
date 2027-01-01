@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-initial-palette="system"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charge meter · Mossland</title>
+<script src="../../ui/boot.js"></script>
+<script defer src="../../ui/messages.js"></script>
+<script defer src="../../ui/locale.js"></script>
+<link rel="preload" as="style" href="../../ui/theme.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<nav>
+ <a class="lab-brand" data-reports href="../../explore/"><img src="../../explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a>
+ <div><a class="catalog-return" href="../../explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a>
+ </div>
+</nav>
+<main translate="no">
+<header><a id="back"></a></header>
+<div class="eyebrow">MOSSLAND &nbsp; / &nbsp; DOCK 07 &nbsp; · &nbsp; DELIVERY 01</div>
+<h1 data-t="title"></h1>
+<div id="cases"></div>
+<div class="columns">
+<section class="visual">
+<div class="bar"><strong id="state"></strong><span id="clock"></span></div>
+<svg id="scene" viewBox="0 0 600 282" role="img" aria-labelledby="sceneTitle">
+<title id="sceneTitle"></title>
+<defs>
+ <linearGradient id="metal" x2="0.8" y2="1"><stop stop-color="#f5fcff"/><stop offset="1" stop-color="#91acbc"/></linearGradient>
+ <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#45617d"/><stop offset="1" stop-color="#142439"/></linearGradient>
+ <pattern id="grid" width="76" height="38" patternUnits="userSpaceOnUse"><path d="M0 19 38 0 76 19 38 38Z" fill="none" stroke="#779bb0" opacity=".16"/></pattern>
+ <g id="wheel"><ellipse rx="22" ry="24" fill="#0a101d"/><ellipse cx="4" rx="15" ry="19" fill="#314961"/><ellipse cx="6" rx="8" ry="11" fill="#96afc0"/><ellipse cx="7" rx="4" ry="6" fill="#182c40"/></g>
+</defs>
+<path d="M0 0H600V282H0Z" fill="url(#grid)"/>
+<path d="M0 192 176 104 474 253 600 190M0 231 104 283M477 80 600 142" stroke="#54718c" stroke-dasharray="18 8" fill="none" stroke-width="2"/>
+<ellipse cx="142" cy="205" rx="108" ry="24" fill="#030e1c" opacity=".5"/>
+<path d="M30 177 125 129 246 188 149 238 30 189Z" fill="#24394b"/>
+<path d="M30 177 125 129 246 188 149 225Z" fill="#42617a"/>
+<path d="M53 166V45L113 15 181 49V174L119 205Z" fill="url(#metal)"/>
+<path d="M53 45 113 15 181 49 119 79Z" fill="#f2fcff"/>
+<path d="M119 79 181 49V174L119 205Z" fill="url(#blue)"/>
+<path d="M132 89 168 71V124L132 142Z" fill="#0d1d32"/>
+<path d="M150 86 139 112 149 107 145 125 161 98 151 103 156 83Z" fill="#74f8cd"/>
+<g transform="matrix(1 .5 0 1 58 61)">
+<rect width="56" height="38" rx="5" fill="#0f2635"/>
+<text id="meterText" x="28" y="19" font-size="17" fill="#83ffdf"></text>
+<text x="28" y="32" font-size="11" fill="white">Wh</text>
+<path d="M9 67H47M9 74H47M9 81H47" stroke="#4a657a" stroke-width="4"/>
+</g>
+<path d="M164 160C213 216 219 90 283 149" stroke="#06111b" stroke-width="19" fill="none"/>
+<path id="flow" d="M164 160C213 216 219 90 283 149" stroke="#718799" stroke-width="6" stroke-dasharray="10 7" fill="none"/>
+<g id="plug"><path d="M263 130 291 143V168L263 155Z" fill="#e6a34a"/><path d="M291 148L306 155M291 159L306 166" stroke="#ffc871" stroke-width="5"/></g>
+<g id="bot">
+<ellipse cx="407" cy="209" rx="142" ry="41" fill="#030e1c" opacity=".55"/>
+<path d="M277 128 412 65 540 129V177L404 244 277 180Z" fill="url(#blue)"/>
+<use href="#wheel" x="318" y="194"/><use href="#wheel" x="383" y="224"/><use href="#wheel" x="504" y="187"/>
+<path d="M277 121 411 55 540 120V160L404 228 277 163Z" fill="url(#metal)"/>
+<path d="M404 185 540 120V160L404 228Z" fill="#688499"/>
+<path d="M277 121 411 55 540 120 404 185Z" fill="#eaf6fb"/>
+<path d="M289 137 305 145V166L289 158Z" fill="#102233"/>
+<path d="M420 190 526 138V152L420 204Z" fill="#162e43"/>
+<path d="M428 193 459 178M488 164 518 149" stroke="#70fee2" stroke-width="5" stroke-linecap="round"/>
+<path d="M316 114 409 68 499 113V129L406 174 316 130Z" fill="#182e41"/>
+<path d="M316 114 409 68 499 113 406 159Z" fill="#426076"/>
+<g transform="matrix(.78 -.39 .78 .39 337 113)">
+<rect width="92" height="88" rx="7" fill="#102738"/>
+<rect x="7" y="7" width="14.04" height="74" fill="#8cbdeb"/>
+<rect id="chargeFill" x="21.04" y="7" width="0" height="74" fill="#5cf1c9"/>
+<path d="M7 7H85V81H7Z" stroke="#afc6cf" fill="none" stroke-width="2"/>
+</g>
+<text id="soc" x="357" y="156" transform="skewY(26) translate(0 -157)" fill="#102738" font-size="18"></text>
+</g>
+<g id="uncertain"><circle cx="290" cy="150" r="21" fill="#18283a" stroke="#ffbc76" stroke-width="3" stroke-dasharray="6 3"/><text x="290" y="159" fill="#ffbc76" font-size="28">?</text></g>
+<g id="lossFlow" fill="#ffba65"><path d="M225 115q-9-8 0-16t0-16M237 110q-9-8 0-16t0-16" fill="none" stroke="#ffba65" stroke-width="3" stroke-linecap="round"/>
+<text id="lossText" x="227" y="64" font-size="17"></text></g>
+</svg>
+<div id="metrics"><div><span data-t="meter"></span><b id="meter"></b></div><div><span data-t="stored"></span><b id="stored"></b></div><div><span data-t="loss"></span><b id="loss"></b></div></div>
+</section>
+<section class="summary">
+<div class="bar"><strong data-t="review"></strong><span id="badge" role="status"></span></div>
+<div id="result"></div>
+<div class="row"><span data-t="meter"></span><b id="total"></b></div>
+<div class="row"><span data-t="claim"></span><b id="claimed"></b></div>
+<div class="row"><span data-t="gap"></span><b id="gap"></b></div>
+<div class="row"><span data-t="price"></span><b id="cost"></b></div>
+<button id="save" data-t="save"></button>
+</section>
+</div>
+<section class="history">
+<div class="controls"><button id="play"></button><button id="start" data-t="start"></button><input type="range" id="seek" min="0" step="1" value="0"><button id="end" data-t="end"></button></div>
+<div class="bar"><strong data-t="history"></strong><span id="battery"></span></div>
+<svg id="chart" role="img"></svg>
+<div class="legend"><span data-t="meter"></span><span data-t="stored"></span><span data-t="claim"></span></div>
+</section>
+<p data-t="limits"></p>
+</main>
+<script src="meter.js"></script><script src="app.js"></script>
+</body></html>
