@@ -50,7 +50,11 @@ export function qualified(box, wrist=false) {
     u >= 0 && u < 640 && v >= 0 && v < 480;
 }
 const inBin = ([u,v]) => u > 332 && u < 464 && v > 48 && v < 237;
-const betweenJaws = b => b && b[2] > 7300 && distance(b,[359,343]) < 45;
+// Finger alignment is constrained across the image. The contact depth
+// along the fingers varies even with a fixed wrist camera.
+const candidate = b => b && b[2] > 7300 && Math.abs(b[0]-359) < 34 && b[1] > 248 && b[1] < 417;
+const follows = (b,lock) => !!(candidate(b) && lock && distance(b,lock)<45 &&
+    b[2] > lock[2]*.52 && b[2] < lock[2]*1.8);
 const xy = b => b && b.slice(0,2);
 const elapsed = (a,b,fps) => (a-b)/fps;
 const floorPoint = ([u,v]) => [207-(v-174)*.89,90-(u-212)*.89,11];
@@ -69,6 +73,9 @@ export function analyse(record, {mode='both', mask=null}={}) {
   const mark = (name,i) => { events[name] ??= i; };
   let origin, point, heldStart, riseBase, target, lastSeen = -Infinity, lost = false;
   let closing = false, previous = Infinity, low = Infinity, stable = 0;
+  let peak = 0, widerAt, wristLock;
+  let lastAtOrigin=-Infinity,lastAtWrist=-Infinity,departing=0;
+  const settling=[];
   let gripped = false, rising = false, released = false, landed = false;
   let onset, releaseTip, departure, suspended = false;
   for (const [i,entry] of input.entries()) {
@@ -84,34 +91,52 @@ export function analyse(record, {mode='both', mask=null}={}) {
       }
     }
     const home = origin || xy(fixed);
-    if (gap > 49 && !gripped && !released) {
-      mark('open',i);
+    if(fixed && origin && distance(fixed,origin)<25)lastAtOrigin=i;
+    const tableEvidence=origin && (fixed?lastAtOrigin===i:
+      !hidden && mode!=='fixed' && i-lastAtOrigin<=wait(.25) && candidate(wrist));
+    if (gap > 38 && !gripped && !released) {
+      widerAt ??= i;
+      peak = Math.max(peak,gap);
+      if(gap>49)mark('open',i);
       closing = true;
       low = Infinity;
+      onset = undefined;
     }
-    if (closing && gap < 33 && gap < previous-.2 && !gripped && !released) {
+    if (closing && gap < 33 && peak-gap >= 12 && gap < previous-.2 && !gripped && !released) {
       onset ??= i;
     }
     if (onset !== undefined && !gripped && !released && gap < 31 && gap > 10 &&
-        tip[2] < 38 && origin && fixed && distance(fixed,origin) < 25 &&
-        (mode === 'fixed' || betweenJaws(wrist))) {
+        tip[2] < 38 && tableEvidence &&
+        distance(tip,floorPoint(origin))<52 && (mode === 'fixed' || candidate(wrist))) {
+      if(mode!=='fixed'){
+        if(settling.some(p=>distance(p,wrist)>14)){
+          stable=0;settling.length=0;
+        }
+        settling.push(wrist);
+      }
       stable++;
       if (stable >= wait(.09)) {
+        if(mode!=='fixed')wristLock=[0,1,2].map(k=>median(settling.map(box=>box[k])));
+        mark('open',widerAt);
         gripped = true;
         heldStart = i;
         riseBase = tip[2];
         mark('grip',i);
       }
-    } else stable = 0;
-    if (!gripped && !released && (gap < 7 || gap > 50)) {
-      closing = gap > 50;
-      onset = undefined;
+    } else {
+      stable=0;settling.length=0;
+    }
+    if (!gripped && !released && gap < 7) {
+      closing = false;
+      onset = widerAt = undefined;
+      peak = 0;
     }
     const rise = gripped ? Math.max(0,tip[2]-riseBase) : 0;
-    const tracks = betweenJaws(wrist);
+    const tracks = follows(wrist,wristLock);
     if (gripped) {
       low = Math.min(low,gap);
       if (fixed || tracks) lastSeen = i;
+      if (tracks)lastAtWrist=i;
       if (!rising && rise > 19 && fixed && distance(fixed,origin) > 6 && (tracks || mode === 'fixed')) {
         rising = true;
         mark('lift',i);
@@ -120,10 +145,17 @@ export function analyse(record, {mode='both', mask=null}={}) {
         lost = true;
         suspended = true;
       }
-      if (rising && rise > 27 && (fixed && distance(fixed,origin)>51 || tracks && tip[1]<35)) {
+      const transverse = rows[heldStart]?.tip[1]-tip[1];
+      if (rising && rise > 27 && (fixed && distance(fixed,origin)>51 || tracks && tip[1]<35 && transverse>30)) {
         mark('carry',i);
       }
-      if (gap > low+13 && gap > previous && rising) {
+      // A small opening can release the payload too. Require a change
+      // relative to the locked region and a destination observation.
+      const slipsFree=gap>=low+4 && wrist && !tracks && i-lastAtWrist<=wait(.16) &&
+        wristLock && wrist[2]<wristLock[2]*.62 && distance(wrist,wristLock)>42 &&
+        fixed && inBin(fixed) && distance(floorPoint(fixed),tip)<85;
+      departing=rising && slipsFree ? departing+1 : 0;
+      if (rising && ((gap > low+13 && gap > previous) || departing >= wait(.06))) {
         mark('release',i);
         released = true;
         gripped = false;
@@ -140,7 +172,7 @@ export function analyse(record, {mode='both', mask=null}={}) {
     // Once the attachment evidence is lost, a stationary block in the bin
     // establishes an endpoint, never the missing part of its route.
     if (released && !landed) {
-      if (fixed && inBin(fixed) && (!wrist || !betweenJaws(wrist))) {
+      if (fixed && inBin(fixed) && !tracks) {
         landingWindow.push(fixed);
         if (landingWindow.length > wait(.40)) landingWindow.shift();
         if (landingWindow.length === wait(.40)) {

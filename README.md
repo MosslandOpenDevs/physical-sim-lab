@@ -14,7 +14,9 @@
 
 Run robot control experiments, inspect contact failures and download simulation traces in your browser. The collection also includes OpenUSD scenes, industrial tasks and building models.
 
-**[SO-101](https://mosslandopendevs.github.io/physical-sim-lab/motion/transfer.html?lang=en)** · [Motion Transfer](https://mosslandopendevs.github.io/physical-sim-lab/motion/?clip=contact&lang=en) · [JavaScript](web/public/motion/) · [Tests](tests/motion.test.mjs)
+**[SO-101](https://mosslandopendevs.github.io/physical-sim-lab/motion/transfer.html?lang=en)** · [Motion Transfer](https://mosslandopendevs.github.io/physical-sim-lab/motion/?clip=contact&lang=en) · [JavaScript](web/public/motion/) · [Tests](web/motion.test.js)
+
+Choose **Scan video** to locate the red block again from the fixed and wrist views. Use **Compare blind spot** to see what changes when the wrist camera is excluded. The 3D pose follows the recorded joints. [Video and joint log format](docs/so101-recordings.md)
 
 **[Explore 47 experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)** · [FR3 contact comparison](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=en&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [Research & reproducibility](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=en) · [45-minute lab](https://mosslandopendevs.github.io/physical-sim-lab/classroom/) · [All demos](#run-the-3d-demos) · [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=en) · [Report 02](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=en#p9) · [Open challenges](https://mosslandopendevs.github.io/physical-sim-lab/explore/?domain=Challenges#catalog) · [Research data](#research-data) · [Reproduce locally](#reproduce) · [03 · What changes the verdict?](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=en)
 

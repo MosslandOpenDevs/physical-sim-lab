@@ -16,7 +16,9 @@
 
 **최대 차이 시점**을 누르면 미리보기에서 두 수치의 절대 차이가 가장 큰 첫 장면으로 이동합니다. 이때 3D로 열어 두 조건을 비교할 수 있습니다. FR3 삽입 실험에서 4초 시점의 깊이 차이는 24.26 mm이지만 두 조건 모두 안착 기준을 충족하지 못합니다. 비교에는 화면에 표시하는 반올림된 표본을 사용합니다.
 
-**[SO-101](https://mosslandopendevs.github.io/physical-sim-lab/motion/transfer.html?lang=ko)** · [Motion Transfer](https://mosslandopendevs.github.io/physical-sim-lab/motion/?clip=contact&lang=ko) · [JavaScript](web/public/motion/) · [Tests](tests/motion.test.mjs)
+**[SO-101](https://mosslandopendevs.github.io/physical-sim-lab/motion/transfer.html?lang=ko)** · [Motion Transfer](https://mosslandopendevs.github.io/physical-sim-lab/motion/?clip=contact&lang=ko) · [JavaScript](web/public/motion/) · [Tests](web/motion.test.js)
+
+**영상 분석**을 누르면 고정 카메라와 손목 카메라 영상에서 빨간 블록을 다시 찾습니다. **가려진 순간 비교**로 손목 영상이 없을 때와 비교해 보세요. 3D 로봇은 기록된 관절값에 따라 움직입니다. [영상과 관절 기록 형식](docs/so101-recordings.md)
 
 [실험 47개 둘러보기](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko) · [FR3 접촉 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/?lang=ko&family=square&x=-1.6&c=0.4&seed=17&a=straight-joints&b=straight-both&compare=peak&phase=500&magnify=2#replay) · [연구와 재현성](https://mosslandopendevs.github.io/physical-sim-lab/research/?lang=ko) · [45분 실습](https://mosslandopendevs.github.io/physical-sim-lab/classroom/?lang=ko) · [연구 보고서](https://mosslandopendevs.github.io/physical-sim-lab/reports/?lang=ko) · [보고서 2호](https://mosslandopendevs.github.io/physical-sim-lab/reports/2026-12-02/?lang=ko#p9) · [G1 발목 지지 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/?lang=ko) · [G1 제어 주기 실험](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/clocks/?lang=ko) · [손목 센서 실험](https://mosslandopendevs.github.io/physical-sim-lab/lab/wrist/?lang=ko) · [추론 횟수 비교](https://mosslandopendevs.github.io/physical-sim-lab/lab/step/?lang=ko) · [공개 챌린지](https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ko&domain=Challenges#catalog) · [연구 데이터](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/?lang=ko) · [03 · 무엇이 판정을 바꿀까?](https://mosslandopendevs.github.io/physical-sim-lab/reports/03/?lang=ko)
 
