@@ -41,7 +41,8 @@
  </section>
  <div id="crop" hidden>
   <select id="split" data-hint="strategy"><option value="contact-consensus" data-msg="consensus"></option><option value="contact-group" data-msg="crop"></option><option value="contact" data-msg="single"></option></select>
-  <output id="dual" for="split"></output>
+  <label id="armChoice" hidden><span data-msg="watchArm"></span><select id="watchArm"></select></label>
+  <output id="dual" for="split watchArm"></output>
   <span id="keyGaps" data-msg="trackGaps"></span>
   <button id="missing" data-msg="dropout"></button>
  </div>

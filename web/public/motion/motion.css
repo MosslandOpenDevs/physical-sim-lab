@@ -266,3 +266,19 @@ details summary{padding-block:8px;line-height:1.45}
 #returnScene{color:var(--heat);background:var(--tint);border-color:transparent;min-height:40px}
 #readState:not([hidden])~:is(.board,.playhead,#analysis,.settings,#videoOnly,#crop){display:none}
 main[data-swap] :is(.board,.playhead,#analysis){visibility:hidden}
+
+#armChoice{display:flex;align-items:center;gap:6px;max-width:100%;min-width:0;font-size:12px;font-weight:600}
+#armChoice select{padding-inline:9px;max-width:14em;min-height:36px}
+#crop #keyGaps{flex:1 1 185px;line-height:1.45}
+#crop #missing[hidden],#crop #armChoice[hidden]{display:none}
+@media(max-width:760px){
+ #crop #armChoice{flex:1 1 auto;justify-content:flex-end}
+ #crop #armChoice select{max-width:12em;min-height:39px}
+ #crop #keyGaps{flex-basis:100%;order:3}
+ #crop #dual{flex:1 1 128px;line-height:1.4}
+}
+@media(max-width:440px){
+ #crop #armChoice{flex:1 1 130px}
+ #armChoice span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #crop #armChoice select{width:100%;max-width:100%}
+}

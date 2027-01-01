@@ -1,6 +1,6 @@
 import {Viewport,skeleton} from './viewport.mjs';
 import {strings} from './locales.mjs';
-import {pruneFleeting,playback,frameIndex,biggest,clamp,exportTrial} from './kinetics.mjs';
+import {pruneFleeting,playback,frameIndex,biggest,armChoices,clamp,exportTrial} from './kinetics.mjs';
 import {openReader,eventReady} from './reader-client.mjs';
 const $=id=>document.getElementById(id);
 const film=$('film'),scrub=$('scrub'),space=$('space'),chart=$('line');
@@ -30,7 +30,42 @@ const srcRef={
  contact:['Weng Chun Throw Combination','Weng_Chun_Throw_Combination.webm','Docktor No','CC BY-SA 4.0']};
 let clipKey='sign',record,tape,job=null,stream=null,objectURL=null,loading=false,playing=false,clock=0;
 let dirty=true,last=-1,plot=[],viewport,anchor=null;
-const config={bot:true,layer:'points',limit:62,path:true};
+const config={bot:true,layer:'points',limit:62,path:true,arm:null};
+let choices=[];
+function armName(a){
+ return '#'+a.id+' · '+say(a.side?'right':'left');
+}
+function hasReading(i){
+ return config.arm?!!plot[i]:tape.frames[i].group.length>=2;
+}
+function syncArms(locked){
+ const sel=$('watchArm');
+ const show=!locked&&!$('crop').hidden&&choices.length>0;
+ $('armChoice').hidden=!show;
+ sel.disabled=!show;
+ if(show){
+   const names=[new Option(say('selectPeak'),'')];
+   for(const [i,x] of choices.entries())names.push(new Option(armName(x),String(i)));
+   sel.replaceChildren(...names);
+   sel.value=config.arm?String(choices.findIndex(x=>x.id===config.arm.id&&x.side===config.arm.side)):'';
+ }else sel.replaceChildren();
+ const canJump=!locked&&!$('crop').hidden&&tape?.frames.some((_,i)=>hasReading(i))&&
+    tape.frames.some((_,i)=>!hasReading(i));
+ $('missing').disabled=!canJump;
+ $('keyGaps').hidden=!canJump;
+ text('keyGaps',say(config.arm?'armKey':'trackGaps'));
+ if(config.arm)text('dual',say('armFrames',plot.filter(Boolean).length+' / '+plot.length));
+}
+function chooseArm(next){
+ config.arm=next;previousLimit=null;
+ plot=tape.frames.map(f=>biggest(f.group,180,next));
+ if(next&&!plot[frameIndex(tape.frames,clock)]){
+  const i=plot.findIndex((v,k)=>v&&tape.frames[k].time>=clock);
+  const at=i<0?plot.findIndex(Boolean):i;
+  if(at>=0)seek(tape.frames[at].time);
+ }
+ sync();refresh();
+}
 const refresh=()=>{dirty=true};
 const live=()=>Boolean(stream);
 const openingCamera=()=>clipKey==='camera'&&loading&&!stream;
@@ -58,13 +93,11 @@ function sync(){
  const localPair=user&&!live()&&!!record?.samples.some(row=>row.cast.length>=2);
  $('crop').hidden=clipKey!=='contact'&&!localPair;
  $('split').disabled=loading;$('split').hidden=clipKey!=='contact';
- $('missing').disabled=locked||$('crop').hidden||!record.samples.some(row=>row.cast.length<2)||
-  !record.samples.some(row=>row.cast.length>=2);
- $('keyGaps').hidden=$('missing').disabled;
  if(clipKey==='contact'||localPair){
   const n=record?.samples.filter(f=>f.cast.length>=2).length;
   text('dual',say('both',record?n+' / '+record.samples.length:'—'));
  }
+ syncArms(locked);
  $('bench').href='transfer.html?lang='+language+'&theme='+(document.documentElement.classList.contains('dark')?'dark':'light');
  $('layers').hidden=short;
  film.hidden=short;$('mask').hidden=false;
@@ -94,7 +127,7 @@ function syncAngle(){
 function matchPose(){
  if(!tape?.frames.length||live())return;
  pause();
- const hit=biggest(tape.frames[frameIndex(tape.frames,clock)].group,180);
+ const hit=biggest(tape.frames[frameIndex(tape.frames,clock)].group,180,config.arm);
  if(previousLimit!==null){
   config.limit=previousLimit.value;config.bot=previousLimit.bot;previousLimit=null;
  }else if(hit){
@@ -141,12 +174,17 @@ async function toggle(){
 function setView(mode){
  if(!viewport||!tape?.frames.length)return;
  const index=frameIndex(tape.frames,clock);
- viewport.setView(mode,tape,tape.frames[index].group,limit());refresh();
+ if(mode==='wrist'&&!config.arm&&!$('armChoice').hidden&&plot[index]){
+  const {id,side}=plot[index];
+  chooseArm({id,side});
+ }
+ viewport.setView(mode,tape,tape.frames[index].group,limit(),config.arm);refresh();
 }
 function redraw(){
  if(!record)return;
  tape=playback(record,+$('smoothing').value);
- plot=tape.frames.map(f=>biggest(f.group,180));fit();refresh();
+ choices=!live()&&tape.frames.some(f=>f.multi)?armChoices(tape.frames):[];
+ plot=tape.frames.map(f=>biggest(f.group,180,config.arm));fit();refresh();
 }
 let lastDemo='sign',message='',percent=null;
 function report(key,progress=null){
@@ -177,7 +215,7 @@ function shutdown(){
  playing=false;anchor=null;
 }
 function prepare(key,keep=false){
- previousLimit=null;shutdown();
+ previousLimit=null;config.arm=null;choices=[];shutdown();
  job=new AbortController();const signal=job.signal;
  record=null;tape=null;plot=[];last=-1;loading=true;clipKey=key;clock=0;
  if(!keep){
@@ -322,7 +360,7 @@ function plotAngle(){
  if(!$('crop').hidden){
   g.fillStyle=tone('heat');
   for(let i=0;i<tape.frames.length;i++){
-    const f=tape.frames[i];if(f.group.length>=2)continue;
+    const f=tape.frames[i];if(hasReading(i))continue;
     const end=tape.frames[i+1]?.time??record.duration;
     g.fillRect(x(f.time),h-3,Math.max(.7,x(end)-x(f.time)),3);
   }
@@ -331,7 +369,7 @@ function plotAngle(){
  for(let i=1;i<plot.length;i++){
   const a=plot[i-1],b=plot[i];if(!a||!b)continue;
   g.strokeStyle=b.bend>limit()?tone('heat'):tone('mint');
-  if(a.id!==b.id)continue;
+  if(a.id!==b.id||a.side!==b.side)continue;
   g.beginPath();g.moveTo(x(tape.frames[i-1].time),y(a.bend));g.lineTo(x(tape.frames[i].time),y(b.bend));g.stroke();
  }
  const hit=plot[frameIndex(tape.frames,clock)];
@@ -343,13 +381,13 @@ function plotAngle(){
  chart.setAttribute('aria-valuemin',0);chart.setAttribute('aria-valuemax',record.duration.toFixed(2));chart.setAttribute('aria-valuenow',clock.toFixed(2));
 }
 function updateNumbers(frame){
- const a=biggest(frame.group,limit()),actors=frame.group;
+ const a=biggest(frame.group,limit(),config.arm),actors=frame.group;
  const hands=actors.flatMap(x=>x.hands).filter(Boolean).length;
  const words=[actors.length?say('count',actors.length):say('noTrack')];
  if(frame.multi&&actors.length===1)words.push(say('partial'));
  if(!$('crop').hidden){
    const found=actors.length>=2;
-   text('missing',say(found?'dropout':'nextPair'));
+   text('missing',say(config.arm?(a?'nextLoss':'nextArm'):(found?'dropout':'nextPair')));
  }
  const bridged=actors.flatMap(x=>x.held).filter(Boolean).length;
  const local=actors.flatMap(x=>x.rescanned).filter(Boolean).length;
@@ -357,11 +395,11 @@ function updateNumbers(frame){
  if(bridged)words.push(say('carried',bridged));
  if(actors.some(x=>x.face))words.push(say('face'));
  text('count',words.join(' · '));
- text('peak',a?say(a.side?'right':'left')+' '+a.bend.toFixed(1)+'°':'—');
+ text('peak',a?(frame.multi?armName(a):say(a.side?'right':'left'))+' '+a.bend.toFixed(1)+'°':'—');
  text('loss',a&&config.bot?(a.error*100).toFixed(1)+' cm':'—');
  text('reason',!a?say('lost'):!config.bot?say('natural'):a.delta>.05?say('reason',a.delta.toFixed(1)):say('within'));
  $('badges').classList.toggle('warn',Boolean(a&&config.bot&&a.delta>.05));
- syncAngle();text('badges',!a?say('missing'):!config.bot?say('person'):say(a.delta>.05?'short':'reached')+' · '+config.limit+'°');
+ syncAngle();text('badges',!a?say(config.arm?'missingArm':'missing'):!config.bot?say('person'):say(a.delta>.05?'short':'reached')+' · '+config.limit+'°');
  $('directions').querySelector('[data-v="wrist"]').disabled=!a;
 }
 function draw(now){
@@ -379,7 +417,7 @@ function draw(now){
   if(viewport)viewport.paint(tape,i,clipKey==='ended'?{...config,layer:'points'}:config);
   else{
    const mask=$('mask');mask.width=film.videoWidth||1024;mask.height=film.videoHeight||576;
-   if(clipKey==='ended'||config.layer==='points')skeleton(mask,frame,tape.ratio);
+   if(clipKey==='ended'||config.layer==='points')skeleton(mask,frame,tape.ratio,config.arm);
   }
   updateNumbers(frame);
   plotAngle();text('elapsed',markTime(clock));scrub.value=clock;
@@ -390,6 +428,7 @@ function save(){
  if(!record||live())return;
  const result=exportTrial(record,tape,limit(),+$('smoothing').value);
  result.presentation=config.bot?'robot':'human';
+ if(!builtIn(clipKey))result.sceneChanges=record.samples.filter(f=>f.cut).map(f=>f.s);
  if(!builtIn(clipKey))result.localization=record.samples.some(f=>f.focus)?'person detection and oriented regions':'full frame';
  if(builtIn(clipKey)){
   const [title,file,authors,licence]=srcRef[clipKey]??srcRef.drill;
@@ -439,13 +478,19 @@ function setup(){
  };
  $('matchPose').onclick=matchPose;
  $('limit').oninput=e=>{previousLimit=null;config.limit=+e.target.value;config.bot=true;sync()};
- $('smoothing').onchange=()=>{redraw();refresh()};
+ $('smoothing').onchange=()=>{redraw();sync();refresh()};
  $('tail').onchange=e=>{config.path=e.target.checked;refresh()};
+ $('watchArm').onchange=e=>{
+  if(loading||!record||live())return;
+  pause();
+  chooseArm(e.target.value===''?null:choices[Number(e.target.value)]);
+  setView('home');
+ };
  $('missing').onclick=()=>{
   if(!tape||live())return;
   const current=frameIndex(tape.frames,clock);
-  const present=tape.frames[current].group.length>=2;
-  const changed=(row,k,all)=>(row.group.length>=2)!==present&&(k===0||(all[k-1].group.length>=2)===present);
+  const present=hasReading(current);
+  const changed=(_,k)=>hasReading(k)!==present&&(k===0||hasReading(k-1)===present);
   const spans=tape.frames.filter(changed);
   const next=spans.find(row=>row.time>clock+.001)||spans[0];
   if(next){pause();seek(next.time)}

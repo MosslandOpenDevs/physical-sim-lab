@@ -94,9 +94,22 @@ export function arms(entity,bound){
   return {side:j,...goal,ok};
  });
 }
-export function biggest(group,bound){
- const all=group.flatMap(a=>arms(a,bound).map(m=>({...m,id:a.id}))).filter(r=>r.ok);
+// A pinned measurement never falls through to a different elbow.
+export function biggest(group,bound,choice=null){
+ const actors=choice?group.filter(a=>a.id===choice.id):group;
+ const all=actors.flatMap(a=>arms(a,bound).map(m=>({...m,id:a.id})))
+   .filter(r=>r.ok&&(!choice||choice.side===r.side));
  return all.sort((a,b)=>b.bend-a.bend)[0]||null;
+}
+export function armChoices(frames){
+ const options=new Map();
+ for(const {group} of frames)for(const actor of group){
+   for(const {side,ok} of arms(actor,180))if(ok){
+     const key=actor.id+'/'+side;
+     if(!options.has(key))options.set(key,{id:actor.id,side});
+   }
+ }
+ return [...options.values()].sort((a,b)=>a.id-b.id||a.side-b.side);
 }
 const fixed=n=>Math.round(n*100000)/100000;
 // An extra body returned once next to a continuing track has no temporal

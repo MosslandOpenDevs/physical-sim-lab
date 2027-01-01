@@ -33,12 +33,13 @@ const segments=(ctx,points,connections,sz,tint,confidence)=>{
   ctx.stroke();
  }
 };
-export function skeleton(canvas,frame,ratio){
+export function skeleton(canvas,frame,ratio,choice=null){
  const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
  const toScreen=p=>project(p,ratio).map((u,i)=>u*(i?h:w));
  const pen=clamp(h/270,1.5,4.5);
  const points=frame.group.map(a=>toScreen(a.chest));
  for(const a of frame.group){
+  if(choice&&choice.id!==a.id)continue;
   const colour=a.id%2?'#ff9169':'#91f8ec';
   const pts=a.points.map(toScreen);
   segments(ctx,pts,lines,pen,colour,a.score);
@@ -52,6 +53,12 @@ export function skeleton(canvas,frame,ratio){
    if(a.held[side])ctx.setLineDash([pen*2,pen]);
    segments(ctx,hand.map(toScreen),fingers,pen*.78,a.held[side]?'#ffe576':'#72fff0');
    ctx.restore();
+  }
+  if(choice&&biggest([a],180,choice)){
+   const wrist=pts[15+choice.side];
+   ctx.save();ctx.beginPath();ctx.arc(...wrist,pen*4.25,0,Math.PI*2);
+   ctx.strokeStyle='#162733';ctx.lineWidth=pen*2.6;ctx.stroke();
+   ctx.strokeStyle='#fff';ctx.lineWidth=pen*1.4;ctx.stroke();ctx.restore();
   }
   if(frame.multi||frame.group.length>1){
    const [left,top]=toScreen(a.chest),size=Math.max(12,Math.round(pen*6));
@@ -102,18 +109,13 @@ export class Viewport{
   this.cam.position.copy(this.orbit.target).add(offset);this.orbit.update();
  }
  target(group,limit){
-  const active=biggest(group,limit);
+  const active=biggest(group,limit,this.pin);
   if(!active)return;
-  const id=active.id,side=this.followSide??active.side;
-  const a=group.find(item=>item.id===(this.followID??id));
-  if(!a)return;
-  this.followSide=side;this.followID=id;
-  const m=arms(a,limit)[side];
-  if(!m.ok)return;
-  return v(m.fingers?.[9]??m.tip);
+  this.pin??={id:active.id,side:active.side};
+  return v(active.fingers?.[9]??active.tip);
  }
- setView(mode,tape,group,limit){
-  this.resize();this.follow=mode==='wrist';this.followSide=null;this.followID=null;
+ setView(mode,tape,group,limit,choice=null){
+  this.resize();this.follow=mode==='wrist';this.pin=choice;
   const focus=v(tape.focus),portrait=tape.upper;
   const wrist=this.follow?this.target(group,limit):null;
   if(wrist)focus.copy(wrist);else this.follow=false;
@@ -132,7 +134,7 @@ export class Viewport{
   p.theta+=azimuth;p.phi=clamp(p.phi+polar,.07*Math.PI,.93*Math.PI);
   c.position.setFromSpherical(p).add(o.target);this.follow=false;o.update();
  }
- annotate(group,limit,multi){
+ annotate(group,limit,multi,choice){
   const surface=this.markers,ratio=Math.min(2,devicePixelRatio);
   const w=surface.clientWidth,h=surface.clientHeight;
   if(!w||!h)return;
@@ -159,8 +161,17 @@ export class Viewport{
     ink.font='bold 11px system-ui';ink.textAlign='center';ink.textBaseline='middle';
     ink.fillStyle=actor.id%2?'#ff9b6d':'#91f8ec';ink.fillText('#'+actor.id,x,yy);
   }
+  const hit=biggest(group,limit,choice);
+  if(choice&&hit){
+    const q=v(hit.tip).project(this.cam);
+    if(Math.abs(q.z)<1){
+      ink.setLineDash([]);ink.beginPath();
+      ink.arc((q.x+1)*w*.5,(1-q.y)*h*.5,w>460?10:8,0,Math.PI*2);
+      ink.strokeStyle='#192938';ink.lineWidth=4;ink.stroke();
+      ink.strokeStyle='#fff';ink.lineWidth=2;ink.stroke();
+    }
+  }
   if(limit===180)return;
-  const hit=biggest(group,limit);
   if(!hit||hit.delta<=.05)return;
   const actor=group.find(x=>x.id===hit.id);
   const desired=v(actor.points[15+hit.side]).project(this.cam),actual=v(hit.tip).project(this.cam);
@@ -177,7 +188,8 @@ export class Viewport{
  }
  paint(tape,index,config){
   this.resize();
-  const frame=tape.frames[index],{group}=frame,ctx=this.stamp.getContext('2d');
+  const frame=tape.frames[index],ctx=this.stamp.getContext('2d');
+  const group=config.arm?frame.group.filter(a=>a.id===config.arm.id):frame.group;
   const drawn=config.layer==='twin',r=this.render,w=this.el.width,h=this.el.height;
   const [u,vv]=tape.ratio>w/h?[w,Math.round(w/tape.ratio)]:[Math.round(h*tape.ratio),h];
   if(this.stamp.width!==u||this.stamp.height!==vv){this.stamp.width=u;this.stamp.height=vv}
@@ -188,7 +200,7 @@ export class Viewport{
    this.photo.aspect=tape.ratio;this.photo.updateProjectionMatrix();
    r.setViewport(0,0,u,vv);r.clear();r.render(this.world,this.photo);
    ctx.drawImage(this.el,0,h-vv,u,vv,0,0,u,vv);
-  }else if(config.layer==='points')skeleton(this.stamp,frame,tape.ratio);
+  }else if(config.layer==='points')skeleton(this.stamp,frame,tape.ratio,config.arm);
   this.floor.base.visible=!tape.upper;
   this.floor.base.position.set(tape.focus[0],tape.ground,tape.focus[2]);
   this.floor.shadows.forEach((m,i)=>{
@@ -203,7 +215,7 @@ export class Viewport{
   this.cast.draw(group,config.bot,limit);
   this.trail.visible=false;
   if(config.path&&group.length){
-   const a=biggest(group,limit);
+   const a=biggest(group,limit,config.arm);
    if(a){
     const route=[];
     for(let k=index;k>=0&&frame.time-tape.frames[k].time<.48;k--){
@@ -227,6 +239,6 @@ export class Viewport{
     this.cam.position.add(g.clone().sub(this.orbit.target));this.orbit.target.copy(g);this.orbit.update();
    }
   }
-  r.setViewport(0,0,w,h);r.clear();r.render(this.world,this.cam);this.annotate(group,limit,frame.multi);
+  r.setViewport(0,0,w,h);r.clear();r.render(this.world,this.cam);this.annotate(group,limit,frame.multi,config.arm);
  }
 }

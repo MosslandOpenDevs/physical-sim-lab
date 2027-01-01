@@ -2,8 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {analyse,armPose,qualified} from './public/motion/grasp-model.mjs';
-import {Correspondence,attachHands,supportRegions} from './public/motion/capture.mjs';
-import {playback,exportTrial,pruneFleeting} from './public/motion/kinetics.mjs';
+import {Correspondence,attachHands,supportRegions,sceneBoundary} from './public/motion/capture.mjs';
+import {playback,exportTrial,pruneFleeting,armChoices,biggest} from './public/motion/kinetics.mjs';
 
 const read=name=>JSON.parse(readFileSync(new URL('./public/motion/data/'+name+'.json',import.meta.url)));
 const take=i=>read('transfers/take-'+i);
@@ -236,4 +236,33 @@ test('small reopening requires visual separation from the fingers and a matching
  const outside=limited.map((f,i)=>i<release?f:{...f,fixed:sample.frames[1].fixed});
  const transient=hold.map((f,i)=>i===release+1?limited[i]:f);
  for(const frames of [hold,absent,outside,transient])assert.equal(analyse({rate:30,frames}).landed,false);
+});
+
+test('a selected arm stays attached to one track even when the other elbow bends more',()=>{
+ const record=read('analysis/contact-consensus');
+ const tape=playback(record,42);
+ const original=exportTrial(record,tape,90,42);
+ const choices=armChoices(tape.frames);
+ assert.deepEqual(choices,[{id:1,side:0},{id:1,side:1},{id:2,side:0},{id:2,side:1}]);
+ const chosen=choices[1];
+ const at=time=>tape.frames.find(f=>f.time===time).group;
+ assert.equal(biggest(at(1.25),90,chosen).id,1);
+ assert.equal(biggest(at(1.25),90,chosen).side,1);
+ assert.equal(biggest(at(1.30),90).id,2);
+ assert.equal(biggest(at(1.30),90,chosen),null);
+ assert.equal(biggest(at(1.25),90,{id:3,side:1}),null);
+ assert.deepEqual(armChoices([]),[]);
+ for(const f of tape.frames)for(const choice of choices){
+   const a=biggest(f.group,90,choice);
+   if(a)assert.deepEqual([a.id,a.side],[choice.id,choice.side]);
+ }
+ assert.deepEqual(exportTrial(record,tape,90,42),original);
+});
+test('a cut across the frame restarts tracks but a uniform exposure change does not',()=>{
+ const base=new Uint8Array(12*8*3).fill(96);
+ const change=fn=>base.map((v,i)=>v+fn(Math.floor(i/3),i%3));
+ assert.equal(sceneBoundary(base,null),false);
+ assert.equal(sceneBoundary(change((_,k)=>[61,-44,39][k]),base),false);
+ assert.equal(sceneBoundary(change(i=>i<15?85:0),base),false);
+ assert.equal(sceneBoundary(change(i=>[-75,0,70][i%3]),base),true);
 });

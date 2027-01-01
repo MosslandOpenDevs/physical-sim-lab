@@ -385,6 +385,63 @@ export function supportRegions(results,r){
  return boxes;
 }
 
+// Preserve vertical resolution in panoramic recordings. Combine detections
+// in camera coordinates and drop bodies clipped by an interior tile seam.
+function locatePeople(finder,frame,tile,panorama){
+ const h=frame.videoHeight||frame.height,w=frame.videoWidth||frame.width;
+ const rows=[];
+ function collect(picture,offset,stretch){
+  for(const {categories,boundingBox:b} of finder.detect(picture).detections){
+   if(!b)continue;
+   if(offset>0&&b.originX<4)continue;
+   if(picture===tile&&offset+tile.width*stretch<w-2&&b.originX+b.width>tile.width-4)continue;
+   const k=stretch/h;
+   rows.push({categories,boundingBox:{originX:offset/h+b.originX*k,originY:b.originY*k,width:b.width*k,height:b.height*k}});
+  }
+ }
+ if(!panorama||w/h<=2.08||w/h>6)collect(frame,0,1);
+ else{
+  const n=Math.min(4,Math.ceil(w/h/1.72));
+  const edge=Math.max(h*1.56,w/n*1.18);
+  tile.width=Math.round(320*edge/h);tile.height=320;
+  const ctx=tile.getContext('2d',{alpha:false});
+  for(let i=0;i<n;i++){
+   const offset=i*(w-edge)/(n-1);
+   ctx.drawImage(frame,offset,0,edge,h,0,0,tile.width,320);
+   collect(tile,offset,h/320);
+  }
+  rows.sort((a,b)=>b.categories[0].score-a.categories[0].score);
+ }
+ return supportRegions(rows,w/h);
+}
+
+// Sample colours in a regular grid. Disregard uniform exposure changes
+// and motion confined to one part of the picture.
+export function sceneBoundary(current,previous){
+ if(!previous||!current.length||previous.length!==current.length)return false;
+ const deltas=Array.from(current,(v,i)=>v-previous[i]);
+ const offset=[0,1,2].map(k=>{
+  const channel=deltas.filter((_,i)=>i%3===k).sort((a,b)=>a-b);
+  return channel[channel.length>>1];
+ });
+ let jumps=0,total=0;
+ for(let i=0;i<deltas.length;i+=3){
+  const step=(Math.abs(deltas[i]-offset[0])+Math.abs(deltas[i+1]-offset[1])+Math.abs(deltas[i+2]-offset[2]))/3;
+  jumps+=Number(step>29);total+=Math.min(118,step);
+ }
+ return jumps*3>current.length*.57&&total*3>current.length*42;
+}
+function grid(ctx){
+ const data=ctx.getImageData(0,0,256,144).data;
+ const view=new Uint8Array(12*8*3);
+ let n=0;
+ for(let y=9;y<144;y+=18)for(let x=12;x<252;x+=20)for(let j=0;j<3;j++){
+   const i=(y*256+x)*4+j;
+   view[n++]=(data[i-16]+data[i+16]+data[i-4096]+data[i+4096])>>2;
+ }
+ return view;
+}
+
 export class MotionReader{
   constructor(){this.identity=new Correspondence();this.tasks=[];this.seq=0;}
   async load({level='full',actors=3,hands=true}={}){
@@ -403,6 +460,7 @@ export class MotionReader{
         this.tasks.push(this.finder);
       }catch{this.finder=null}
     }
+    this.strip=typeof OffscreenCanvas==='function'?new OffscreenCanvas(1,1):document.createElement('canvas');
     this.fast=level==='lite';this.cycle=0;this.actors=actors;
     this.work=typeof OffscreenCanvas==='function'?new OffscreenCanvas(320,320):document.createElement('canvas');
     this.work.width=this.work.height=320;
@@ -418,16 +476,18 @@ export class MotionReader{
     const ms=this.seq=Math.max(this.seq+1,100+Math.round(seconds*1000));
     const r=(image.videoWidth||image.width)/(image.videoHeight||image.height);
     this.screen.drawImage(image,0,0,256,144);
+    const stamp=grid(this.screen);
+    const cut=sceneBoundary(stamp,this.stamp);
+    this.stamp=stamp;
+    if(cut){
+      this.review=-1;this.since=-10;this.subjects=[];
+      this.identity.previous=[];
+    }
     const obs=this.pose.detect(image);
     const rigs=obs.landmarks.map((p,i)=>makeRig(p,obs.worldLandmarks[i],r))
       .filter(x=>x.body.filter(p=>p[3]>.42).length>=6);
     if(this.finder&&seconds>=this.review){
-      const h=image.videoHeight||image.height;
-      const boxes=this.finder.detect(image).detections.map(x=>{
-        const b=x.boundingBox;
-        return {categories:x.categories,boundingBox:{originX:b.originX/h,originY:b.originY/h,width:b.width/h,height:b.height/h}};
-      });
-      this.subjects=supportRegions(boxes,r);
+      this.subjects=locatePeople(this.finder,image,this.strip,!this.fast);
       if(this.subjects.length>1)this.since=seconds;
       this.review=seconds+(this.fast?.75:.31);
     }
@@ -479,9 +539,9 @@ export class MotionReader{
         x.brows=[val('eyeBlinkLeft'),val('eyeBlinkRight'),val('jawOpen'),(val('mouthSmileLeft')+val('mouthSmileRight'))/2,val('browInnerUp'),clamp(2.4*(face[1].x-eyes[0])/width,-1.2,1.2),Math.atan2(face[33].y-face[263].y,width*r),clamp((face[1].y-eyes[1])/(r*width)-.31,-.68,.68)].map(fix);
       });
     }
-    return {s:fix(seconds),focus:!!this.finder,cast:set.map(({body,unit,tint,key,palms,brows,trim,held,rescanned})=>({key,body,unit,tint,palms,brows,trim,held,rescanned}))};
+    return {s:fix(seconds),cut,focus:!!this.finder,cast:set.map(({body,unit,tint,key,palms,brows,trim,held,rescanned})=>({key,body,unit,tint,palms,brows,trim,held,rescanned}))};
   }
-  destroy(){for(const task of this.tasks)task.close();this.tasks=[];this.identity=new Correspondence();}
+  destroy(){for(const task of this.tasks)task.close();this.tasks=[];this.stamp=null;this.identity=new Correspondence();}
 }
 
 
