@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-initial-palette="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Compare two synchronized robot cameras, a 3D reconstruction and gripper readings from four SO-101 pick-and-place demonstrations.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<title>SO-101 · Pick and place · Mossland Physical Simulation Lab</title>
+<script src="../ui/boot.js"></script>
+<script defer src="../ui/messages.js"></script>
+<script defer src="../ui/locale.js"></script>
+<link rel="preload" as="style" href="../ui/theme.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="bench.css">
+<script type="importmap">{"imports":{"three":"./data/library/three.module.js"}}</script>
+</head>
+<body>
+<nav>
+ <a class="lab-brand" data-reports href="../explore/"><img src="../explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a>
+ <div><a class="catalog-return" href="../explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a>
+  <a data-reports translate="no" id="toMotion" href="./" data-t="motion"></a>
+ </div>
+</nav>
+<main translate="no" class="size">
+ <div class="intro">
+  <div><h1 data-t="question"></h1><p data-t="lead"></p></div>
+  <div class="picks"><select id="take" data-title="trial"></select><button id="inspect" class="highlight" data-t="inspect"></button></div>
+ </div>
+ <div class="experiment" aria-busy="true">
+  <section class="render">
+   <div class="panelTitle"><b data-t="bench"></b><span class="divider"></span><span class="micro">SO-101</span><button class="textButton" data-t="reset" id="reset"></button></div>
+   <div class="model" id="model">
+    <canvas id="webgl" data-title="orbit" tabindex="0"></canvas>
+    <canvas id="plan" hidden></canvas>
+    <div class="screenlabel" id="mark" hidden></div>
+    <div class="view-tools"><button id="top" data-t="top"></button><button id="side" data-t="side"></button><button class="square" id="minus" data-title="out">−</button><button class="square" id="plus" data-title="in">+</button></div>
+    <div id="modelBadge" class="stamp" data-t="estimate"></div>
+    <div class="status" id="pending" role="status"></div>
+   </div>
+  </section>
+  <section class="streams">
+   <div class="panelTitle"><b data-t="feeds"></b><span class="fps">30 FPS</span></div>
+   <div class="feed">
+    <div><canvas id="fixed" width="640" height="480" data-title="fixed"></canvas><div class="caption"><b data-t="fixed"></b><span id="seen1"></span></div></div>
+    <div><canvas id="wrist" width="640" height="480" data-title="wrist"></canvas><div class="caption"><b data-t="wrist"></b><span id="seen2"></span></div></div>
+   </div>
+   <video id="recording" muted playsinline preload="auto" hidden></video>
+   <div class="evidence">
+    <div class="mode" role="group" data-title="evidence">
+     <button id="pair" data-t="pair" aria-pressed="true"></button>
+     <button id="alone" data-t="alone" aria-pressed="false"></button>
+     <button id="blackout" data-t="blackout" aria-pressed="false"></button>
+    </div>
+    <div class="decision"><span id="icon" aria-hidden="true"></span><b id="result"></b><span id="count" class="micro"></span></div>
+    <p id="meaning"></p>
+   </div>
+  </section>
+  <section class="transport">
+   <div class="timing">
+    <button id="play" class="primary" data-title="play"></button>
+    <span class="readout"><small data-t="time"></small><strong id="elapsed">0.00</strong><span id="end"></span></span>
+    <button id="back" class="square" data-title="back">‹</button><button id="next" class="square" data-title="next">›</button>
+    <select id="speed" data-title="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+    <div class="moments" id="moments"></div>
+   </div>
+   <div class="series">
+    <div class="numbers">
+     <div><span data-t="opening"></span><b id="openness"></b></div>
+     <div><span data-t="height"></span><b id="height"></b></div>
+    </div>
+    <div class="history" id="history"><canvas id="graph"></canvas><input type="range" min="0" max="1" step="1" value="0" id="scrub" data-title="time"></div>
+   </div>
+  </section>
+ </div>
+ <aside>
+  <details id="explain">
+   <summary><span data-t="basis"></span><span id="caption"></span></summary>
+   <div class="methods">
+    <div><h2 data-t="read"></h2><p data-t="readText"></p><p id="coverage"></p></div>
+    <div><h2 data-t="limits"></h2><p data-t="limitText"></p></div>
+    <div><h2 data-t="sources"></h2><p><a href="https://huggingface.co/datasets/Z0217/so101-pick-cube-dataset/tree/b9561855e37f51239ef81539744063e2039aacea">Z0217 · SO101 Pick Cube</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br><span data-t="edits"></span> <a href="https://github.com/TheRobotStudio/SO-ARM100/blob/main/Simulation/SO101/so101_new_calib.urdf">SO-101 URDF</a></p></div>
+   </div>
+  </details>
+  <button class="action" id="download" data-t="save"></button>
+ </aside>
+</main>
+<footer translate="no" class="size"><span data-t="auto"></span>
+ <a href="https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md" data-t="policy"></a>
+ <a href="data/credits.json" data-t="credits"></a> <a href="https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/web/public/motion">GitHub ↗</a>
+</footer>
+<script type="module" src="bench.mjs"></script>
+</body>
+</html>

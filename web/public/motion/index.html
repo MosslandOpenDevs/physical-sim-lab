@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-initial-palette="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Compare body and hand tracking as two people overlap. Play back movements on a 3D figure or test a robot joint limit.">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' data: blob: https://storage.googleapis.com/mediapipe-models/; img-src 'self' data: blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Motion Transfer · Physical Simulation Lab</title>
+<script src="../ui/boot.js"></script>
+<script defer src="../ui/messages.js"></script>
+<script defer src="../ui/locale.js"></script>
+<link rel="preload" as="style" href="../ui/theme.css">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="motion.css">
+<script type="importmap">{"imports":{"three":"./data/library/three.module.js"}}</script>
+</head>
+<body>
+<nav>
+ <a class="lab-brand" data-reports href="../explore/"><img src="../explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a>
+ <div><a class="catalog-return" href="../explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a>
+  <a data-reports translate="no" id="bench" href="transfer.html" data-msg="bench"></a>
+ </div>
+</nav>
+<main translate="no">
+ <div class="intro">
+  <div class="query"><h1 id="question"></h1><p id="prompt"></p></div>
+  <div class="actions">
+  <button id="uploadButton" data-ic="up" data-msg="file" class="desktopTool private"></button>
+  <input type="file" id="media" accept="video/*" hidden>
+  <button id="live" data-ic="live" data-msg="live" class="desktopTool private"></button>
+  <button id="find" class="action" data-ic="target" data-msg="find"></button>
+  </div>
+ </div>
+ <div id="notice" role="status"></div>
+ <div id="crop" hidden>
+  <select id="split" data-hint="strategy"><option value="contact-consensus" data-msg="consensus"></option><option value="contact-group" data-msg="crop"></option><option value="contact" data-msg="single"></option></select>
+  <output id="dual" for="split"></output>
+  <span id="keyGaps" data-msg="trackGaps"></span>
+  <button id="missing" data-msg="dropout"></button>
+ </div>
+ <p id="videoOnly" role="status" data-msg="engine" hidden></p>
+ <div class="board">
+  <section class="source">
+   <div class="cap"><strong data-msg="screen"></strong>
+    <div class="rail" id="layers"><button data-k="plain" data-msg="plain"></button><button data-k="points" data-msg="points"></button><button data-k="twin" data-msg="twin"></button></div>
+   </div>
+   <div class="glass" id="input">
+    <video muted playsinline preload="auto" id="film" disablepictureinpicture></video>
+    <canvas id="mask" aria-hidden="true"></canvas>
+    <span id="count"></span>
+    <button id="cover" data-hint="play"></button>
+   </div>
+  </section>
+  <section class="output">
+   <div class="cap"><strong data-msg="world"></strong>
+    <div class="rail" id="costumes"><button data-k="person" data-msg="person"></button><button data-k="bot" data-msg="bot"></button></div>
+   </div>
+   <div class="glass" id="arena">
+    <canvas id="space" data-hint="rotate" tabindex="0"></canvas>
+    <canvas id="markers" aria-hidden="true"></canvas>
+    <div class="tools"><button id="near" data-hint="zoom" data-ic="plus"></button><button id="far" data-hint="unzoom" data-ic="minus"></button><button id="reset" data-hint="reset" data-ic="reset"></button></div>
+    <div id="directions" class="tools bottom"><button data-v="side" data-msg="side"></button><button data-v="wrist" data-msg="wrist"></button><button data-v="front" data-msg="front"></button></div>
+    <span id="badges"></span>
+   </div>
+  </section>
+ </div>
+ <div class="playhead">
+  <button id="run" class="circle" aria-label="Play"></button>
+  <button id="next" data-hint="next" data-ic="next"></button>
+  <output id="elapsed"></output><input id="scrub" type="range" min="0" max="1" step=".001" value="0" data-hint="seek"><output id="length"></output>
+  <select id="rate" data-hint="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+  <button id="repeat" data-ic="repeat" data-hint="repeat" aria-pressed="true"></button>
+ </div>
+ <section id="analysis">
+  <div class="limit">
+    <label for="limit" data-msg="limit"></label><output for="limit" id="degrees"></output>
+    <input id="limit" type="range" value="62" min="15" max="170" step="1">
+    <button type="button" id="matchPose" data-msg="matchPose"></button>
+  </div>
+  <div class="plot"><div><label for="line" data-msg="bend"></label><output id="peak"></output></div><canvas id="line" data-hint="chart" tabindex="0" role="slider"></canvas></div>
+  <div class="reading">
+   <div class="value"><label data-msg="difference"></label><output id="loss"></output></div>
+   <div id="reason"></div>
+  </div>
+ </section>
+ <div class="row"><h2 data-msg="try"></h2><span id="sourceMode"></span></div>
+ <div id="scenes"></div>
+ <section class="settings">
+   <label id="steady"><span data-msg="filter"></span><select id="smoothing"><option value="0" data-msg="raw"></option><option value="42" data-msg="soft" selected></option><option value="100" data-msg="slow"></option></select></label>
+   <label><input type="checkbox" id="tail" checked><span data-msg="tail"></span></label>
+   <button id="json" data-ic="down" data-msg="json"></button>
+ </section>
+ <div id="handheld" class="private"><button id="fileTouch" data-ic="up" data-msg="file"></button><button id="liveTouch" data-ic="live" data-msg="live"></button></div>
+ <p id="status"></p>
+ <p id="device" class="private" data-msg="device"></p>
+ <details id="facts">
+  <summary data-msg="facts"></summary>
+  <p data-msg="about"></p>
+  <p data-msg="guard" class="private"></p>
+  <p id="credit"></p>
+  <small data-msg="tools"></small>
+ </details>
+ <footer translate="no"><span data-msg="auto"></span> <a href="https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md" data-msg="policy"></a> <a href="data/credits.json" data-msg="credits"></a> <a href="https://github.com/MosslandOpenDevs/physical-sim-lab/tree/main/web/public/motion">GitHub ↗</a></footer>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

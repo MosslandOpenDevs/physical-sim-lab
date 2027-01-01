@@ -2,6 +2,8 @@ const robot="Robotics", industry="Industry", building="Buildings", basics="Funda
 const dynamics="Dynamics", pose="Kinematics", rules="Rules", energy="Analytical";
 
 const local=[
+  [robot,pose,"SO-101 pick and place","Follow the block from lift to release. Switch between fixed and wrist cameras.","motion/transfer.html","so101-pick"],
+  [robot,pose,"Motion transfer","Track two people through overlap. Test how a robot elbow limit changes the reach.","motion/?clip=contact","motion-transfer"],
   [robot,dynamics,"Go2 landing","How fast can the quadruped recover from a tilted drop?","robots/landing/","go2-landing",true],
   [robot,dynamics,"Go2 landing grid","Test 780 releases with one controller. Find the first contact that changed a score.","robots/landing-grid/","go2-grid",true],
   [robot,dynamics,"G1 walking","Track 1.00 m/s without falling. Compare speed RMSE on the leaderboard.","robots/g1/#leaderboard","g1-walking-challenge",true],

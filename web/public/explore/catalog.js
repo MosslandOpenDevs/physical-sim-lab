@@ -4,6 +4,7 @@ export const domains=["All","Robotics","Industry","Buildings","Fundamentals","Ch
 export const models=["Dynamics","Kinematics","Analytical","Rules"];
 // The plain names say what a robot code stands for. Every experiment is in one group.
 export const groups=[
+  ["motion","Motion tracking","Occlusions, hand tracking and object transfer","so101-pick,motion-transfer"],
   ["fr3","FR3 robot arm","Plugs, sockets and reaching around a column",
     "fr3-shapes,fr3-wrist,fr3-step,transfer,probe,microscope,policy,atlas,fr3-column-insertion,fr3-obstacle-reach,fr3-contact-insertion,open-robot-bench"],
   ["g1","G1 humanoid","Walking, pushes and slippery ground",

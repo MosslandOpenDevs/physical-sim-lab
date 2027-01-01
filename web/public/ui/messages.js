@@ -1,5 +1,11 @@
 // English source → Korean, Japanese. Keep identifiers and exported data stable.
 window.MossMessages = {
+  "SO-101 pick and place": ["SO-101 집기와 놓기", "SO-101 ピック＆プレース"],
+  "Follow the block from lift to release. Switch between fixed and wrist cameras.": ["로봇이 블록을 집어 옮기는 동안 고정 카메라와 손목 카메라 영상을 비교하세요.", "固定映像と手首映像を切り替えて、ブロックを持ち上げてから放すまでを追います。"],
+  "Motion transfer": ["3D 동작 분석", "3D動作解析"],
+  "Track two people through overlap. Test how a robot elbow limit changes the reach.": ["겹치는 두 사람을 추적하고 로봇의 팔꿈치 각도를 제한하면 손이 어디까지 닿는지 확인하세요.", "重なる二人を追跡し、ロボットの肘の角度を制限すると手がどこまで届くか確かめます。"],
+  "Motion tracking": ["동작 추적", "動作追跡"],
+  "Occlusions, hand tracking and object transfer": ["가려진 손의 위치와 물체 이동", "手の隠れと物体の移動"],
   "Go2 workshop · 45 min": ["Go2 실습 · 45분", "Go2実習 · 45分"],
   "45 min lab": ["45분 실습", "45分実習"],
   "Go2 contact margins": ["Go2 접촉 판정 거리", "Go2の接触マージン"],

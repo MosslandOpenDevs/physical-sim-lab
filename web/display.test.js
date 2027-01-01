@@ -45,7 +45,9 @@ test("each English exercise and answer choice has two classroom translations",()
 
 test("all hosted pages link the preference scripts and theme relative to the site",()=>{
   const files=readdirSync(root,{recursive:true}).filter(file=>file.endsWith(".html"));
-  assert.equal(files.length,48);
+  assert.equal(files.length,50);
+  assert.ok(files.includes("motion/index.html"));
+  assert.ok(files.includes("motion/transfer.html"));
   assert.ok(files.includes("why-ja.html"));
   assert.ok(files.includes("why-ko.html"));
   assert.ok(files.includes("why.html"));
@@ -95,6 +97,25 @@ test("the site address opens the catalog and old cable links keep working",()=>{
   assert.equal(open("?lang=ko&theme=light",""),"explore/?lang=ko&theme=light");
   assert.equal(open("?lang=ja","#catalog"),"explore/?lang=ja#catalog");
   assert.equal(open("?lang=ja","#simulation-heading"),"cable/?lang=ja#simulation-heading");
+});
+
+test("motion pages follow the device until the reader chooses a theme",()=>{
+  for(const name of ["index","transfer"]){
+    assert.match(readFileSync(join(root,"motion",name+".html"),"utf8"),/data-initial-palette="system"/);
+  }
+  function visit(light,stored,search=""){
+    const page={dataset:{initialPalette:"system"}};
+    const values=new Map([["moss.theme",stored]]);
+    const localStorage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
+    runInNewContext(script("boot"),{document:{documentElement:page},location:{search},
+      URLSearchParams,localStorage,matchMedia:()=>({matches:light})});
+    return page.dataset.theme;
+  }
+  assert.equal(visit(true),"light");
+  assert.equal(visit(false),"dark");
+  assert.equal(visit(true,"dark"),"dark");
+  assert.equal(visit(false,"light"),"light");
+  assert.equal(visit(true,"light","?theme=dark"),"dark");
 });
 
 test("first visit, explicit preferences, invalid links and blocked storage",()=>{

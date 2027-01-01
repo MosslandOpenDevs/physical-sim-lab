@@ -15,7 +15,9 @@
   const reader = [...globalThis.navigator?.languages ?? []]
     .map(tag => tag.toLowerCase().split("-")[0]).find(tag => languages.includes(tag));
   document.documentElement.lang = preference("lang", languages, reader);
-  document.documentElement.dataset.theme = preference("theme", ["dark", "light"]);
+  const palette = document.documentElement.dataset.initialPalette === "system"
+    && globalThis.matchMedia?.("(prefers-color-scheme: light)")?.matches ? "light" : "dark";
+  document.documentElement.dataset.theme = preference("theme", ["dark", "light"], palette);
   // On a slow line the English source used to show first and move the page when
   // the translation arrived. theme.css shows a loading sign during the wait.
   // locale.js ends it. If a script is missing, the end of parsing does, and the
