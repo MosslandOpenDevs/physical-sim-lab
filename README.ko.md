@@ -6,6 +6,8 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/LICENSE)
 <!-- opendevs-badges:end -->
 
+**공개하는 이유** &nbsp; [24.80mm나 들어갔는데 왜 실패일까?](https://mosslandopendevs.github.io/physical-sim-lab/why-ko.html)
+
 [English](README.md) · **한국어** · [日本語](README.ja.md)
 
 > **Lifecycle: Lab** — 실험적이며 best-effort로 운영되어 변경되거나 중단될 수 있습니다. [Mossland 생태계 레지스트리](https://links.moss.land/ecosystem-registry.json)의 `physical-sim-lab` 항목은 2026-09-02 비준된 [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1)을 따릅니다.

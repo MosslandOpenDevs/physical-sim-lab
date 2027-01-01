@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" class="no-js" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>It went in 24.80 mm. Why did it fail? · Physical Simulation Lab · Mossland</title>
+<meta name="description" content="One plug catches at the rim. The other slips almost all the way in. Both attempts fail. It takes a measurement of a third of a millimetre to see why.">
+<link rel="canonical" href="https://mosslandopendevs.github.io/physical-sim-lab/why.html?lang=en">
+<link rel="alternate" hreflang="ko" href="https://mosslandopendevs.github.io/physical-sim-lab/why-ko.html">
+<link rel="alternate" hreflang="en" href="https://mosslandopendevs.github.io/physical-sim-lab/why.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://mosslandopendevs.github.io/physical-sim-lab/why-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="It went in 24.80 mm. Why did it fail? · Physical Simulation Lab · Mossland">
+<meta property="og:description" content="One plug catches at the rim. The other slips almost all the way in. Both attempts fail. It takes a measurement of a third of a millimetre to see why.">
+<meta property="og:image" content="https://mosslandopendevs.github.io/physical-sim-lab/why.webp">
+<meta property="og:image:alt" content="An illustration of the arm, plug and socket. The replay below shows the positions recorded in the simulation.">
+<meta property="og:site_name" content="Physical Simulation Lab">
+<meta property="og:url" content="https://mosslandopendevs.github.io/physical-sim-lab/why.html?lang=en">
+<link rel="stylesheet" href="ui/theme.css">
+<link rel="icon" href="explore/mark.svg" type="image/svg+xml">
+<script src="ui/boot.js"></script>
+<script>
+(() => {
+  const root=document.documentElement;
+  root.classList.remove("no-js");
+  // The article itself is already typeset in the requested language.
+  delete root.dataset.wait;
+  const pages={ko:"why-ko.html",ja:"why-ja.html"};
+  if (Object.hasOwn(pages,root.lang)) location.replace(pages[root.lang]+location.search+location.hash);
+  root.lang="en";
+})();
+</script>
+<script defer src="ui/messages.js"></script>
+<script defer src="ui/locale.js"></script>
+<link rel="stylesheet" href="why.css">
+<script defer src="why-data.js"></script>
+<script defer src="why.js"></script>
+</head>
+<body class="robot">
+<a class="skip" href="#part-1">Read the essay</a>
+<header class="mast">
+  <nav><a class="lab-brand" data-reports href="explore/"><img src="explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a><div><a class="catalog-return" href="explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a><a href="lab/data/">Data</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab">GitHub ↗</a></div></nav>
+  <div id="progress"></div>
+</header>
+<noscript><nav class="languages" aria-label="Language"><a href="why-ko.html" hreflang="ko" lang="ko">한국어</a><a href="why.html?lang=en" hreflang="en" lang="en" aria-current="true">English</a><a href="why-ja.html" hreflang="ja" lang="ja">日本語</a></nav></noscript>
+<main translate="no">
+<article aria-labelledby="title">
+<div class="hero"><div class="page cover">
+  <div class="lead">
+    <div class="eyeline"><i></i><span>Why open source</span><em>03</em></div>
+    <h1 id="title"><span>It went in 24.80 mm.</span><span>Why did it fail?</span></h1>
+    <p>One plug catches at the rim. The other slips almost all the way in. Both attempts fail. It takes a measurement of a third of a millimetre to see why.</p>
+    <div class="actions"><a class="primary" href="#part-1">Read the essay<svg class="icon down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="secondary" href="https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en" target="_blank" rel="noopener noreferrer">Explore the project<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+  <figure class="model"><div class="dots"></div><img src="why.webp" width="1560" height="1287" alt="An illustration of the arm, plug and socket. The replay below shows the positions recorded in the simulation." fetchpriority="high">
+    <figcaption><span aria-hidden="true">03 / 03</span> <b translate="no">Physical Simulation Lab</b></figcaption>
+  </figure>
+</div></div>
+<div class="page inside">
+  <aside><nav aria-label="In this essay"><h2>In this essay</h2><ol><li><a href="#part-1"><span>01</span>If you had to choose from a single frame</a></li><li><a href="#part-2"><span>02</span>A number to put beside the success rate</a></li><li><a href="#part-3"><span>03</span>Why Mossland runs robot experiments</a></li><li><a href="#part-4"><span>04</span>A failure someone else can pick up</a></li><li><a href="#sources"><span>↳</span>Sources and code</a></li></ol>
+    <a class="toc-source" href="https://github.com/MosslandOpenDevs/physical-sim-lab" target="_blank" rel="noopener noreferrer">Source code<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+    <details><summary>In this essay</summary><ol><li><a href="#part-1"><span>01</span>If you had to choose from a single frame</a></li><li><a href="#part-2"><span>02</span>A number to put beside the success rate</a></li><li><a href="#part-3"><span>03</span>Why Mossland runs robot experiments</a></li><li><a href="#part-4"><span>04</span>A failure someone else can pick up</a></li><li><a href="#sources"><span>↳</span>Sources and code</a></li></ol></details>
+  </aside>
+  <div class="copy">
+  <section id="part-1" class="part"><h2>If you had to choose from a single frame</h2>
+<p>A robot arm holds a plug over a socket. Working by hand, you might feel resistance through your fingertips, back off a little and adjust the angle. In our first experiment the arm pushes straight ahead.</p>
+<p>We ran an FR3 arm simulation twice. The first approach was offset from the centre by 3.2 mm, the second by 3.3 mm. A tenth of a millimetre separated them. We kept the contact model and the controller the same. After four seconds one plug had gone in 24.80 mm. The other had barely passed the rim, at 0.54 mm.</p>
+<figure id="replay" class="plate replay" aria-labelledby="replayTitle">
+ <figcaption><span class="tag"><i></i>Try it &nbsp;01</span>
+ <h3 id="replayTitle">When a tenth of a millimetre matters</h3>
+ <p>Play the two runs in sync. A negative depth means the tip is still above the opening.</p></figcaption>
+ <div class="panel"><div class="viewer">
+   <div class="offsets"><b>A &nbsp; +3.2 mm</b><b>B &nbsp; +3.3 mm</b></div>
+   <canvas id="film" role="img" width="896" height="294" aria-label="Cross-section of the two insertions"></canvas>
+   <div class="readings"><b id="depthA">24.80 mm</b><b id="depthB">0.54 mm</b></div></div>
+   <div class="transport"><button id="play" type="button">Replay</button>
+   <label for="time" class="sr">Simulation time</label>
+   <input type="range" id="time" min="0" max="41" step="1" value="41"><span id="clock">4.000 s</span></div>
+   <div role="group" class="switches" id="jumps" aria-label="Jump to"><button type="button" data-v="0" aria-pressed="false">Approach</button><button type="button" data-v="6" aria-pressed="false">Contact</button><button type="button" data-v="41" aria-pressed="true">At 4 s</button></div>
+   <div class="unit">FR3 simulation · 1.504–4 s at half speed · numbers show depth</div></div>
+ <noscript><p>Use the link to open the experiment. Enable JavaScript to try it on this page.</p></noscript>
+ <div class="plate-end"><a class="go" href="https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=en&amp;a=3.2&amp;b=3.3&amp;frame=2000" target="_blank" rel="noopener noreferrer">Inspect both runs in 3D<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </figure>
+<p>Our test has two requirements. At four seconds the tip must be at least 24 mm inside the socket. At that same instant it must be within 2 mm of the centreline. The plug that went deepest was still about 2.33 mm off centre, roughly 0.33 mm outside our tolerance. It failed for a different reason from the one caught at the opening.</p>
+<p>Imagine receiving those two runs as a dataset with a single label on each, “failed”. Where would you begin to fix the controller? With the footage alone you might have picked the deeper insertion for a successful demonstration. To choose the next experiment, you need both the basis for the verdict and the path that led to it.</p>
+</section>
+<section id="part-2" class="part"><h2>A number to put beside the success rate</h2>
+<p>We tested a second way of inserting the plug. On sensing contact, the controller can back off and search for a better position. We tried 101 offsets from −5 to +5 mm in steps of 0.1 mm, with three time constants for the contact model, 10, 20 and 30 ms. Each controller ran once under each of the same 303 conditions.</p>
+<p>The straight approach seated the plug in 123 cases. The search controller seated it in all 303. If the report ended here, choosing a controller would seem easy.</p>
+<figure id="load" class="plate load" aria-labelledby="loadTitle">
+ <figcaption><span class="tag"><i></i>Try it &nbsp;02</span>
+ <h3 id="loadTitle">23 of the 303 pairs deserve a closer look</h3>
+ <p>Each cell compares two runs at the same offset and time constant. Marked cells show a higher peak load with search.</p></figcaption>
+ <div class="panel"><div class="matrix"><div class="pair"><span>Time constant</span><span>Higher peaks</span></div>
+    <div id="loadMap"></div><div class="axis"><span>−5 mm</span><span>0</span><span>+5 mm</span></div></div>
+    <div class="stepper">
+ <label for="exception">Case with higher load <b id="exceptionValue">1 / 23</b></label>
+ <div class="range"><button type="button" data-down="exception" aria-label="Case with higher load · Decrease">−</button>
+ <input id="exception" type="range" min="1" max="23" step="1" value="1">
+ <button type="button" data-up="exception" aria-label="Case with higher load · Increase">+</button></div></div>
+    <div class="measures" role="status">
+    <div class="pair"><strong id="offset"></strong><b id="delta"></b></div>
+    <div class="pair"><span>Direct</span><b id="normal"></b></div><div class="bar"><i id="directBar"></i></div>
+    <div class="pair"><span>Search</span><b id="search"></b></div><div class="bar"><i id="searchBar"></i></div></div>
+   <div class="unit">Peak normal load · N (newtons) · increases above 0.001 N marked</div></div>
+ <noscript><p>Use the link to open the experiment. Enable JavaScript to try it on this page.</p></noscript>
+ <div class="plate-end"><a class="go" href="https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.2&amp;b=3.2&amp;bc=Search&amp;at=20&amp;bt=20&amp;lang=en" target="_blank" rel="noopener noreferrer">Inspect these force traces<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </figure>
+<p>When we paired the runs, we found 23 cases where the peak contact load was higher with search. For the 30 ms setting alone, the median peak rose from 37.6 N to 59.6 N. You might still choose search. If a mark on the surface would make the part unusable, you’d probably ask another question first. Where did it press, and how hard?</p>
+<p>Look at where those 23 pairs fall. A plug 10 mm wide enters an opening 14 mm across, leaving 2 mm on each side when centred. Every increase in peak load occurred at an initial offset between 2.0 and 2.6 mm on either side. That’s more than half of the 42 pairs in that narrow band. With a budget of just ten more trials, we’d sample that boundary more closely.</p>
+<p>Here, load is the sum of the normal forces at the plug contacts calculated by the physics engine. It tells us neither the reading of an actual wrist sensor nor the load at which the part would suffer damage. The number 303 counts the conditions we picked for one geometry in one model. A change of material, socket or clearance would call for a fresh account of what we had tested.</p>
+<blockquote>When a report says nothing failed, ask how many different ways the experiment allowed things to go wrong.</blockquote>
+</section>
+<section id="part-3" class="part"><h2>Why Mossland runs robot experiments</h2>
+<p>In the virtual worlds Mossland first built, writing the rules meant deciding how the world worked. If our game code determined where an item could sit, we could change that fact by publishing new code. Contact between physical objects imposes a different discipline. A socket still has an edge when a program declares the plug seated.</p>
+<p>That distinction matters to Mossland as we design ways for people to work with AI. We might ask an AI system to summarise evidence or to choose a motion from several possibilities. In either case, a polished report can make a decision harder if it leaves out who chose the test and how much the test covered.</p>
+<p>An agent asked to maximise the success rate might have all it needs in the table above. Ask it to choose the gentlest approach and we have to decide what “gentle” means. Limiting the strongest instant of contact and reducing the time a force persists require different readings of the record. A consequential human decision often comes before the machine starts calculating.</p>
+</section>
+<section id="part-4" class="part"><h2>A failure someone else can pick up</h2>
+<p>In Physical Simulation Lab we keep the conditions, the code that judges a run, the replay and the results table together. Someone who spots a curious row should be able to reopen that run without tracking down the person who made the original demonstration.</p>
+<p>Reproducing a motion is the beginning. Someone who doubts a fit seen only at the last instant might ask whether both criteria held throughout the final 0.2 seconds. Someone else might tighten the tolerance. It’s worth keeping both the original and revised verdicts. When yesterday’s success becomes today’s failure, we’ll want to know whether the robot moved differently or our demands changed.</p>
+<p>That’s the distinction we want people to be able to make by opening this lab. A carefully kept record can outlast the most striking frame in a demonstration. It lets another person pause at that frame and start asking questions of their own.</p>
+<div class="question"><span class="tag">Over to you</span><p>If you were receiving the assembled part, what record would you ask for alongside the word “seated”?</p></div>
+</section>
+  <section id="sources" class="sources"><h2>Sources and code</h2><dl><div><dt>Mossland’s work</dt><dd><a class="" href="https://moss.land/" target="_blank" rel="noopener noreferrer">About Mossland<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs" target="_blank" rel="noopener noreferrer">MosslandOpenDevs<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://agora.moss.land/" target="_blank" rel="noopener noreferrer">Agora<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://disclosure.moss.land/" target="_blank" rel="noopener noreferrer">Disclosures<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div><div><dt>FR3 protocol and criteria</dt><dd><a class="" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/insertion.md" target="_blank" rel="noopener noreferrer">insertion.md<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/web/public/robots/socket/model.js" target="_blank" rel="noopener noreferrer">model.js<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/web/public/lab/traces.js" target="_blank" rel="noopener noreferrer">traces.js<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div><div><dt>606 runs and replay samples</dt><dd><a class="" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/web/public/lab/study.csv" target="_blank" rel="noopener noreferrer">study.csv<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/web/public/explore/reels/insert.json" target="_blank" rel="noopener noreferrer">insert.json<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div></dl>
+    <div class="actions"><a class="primary" href="https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=en" target="_blank" rel="noopener noreferrer">Explore the project<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="secondary" href="https://github.com/MosslandOpenDevs/physical-sim-lab" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="secondary" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/README.md" target="_blank" rel="noopener noreferrer">README<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <p class="disclosure"><a class="" href="https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md" target="_blank" rel="noopener noreferrer">AI translation · reviewed by a person<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+  </section>
+  </div>
+</div>
+</article>
+<div class="page"><div class="related"><h3>More in this series</h3><div><a href="https://mosslandopendevs.github.io/parallel-cities-oss/why.html?lang=en"><span>01 &nbsp; Parallel Cities</span><strong>When a bus waits, who saves time? <svg class="icon right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a><a href="https://mosslandopendevs.github.io/voting-lab/why.html?lang=en"><span>02 &nbsp; Voting Lab</span><strong>Nine ballots, three different winners <svg class="icon right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a></div></div></div>
+</main>
+<footer translate="no"><div class="page row"><a class="series" href="https://moss.land/" target="_blank" rel="noopener noreferrer">Mossland<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="#top">Back to top<svg class="icon up" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+</body>
+</html>

@@ -6,6 +6,8 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/LICENSE)
 <!-- opendevs-badges:end -->
 
+**Why open source?** &nbsp; [It went in 24.80 mm. Why did it fail?](https://mosslandopendevs.github.io/physical-sim-lab/why.html?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/why-ko.html) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/why-ja.html)
+
 **English** · [한국어 빠른 시작](README.ko.md) · [日本語クイックガイド](README.ja.md)
 
 > **Lifecycle: Lab** — experimental, best-effort, and subject to change or retirement. The `physical-sim-lab` entry in the [Mossland ecosystem registry](https://links.moss.land/ecosystem-registry.json) follows [MIP-1](https://agora.moss.land/proposals/6a85129f8be190cf5d2ebcc1), ratified on 2026-09-02.

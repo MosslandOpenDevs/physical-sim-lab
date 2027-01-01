@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja" class="no-js" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>24.80 mm入ったのに、なぜ失敗なのか · Physical Simulation Lab · Mossland</title>
+<meta name="description" content="一方のプラグは入り口で引っかかり、もう一方はほぼ奥まで入った。どちらの試行も失敗だった。理由を知るには、映像では見過ごしそうな0.33 mmに目を向ける必要がある。">
+<link rel="canonical" href="https://mosslandopendevs.github.io/physical-sim-lab/why-ja.html">
+<link rel="alternate" hreflang="ko" href="https://mosslandopendevs.github.io/physical-sim-lab/why-ko.html">
+<link rel="alternate" hreflang="en" href="https://mosslandopendevs.github.io/physical-sim-lab/why.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://mosslandopendevs.github.io/physical-sim-lab/why-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="24.80 mm入ったのに、なぜ失敗なのか · Physical Simulation Lab · Mossland">
+<meta property="og:description" content="一方のプラグは入り口で引っかかり、もう一方はほぼ奥まで入った。どちらの試行も失敗だった。理由を知るには、映像では見過ごしそうな0.33 mmに目を向ける必要がある。">
+<meta property="og:image" content="https://mosslandopendevs.github.io/physical-sim-lab/why.webp">
+<meta property="og:image:alt" content="挿入実験の仕組みを示すロボットとソケットの模型。シミュレーションで記録した位置は本文の再生画面で追える。">
+<meta property="og:site_name" content="Physical Simulation Lab">
+<meta property="og:url" content="https://mosslandopendevs.github.io/physical-sim-lab/why-ja.html">
+<link rel="stylesheet" href="ui/theme.css">
+<link rel="icon" href="explore/mark.svg" type="image/svg+xml">
+<script src="ui/boot.js"></script>
+<script>
+(() => {
+  const root=document.documentElement;
+  root.classList.remove("no-js");
+  // The article itself is already typeset in the requested language.
+  delete root.dataset.wait;
+  root.lang="ja";
+})();
+</script>
+<script defer src="ui/messages.js"></script>
+<script defer src="ui/locale.js"></script>
+<link rel="stylesheet" href="why.css">
+<script defer src="why-data.js"></script>
+<script defer src="why.js"></script>
+</head>
+<body class="robot">
+<a class="skip" href="#part-1">本文を読む</a>
+<header class="mast">
+  <nav><a class="lab-brand" data-reports href="explore/"><img src="explore/mark.svg" width="32" height="32" alt=""><span><b translate="no">MOSSLAND</b>Physical Simulation Lab</span></a><div><a class="catalog-return" href="explore/#catalog" data-reports><span aria-hidden="true">← </span><span>All experiments</span></a><a href="lab/data/">Data</a><a href="https://github.com/MosslandOpenDevs/physical-sim-lab">GitHub ↗</a></div></nav>
+  <div id="progress"></div>
+</header>
+<noscript><nav class="languages" aria-label="言語"><a href="why-ko.html" hreflang="ko" lang="ko">한국어</a><a href="why.html?lang=en" hreflang="en" lang="en">English</a><a href="why-ja.html" hreflang="ja" lang="ja" aria-current="true">日本語</a></nav></noscript>
+<main translate="no">
+<article aria-labelledby="title">
+<div class="hero"><div class="page cover">
+  <div class="lead">
+    <div class="eyeline"><i></i><span>ソースを公開する理由</span><em>03</em></div>
+    <h1 id="title"><span>24.80 mm入ったのに、</span><span>なぜ失敗なのか</span></h1>
+    <p>一方のプラグは入り口で引っかかり、もう一方はほぼ奥まで入った。どちらの試行も失敗だった。理由を知るには、映像では見過ごしそうな0.33 mmに目を向ける必要がある。</p>
+    <div class="actions"><a class="primary" href="#part-1">本文を読む<svg class="icon down" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><a class="secondary" href="https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja" target="_blank" rel="noopener noreferrer">プロジェクトを開く<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+  <figure class="model"><div class="dots"></div><img src="why.webp" width="1560" height="1287" alt="挿入実験の仕組みを示すロボットとソケットの模型。シミュレーションで記録した位置は本文の再生画面で追える。" fetchpriority="high">
+    <figcaption><span aria-hidden="true">03 / 03</span> <b translate="no">Physical Simulation Lab</b></figcaption>
+  </figure>
+</div></div>
+<div class="page inside">
+  <aside><nav aria-label="目次"><h2>目次</h2><ol><li><a href="#part-1"><span>01</span>一場面だけで選ぶなら</a></li><li><a href="#part-2"><span>02</span>成功率の隣に置きたい数字</a></li><li><a href="#part-3"><span>03</span>モスランドがロボット実験に取り組む理由</a></li><li><a href="#part-4"><span>04</span>次の人が失敗を引き継げるように</a></li><li><a href="#sources"><span>↳</span>出典とコード</a></li></ol>
+    <a class="toc-source" href="https://github.com/MosslandOpenDevs/physical-sim-lab" target="_blank" rel="noopener noreferrer">ソースコード<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+    <details><summary>目次</summary><ol><li><a href="#part-1"><span>01</span>一場面だけで選ぶなら</a></li><li><a href="#part-2"><span>02</span>成功率の隣に置きたい数字</a></li><li><a href="#part-3"><span>03</span>モスランドがロボット実験に取り組む理由</a></li><li><a href="#part-4"><span>04</span>次の人が失敗を引き継げるように</a></li><li><a href="#sources"><span>↳</span>出典とコード</a></li></ol></details>
+  </aside>
+  <div class="copy">
+  <section id="part-1" class="part"><h2>一場面だけで選ぶなら</h2>
+<p>ロボットアームの先にプラグがあり、その下にソケットがある。人の手なら、指先に抵抗を感じたところで少し戻し、角度を変えるかもしれない。最初の実験では、ロボットは決められた方向へまっすぐ押し込む。</p>
+<p>FR3のモデルで、プラグを中心から3.2 mmずらした場合と3.3 mmずらした場合を比べた。差はわずか0.1 mm。接触モデルの設定も制御方法も同じだ。4秒後、一方は24.80 mmまで入り、もう一方は0.54 mmの位置で止まった。</p>
+<figure id="replay" class="plate replay" aria-labelledby="replayTitle">
+ <figcaption><span class="tag"><i></i>試してみる &nbsp;01</span>
+ <h3 id="replayTitle">0.1 mmの差が広がる瞬間</h3>
+ <p>同じ速さで二つの試行を再生してみよう。深さが負のときは、先端がまだ入り口の上にある。</p></figcaption>
+ <div class="panel"><div class="viewer">
+   <div class="offsets"><b>A &nbsp; +3.2 mm</b><b>B &nbsp; +3.3 mm</b></div>
+   <canvas id="film" role="img" width="896" height="294" aria-label="二つの挿入の断面"></canvas>
+   <div class="readings"><b id="depthA">24.80 mm</b><b id="depthB">0.54 mm</b></div></div>
+   <div class="transport"><button id="play" type="button">再生</button>
+   <label for="time" class="sr">実験時間</label>
+   <input type="range" id="time" min="0" max="41" step="1" value="41"><span id="clock">4.000 s</span></div>
+   <div role="group" class="switches" id="jumps" aria-label="時点を選ぶ"><button type="button" data-v="0" aria-pressed="false">接近</button><button type="button" data-v="6" aria-pressed="false">接触</button><button type="button" data-v="41" aria-pressed="true">4秒後</button></div>
+   <div class="unit">FR3シミュレーション・1.504〜4秒を0.5倍速で再生・数値は挿入の深さ</div></div>
+ <noscript><p>下のリンクから実験を開けます。このページで操作するにはJavaScriptを有効にしてください。</p></noscript>
+ <div class="plate-end"><a class="go" href="https://mosslandopendevs.github.io/physical-sim-lab/lab/?lang=ja&amp;a=3.2&amp;b=3.3&amp;frame=2000" target="_blank" rel="noopener noreferrer">この時点の動きを3Dで見る<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </figure>
+<p>私たちが設けた判定条件は二つある。4秒の時点で、先端が24 mm以上入っていること。同じ時点で、中心線からの横ずれが2 mm以内であること。深く入ったほうの横ずれは約2.33 mmだった。許容範囲を約0.33 mm超えている。入り口で引っかかったほうとは失敗の理由が違う。</p>
+<p>両方に「失敗」とだけ記されたデータが届いたとしよう。制御を直す人はどこから手をつければいいだろう。逆に、映像だけが届いたら、奥まで入った場面を成功例として選んでしまうかもしれない。次の実験を決めるには、何をもって成功としたか、そこまでにどんな経過をたどったかの両方が要る。</p>
+</section>
+<section id="part-2" class="part"><h2>成功率の隣に置きたい数字</h2>
+<p>今度は、接触を検知するといったん引き、位置を探り直す方法と比べた。横ずれは−5 mmから＋5 mmまで0.1 mm刻みの101通り。接触モデルの時定数は10、20、30 msの3通り。組み合わせた303条件のそれぞれで、二つの制御方法を1回ずつ試した。</p>
+<p>まっすぐ押す方法で基準を満たしたのは123条件。位置を探り直す方法では303条件すべてで基準を満たした。ここで報告書を閉じれば、どちらを選ぶかは簡単に思える。</p>
+<figure id="load" class="plate load" aria-labelledby="loadTitle">
+ <figcaption><span class="tag"><i></i>試してみる &nbsp;02</span>
+ <h3 id="loadTitle">303組のうち、見直したい23組</h3>
+ <p>同じ横ずれと時定数の二つの試行を比較。濃い印は、位置を探り直すと最大荷重が増えた条件を示す。</p></figcaption>
+ <div class="panel"><div class="matrix"><div class="pair"><span>時定数</span><span>増加した組</span></div>
+    <div id="loadMap"></div><div class="axis"><span>−5 mm</span><span>0</span><span>+5 mm</span></div></div>
+    <div class="stepper">
+ <label for="exception">荷重が増えた例 <b id="exceptionValue">1 / 23</b></label>
+ <div class="range"><button type="button" data-down="exception" aria-label="荷重が増えた例 · 減らす">−</button>
+ <input id="exception" type="range" min="1" max="23" step="1" value="1">
+ <button type="button" data-up="exception" aria-label="荷重が増えた例 · 増やす">+</button></div></div>
+    <div class="measures" role="status">
+    <div class="pair"><strong id="offset"></strong><b id="delta"></b></div>
+    <div class="pair"><span>直進</span><b id="normal"></b></div><div class="bar"><i id="directBar"></i></div>
+    <div class="pair"><span>再探索</span><b id="search"></b></div><div class="bar"><i id="searchBar"></i></div></div>
+   <div class="unit">最大接触荷重・N（ニュートン）・0.001 Nを超える増加を表示</div></div>
+ <noscript><p>下のリンクから実験を開けます。このページで操作するにはJavaScriptを有効にしてください。</p></noscript>
+ <div class="plate-end"><a class="go" href="https://mosslandopendevs.github.io/physical-sim-lab/lab/?a=3.2&amp;b=3.2&amp;bc=Search&amp;at=20&amp;bt=20&amp;lang=ja" target="_blank" rel="noopener noreferrer">この条件で力の推移を見る<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </figure>
+<p>同じ条件の試行を一組ずつ比べると、位置を探り直したほうが接触時の最大荷重が大きくなった例が23組あった。時定数30 msの条件に限ると、最大荷重の中央値も37.6 Nから59.6 Nに上がる。それでも同じ方法を選ぶかもしれない。ただ、表面に跡が残ると使えない部品なら、先にもう一つ聞くだろう。どこに、どれだけの力がかかったのか。</p>
+<p>23組がどこに集まっているかも見てほしい。今回のプラグの幅は10 mm、入り口の幅は14 mm。中央に置けば両側に2 mmずつ余裕がある。最大荷重が大きくなった23組はすべて、最初の横ずれが左右どちらかに2.0〜2.6 mmの範囲にあった。この狭い範囲にある42組の半数を超える。あと10回しか実験できないとしたら、私たちならこの境目をもっと細かく調べる。</p>
+<p>ここでいう荷重は、物理エンジンが計算したプラグの各接触面に垂直な力の合計だ。実機の手首センサーの測定値や部品の損傷限界は、この値だけでは分からない。303は一つの形状とモデルで私たちが選んだ条件の数を指す。現場での連続成功回数とは意味が違う。材質やソケット、隙間を変えて試すなら、検証した範囲も書き直す必要がある。</p>
+<blockquote>「失敗はなかった」と読んだとき、まず確かめたいのは、どれだけ多様な失敗の機会を用意したかだ。</blockquote>
+</section>
+<section id="part-3" class="part"><h2>モスランドがロボット実験に取り組む理由</h2>
+<p>モスランドが最初に作った仮想空間では、ルールを決めることが、その世界の性質を決めることだった。アイテムを置ける場所をゲームのコードが決めているなら、コードを更新すれば世界のほうも変わる。物と物が触れるときは事情が違う。プログラムが挿入に成功したと判定しても、現実のソケットの縁は消えてくれない。</p>
+<p>人とAIが一緒に仕事をする方法を考えるモスランドにとって、この差は大きい。AIに資料の要約を頼むこともあれば、いくつかの動作から一つ選んでもらうこともある。いずれの場合も、誰が判定基準を決め、どこまで確かめたかが抜け落ちると、簡潔で読みやすい報告書がかえって判断を難しくする。</p>
+<p>成功率の最も高い方法を選ぶようAIに頼むなら、先ほどの表で足りるかもしれない。最も「やさしく」差し込む方法を選ぶなら、やさしさの意味から決める必要がある。瞬間的な力の最大値を抑えるのか、力のかかる時間を短くするのかで、読むべき記録も変わる。人が引き受けるべき判断は、機械が計算を始める前にあることが多い。</p>
+</section>
+<section id="part-4" class="part"><h2>次の人が失敗を引き継げるように</h2>
+<p>Physical Simulation Lab では、実験条件と判定のコード、動きを追える再生画面、結果の表を一緒に置いている。表の中で気になる一行を見つけた人が、最初にデモを作った人に連絡しなくても、その条件をもう一度開けるようにするためだ。</p>
+<p>同じ動きを再現するのは出発点だ。最後の一瞬だけ収まったのではと気になれば、終了前の0.2秒間ずっと二つの条件を満たしていたかを確かめられる。許容誤差をもっと厳しくする人もいるだろう。そのときは元の判定と新しい判定の両方を残しておきたい。昨日の成功が今日の失敗に変わったとき、ロボットの動きが変わったのか、私たちの求めるものが変わったのかを知るためだ。</p>
+<p>それを見分けられる形で公開することが、この研究室でモスランドが目指していることだ。実演で最も印象に残る一場面より、誰かがそこで動きを止め、自分の問いを立てられる記録のほうが長く役に立つかもしれない。</p>
+<div class="question"><span class="tag">読者へ</span><p>あなたが組み上がった部品を受け取る側なら、「入りました」という報告に、どんな記録を添えてほしいだろうか。</p></div>
+</section>
+  <section id="sources" class="sources"><h2>出典とコード</h2><dl><div><dt>モスランドの取り組み</dt><dd><a class="" href="https://moss.land/" target="_blank" rel="noopener noreferrer">モスランドについて<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs" target="_blank" rel="noopener noreferrer">MosslandOpenDevs<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://agora.moss.land/" target="_blank" rel="noopener noreferrer">Agora<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://disclosure.moss.land/" target="_blank" rel="noopener noreferrer">開示情報<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div><div><dt>FR3の実験手順と判定</dt><dd><a class="" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/insertion.md" target="_blank" rel="noopener noreferrer">insertion.md<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/web/public/robots/socket/model.js" target="_blank" rel="noopener noreferrer">model.js<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/web/public/lab/traces.js" target="_blank" rel="noopener noreferrer">traces.js<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div><div><dt>606件の試行と再生データ</dt><dd><a class="" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/web/public/lab/study.csv" target="_blank" rel="noopener noreferrer">study.csv<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/web/public/explore/reels/insert.json" target="_blank" rel="noopener noreferrer">insert.json<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></dd></div></dl>
+    <div class="actions"><a class="primary" href="https://mosslandopendevs.github.io/physical-sim-lab/explore/?lang=ja" target="_blank" rel="noopener noreferrer">プロジェクトを開く<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="secondary" href="https://github.com/MosslandOpenDevs/physical-sim-lab" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="secondary" href="https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/README.md" target="_blank" rel="noopener noreferrer">README<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <p class="disclosure"><a class="" href="https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md" target="_blank" rel="noopener noreferrer">AI翻訳・人による確認済み<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></p>
+  </section>
+  </div>
+</div>
+</article>
+<div class="page"><div class="related"><h3>シリーズのほかの記事</h3><div><a href="https://mosslandopendevs.github.io/parallel-cities-oss/why-ja.html"><span>01 &nbsp; Parallel Cities</span><strong>バスが2分待つと、誰の時間が浮くのか <svg class="icon right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a><a href="https://mosslandopendevs.github.io/voting-lab/why-ja.html"><span>02 &nbsp; Voting Lab</span><strong>同じ9票なのに、なぜ勝者が3人いるのか <svg class="icon right" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong></a></div></div></div>
+</main>
+<footer translate="no"><div class="page row"><a class="series" href="https://moss.land/" target="_blank" rel="noopener noreferrer">Mossland<svg class="icon out" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a href="#top">先頭へ<svg class="icon up" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+</body>
+</html>

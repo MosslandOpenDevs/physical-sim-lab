@@ -211,6 +211,10 @@ copy.onclick=async()=>{
   }
 };
 function researchLink(){
+  const lang=document.documentElement.lang;
+  const essay=get("#purpose");
+  essay.href="../"+({en:"why.html?lang=en",ko:"why-ko.html",ja:"why-ja.html"})[lang];
+  essay.textContent=({en:"Why open source?",ko:"왜 오픈소스인가",ja:"公開する理由"})[lang];
   get("#research").textContent=({en:"Research & reproducibility",ko:"연구와 재현성",ja:"研究と再現性"})[document.documentElement.lang]+" →";
 }
 researchLink();
