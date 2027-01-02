@@ -6,6 +6,10 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/LICENSE)
 <!-- opendevs-badges:end -->
 
+[Replay the comparison](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=en) · The parcel arrives at 21 seconds. Who can confirm the handoff? Compare the simulated route with the receipt chain. In the late case, the missing receipt arrives at 24 seconds.
+
+[Method and limits](web/public/robots/relay/NOTES.md)
+
 **Why open source?** &nbsp; [It went in 24.80 mm. Why did it fail?](https://mosslandopendevs.github.io/physical-sim-lab/why.html?lang=en) · [한국어](https://mosslandopendevs.github.io/physical-sim-lab/why-ko.html) · [日本語](https://mosslandopendevs.github.io/physical-sim-lab/why-ja.html)
 
 **English** · [한국어 빠른 시작](README.ko.md) · [日本語クイックガイド](README.ja.md)
@@ -1234,3 +1238,5 @@ Repository source code is licensed under the [Apache License 2.0](LICENSE). Thir
 Authoring: **AI-assisted · human-reviewed** (the December 2026 badges, lifecycle and license notes) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
 
 AI-assisted · human-reviewed (charging, parcel relay, the G1 timing and record checks, and catalog links) · [AI content labelling policy](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+AI-assisted · human-reviewed / AI-translated · human-reviewed (Parcel custody timeline) · [AI content labelling policy](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

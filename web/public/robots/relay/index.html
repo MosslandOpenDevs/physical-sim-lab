@@ -66,6 +66,12 @@
 <g id="package"><use href="#box"/><ellipse cy="-13" rx="34" ry="35" fill="none" stroke="#ffe799" stroke-dasharray="4 6" stroke-width="2"/></g>
 </svg>
 <div class="controls"><button id="play"></button><input id="time" type="range" min="0" max="25" step=".1" value="25"><output id="clock"></output><button id="end"></button></div>
+<div id="custody">
+<div class="line"><span data-t="physical"></span><b id="actual"></b></div>
+<div class="line"><span data-t="confirmed"></span><b id="holder"></b></div>
+<div id="track"></div><b id="windowLabel"></b>
+<div id="warning"></div>
+</div>
 <div class="line"><span data-t="sum"></span><strong id="total"></strong></div>
 <div class="line compare"><strong id="focus"></strong><button id="jump"></button></div>
 <svg id="plot" role="img"></svg>

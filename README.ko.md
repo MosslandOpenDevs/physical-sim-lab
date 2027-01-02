@@ -6,6 +6,10 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/LICENSE)
 <!-- opendevs-badges:end -->
 
+[직접 비교하기](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=ko) · 택배는 21초에 도착했는데 인계 기록도 일치할까요? 모의 배송 경로와 수신 기록을 비교해 보세요. 지연 사례에서는 24초에 누락됐던 기록이 도착합니다.
+
+[방법과 한계](web/public/robots/relay/NOTES.md)
+
 **공개하는 이유** &nbsp; [24.80mm나 들어갔는데 왜 실패일까?](https://mosslandopendevs.github.io/physical-sim-lab/why-ko.html)
 
 [English](README.md) · **한국어** · [日本語](README.ja.md)
@@ -444,3 +448,5 @@
 작성 방식: **AI 보조 · 사람 검토** (2026년 12월 배지·상태·라이선스 안내) · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
 
 AI 보조 · 사람 검토 / AI 번역 · 사람 검토 (충전·배송 인계·G1 시점 비교와 기록 검증·실험 목록) · [AI 생성 콘텐츠 표시 정책](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+AI 보조 · 사람 검토 / AI 번역 · 사람 검토 (소포 인계 시점 비교) · [AI 생성 콘텐츠 표시 정책](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

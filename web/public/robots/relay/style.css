@@ -79,3 +79,18 @@ body > nav .preferences :is(#lab-theme,#lab-language){min-height:42px;min-width:
  body > nav .catalog-return {min-height:40px}
  main header {padding-block:5px; margin-bottom:6px}
 }
+#custody{font-size:13px;background:var(--tile);padding:8px 10px;border-radius:10px}
+#track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:5px 0}
+#track>div{grid-column:1/-1;display:grid;grid-template-columns:repeat(25,minmax(0,1fr));height:22px}
+#track span{background:var(--card);color:var(--green);text-align:center;font:600 12px/22px monospace;border-radius:4px}
+#track span.risk{background:repeating-linear-gradient(120deg,transparent 0 6px,var(--line) 6px 9px);color:var(--warn)}
+#track:after{content:"";position:absolute;left:var(--cursor);top:0;height:47px;border-left:2px solid var(--ink);pointer-events:none}
+#track button{padding:2px;min-height:40px}
+#warning{min-height:3em}
+#windowLabel,.risk{color:var(--warn)}
+#windowLabel{display:block;min-height:1.5em}
+#legs{align-self:stretch}
+#track .axis{position:relative;height:16px;color:var(--sub)}
+#track small{position:absolute;transform:translateX(-50%)}
+#track small:first-child{transform:none}
+#track small:last-child{transform:translateX(-100%)}

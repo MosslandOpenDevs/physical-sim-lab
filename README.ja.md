@@ -6,6 +6,10 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-64748b?style=flat)](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/LICENSE)
 <!-- opendevs-badges:end -->
 
+[比較してみる](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=ja) · 荷物は21秒で到着。受け渡しの記録はそろった？ 配送経路と受領記録を比べるシミュレーションです。遅延の例では、欠けていた記録が24秒で届きます。
+
+[方法と制約](web/public/robots/relay/NOTES.md)
+
 **公開する理由** &nbsp; [24.80 mm入ったのに、なぜ失敗なのか](https://mosslandopendevs.github.io/physical-sim-lab/why-ja.html)
 
 [English](README.md) · [한국어](README.ko.md) · **日本語**
@@ -438,3 +442,5 @@
 Authoring: **AI-assisted · human-reviewed** (the December 2026 header badges) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
 
 AIによる執筆補助・AI翻訳、いずれも人が確認済み（充電・荷物の受け渡し・G1の時点比較と記録の検証・実験一覧） · [コンテンツ表示方針](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+AI支援・人による確認済み / AI翻訳・人による確認済み (荷物の引き渡しの比較) · [AI生成コンテンツの表示方針](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

@@ -19,3 +19,11 @@ Export pauses at the cursor. The mossland/relay-demo@1 JSON includes time, visib
 From the repository root run node --test web/relay.test.js and node web/check-relay.cjs with the existing Playwright environment.
 
 AI-assisted · human-reviewed · [AI content labelling policy](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
+
+## Custody comparison
+
+Source: the local synthetic route in app.js (one second per transfer ending at 7, 14 and 21 s), and model.js input and replay logs. The upper lane shows simulated movement, the lower lane shows custody supported by a continuous receipt chain. R1 starts with the parcel. A send makes custody uncertain until verified. Hatching starts when a scheduled handoff ends without verification. It illustrates possible duplicate work if the last confirmed holder is dispatched again. No repeat order is generated or measured.
+
+In late, select 13, 14, 21 and 24 seconds. At 21 the parcel is at D4 but its chain is incomplete until 24. In missing and wrong, uncertainty continues through the 25 s horizon. The full timeline is retrospective. The cursor uses only records logged by that time.
+
+AI-assisted · human-reviewed (Parcel custody timeline) · [AI content labelling policy](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

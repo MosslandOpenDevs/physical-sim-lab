@@ -28,6 +28,13 @@ const url=pathToFileURL(join(__dirname,"public/robots/relay/index.html")).href;
       assert.equal(await p.getAttribute("html","lang"),lang);
       await p.goto(url+"?case=late&lang="+lang);
       assert.equal(await p.getAttribute("#late","aria-pressed"),"true");
+      for(const [index,actual,held] of [[1,"R3",true],[2,"D4",true],[3,"D4",false]]){
+        await p.locator("#track button").nth(index)[touch?"tap":"click"]();
+        assert.equal(await p.innerText("#actual"),actual);
+        assert.equal(await p.locator("#warning.risk").count(),Number(held));
+        if(!held)assert.equal(await p.innerText("#holder"),"D4");
+        await layout();
+      }
       await click("jump");
       await save("late",14);
       await click("jump");

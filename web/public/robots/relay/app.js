@@ -11,6 +11,14 @@ let events=input(id),now=end,running=false,raf,start;
 let light=document.documentElement.dataset.theme==="light";
 const reduced=matchMedia("(prefers-reduced-motion:reduce)");
 const words={
+ physical:["In the simulation","모의 장면 속 위치","シミュレーション上の位置"],
+ confirmed:["Verified custody","기록으로 확인한 보유처","記録で確認できる保有先"],
+ unknown:["Unknown","확인 불가","不明"],
+ risk:["A repeat dispatch to the last holder could duplicate the job.","마지막 보유처에 다시 지시하면 작업이 중복될 수 있습니다.","直前の保有先への再指示は重複作業になるおそれがあります。"],
+ safe:["Scene and verified records agree.","장면과 확인 기록이 일치합니다.","映像と確認記録が一致しています。"],
+ transit:["Handoff in progress. Wait for receipt.","인계 중입니다. 수신 확인을 기다립니다.","引き渡し中です。受領確認を待ちます。"],
+ window:["Possible duplicate dispatch","중복 지시 가능 구간","重複指示の可能性"],
+
  title:["One parcel. Which robots earned their fee?","소포 한 개를 옮긴 세 로봇, 누구에게 지급할까요?","荷物は一つ。どのロボットまで支払える？"],
  lead:["Pick a case and replay. Select a leg to check both handoff records.","사례를 고르고 다시 재생해 보세요. 구간을 누르면 보낸 기록과 받은 기록을 대조할 수 있습니다.","ケースを選んで再生し、区間を押して引き渡しと受け取りの記録を照合します。"],
  normal:["All confirmed","정상 인계","全区間確認"],missing:["Missing receipt","수신 누락","受領記録なし"],wrong:["Wrong parcel","소포 ID 오류","荷物ID違い"],duplicate:["Duplicate receipt","중복 수신","二重受領"],late:["Late receipt","늦은 확인","受領報告の遅れ"],
@@ -34,7 +42,7 @@ const t=k=>words[k][langs.indexOf(lang)];
 const money=n=>(n/1000).toFixed(3)+" MOC";
 const clip=x=>Math.min(1,Math.max(0,x));
 function scene(){
-  const s=reduced.matches&&running?Math.floor(now/7)*7:now;
+  const s=reduced.matches&&running?Math.floor(now/7)*7+(now%7>=6?6.5:0):now;
   const points=[[65,163],[315,238],[511,190]],ends=[[215,238],[411,190],[561,215]];
   const pos=points.map(([x,y],i)=>{
     const k=clip((s-i*7)/6);
@@ -72,9 +80,55 @@ function plot(result){
   node.innerHTML=out+'<path fill="none" stroke="var(--green)" stroke-width="3" d="'+d+'H'+x(now)+'"/><path stroke="var(--warn)" stroke-dasharray="3 3" d="M'+x(now)+' 5V'+y(0)+'"/>';
   node.setAttribute("aria-label",t("sum")+" "+money(sum));
 }
+function timeline(){
+  const track=$("track");
+  track.replaceChildren();
+  // Evaluate each boundary with only the records available at that second.
+  const frames=Array.from({length:end+1},(_,i)=>Relay.custody(replay(events,i)));
+  for(const key of ["physical","confirmed"]){
+    const lane=document.createElement("div");
+    for(let i=0;i<end;){
+      let j=i+1;
+      while(j<end&&frames[j][key]===frames[i][key]&&
+        (key==="physical"||frames[j].risk===frames[i].risk))j++;
+      const part=document.createElement("span");
+      part.style.gridColumn=(i+1)+" / "+(j+1);
+      part.textContent=frames[i][key]||"?";
+      if(key==="confirmed"&&frames[i].risk)part.className="risk";
+      lane.append(part);
+      i=j;
+    }
+    track.append(lane);
+  }
+  const axis=document.createElement("div");
+  axis.className="axis";
+  for(const sec of [0,7,14,21,25]){
+    const tick=document.createElement("small");
+    tick.textContent=sec+"s";
+    tick.style.left=sec*4+"%";
+    axis.append(tick);
+  }
+  track.append(axis);
+  const risk=frames.findIndex(f=>f.risk);
+  const clear=frames.findIndex((f,i)=>i>risk&&!f.risk);
+  const at=risk<0?[6,7,14,21]:[13,14,21,clear<0?end:clear];
+  for(const sec of at){
+    const button=document.createElement("button");
+    button.textContent=sec+" s";
+    button.onclick=()=>stop(sec);
+    track.append(button);
+  }
+  $("windowLabel").textContent=risk<0?"":t("window")+" · "+risk+"–"+(clear<0?end+"+":clear)+" s";
+}
 function show(time){
   now=Math.max(0,Math.min(end,Math.round(time*10)/10));
   const r=replay(events,now);
+  const state=Relay.custody(r);
+  $("actual").textContent=state.physical==="→"?t("transfer"):state.physical;
+  $("holder").textContent=state.confirmed||t("unknown");
+  $("warning").textContent=state.risk?state.last+" · "+t("risk"):t(state.confirmed?"safe":"transit");
+  $("warning").classList.toggle("risk",state.risk);
+  $("track").style.setProperty("--cursor",now/end*100+"%");
   $("time").value=now;
   $("clock").textContent=now.toFixed(1)+" s";
   $("play").textContent=t(running?"pause":now===end?"again":"play");
@@ -111,6 +165,7 @@ function labels(){
   $("end").textContent=t("end");
   document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t(n.dataset.t));
   cases.forEach(k=>{$(k).textContent=t(k);$(k).setAttribute("aria-pressed",String(k===id));});
+  timeline();
   show(now);
 }
 for(const key of cases){
