@@ -51,5 +51,14 @@ globalThis.Relay=(()=>{
     });
     return {format:"mossland/relay-demo@1",parcel,time,unit:"simulated milli-MOC",events:visible,legs,total};
   }
-  return Object.freeze({cases,input,replay,end,parcel});
+  // Physical timing belongs to the synthetic scene, independently of the log.
+  function custody(result){
+    const {time,legs}=result;
+    const physical=time>=21?"D4":time%7>=6?"→":route[Math.floor(time/7)];
+    const next=legs.find(l=>l.status!=="verified");
+    const last=next?next.from:"D4";
+    const confirmed=next&&next.status!=="waiting"?null:last;
+    return {physical,confirmed,last,risk:!confirmed&&time>=next.leg*7};
+  }
+  return Object.freeze({cases,input,replay,end,parcel,custody});
 })();

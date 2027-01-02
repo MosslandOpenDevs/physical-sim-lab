@@ -39,3 +39,15 @@ test("fail closed on out-of-order, wrong recipient, missing sender or conflictin
   assert.throws(()=>replay(e,NaN));
   assert.throws(()=>input("other"));
 });
+test("custody requires contiguous proof, even after arrival",()=>{
+  const state=(id,time)=>Relay.custody(replay(input(id),time));
+  assert.deepEqual(state("late",13),{physical:"→",confirmed:null,last:"R2",risk:false});
+  for(const id of ["missing","wrong","late"]){
+    assert.deepEqual(state(id,14),{physical:"R3",confirmed:null,last:"R2",risk:true});
+    assert.equal(state(id,21).physical,"D4");
+    assert.equal(state(id,23.9).confirmed,null);
+  }
+  assert.equal(state("late",24).confirmed,"D4");
+  assert.equal(state("missing",25).risk,true);
+  assert.equal(state("duplicate",16).confirmed,"R3");
+});
