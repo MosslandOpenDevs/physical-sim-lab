@@ -195,6 +195,20 @@ Figure(242, marks, "C − A · 0–2600 ms")
 '''
 
 
+def sharing(language, words):
+    """Describe the hosted guide and link its three languages. The kit leaves this out."""
+    folder = ORIGIN + "classroom/"
+    pages = {code: folder + "guide" + ("" if code == "en" else "." + code) + ".html" for code in LANGS}
+    lines = [f'<meta name="description" content="{words["lead"]}">',
+             f'<link rel="canonical" href="{pages[language]}">']
+    lines += [f'<link rel="alternate" hreflang="{code}" href="{url}">' for code, url in pages.items()]
+    lines += [f'<meta property="og:{key}" content="{value}">' for key, value in (
+        ("type", "article"), ("site_name", "Physical Simulation Lab"), ("title", words["title"] + " · Mossland Lab"),
+        ("description", words["lead"]), ("url", pages[language]), ("image", folder + f"pair-{language}.webp"))]
+    lines.append('<meta name="twitter:card" content="summary_large_image">')
+    return "".join("\n  " + line for line in lines)
+
+
 def guide(language, tables, offline=False):
     """The numbers and event links in both tables come from the archived runs."""
     import csv
@@ -232,4 +246,5 @@ def guide(language, tables, offline=False):
     link = ("<span>"+words["offlineInfo"]+"</span>" if offline else
             '<a class="primary" href="go2-workshop.zip" download>'+words["kit"]+"</a>")
     return source.substitute(words, package=link, lang=language, suffix="" if language == "en" else "."+language,
+                             sharing="" if offline else sharing(language, words),
                              poseRows="".join(pose_rows), scoreRows="".join(score_rows)).encode()

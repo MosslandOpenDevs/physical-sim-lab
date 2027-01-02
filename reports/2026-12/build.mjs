@@ -48,7 +48,13 @@ export function buildReader(offline=false) {
 <title>${labels.en.title} | Mossland Physical Simulation Lab</title>
 <meta name="description" content="An interactive study of contact, recovery and numerical sensitivity in FR3, G1 and Go2 simulations. Includes data, methods and links to paired 3D trials.">
 <meta property="og:title" content="${labels.en.title} · Mossland Physical Simulation Lab">
-<meta property="og:image" content="${live}assets/balance-862.webp">
+<meta property="og:image" content="${live}assets/balance-862.webp">${offline?"":`
+<link rel="canonical" href="${live}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physical Simulation Lab">
+<meta property="og:description" content="An interactive study of contact, recovery and numerical sensitivity in FR3, G1 and Go2 simulations. Includes data, methods and links to paired 3D trials.">
+<meta property="og:url" content="${live}">
+<meta name="twitter:card" content="summary_large_image">`}
 <link rel="icon" href="data:,">
 ${languages.map(l=>`<link rel="alternate" hreflang="${l}" href="${live}?lang=${l}">`).join("\n")}
 <script>${read("../../web/public/ui/boot.js")}</script>

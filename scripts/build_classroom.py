@@ -44,7 +44,9 @@ SITE_FILES = (
 
 
 def offline_index(raw):
-    page = raw.decode().replace("<body>", '<body data-package="1">').replace('id="offline" hidden', 'id="offline"')
+    # The kit opens from a local folder, so leave out the tags that describe the hosted page.
+    page = re.sub(r'<(?:link rel="canonical"|meta property="og:|meta name="twitter:)[^>]*>\n', "", raw.decode())
+    page = page.replace("<body>", '<body data-package="1">').replace('id="offline" hidden', 'id="offline"')
     page = re.sub(r'href="\.\./(explore/(?:#catalog)?|robots/landing-grid/(?:margins/)?|lab/data/[^"]*)"',
                   r'href="'+ORIGIN+r'\1"', page)
     package = '<a href="go2-workshop.zip" download class="pill">Class kit ↓ ZIP</a><a href="SHA256SUMS" download>SHA-256</a>'

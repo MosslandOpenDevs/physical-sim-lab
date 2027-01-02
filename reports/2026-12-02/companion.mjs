@@ -122,6 +122,16 @@ function controls(){
   $("lab-theme").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";set("theme",root.dataset.theme);refresh();};
   refresh();
 }
+// The downloaded kit opens from a folder, so only the hosted page names its address.
+function sharing(){
+  const live=edition.site+"reports/"+edition.edition+"/";
+  return '<link rel="canonical" href="'+live+'checks/">'+
+    '<meta property="og:type" content="article"><meta property="og:site_name" content="Physical Simulation Lab">'+
+    '<meta property="og:title" content="Reproduce the figures · Between samples">'+
+    '<meta property="og:description" content="Try ten exercises from the Go2, G1 and FR3 report. Compare your prediction with actual Jupyter results.">'+
+    '<meta property="og:url" content="'+live+'checks/"><meta property="og:image" content="'+live+'assets/peak.webp">'+
+    '<meta name="twitter:card" content="summary_large_image">';
+}
 export function companion(offline=false){
   const pages=locale.map((lang,i)=>{
     const {steps,name}=unpack(lang);
@@ -137,6 +147,7 @@ export function companion(offline=false){
   return '<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8">'+
     '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Reproduce the figures · Between samples</title>'+
     '<meta name="description" content="Try ten exercises from the Go2, G1 and FR3 report. Compare your prediction with actual Jupyter results.">'+
+    (offline?'':sharing())+
     '<script>'+read("../../web/public/ui/boot.js")+'</script><style>'+read("companion.css")+'</style></head>'+
     '<body><header><a id="back" href="'+(offline?'report.html':'../')+'">Between samples</a><select id="lab-language">'+
     locale.map((lang,i)=>'<option value="'+lang+'" lang="'+lang+'">'+languages[i]+'</option>').join("")+

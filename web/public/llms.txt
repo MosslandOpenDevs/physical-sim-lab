@@ -1,0 +1,32 @@
+# Mossland Physical Simulation Lab
+
+> Browser experiments on robot control, contact and building physics, published by Mossland as open source. Each page replays two or more cases of the same task side by side, in English, Korean or Japanese (`?lang=en`, `?lang=ko`, `?lang=ja`). Robot and building results are simulated unless a line says recorded. Fees shown in MOC are simulated and no funds move.
+
+## Latest
+
+- Parcel relay ([English](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=en), [한국어](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=ko), [日本語](https://mosslandopendevs.github.io/physical-sim-lab/robots/relay/?case=late&lang=ja)): Which of three robots can be paid for moving one parcel? Compares normal, missing, wrong, duplicate and late receipts. In the late case the parcel reaches its bay at 21 s but one receipt is logged only at 24 s, so the simulated total stays at 0.120 MOC until then and ends at 0.450 MOC. Synthetic data. [Method](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/web/public/robots/relay/NOTES.md)
+
+## Experiments
+
+- [Charging meter](https://mosslandopendevs.github.io/physical-sim-lab/robots/charge/): Does a delivery robot's bill match the meter? In the disputed case the meter reads 120 Wh and the claim says 300 Wh. Synthetic data. [Method](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/web/public/robots/charge/NOTES.md)
+- [It went in 24.80 mm. Why did it fail?](https://mosslandopendevs.github.io/physical-sim-lab/why.html?lang=en): An essay on two FR3 insertions offset by 3.2 and 3.3 mm. One plug reached 24.80 mm, the other 0.54 mm, and both failed. Simulated.
+- [Insertion microscope](https://mosslandopendevs.github.io/physical-sim-lab/lab/): Where does an FR3 arm fail to seat a plug? Over 303 conditions per controller, straight insertion seated 123 and contact-triggered search seated 303. Simulated. [Method](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/insertion.md)
+- [One stride, 50 ms apart](https://mosslandopendevs.github.io/physical-sim-lab/robots/workspace/): Does a G1 fall if the same push comes 50 ms later? Across 3,840 overlapping pairs the delay prevented 75 falls and introduced 83. Simulated. [Method](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/workspace.md)
+- [Go2, 780 landings](https://mosslandopendevs.github.io/physical-sim-lab/robots/landing-grid/): Which controller recovers from more drops? Scores one controller on 780 release poses and replays the contact that decided a result. Simulated. [Method](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/go2-grid.md)
+- [Ankle support](https://mosslandopendevs.github.io/physical-sim-lab/robots/foothold/): Can a network tell which foothold will hold? It predicted 12.0% support at two sites where the ankle held in 48 of 48 and 3 of 48 loads. Simulated. [Method](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/g1-unseen.md)
+- [Recording clock](https://mosslandopendevs.github.io/physical-sim-lab/lab/shapes/): Can the start of a 2 ms recording reverse which run has the higher peak load? At 0 µs run A leads by 1.71 N, at 500 µs run B leads by 45.05 N. Simulated.
+- [Rack cable](https://mosslandopendevs.github.io/physical-sim-lab/cable/): Which alignment and slack settings seat a cable? Compares any two cells of a 437-trial grid. Simulated.
+- [SO-101 pick and place](https://mosslandopendevs.github.io/physical-sim-lab/motion/transfer.html): Did the robot drop the block? Compares two camera views with joint logs from four demonstrations. Recorded, from a public CC BY 4.0 dataset. [Format](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/so101-recordings.md)
+- [All experiments](https://mosslandopendevs.github.io/physical-sim-lab/explore/)
+
+## Data and reports
+
+- [Robotics data library](https://mosslandopendevs.github.io/physical-sim-lab/lab/data/): 10 studies, 71 CSV files and 547,951 table rows, with links from rows to 3D replays. [Study catalog](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/docs/study-catalog.md)
+- [Research reports](https://mosslandopendevs.github.io/physical-sim-lab/reports/) and [reproducibility notes](https://mosslandopendevs.github.io/physical-sim-lab/research/)
+- [Go2 workshop](https://mosslandopendevs.github.io/physical-sim-lab/classroom/): A 45-minute lesson with notebooks and an [instructor guide](https://mosslandopendevs.github.io/physical-sim-lab/classroom/guide.html)
+
+## Source
+
+- [README](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/README.md), also in [Korean](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/README.ko.md) and [Japanese](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/README.ja.md)
+- [License](https://github.com/MosslandOpenDevs/physical-sim-lab/blob/main/LICENSE): Apache-2.0 for the code. Third-party robot models and policies keep their own licenses.
+- Publisher: [Mossland](https://moss.land/)

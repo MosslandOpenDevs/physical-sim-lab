@@ -85,7 +85,12 @@ export function buildReader(offline=false,images=pictures()){
 <meta name="description" content="Replay the instant that changed a landing, test the wrist signal on a new socket and recover a contact peak missed by a 2 ms recording clock.">
 <meta property="og:title" content="Between samples · Mossland Physical Simulation Lab">
 <meta property="og:image" content="`+live+`assets/peak.webp">
-<link rel="canonical" href="`+live+`">
+<link rel="canonical" href="`+live+`">`+(offline?"":`
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Physical Simulation Lab">
+<meta property="og:description" content="Replay the instant that changed a landing, test the wrist signal on a new socket and recover a contact peak missed by a 2 ms recording clock.">
+<meta property="og:url" content="`+live+`">
+<meta name="twitter:card" content="summary_large_image">`)+`
 `+locale.map(lang=>'<link rel="alternate" hreflang="'+lang+'" href="'+live+'?lang='+lang+'">').join("\n")+`
 <link rel="icon" type="image/svg+xml" href="`+favicon+`">
 <script>`+boot+`</script>
